@@ -1,0 +1,10 @@
+services:
+  simulador:
+    build: .
+    image: simulador-examenes:latest
+    ports:
+      - "8080:8080"
+    # Descomenta para usar bancos de la VM en lugar de los de la imagen:
+    # volumes:
+    #   - ./app/bancos:/srv/simulador/app/bancos
+    restart: unless-stopped

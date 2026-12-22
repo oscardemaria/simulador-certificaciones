@@ -1,0 +1,3418 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "MTCRE",
+  "titulo": "MikroTik MTCRE - Routing Engineer (banco propio según el temario oficial)",
+  "fuente": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)",
+  "puntajeAprobacion": 60,
+  "tiempoMinutos": 60,
+  "preguntasExamen": 25,
+  "nota": "Nivel equivalente a CCNP en enrutamiento. Formato oficial de MikroTik: 25 preguntas, 60 minutos, aprobación con 60 %. Requiere MTCNA. MikroTik no publica pruebas de práctica; estas preguntas son propias.",
+  "temas": [
+   {
+    "tema": "1. Static Routing",
+    "peso": 28
+   },
+   {
+    "tema": "2. Point-to-Point Addressing",
+    "peso": 8
+   },
+   {
+    "tema": "3. VPNs, Tunnels and VLANs",
+    "peso": 30
+   },
+   {
+    "tema": "4. OSPF",
+    "peso": 34
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "MTCRE-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "A router has routes to 10.0.0.0/8 and 10.1.0.0/16 with different gateways. Which route is used for traffic to 10.1.5.5?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "10.1.0.0/16, because the most specific route wins"
+    },
+    {
+     "id": "B",
+     "texto": "10.0.0.0/8, because it was added first"
+    },
+    {
+     "id": "C",
+     "texto": "The route with the lower distance regardless of prefix"
+    },
+    {
+     "id": "D",
+     "texto": "Both routes alternately"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RouterOS, como cualquier router, elige la coincidencia más específica. La distancia solo desempata entre rutas al mismo prefijo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "More specific routes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "Un router tiene rutas a 10.0.0.0/8 y 10.1.0.0/16 con distintos gateways. ¿Qué ruta se usa para el tráfico hacia 10.1.5.5?",
+    "opciones": {
+     "A": "10.1.0.0/16, porque gana la ruta más específica",
+     "B": "10.0.0.0/8, porque se agregó primero",
+     "C": "La de menor distancia sin importar el prefijo",
+     "D": "Las dos de forma alternada"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "Two static routes to the same prefix have distances 1 and 2. When is the route with distance 2 used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Never"
+    },
+    {
+     "id": "B",
+     "texto": "Always, for load balancing"
+    },
+    {
+     "id": "C",
+     "texto": "Only for traffic from the router itself"
+    },
+    {
+     "id": "D",
+     "texto": "Only when the route with distance 1 becomes inactive"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La de menor distancia es la activa. La de distancia 2 queda como respaldo y se activa si la primera deja de ser válida (por ejemplo con check-gateway).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Route distance",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "Dos rutas estáticas al mismo prefijo tienen distancias 1 y 2. ¿Cuándo se usa la ruta con distancia 2?",
+    "opciones": {
+     "A": "Nunca",
+     "B": "Siempre, para repartir carga",
+     "C": "Solo para el tráfico del propio router",
+     "D": "Solo cuando la de distancia 1 queda inactiva"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "What does 'check-gateway=ping' do on a RouterOS static route?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Checks the ARP table only once"
+    },
+    {
+     "id": "B",
+     "texto": "Pings the destination network continuously"
+    },
+    {
+     "id": "C",
+     "texto": "Sends BFD packets"
+    },
+    {
+     "id": "D",
+     "texto": "Pings the gateway every 10 seconds and marks the route inactive after two consecutive failures"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "check-gateway=ping envía ping al gateway cada 10 s; si fallan dos seguidos la ruta se marca inalcanzable y entra la de respaldo. También existe check-gateway=arp y bfd.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Gateway reachability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace 'check-gateway=ping' en una ruta estática de RouterOS?",
+    "opciones": {
+     "A": "Revisa la tabla ARP una sola vez",
+     "B": "Hace ping a la red destino de forma continua",
+     "C": "Envía paquetes BFD",
+     "D": "Hace ping al gateway cada 10 segundos y marca la ruta inactiva tras dos fallos seguidos"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Why is check-gateway on the ISP gateway not enough to detect an Internet outage beyond the ISP router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The gateway can still answer even if the ISP upstream is down; recursive routes to a distant host are used to check further"
+    },
+    {
+     "id": "B",
+     "texto": "The ISP gateway never answers pings"
+    },
+    {
+     "id": "C",
+     "texto": "check-gateway does not work with Ethernet"
+    },
+    {
+     "id": "D",
+     "texto": "Ping is blocked by RouterOS by default"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El gateway del ISP puede responder aunque el ISP no tenga salida. Con rutas recursivas se verifica un host lejano (por ejemplo un DNS público) a través de ese gateway.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Recursive routes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué check-gateway sobre el gateway del ISP no alcanza para detectar una caída de Internet más allá del router del ISP?",
+    "opciones": {
+     "A": "El gateway puede seguir respondiendo aunque el ISP no tenga salida; se usan rutas recursivas a un host lejano para verificar más allá",
+     "B": "El gateway del ISP nunca responde pings",
+     "C": "check-gateway no funciona con Ethernet",
+     "D": "RouterOS bloquea el ping por defecto"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "In a recursive route setup, the route to 8.8.8.8/32 via the ISP gateway has scope=10. The default route uses gateway 8.8.8.8 with check-gateway=ping. What must the default route's target-scope be?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Higher than or equal to the scope of the route to 8.8.8.8 (for example 11)"
+    },
+    {
+     "id": "B",
+     "texto": "Target-scope is not used in recursion"
+    },
+    {
+     "id": "C",
+     "texto": "Lower than 10"
+    },
+    {
+     "id": "D",
+     "texto": "Exactly 30 always"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una ruta se puede resolver recursivamente a través de otra cuyo scope sea menor o igual que su target-scope. Con scope=10 en la ruta a 8.8.8.8, la ruta por defecto necesita target-scope=11 (o más).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Recursive routes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En un esquema de rutas recursivas, la ruta a 8.8.8.8/32 por el gateway del ISP tiene scope=10. La ruta por defecto usa gateway 8.8.8.8 con check-gateway=ping. ¿Cuál debe ser el target-scope de la ruta por defecto?",
+    "opciones": {
+     "A": "Mayor o igual que el scope de la ruta a 8.8.8.8 (por ejemplo 11)",
+     "B": "target-scope no se usa en la recursión",
+     "C": "Menor que 10",
+     "D": "Siempre exactamente 30"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "What are the default scope and target-scope values of a static route added in RouterOS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "scope=255, target-scope=255"
+    },
+    {
+     "id": "B",
+     "texto": "scope=30, target-scope=10"
+    },
+    {
+     "id": "C",
+     "texto": "scope=10, target-scope=30"
+    },
+    {
+     "id": "D",
+     "texto": "scope=0, target-scope=0"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por defecto las rutas estáticas tienen scope=30 y target-scope=10; las conectadas tienen scope=10. Por eso un gateway normal debe estar en una red conectada.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Scope and target-scope",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cuáles son los valores por defecto de scope y target-scope de una ruta estática agregada en RouterOS?"
+   }
+  },
+  {
+   "id": "MTCRE-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "How does RouterOS perform ECMP with static routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By setting distance=0"
+    },
+    {
+     "id": "B",
+     "texto": "By enabling OSPF only"
+    },
+    {
+     "id": "C",
+     "texto": "ECMP is not supported"
+    },
+    {
+     "id": "D",
+     "texto": "By adding several gateways to the same route (or several routes with the same prefix and distance)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En RouterOS se puede indicar gateway=GW1,GW2 en una ruta o crear varias con igual prefijo y distancia. RouterOS v7 reparte por hash de flujo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "ECMP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cómo hace RouterOS ECMP con rutas estáticas?",
+    "opciones": {
+     "A": "Poniendo distance=0",
+     "B": "Solo habilitando OSPF",
+     "C": "ECMP no está soportado",
+     "D": "Agregando varios gateways a la misma ruta (o varias rutas con igual prefijo y distancia)"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "In RouterOS v7, how are ECMP flows distributed among gateways?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Always using the first gateway"
+    },
+    {
+     "id": "B",
+     "texto": "Per flow using a hash, so packets of one connection follow the same path"
+    },
+    {
+     "id": "C",
+     "texto": "Only by source MAC"
+    },
+    {
+     "id": "D",
+     "texto": "Per packet in round robin"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RouterOS v7 hace ECMP por flujo (hash de direcciones y puertos), evitando el desorden de paquetes. RouterOS v6 usaba un caché de rutas con otra lógica.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "ECMP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En RouterOS v7, ¿cómo se reparten los flujos ECMP entre los gateways?",
+    "opciones": {
+     "A": "Siempre por el primer gateway",
+     "B": "Por flujo con un hash, así los paquetes de una conexión siguen el mismo camino",
+     "C": "Solo por MAC de origen",
+     "D": "Por paquete en round robin"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "Which syntax forces a static route to use a specific interface when the gateway IP is reachable through several interfaces?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "gateway=10.0.0.1%ether2"
+    },
+    {
+     "id": "B",
+     "texto": "pref-src=ether2"
+    },
+    {
+     "id": "C",
+     "texto": "gateway=ether2:10.0.0.1"
+    },
+    {
+     "id": "D",
+     "texto": "interface=ether2 gateway=auto"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En RouterOS se fuerza la interfaz con el formato gateway=IP%interfaz; es útil con direcciones link-local o cuando varias interfaces tienen la misma red.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Forcing a gateway",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué sintaxis fuerza a una ruta estática a usar una interfaz específica cuando la IP del gateway es alcanzable por varias interfaces?"
+   }
+  },
+  {
+   "id": "MTCRE-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "In RouterOS v7, what must be created before a routing table can be used in mangle or routing rules?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Nothing; tables are created automatically"
+    },
+    {
+     "id": "B",
+     "texto": "/routing table add name=ISP2 fib"
+    },
+    {
+     "id": "C",
+     "texto": "/ip route rule add table=ISP2"
+    },
+    {
+     "id": "D",
+     "texto": "/ip route vrf add"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En v7 las tablas se crean explícitamente con '/routing table add name=X fib'. Luego se usan en rutas (routing-table=X), en mangle (new-routing-mark=X) y en reglas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Routing tables",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En RouterOS v7, ¿qué hay que crear antes de poder usar una tabla de rutas en mangle o en reglas de enrutamiento?"
+   }
+  },
+  {
+   "id": "MTCRE-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "Which mangle action marks traffic so it is routed with a specific routing table?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "mark-connection"
+    },
+    {
+     "id": "B",
+     "texto": "mark-packet"
+    },
+    {
+     "id": "C",
+     "texto": "change-dscp"
+    },
+    {
+     "id": "D",
+     "texto": "mark-routing with new-routing-mark"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "mark-routing asigna la tabla de rutas que usará el paquete. Se suele marcar primero la conexión y luego los paquetes con mark-routing en prerouting.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Policy routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué acción de mangle marca el tráfico para que se enrute con una tabla específica?"
+   }
+  },
+  {
+   "id": "MTCRE-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "Which RouterOS v7 menu provides policy routing by source address without mangle?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/interface list"
+    },
+    {
+     "id": "B",
+     "texto": "/routing rule"
+    },
+    {
+     "id": "C",
+     "texto": "/ip firewall nat"
+    },
+    {
+     "id": "D",
+     "texto": "/ip route vrf"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'/routing rule' (antes '/ip route rule') permite elegir la tabla según origen, destino, interfaz o marca, sin usar mangle.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Policy routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué menú de RouterOS v7 hace enrutamiento por política según la dirección de origen sin usar mangle?"
+   }
+  },
+  {
+   "id": "MTCRE-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "Why are connection marks usually used before routing marks in a dual-WAN PCC setup?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To reduce CPU usage to zero"
+    },
+    {
+     "id": "B",
+     "texto": "So all packets of a connection keep using the same WAN, avoiding broken sessions"
+    },
+    {
+     "id": "C",
+     "texto": "Because PCC works only on packets without marks"
+    },
+    {
+     "id": "D",
+     "texto": "Because routing marks cannot be set on the first packet"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se marca la conexión según la WAN por la que entró o salió y luego se aplica la marca de ruteo a sus paquetes, así la sesión no cambia de salida (lo que rompería el NAT).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Policy routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué en un esquema dual WAN con PCC se suelen usar marcas de conexión antes que las marcas de ruteo?",
+    "opciones": {
+     "A": "Para bajar a cero el uso de CPU",
+     "B": "Para que todos los paquetes de una conexión sigan saliendo por la misma WAN y no se rompan las sesiones",
+     "C": "Porque PCC solo funciona con paquetes sin marcas",
+     "D": "Porque las marcas de ruteo no se pueden poner en el primer paquete"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "What does the PCC matcher 'both-addresses:2/0' do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Matches connections on port 2"
+    },
+    {
+     "id": "B",
+     "texto": "Limits rate to 2 Mbps"
+    },
+    {
+     "id": "C",
+     "texto": "Hashes source and destination addresses into two groups and matches group 0"
+    },
+    {
+     "id": "D",
+     "texto": "Matches only the first two packets"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PCC divide el tráfico en N grupos según un hash de los campos elegidos (aquí origen y destino) y la regla coincide con el resto indicado (0). Se usan reglas /0 y /1 para dos WAN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Load balancing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace el matcher PCC 'both-addresses:2/0'?",
+    "opciones": {
+     "A": "Coincide con conexiones al puerto 2",
+     "B": "Limita la tasa a 2 Mbps",
+     "C": "Calcula un hash de las direcciones de origen y destino en dos grupos y coincide con el grupo 0",
+     "D": "Coincide solo con los dos primeros paquetes"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of a blackhole route in RouterOS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To silently drop traffic to a prefix, for example to prevent routing loops for summarized networks"
+    },
+    {
+     "id": "B",
+     "texto": "To create a VRF"
+    },
+    {
+     "id": "C",
+     "texto": "To send traffic to the default gateway"
+    },
+    {
+     "id": "D",
+     "texto": "To mark packets"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una ruta blackhole descarta sin avisar. Se usa para prefijos resumidos o anunciados (BGP) para no reenviar tráfico a destinos inexistentes ni crear bucles. También existen unreachable y prohibit.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Route types",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirve una ruta blackhole en RouterOS?",
+    "opciones": {
+     "A": "Para descartar en silencio el tráfico a un prefijo, por ejemplo para evitar bucles con redes resumidas",
+     "B": "Para crear un VRF",
+     "C": "Para enviar el tráfico al gateway por defecto",
+     "D": "Para marcar paquetes"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "Which route type returns an ICMP 'host unreachable' message instead of silently dropping the packet?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "prohibit"
+    },
+    {
+     "id": "B",
+     "texto": "unicast"
+    },
+    {
+     "id": "C",
+     "texto": "unreachable"
+    },
+    {
+     "id": "D",
+     "texto": "blackhole"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "unreachable responde ICMP host unreachable, prohibit responde administratively prohibited y blackhole descarta sin respuesta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Route types",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de ruta devuelve un mensaje ICMP 'host unreachable' en lugar de descartar el paquete en silencio?"
+   }
+  },
+  {
+   "id": "MTCRE-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "What is the 'pref-src' parameter of a route used for?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It defines the preferred gateway"
+    },
+    {
+     "id": "B",
+     "texto": "It sets the source address for packets originated by the router that use this route"
+    },
+    {
+     "id": "C",
+     "texto": "It is the route preference value"
+    },
+    {
+     "id": "D",
+     "texto": "It filters routes by source"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "pref-src elige la IP de origen de los paquetes generados por el router (ping, DNS, túneles) que salen por esa ruta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Route parameters",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa el parámetro 'pref-src' de una ruta?",
+    "opciones": {
+     "A": "Para definir el gateway preferido",
+     "B": "Para fijar la dirección de origen de los paquetes generados por el router que usan esa ruta",
+     "C": "Es el valor de preferencia de la ruta",
+     "D": "Para filtrar rutas por origen"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Which flag in '/ip route print' indicates that a route is active and used for forwarding?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "S (static) alone"
+    },
+    {
+     "id": "B",
+     "texto": "A (active)"
+    },
+    {
+     "id": "C",
+     "texto": "D (dynamic)"
+    },
+    {
+     "id": "D",
+     "texto": "X (disabled)"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "A = activa; D = dinámica; S = estática; C = conectada; X = deshabilitada. En v7 también aparece + para ECMP y H para hardware offload.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Routing table",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué bandera en '/ip route print' indica que una ruta está activa y se usa para reenviar?"
+   }
+  },
+  {
+   "id": "MTCRE-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "How does RouterOS choose between a connected route and a static route to the same prefix?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They are load-balanced"
+    },
+    {
+     "id": "B",
+     "texto": "The static route always wins"
+    },
+    {
+     "id": "C",
+     "texto": "The connected route wins because its distance is 0"
+    },
+    {
+     "id": "D",
+     "texto": "The newest one wins"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las rutas conectadas tienen distancia 0; las estáticas 1 por defecto, OSPF 110, eBGP 20 e iBGP 200.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Route distance",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cómo elige RouterOS entre una ruta conectada y una estática al mismo prefijo?",
+    "opciones": {
+     "A": "Se balancean",
+     "B": "Siempre gana la estática",
+     "C": "Gana la conectada, porque su distancia es 0",
+     "D": "Gana la más nueva"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "What is the default distance of OSPF routes in RouterOS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "20"
+    },
+    {
+     "id": "B",
+     "texto": "1"
+    },
+    {
+     "id": "C",
+     "texto": "120"
+    },
+    {
+     "id": "D",
+     "texto": "110"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OSPF usa distancia 110, igual que en otros fabricantes. RIP 120, eBGP 20, iBGP 200 y estáticas 1.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Route distance",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la distancia por defecto de las rutas OSPF en RouterOS?"
+   }
+  },
+  {
+   "id": "MTCRE-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Which tool shows which route and gateway RouterOS would use to reach 1.1.1.1?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/ip arp print"
+    },
+    {
+     "id": "B",
+     "texto": "/system resource print"
+    },
+    {
+     "id": "C",
+     "texto": "/interface monitor-traffic"
+    },
+    {
+     "id": "D",
+     "texto": "/ip route check 1.1.1.1 (or /tool traceroute)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'/ip route check' (en v7) muestra la ruta y el gateway que se usarían. traceroute muestra los saltos reales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta muestra qué ruta y gateway usaría RouterOS para llegar a 1.1.1.1?"
+   }
+  },
+  {
+   "id": "MTCRE-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "What is point-to-point addressing in RouterOS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Bridging the two interfaces"
+    },
+    {
+     "id": "B",
+     "texto": "Assigning an address with a /32 mask and a specific network (peer) address on each side of a link"
+    },
+    {
+     "id": "C",
+     "texto": "Using only IPv6 link-local addresses"
+    },
+    {
+     "id": "D",
+     "texto": "Using a /30 subnet on every link"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con direccionamiento punto a punto se configura, por ejemplo, address=10.0.0.1/32 network=10.0.0.2 en un lado y lo inverso en el otro. Ahorra direcciones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Point-to-Point Addressing",
+   "subtema": "Point-to-point addressing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué es el direccionamiento punto a punto en RouterOS?",
+    "opciones": {
+     "A": "Hacer bridge entre las dos interfaces",
+     "B": "Asignar una dirección con máscara /32 y una dirección de red (peer) específica en cada lado del enlace",
+     "C": "Usar solo direcciones link-local IPv6",
+     "D": "Usar una subred /30 en cada enlace"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "Router A has address 10.1.1.1/32 with network=10.2.2.2 on ether1. What must Router B have on its link interface?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "No address is needed"
+    },
+    {
+     "id": "B",
+     "texto": "address=10.2.2.2/32 with network=10.1.1.1"
+    },
+    {
+     "id": "C",
+     "texto": "address=10.2.2.2/24"
+    },
+    {
+     "id": "D",
+     "texto": "address=10.1.1.2/30"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada lado usa su IP /32 con la IP del otro como network. Así cada router tiene una ruta conectada al host del otro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Point-to-Point Addressing",
+   "subtema": "Point-to-point addressing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "El router A tiene la dirección 10.1.1.1/32 con network=10.2.2.2 en ether1. ¿Qué debe tener el router B en su interfaz del enlace?",
+    "opciones": {
+     "A": "No hace falta dirección",
+     "B": "address=10.2.2.2/32 con network=10.1.1.1",
+     "C": "address=10.2.2.2/24",
+     "D": "address=10.1.1.2/30"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "With point-to-point addressing, a router uses the same address 10.0.0.1/32 on several links with different networks. Is this valid?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Yes, one address can be repeated on several interfaces as long as the network (peer) values differ"
+    },
+    {
+     "id": "B",
+     "texto": "Only on bridge interfaces"
+    },
+    {
+     "id": "C",
+     "texto": "No, each interface must have a unique address"
+    },
+    {
+     "id": "D",
+     "texto": "Only with IPv6"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se puede usar la misma IP local (por ejemplo la loopback) en varios enlaces /32, cada uno con un peer distinto; así se ahorra todavía más espacio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Point-to-Point Addressing",
+   "subtema": "Point-to-point addressing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "Con direccionamiento punto a punto, un router usa la misma dirección 10.0.0.1/32 en varios enlaces con distintos network. ¿Es válido?",
+    "opciones": {
+     "A": "Sí, una dirección puede repetirse en varias interfaces si los valores de network (peer) son distintos",
+     "B": "Solo en interfaces bridge",
+     "C": "No, cada interfaz debe tener una dirección única",
+     "D": "Solo con IPv6"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "How many IPv4 addresses are saved per link by using /32 point-to-point addressing instead of /30?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Four"
+    },
+    {
+     "id": "B",
+     "texto": "None"
+    },
+    {
+     "id": "C",
+     "texto": "One"
+    },
+    {
+     "id": "D",
+     "texto": "Two (the network and broadcast addresses are not needed)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un /30 consume 4 direcciones (red, dos hosts, broadcast). Con /32 punto a punto solo se usan las dos IP de los extremos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Point-to-Point Addressing",
+   "subtema": "Point-to-point addressing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cuántas direcciones IPv4 se ahorran por enlace usando direccionamiento punto a punto /32 en lugar de /30?",
+    "opciones": {
+     "A": "Cuatro",
+     "B": "Ninguna",
+     "C": "Una",
+     "D": "Dos (no se necesitan red ni broadcast)"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "Which RouterOS interface type is commonly used as a stable router ID and source for routing protocols?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The ether1 interface"
+    },
+    {
+     "id": "B",
+     "texto": "A VLAN with DHCP"
+    },
+    {
+     "id": "C",
+     "texto": "A wireless interface"
+    },
+    {
+     "id": "D",
+     "texto": "A bridge without ports (or a loopback interface in v7) with a /32 address"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una loopback (bridge vacío o la interfaz lo de v7) con /32 no cae si se cae un puerto físico, así sirve como router ID y origen de BGP/OSPF.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Point-to-Point Addressing",
+   "subtema": "Loopback",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de interfaz de RouterOS se usa normalmente como router ID estable y origen de los protocolos de enrutamiento?",
+    "opciones": {
+     "A": "La interfaz ether1",
+     "B": "Una VLAN con DHCP",
+     "C": "Una interfaz inalámbrica",
+     "D": "Un bridge sin puertos (o la interfaz loopback en v7) con dirección /32"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "Which tunnel type in RouterOS carries Ethernet frames, so both ends can be bridged into the same Layer 2 segment?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "PPTP"
+    },
+    {
+     "id": "B",
+     "texto": "EoIP"
+    },
+    {
+     "id": "C",
+     "texto": "GRE (IP)"
+    },
+    {
+     "id": "D",
+     "texto": "IPIP"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EoIP (Ethernet over IP, propietario de MikroTik sobre GRE) transporta tramas Ethernet; se puede agregar a un bridge. IPIP y GRE (versión IP) transportan paquetes IP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "Tunnels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de túnel de RouterOS transporta tramas Ethernet, de modo que ambos extremos se puedan unir en un mismo segmento de capa 2?"
+   }
+  },
+  {
+   "id": "MTCRE-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "What must match on both sides of an EoIP tunnel between two MikroTik routers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The interface name"
+    },
+    {
+     "id": "B",
+     "texto": "The tunnel ID"
+    },
+    {
+     "id": "C",
+     "texto": "The MAC address"
+    },
+    {
+     "id": "D",
+     "texto": "The MTU must be exactly 1500"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada EoIP se identifica por tunnel-id y debe ser igual en ambos extremos. La MAC se genera sola y debe ser distinta si se hace bridge.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "Tunnels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué debe coincidir en ambos lados de un túnel EoIP entre dos routers MikroTik?",
+    "opciones": {
+     "A": "El nombre de la interfaz",
+     "B": "El tunnel ID",
+     "C": "La dirección MAC",
+     "D": "La MTU debe ser exactamente 1500"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "Which RouterOS tunnel option adds IPsec encryption to an IPIP, GRE or EoIP tunnel automatically?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "keepalive"
+    },
+    {
+     "id": "B",
+     "texto": "allow-fast-path"
+    },
+    {
+     "id": "C",
+     "texto": "ipsec-secret"
+    },
+    {
+     "id": "D",
+     "texto": "clamp-tcp-mss"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con ipsec-secret RouterOS crea automáticamente la política y el peer IPsec para cifrar el túnel (necesita local-address y remote-address).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "Tunnels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué opción de túnel de RouterOS agrega automáticamente cifrado IPsec a un túnel IPIP, GRE o EoIP?"
+   }
+  },
+  {
+   "id": "MTCRE-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "Which tunnel protocol is the simplest IP-in-IP encapsulation and is compatible with other vendors?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "VPLS"
+    },
+    {
+     "id": "B",
+     "texto": "IPIP"
+    },
+    {
+     "id": "C",
+     "texto": "SSTP"
+    },
+    {
+     "id": "D",
+     "texto": "EoIP"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IPIP (RFC 2003) encapsula IP dentro de IP sin cabecera adicional y funciona con Cisco y Linux. EoIP es propietario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "Tunnels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo de túnel es el encapsulado IP en IP más simple y compatible con otros fabricantes?"
+   }
+  },
+  {
+   "id": "MTCRE-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Why is the 'keepalive' option useful on GRE and IPIP tunnels?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It compresses traffic"
+    },
+    {
+     "id": "B",
+     "texto": "It encrypts the tunnel"
+    },
+    {
+     "id": "C",
+     "texto": "It increases MTU"
+    },
+    {
+     "id": "D",
+     "texto": "It marks the tunnel interface as down when the remote end stops responding, so routes can fail over"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin keepalive el túnel siempre figura como running. Con keepalive deja de estar running si no llegan respuestas, y las rutas por él se desactivan.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "Tunnels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué es útil la opción 'keepalive' en túneles GRE e IPIP?",
+    "opciones": {
+     "A": "Porque comprime el tráfico",
+     "B": "Porque cifra el túnel",
+     "C": "Porque aumenta la MTU",
+     "D": "Porque marca la interfaz de túnel como caída cuando el otro extremo deja de responder, y así las rutas pueden conmutar"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "Which VPN protocol uses TLS over TCP 443 and passes through most firewalls and proxies?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "PPTP"
+    },
+    {
+     "id": "B",
+     "texto": "IPIP"
+    },
+    {
+     "id": "C",
+     "texto": "SSTP"
+    },
+    {
+     "id": "D",
+     "texto": "L2TP without IPsec"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "SSTP encapsula PPP en TLS sobre TCP 443. PPTP (TCP 1723 + GRE) y L2TP (UDP 1701) suelen bloquearse con más facilidad, y PPTP es inseguro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "PPP tunnels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo VPN usa TLS sobre TCP 443 y atraviesa la mayoría de firewalls y proxies?"
+   }
+  },
+  {
+   "id": "MTCRE-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "Why should PPTP be avoided for new deployments?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It requires IPv6"
+    },
+    {
+     "id": "B",
+     "texto": "It is not supported by RouterOS"
+    },
+    {
+     "id": "C",
+     "texto": "Its MS-CHAPv2 authentication and MPPE encryption are considered insecure"
+    },
+    {
+     "id": "D",
+     "texto": "It cannot carry IP"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PPTP usa MS-CHAPv2 y MPPE, que tienen debilidades conocidas. Se prefieren L2TP/IPsec, SSTP, OpenVPN, WireGuard o IPsec IKEv2.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "PPP tunnels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué conviene evitar PPTP en despliegues nuevos?",
+    "opciones": {
+     "A": "Porque requiere IPv6",
+     "B": "Porque RouterOS no lo soporta",
+     "C": "Porque su autenticación MS-CHAPv2 y su cifrado MPPE se consideran inseguros",
+     "D": "Porque no puede transportar IP"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "Which RouterOS menu defines the user names, passwords and addresses for PPP-based tunnels such as L2TP, SSTP and PPPoE?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/ip ipsec identity"
+    },
+    {
+     "id": "B",
+     "texto": "/ip pool only"
+    },
+    {
+     "id": "C",
+     "texto": "/user"
+    },
+    {
+     "id": "D",
+     "texto": "/ppp secret"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En '/ppp secret' se crean las cuentas (nombre, contraseña, servicio, local-address, remote-address, perfil). '/ppp profile' define valores comunes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "PPP tunnels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué menú de RouterOS define los usuarios, contraseñas y direcciones para túneles basados en PPP como L2TP, SSTP y PPPoE?"
+   }
+  },
+  {
+   "id": "MTCRE-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "In a PPP profile, what does setting 'local-address' and 'remote-address' to IP pools do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Sets the encryption algorithm"
+    },
+    {
+     "id": "B",
+     "texto": "Assigns tunnel endpoint addresses automatically to each connection"
+    },
+    {
+     "id": "C",
+     "texto": "Creates firewall rules"
+    },
+    {
+     "id": "D",
+     "texto": "Defines the DNS servers"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El perfil o el secret pueden asignar las IP de los extremos del túnel desde pools; también definen DNS, límites de velocidad y si se usa cifrado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "PPP tunnels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En un perfil PPP, ¿qué hace asignar pools de IP a 'local-address' y 'remote-address'?",
+    "opciones": {
+     "A": "Fija el algoritmo de cifrado",
+     "B": "Asigna automáticamente las direcciones de los extremos del túnel en cada conexión",
+     "C": "Crea reglas de firewall",
+     "D": "Define los servidores DNS"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "Which option makes an L2TP server in RouterOS automatically protect connections with IPsec?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "max-mtu=1450"
+    },
+    {
+     "id": "B",
+     "texto": "authentication=pap"
+    },
+    {
+     "id": "C",
+     "texto": "use-encryption=no"
+    },
+    {
+     "id": "D",
+     "texto": "use-ipsec=yes (or required) with an ipsec-secret"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En '/interface l2tp-server server' se habilita use-ipsec y se define ipsec-secret; así los clientes L2TP/IPsec (Windows, móviles) se conectan cifrados.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "PPP tunnels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué opción hace que un servidor L2TP de RouterOS proteja automáticamente las conexiones con IPsec?"
+   }
+  },
+  {
+   "id": "MTCRE-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "Which PPPoE component runs on the ISP side and authenticates subscribers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Bridge filter"
+    },
+    {
+     "id": "B",
+     "texto": "PPPoE client"
+    },
+    {
+     "id": "C",
+     "texto": "DHCP relay"
+    },
+    {
+     "id": "D",
+     "texto": "PPPoE server (access concentrator)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El servidor PPPoE (AC) escucha en la interfaz de acceso, recibe el descubrimiento PADI/PADO/PADR/PADS y autentica contra /ppp secret o RADIUS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "PPPoE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué componente de PPPoE corre del lado del ISP y autentica a los abonados?"
+   }
+  },
+  {
+   "id": "MTCRE-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "What is the typical MTU of a PPPoE session over Ethernet and why?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "1500 bytes, because there is no overhead"
+    },
+    {
+     "id": "B",
+     "texto": "9000 bytes, because of jumbo frames"
+    },
+    {
+     "id": "C",
+     "texto": "1492 bytes, because PPPoE and PPP headers add 8 bytes"
+    },
+    {
+     "id": "D",
+     "texto": "1400 bytes, because of IPsec"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PPPoE (6) + PPP (2) suman 8 bytes, así que la MTU queda en 1492. Se suele ajustar el MSS (change-mss) para evitar problemas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "PPPoE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la MTU típica de una sesión PPPoE sobre Ethernet y por qué?",
+    "opciones": {
+     "A": "1500 bytes, porque no hay overhead",
+     "B": "9000 bytes, por las jumbo frames",
+     "C": "1492 bytes, porque las cabeceras PPPoE y PPP agregan 8 bytes",
+     "D": "1400 bytes, por IPsec"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "Which modern VPN available in RouterOS v7 uses public/private key pairs and UDP, with a small configuration?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "EoIP"
+    },
+    {
+     "id": "B",
+     "texto": "PPTP"
+    },
+    {
+     "id": "C",
+     "texto": "L2TPv2 without IPsec"
+    },
+    {
+     "id": "D",
+     "texto": "WireGuard"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "WireGuard (desde RouterOS v7) usa claves Curve25519 y UDP; cada peer se define con su clave pública y allowed-address.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "Tunnels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué VPN moderna disponible en RouterOS v7 usa pares de claves pública/privada y UDP, con poca configuración?"
+   }
+  },
+  {
+   "id": "MTCRE-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "In WireGuard on RouterOS, what does the peer 'allowed-address' setting define?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The peer's public IP only"
+    },
+    {
+     "id": "B",
+     "texto": "The DNS server"
+    },
+    {
+     "id": "C",
+     "texto": "The MTU"
+    },
+    {
+     "id": "D",
+     "texto": "Which source addresses are accepted from the peer and which destinations are sent to it"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "allowed-address funciona como lista de rutas y de filtro: lo que se acepta desde ese peer y lo que se le envía. Igual hay que agregar las rutas en RouterOS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "Tunnels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En WireGuard sobre RouterOS, ¿qué define la opción 'allowed-address' del peer?",
+    "opciones": {
+     "A": "Solo la IP pública del peer",
+     "B": "El servidor DNS",
+     "C": "La MTU",
+     "D": "Qué direcciones de origen se aceptan del peer y qué destinos se le envían"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "What is a VLAN used for?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To replace routing"
+    },
+    {
+     "id": "B",
+     "texto": "To encrypt Ethernet frames"
+    },
+    {
+     "id": "C",
+     "texto": "To increase the link speed"
+    },
+    {
+     "id": "D",
+     "texto": "To split one physical switching infrastructure into several isolated Layer 2 broadcast domains"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las VLAN separan dominios de broadcast sobre el mismo hardware. Entre VLAN se necesita un router (o switch de capa 3).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "VLANs",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa una VLAN?",
+    "opciones": {
+     "A": "Para reemplazar el enrutamiento",
+     "B": "Para cifrar las tramas Ethernet",
+     "C": "Para aumentar la velocidad del enlace",
+     "D": "Para dividir una misma infraestructura de switching en varios dominios de broadcast de capa 2 aislados"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "In RouterOS v7 with bridge VLAN filtering, which setting defines the untagged VLAN of an access port?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "tag on /ip address"
+    },
+    {
+     "id": "B",
+     "texto": "pvid on /interface bridge port"
+    },
+    {
+     "id": "C",
+     "texto": "native-vlan on /interface ethernet"
+    },
+    {
+     "id": "D",
+     "texto": "vlan-id on /interface vlan"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con vlan-filtering=yes, el puerto de acceso se configura con pvid=X (y frame-types admit-only-untagged-and-priority-tagged) y se agrega como untagged en /interface bridge vlan.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "VLANs",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En RouterOS v7 con filtrado de VLAN en el bridge, ¿qué opción define la VLAN sin etiqueta de un puerto de acceso?"
+   }
+  },
+  {
+   "id": "MTCRE-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "In a bridge with vlan-filtering, which entry is required for the router CPU to receive traffic of VLAN 20 on its VLAN interface?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Set pvid=20 on the bridge"
+    },
+    {
+     "id": "B",
+     "texto": "Add VLAN 20 to /ip pool"
+    },
+    {
+     "id": "C",
+     "texto": "Disable vlan-filtering"
+    },
+    {
+     "id": "D",
+     "texto": "Add the bridge itself as a tagged member of VLAN 20 in /interface bridge vlan"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para que la interfaz VLAN creada sobre el bridge reciba tráfico, el bridge debe figurar como tagged en esa VLAN dentro de /interface bridge vlan.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "VLANs",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En un bridge con vlan-filtering, ¿qué entrada hace falta para que la CPU del router reciba el tráfico de la VLAN 20 en su interfaz VLAN?",
+    "opciones": {
+     "A": "Poner pvid=20 en el bridge",
+     "B": "Agregar la VLAN 20 a /ip pool",
+     "C": "Desactivar vlan-filtering",
+     "D": "Agregar el propio bridge como miembro tagged de la VLAN 20 en /interface bridge vlan"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "Why should vlan-filtering be enabled as the last step when configuring VLANs remotely on a bridge?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Because it reboots the router"
+    },
+    {
+     "id": "B",
+     "texto": "Because it disables all ports"
+    },
+    {
+     "id": "C",
+     "texto": "Because it deletes the configuration"
+    },
+    {
+     "id": "D",
+     "texto": "Because enabling it before the management VLAN is correctly set can lock the administrator out"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al activar vlan-filtering el bridge empieza a filtrar según la tabla; si la VLAN de gestión no está bien, se pierde el acceso. Por eso se activa al final (o en Safe Mode).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "VLANs",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué conviene habilitar vlan-filtering como último paso al configurar VLAN de forma remota en un bridge?",
+    "opciones": {
+     "A": "Porque reinicia el router",
+     "B": "Porque desactiva todos los puertos",
+     "C": "Porque borra la configuración",
+     "D": "Porque activarlo antes de configurar bien la VLAN de gestión puede dejar al administrador sin acceso"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "What is QinQ (802.1ad)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Stacking a second (service) VLAN tag on top of the customer VLAN tag"
+    },
+    {
+     "id": "B",
+     "texto": "Encrypting VLAN traffic"
+    },
+    {
+     "id": "C",
+     "texto": "A routing protocol"
+    },
+    {
+     "id": "D",
+     "texto": "Running two bridges on one port"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "QinQ agrega una etiqueta de servicio (S-tag, ethertype 0x88a8) sobre la del cliente (C-tag), así un proveedor transporta las VLAN del cliente sin chocar con las suyas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "QinQ",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué es QinQ (802.1ad)?",
+    "opciones": {
+     "A": "Apilar una segunda etiqueta VLAN (de servicio) sobre la etiqueta VLAN del cliente",
+     "B": "Cifrar el tráfico de VLAN",
+     "C": "Un protocolo de enrutamiento",
+     "D": "Correr dos bridges en un puerto"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "Which ethertype does an 802.1ad service tag use?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "0x86DD"
+    },
+    {
+     "id": "B",
+     "texto": "0x88A8"
+    },
+    {
+     "id": "C",
+     "texto": "0x8100"
+    },
+    {
+     "id": "D",
+     "texto": "0x0800"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "802.1ad usa 0x88A8 para la S-tag; 802.1Q usa 0x8100. 0x0800 es IPv4 y 0x86DD IPv6.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "QinQ",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué ethertype usa una etiqueta de servicio 802.1ad?"
+   }
+  },
+  {
+   "id": "MTCRE-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "How can VLAN switching be hardware-offloaded on many MikroTik devices in RouterOS v7?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By using EoIP"
+    },
+    {
+     "id": "B",
+     "texto": "By disabling the bridge"
+    },
+    {
+     "id": "C",
+     "texto": "By using bridge VLAN filtering with hardware offload on supported switch chips"
+    },
+    {
+     "id": "D",
+     "texto": "By creating VLAN interfaces on every port"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En v7 la configuración recomendada es bridge con vlan-filtering; en switches con chip compatible (CRS3xx, muchos RB) se descarga al hardware (bandera H).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "Switch chip",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cómo se puede descargar al hardware la conmutación de VLAN en muchos equipos MikroTik con RouterOS v7?",
+    "opciones": {
+     "A": "Usando EoIP",
+     "B": "Desactivando el bridge",
+     "C": "Usando bridge VLAN filtering con hardware offload en los chips de switch compatibles",
+     "D": "Creando interfaces VLAN en cada puerto"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "Which frame-types setting should be used on a trunk port that must accept only tagged frames?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "admit-only-vlan-tagged"
+    },
+    {
+     "id": "B",
+     "texto": "admit-all"
+    },
+    {
+     "id": "C",
+     "texto": "drop-all"
+    },
+    {
+     "id": "D",
+     "texto": "admit-only-untagged-and-priority-tagged"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En un trunk se usa admit-only-vlan-tagged; en acceso admit-only-untagged-and-priority-tagged. Junto con ingress-filtering=yes se descartan VLAN no permitidas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "VLANs",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué valor de frame-types conviene usar en un puerto trunk que solo debe aceptar tramas etiquetadas?"
+   }
+  },
+  {
+   "id": "MTCRE-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "Which VPN type is used to connect two sites' LANs over the Internet so that both behave as one routed network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Proxy ARP only"
+    },
+    {
+     "id": "B",
+     "texto": "Hotspot"
+    },
+    {
+     "id": "C",
+     "texto": "Site-to-site VPN"
+    },
+    {
+     "id": "D",
+     "texto": "Remote access VPN"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La VPN sitio a sitio une redes enteras entre routers; la de acceso remoto conecta usuarios individuales. Con túneles enrutados se agregan rutas o un protocolo dinámico.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "VPN basics",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de VPN conecta las LAN de dos sitios por Internet para que funcionen como una sola red enrutada?",
+    "opciones": {
+     "A": "Solo proxy ARP",
+     "B": "Hotspot",
+     "C": "VPN sitio a sitio",
+     "D": "VPN de acceso remoto"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "An EoIP tunnel is bridged with LAN ports at both sites. Which issue must be considered?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The tunnel carries broadcasts and adds overhead, so MTU and broadcast traffic must be managed"
+    },
+    {
+     "id": "B",
+     "texto": "EoIP blocks ARP"
+    },
+    {
+     "id": "C",
+     "texto": "EoIP cannot be bridged"
+    },
+    {
+     "id": "D",
+     "texto": "EoIP requires OSPF"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al unir dos LAN por EoIP pasan broadcasts, ARP y DHCP de un lado al otro, y la encapsulación reduce la MTU útil. Hay que cuidar DHCP duplicados y ajustar MTU.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "Tunnels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "Un túnel EoIP está en bridge con los puertos LAN en ambos sitios. ¿Qué hay que tener en cuenta?",
+    "opciones": {
+     "A": "El túnel transporta broadcasts y agrega overhead, así que hay que controlar la MTU y el tráfico de broadcast",
+     "B": "EoIP bloquea ARP",
+     "C": "EoIP no se puede poner en bridge",
+     "D": "EoIP requiere OSPF"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "Which kind of routing protocol is OSPF?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Distance-vector"
+    },
+    {
+     "id": "B",
+     "texto": "Path-vector"
+    },
+    {
+     "id": "C",
+     "texto": "Link-state"
+    },
+    {
+     "id": "D",
+     "texto": "Static"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OSPF es de estado de enlace: cada router conoce la topología del área (LSDB) y calcula el camino más corto con SPF (Dijkstra). BGP es path-vector y RIP distance-vector.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF basics",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de protocolo de enrutamiento es OSPF?",
+    "opciones": {
+     "A": "Vector distancia",
+     "B": "Vector ruta",
+     "C": "De estado de enlace",
+     "D": "Estático"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of OSPF hello packets?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To carry user data"
+    },
+    {
+     "id": "B",
+     "texto": "To encrypt LSAs"
+    },
+    {
+     "id": "C",
+     "texto": "To assign IP addresses"
+    },
+    {
+     "id": "D",
+     "texto": "To discover neighbors and maintain adjacencies, and to elect the DR/BDR on broadcast networks"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los hellos (a 224.0.0.5) descubren vecinos, verifican parámetros (área, temporizadores, máscara en broadcast) y sirven para elegir DR y BDR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Hello protocol",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirven los paquetes hello de OSPF?",
+    "opciones": {
+     "A": "Para transportar datos de usuario",
+     "B": "Para cifrar los LSA",
+     "C": "Para asignar direcciones IP",
+     "D": "Para descubrir vecinos y mantener adyacencias, y para elegir DR/BDR en redes broadcast"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "In RouterOS v7, which menu associates interfaces or networks with an OSPF area?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/routing filter"
+    },
+    {
+     "id": "B",
+     "texto": "/routing ospf interface-template"
+    },
+    {
+     "id": "C",
+     "texto": "/ip ospf interface"
+    },
+    {
+     "id": "D",
+     "texto": "/routing ospf network"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En v7 se crea la instancia (/routing ospf instance), el área (/routing ospf area) y se asocian interfaces o redes con /routing ospf interface-template. 'network' era de v6.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF in RouterOS v7",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En RouterOS v7, ¿qué menú asocia interfaces o redes a un área OSPF?"
+   }
+  },
+  {
+   "id": "MTCRE-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "Which OSPF neighbor state shows that the link-state databases are fully synchronized?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Full"
+    },
+    {
+     "id": "B",
+     "texto": "2-Way"
+    },
+    {
+     "id": "C",
+     "texto": "Loading"
+    },
+    {
+     "id": "D",
+     "texto": "ExStart"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Full indica adyacencia completa y LSDB sincronizada. 2-Way es normal entre DROther; ExStart/Exchange intercambian descripciones y Loading pide LSA faltantes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Neighbor states",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué estado de vecino OSPF indica que las bases de estado de enlace están totalmente sincronizadas?"
+   }
+  },
+  {
+   "id": "MTCRE-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "Which router is elected DR on a broadcast segment when all OSPF priorities are equal?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The router with the most interfaces"
+    },
+    {
+     "id": "B",
+     "texto": "The first router powered on, always"
+    },
+    {
+     "id": "C",
+     "texto": "The router with the highest router ID"
+    },
+    {
+     "id": "D",
+     "texto": "The router with the lowest router ID"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con prioridades iguales gana el mayor router ID. Una vez elegido, el DR no se reemplaza aunque llegue uno mejor (no hay preemption). Prioridad 0 = no participa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "DR/BDR election",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué router se elige como DR en un segmento broadcast cuando todas las prioridades OSPF son iguales?",
+    "opciones": {
+     "A": "El que tiene más interfaces",
+     "B": "Siempre el primero que se encendió",
+     "C": "El de mayor router ID",
+     "D": "El de menor router ID"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "Which OSPF LSA type describes the router's own links within an area?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type 5 (external LSA)"
+    },
+    {
+     "id": "B",
+     "texto": "Type 1 (router LSA)"
+    },
+    {
+     "id": "C",
+     "texto": "Type 2 (network LSA)"
+    },
+    {
+     "id": "D",
+     "texto": "Type 3 (summary LSA)"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Tipo 1: cada router describe sus enlaces en el área. Tipo 2: lo genera el DR para la red multiacceso. Tipo 3: resúmenes entre áreas (ABR). Tipo 5: externas (ASBR).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "LSA types",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de LSA OSPF describe los enlaces propios del router dentro de un área?"
+   }
+  },
+  {
+   "id": "MTCRE-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "Which router type connects one or more areas to the backbone area 0?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Internal router"
+    },
+    {
+     "id": "B",
+     "texto": "ABR"
+    },
+    {
+     "id": "C",
+     "texto": "ASBR"
+    },
+    {
+     "id": "D",
+     "texto": "DR"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El ABR tiene interfaces en el área 0 y en otras áreas, y genera LSA tipo 3. El ASBR inyecta rutas externas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Areas and router types",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de router conecta una o más áreas con el área de backbone 0?"
+   }
+  },
+  {
+   "id": "MTCRE-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "Which router type redistributes routes from outside OSPF, such as static or connected routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ABR"
+    },
+    {
+     "id": "B",
+     "texto": "Stub router"
+    },
+    {
+     "id": "C",
+     "texto": "BDR"
+    },
+    {
+     "id": "D",
+     "texto": "ASBR"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El ASBR redistribuye rutas externas (estáticas, conectadas, BGP) y genera LSA tipo 5 (o tipo 7 en NSSA). En v7 se configura con 'redistribute' en la instancia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Areas and router types",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de router redistribuye rutas externas a OSPF, como rutas estáticas o conectadas?"
+   }
+  },
+  {
+   "id": "MTCRE-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "What is the difference between OSPF external type 1 and type 2 routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type 1 adds the internal cost to the ASBR; type 2 keeps only the external cost"
+    },
+    {
+     "id": "B",
+     "texto": "Type 1 is used only in NSSA"
+    },
+    {
+     "id": "C",
+     "texto": "Type 2 adds the internal cost; type 1 does not"
+    },
+    {
+     "id": "D",
+     "texto": "They are identical"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "E2 (por defecto) mantiene el costo externo fijo. E1 suma el costo interno hasta el ASBR, mejor cuando hay varios ASBR hacia el mismo destino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "External routes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué diferencia hay entre las rutas externas OSPF tipo 1 y tipo 2?",
+    "opciones": {
+     "A": "El tipo 1 suma el costo interno hasta el ASBR; el tipo 2 conserva solo el costo externo",
+     "B": "El tipo 1 solo se usa en NSSA",
+     "C": "El tipo 2 suma el costo interno y el tipo 1 no",
+     "D": "Son idénticas"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0060",
+   "numero": 60,
+   "tipo": "unica",
+   "enunciado": "How is OSPF interface cost used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The highest cost path is preferred"
+    },
+    {
+     "id": "B",
+     "texto": "The SPF calculation sums the costs of outgoing interfaces along the path and picks the lowest total"
+    },
+    {
+     "id": "C",
+     "texto": "Cost is used only for DR election"
+    },
+    {
+     "id": "D",
+     "texto": "Cost limits the bandwidth"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OSPF elige el camino de menor costo total. En RouterOS el costo no se calcula por ancho de banda (en v7 el valor por defecto de interface-template es 1), así que se ajusta a mano para influir en el camino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Interface cost",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cómo se usa el costo de interfaz en OSPF?",
+    "opciones": {
+     "A": "Se prefiere el camino de mayor costo",
+     "B": "El cálculo SPF suma los costos de las interfaces de salida a lo largo del camino y elige el menor total",
+     "C": "El costo solo se usa para elegir el DR",
+     "D": "El costo limita el ancho de banda"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0061",
+   "numero": 61,
+   "tipo": "unica",
+   "enunciado": "What is the default OSPF cost of an interface template in RouterOS v7?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "10"
+    },
+    {
+     "id": "B",
+     "texto": "1"
+    },
+    {
+     "id": "C",
+     "texto": "100"
+    },
+    {
+     "id": "D",
+     "texto": "Calculated from bandwidth like 100/Mbps"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En v7 interface-template usa costo 1 por defecto (en v6 era 10), sin calcularlo por ancho de banda; hay que ajustarlo si los enlaces tienen velocidades distintas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Interface cost",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el costo OSPF por defecto de un interface-template en RouterOS v7?"
+   }
+  },
+  {
+   "id": "MTCRE-0062",
+   "numero": 62,
+   "tipo": "unica",
+   "enunciado": "Which OSPF network type should be used on an Ethernet link between only two routers to skip DR/BDR election?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "broadcast"
+    },
+    {
+     "id": "B",
+     "texto": "ptmp"
+    },
+    {
+     "id": "C",
+     "texto": "nbma"
+    },
+    {
+     "id": "D",
+     "texto": "ptp (point-to-point)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En un enlace con solo dos routers, type=ptp evita la elección de DR/BDR y acelera la adyacencia. nbma requiere vecinos estáticos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Network types",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de red OSPF conviene usar en un enlace Ethernet entre solo dos routers para evitar la elección de DR/BDR?"
+   }
+  },
+  {
+   "id": "MTCRE-0063",
+   "numero": 63,
+   "tipo": "unica",
+   "enunciado": "Why does an NBMA network need special OSPF configuration?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Because LSAs are larger"
+    },
+    {
+     "id": "B",
+     "texto": "Because NBMA does not support IP"
+    },
+    {
+     "id": "C",
+     "texto": "Because multicast hellos cannot reach neighbors, so neighbors must be configured statically"
+    },
+    {
+     "id": "D",
+     "texto": "Because OSPF cannot run on wireless"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En NBMA no hay multicast/broadcast; se configuran los vecinos a mano (static neighbors) y se cuida la elección del DR según la topología.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Network types",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué una red NBMA necesita configuración OSPF especial?",
+    "opciones": {
+     "A": "Porque los LSA son más grandes",
+     "B": "Porque NBMA no soporta IP",
+     "C": "Porque los hellos multicast no llegan a los vecinos, así que hay que configurarlos de forma estática",
+     "D": "Porque OSPF no puede correr sobre inalámbrico"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0064",
+   "numero": 64,
+   "tipo": "unica",
+   "enunciado": "What is a stub area in OSPF?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An area that does not receive type 5 external LSAs and uses a default route from the ABR instead"
+    },
+    {
+     "id": "B",
+     "texto": "An area that blocks type 1 LSAs"
+    },
+    {
+     "id": "C",
+     "texto": "The backbone area"
+    },
+    {
+     "id": "D",
+     "texto": "An area with only one router"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La stub bloquea LSA tipo 5; el ABR inyecta una ruta por defecto. Totally stubby (no-summaries) también bloquea los tipo 3. No puede tener ASBR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Stub and NSSA areas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué es un área stub en OSPF?",
+    "opciones": {
+     "A": "Un área que no recibe LSA externos tipo 5 y usa en su lugar una ruta por defecto del ABR",
+     "B": "Un área que bloquea los LSA tipo 1",
+     "C": "El área de backbone",
+     "D": "Un área con un solo router"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0065",
+   "numero": 65,
+   "tipo": "unica",
+   "enunciado": "Which area type blocks type 5 LSAs but still allows an ASBR inside the area to inject external routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Totally stubby"
+    },
+    {
+     "id": "B",
+     "texto": "Stub"
+    },
+    {
+     "id": "C",
+     "texto": "NSSA"
+    },
+    {
+     "id": "D",
+     "texto": "Backbone"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En NSSA el ASBR interno genera LSA tipo 7 que el ABR traduce a tipo 5 para el resto del dominio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Stub and NSSA areas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de área bloquea los LSA tipo 5 pero permite que un ASBR dentro del área inyecte rutas externas?"
+   }
+  },
+  {
+   "id": "MTCRE-0066",
+   "numero": 66,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of area ranges on an ABR?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To summarize several networks of an area into one advertisement toward other areas"
+    },
+    {
+     "id": "B",
+     "texto": "To change the router ID"
+    },
+    {
+     "id": "C",
+     "texto": "To set the hello interval"
+    },
+    {
+     "id": "D",
+     "texto": "To filter all type 1 LSAs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las area range resumen prefijos del área en un solo LSA tipo 3 (o lo suprimen con advertise=no), reduciendo el tamaño de la LSDB y la inestabilidad.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Area ranges",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirven las area range en un ABR?",
+    "opciones": {
+     "A": "Para resumir varias redes de un área en un solo anuncio hacia otras áreas",
+     "B": "Para cambiar el router ID",
+     "C": "Para fijar el intervalo de hello",
+     "D": "Para filtrar todos los LSA tipo 1"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0067",
+   "numero": 67,
+   "tipo": "unica",
+   "enunciado": "When is an OSPF virtual link needed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "When an area is not physically connected to area 0 and must reach it through a transit area"
+    },
+    {
+     "id": "B",
+     "texto": "When two routers are in the same area"
+    },
+    {
+     "id": "C",
+     "texto": "To connect two different AS"
+    },
+    {
+     "id": "D",
+     "texto": "To replace the DR"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El virtual link une un ABR con el backbone a través de un área de tránsito (que no puede ser stub ni NSSA). Es una solución temporal; lo ideal es rediseñar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Virtual links",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cuándo hace falta un virtual link de OSPF?",
+    "opciones": {
+     "A": "Cuando un área no está conectada físicamente al área 0 y debe llegar a ella a través de un área de tránsito",
+     "B": "Cuando dos routers están en la misma área",
+     "C": "Para unir dos AS distintos",
+     "D": "Para reemplazar al DR"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0068",
+   "numero": 68,
+   "tipo": "unica",
+   "enunciado": "Which limitation applies to OSPF routing filters compared to distance-vector protocols?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "OSPF cannot filter anything"
+    },
+    {
+     "id": "B",
+     "texto": "Filters apply only to type 1 LSAs"
+    },
+    {
+     "id": "C",
+     "texto": "Filters block LSAs from being flooded inside an area"
+    },
+    {
+     "id": "D",
+     "texto": "Filters can only affect what is installed or redistributed locally; LSAs inside an area are still flooded"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En estado de enlace todos los routers del área deben tener la misma LSDB. Los filtros solo afectan la instalación local o la redistribución/resumen en ABR y ASBR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF filters",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué limitación tienen los filtros de OSPF comparados con los protocolos vector distancia?",
+    "opciones": {
+     "A": "OSPF no puede filtrar nada",
+     "B": "Los filtros solo se aplican a los LSA tipo 1",
+     "C": "Los filtros bloquean la inundación de LSA dentro del área",
+     "D": "Solo afectan lo que se instala o redistribuye localmente; los LSA dentro del área se siguen inundando"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0069",
+   "numero": 69,
+   "tipo": "unica",
+   "enunciado": "In RouterOS v7, where are routing filters for OSPF and BGP defined?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/ip firewall filter"
+    },
+    {
+     "id": "B",
+     "texto": "/ip route rule"
+    },
+    {
+     "id": "C",
+     "texto": "/interface list"
+    },
+    {
+     "id": "D",
+     "texto": "/routing filter rule (with chains referenced by the protocol)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "v7 usa '/routing filter rule' con un lenguaje de reglas (if ... then accept/reject); las cadenas se aplican en OSPF (in-filter-chain) o BGP (input/output filter).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF filters",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En RouterOS v7, ¿dónde se definen los filtros de enrutamiento para OSPF y BGP?"
+   }
+  },
+  {
+   "id": "MTCRE-0070",
+   "numero": 70,
+   "tipo": "unica",
+   "enunciado": "Why can OSPF adjacencies have problems over some wireless or NBMA links?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "OSPF does not use IP"
+    },
+    {
+     "id": "B",
+     "texto": "OSPF requires fiber links"
+    },
+    {
+     "id": "C",
+     "texto": "OSPF relies on multicast hellos, which may be unreliable or blocked on such links"
+    },
+    {
+     "id": "D",
+     "texto": "OSPF hellos use TCP"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los hellos van por multicast (224.0.0.5/6). En enlaces que pierden multicast o en NBMA se usan vecinos estáticos o tipos de red adecuados.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF and multicast",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué pueden fallar las adyacencias OSPF en algunos enlaces inalámbricos o NBMA?",
+    "opciones": {
+     "A": "Porque OSPF no usa IP",
+     "B": "Porque OSPF requiere enlaces de fibra",
+     "C": "Porque OSPF depende de hellos multicast, que pueden ser poco confiables o estar bloqueados en esos enlaces",
+     "D": "Porque los hellos de OSPF usan TCP"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0071",
+   "numero": 71,
+   "tipo": "multiple",
+   "enunciado": "Which two parameters must match for OSPF routers to become neighbors on a link? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Area ID"
+    },
+    {
+     "id": "B",
+     "texto": "Interface cost"
+    },
+    {
+     "id": "C",
+     "texto": "Hostname"
+    },
+    {
+     "id": "D",
+     "texto": "Router ID"
+    },
+    {
+     "id": "E",
+     "texto": "Hello and dead intervals"
+    }
+   ],
+   "correctas": [
+    "A",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Deben coincidir área, temporizadores hello/dead, autenticación, flags de área (stub) y, en broadcast, la máscara. El router ID debe ser distinto y el costo no importa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Neighbors",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué dos parámetros deben coincidir para que dos routers OSPF sean vecinos en un enlace? (Elige dos.)",
+    "opciones": {
+     "A": "El ID de área",
+     "B": "El costo de la interfaz",
+     "C": "El nombre del equipo",
+     "D": "El router ID",
+     "E": "Los intervalos hello y dead"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0072",
+   "numero": 72,
+   "tipo": "unica",
+   "enunciado": "Which RouterOS v7 setting makes OSPF announce a default route to the area?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "area type=default"
+    },
+    {
+     "id": "B",
+     "texto": "redistribute=connected"
+    },
+    {
+     "id": "C",
+     "texto": "originate-default on the OSPF instance"
+    },
+    {
+     "id": "D",
+     "texto": "default-cost=0 on the interface"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "originate-default (always o if-installed) en la instancia OSPF hace que el router anuncie 0.0.0.0/0. En v6 era distribute-default.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "External routes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué opción de RouterOS v7 hace que OSPF anuncie una ruta por defecto al área?"
+   }
+  },
+  {
+   "id": "MTCRE-0073",
+   "numero": 73,
+   "tipo": "unica",
+   "enunciado": "Which OSPF interface setting prevents hellos on a LAN interface while still advertising its network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "passive"
+    },
+    {
+     "id": "B",
+     "texto": "priority=0"
+    },
+    {
+     "id": "C",
+     "texto": "network type nbma"
+    },
+    {
+     "id": "D",
+     "texto": "cost=65535"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una interfaz passive anuncia su red pero no envía hellos ni forma vecinos. Se usa hacia usuarios para evitar que alguien inyecte rutas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF in RouterOS v7",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué opción de interfaz OSPF evita los hellos en una interfaz LAN pero sigue anunciando su red?"
+   }
+  },
+  {
+   "id": "MTCRE-0074",
+   "numero": 74,
+   "tipo": "unica",
+   "enunciado": "How is the OSPF SPF result affected when a link flaps repeatedly?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Each change floods new LSAs and triggers SPF recalculation on all routers in the area"
+    },
+    {
+     "id": "B",
+     "texto": "Only static routes change"
+    },
+    {
+     "id": "C",
+     "texto": "Only the DR recalculates"
+    },
+    {
+     "id": "D",
+     "texto": "Nothing changes until reboot"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada cambio de enlace genera LSA nuevos que se inundan en el área, y todos recalculan SPF. Por eso conviene dividir en áreas y resumir.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "SPF calculation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cómo afecta al cálculo SPF de OSPF un enlace que se cae y levanta repetidamente?",
+    "opciones": {
+     "A": "Cada cambio inunda LSA nuevos y obliga a recalcular SPF en todos los routers del área",
+     "B": "Solo cambian las rutas estáticas",
+     "C": "Solo recalcula el DR",
+     "D": "No cambia nada hasta reiniciar"
+    }
+   }
+  },
+  {
+   "id": "MTCRE-0075",
+   "numero": 75,
+   "tipo": "unica",
+   "enunciado": "Which command in RouterOS v7 shows the OSPF neighbors and their state?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/ip ospf neighbor print"
+    },
+    {
+     "id": "B",
+     "texto": "/routing ospf neighbor print"
+    },
+    {
+     "id": "C",
+     "texto": "/routing ospf lsa print detail only"
+    },
+    {
+     "id": "D",
+     "texto": "/ip neighbor print"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'/routing ospf neighbor print' muestra vecinos, estado y router ID. '/routing ospf lsa print' muestra la LSDB. '/ip neighbor' es MNDP/CDP/LLDP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF in RouterOS v7",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando de RouterOS v7 muestra los vecinos OSPF y su estado?"
+   }
+  },
+  {
+   "id": "MTCRE-0076",
+   "numero": 76,
+   "tipo": "unica",
+   "enunciado": "What happens to the DR role when a new router with a higher priority joins an existing broadcast segment?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Nothing; the existing DR keeps the role until it fails"
+    },
+    {
+     "id": "B",
+     "texto": "The new router immediately becomes DR"
+    },
+    {
+     "id": "C",
+     "texto": "Both become DR"
+    },
+    {
+     "id": "D",
+     "texto": "The BDR is removed"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OSPF no tiene preemption para el DR: el nuevo router queda como DROther (o BDR si no hay) hasta que el DR actual caiga.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "DR/BDR election",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCRE de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué pasa con el rol de DR cuando un router nuevo con mayor prioridad se une a un segmento broadcast existente?",
+    "opciones": {
+     "A": "Nada: el DR actual conserva el rol hasta que falle",
+     "B": "El nuevo router pasa a ser DR de inmediato",
+     "C": "Ambos pasan a ser DR",
+     "D": "Se elimina el BDR"
+    }
+   }
+  }
+ ]
+}

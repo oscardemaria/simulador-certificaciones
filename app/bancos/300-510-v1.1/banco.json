@@ -1,0 +1,4936 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "300-510-v1.1",
+  "titulo": "Cisco 300-510 SPRI v1.1 (banco propio según el temario oficial)",
+  "fuente": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)",
+  "puntajeAprobacion": 82,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 60,
+  "nota": "Cisco publica 90 minutos pero no la cantidad de preguntas ni el corte; se usan 60 preguntas y 82 % como referencia habitual. Pesos por dominio tomados del temario oficial v1.1.",
+  "temas": [
+   {
+    "tema": "1.0 Unicast Routing",
+    "peso": 35
+   },
+   {
+    "tema": "2.0 Multicast Routing",
+    "peso": 15
+   },
+   {
+    "tema": "3.0 Routing Policy and Manipulation",
+    "peso": 25
+   },
+   {
+    "tema": "4.0 MPLS and Segment Routing",
+    "peso": 25
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "300-510-v1.1-0001",
+   "numero": 1,
+   "tipo": "multiple",
+   "enunciado": "Which two characteristics differ between IS-IS and OSPF? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IS-IS area boundaries are on links, while OSPF area boundaries are on routers"
+    },
+    {
+     "id": "B",
+     "texto": "IS-IS cannot carry IPv6"
+    },
+    {
+     "id": "C",
+     "texto": "OSPF uses NETs to identify routers"
+    },
+    {
+     "id": "D",
+     "texto": "IS-IS runs directly over Layer 2 rather than over IP"
+    },
+    {
+     "id": "E",
+     "texto": "IS-IS uses LSAs of types 1 to 7"
+    }
+   ],
+   "correctas": [
+    "A",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "IS-IS se encapsula directamente en capa 2 (no en IP) y en IS-IS cada router pertenece a un área, así que el límite está en el enlace. En OSPF la frontera es el ABR. IS-IS usa LSP y TLV y transporta IPv6 sin un protocolo aparte.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "OSPF vs IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué dos características diferencian a IS-IS de OSPF? (Elige dos.)",
+    "opciones": {
+     "A": "En IS-IS los límites de área están en los enlaces y en OSPF en los routers",
+     "B": "IS-IS no puede transportar IPv6",
+     "C": "OSPF usa NET para identificar routers",
+     "D": "IS-IS corre directamente sobre capa 2 y no sobre IP",
+     "E": "IS-IS usa LSA tipo 1 a 7"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "In IS-IS, which router type forms adjacencies within its area and also with routers in other areas?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Level 2 only in a stub area"
+    },
+    {
+     "id": "B",
+     "texto": "Level 1-2"
+    },
+    {
+     "id": "C",
+     "texto": "DIS"
+    },
+    {
+     "id": "D",
+     "texto": "Level 1"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un router L1/L2 mantiene una LSDB L1 de su área y otra L2 para el backbone, y conecta el área con el resto. Fija el bit ATT en sus LSP L1.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "En IS-IS, ¿qué tipo de router forma adyacencias dentro de su área y también con routers de otras áreas?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "What is the effect of the ATT bit set by an IS-IS Level 1-2 router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Level 1 routers in the area install a default route toward the nearest L1/L2 router"
+    },
+    {
+     "id": "B",
+     "texto": "The DIS election restarts"
+    },
+    {
+     "id": "C",
+     "texto": "Level 2 routers stop advertising inter-area routes"
+    },
+    {
+     "id": "D",
+     "texto": "All routers become Level 2"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El bit ATT (attached) en el LSP L1 indica que el router tiene salida al backbone L2, y los L1 instalan una ruta por defecto hacia el L1/L2 más cercano.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué efecto tiene el bit ATT que fija un router IS-IS Level 1-2?",
+    "opciones": {
+     "A": "Los routers Level 1 del área instalan una ruta por defecto hacia el L1/L2 más cercano",
+     "B": "Se reinicia la elección del DIS",
+     "C": "Los routers Level 2 dejan de anunciar rutas entre áreas",
+     "D": "Todos los routers pasan a Level 2"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Which IS-IS feature allows selected Level 2 prefixes to be advertised into a Level 1 area to avoid suboptimal routing?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Route leaking (L2 to L1 redistribution with a policy)"
+    },
+    {
+     "id": "B",
+     "texto": "Changing the DIS priority"
+    },
+    {
+     "id": "C",
+     "texto": "Setting the overload bit"
+    },
+    {
+     "id": "D",
+     "texto": "Disabling the ATT bit"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El route leaking copia prefijos específicos de L2 a L1 (marcados con el bit up/down para evitar bucles), así los L1 eligen el mejor L1/L2 en lugar de la ruta por defecto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué función de IS-IS permite anunciar prefijos Level 2 seleccionados dentro de un área Level 1 para evitar enrutamiento subóptimo?",
+    "opciones": {
+     "A": "Route leaking (redistribución de L2 a L1 con una política)",
+     "B": "Cambiar la prioridad del DIS",
+     "C": "Fijar el overload bit",
+     "D": "Desactivar el bit ATT"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "An IS-IS router is configured with 'set-overload-bit on-startup 300'. What is the purpose?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It increases its metric to 300"
+    },
+    {
+     "id": "B",
+     "texto": "It drops all IS-IS adjacencies for 300 seconds"
+    },
+    {
+     "id": "C",
+     "texto": "Other routers avoid using it as a transit path for 300 seconds after reload, until BGP converges"
+    },
+    {
+     "id": "D",
+     "texto": "It forces it to become the DIS"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con el overload bit los demás no usan al router como tránsito (solo llegan a sus prefijos directos). Al arrancar evita que atraiga tráfico antes de que BGP termine de converger.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "Un router IS-IS tiene 'set-overload-bit on-startup 300'. ¿Para qué sirve?",
+    "opciones": {
+     "A": "Sube su métrica a 300",
+     "B": "Corta todas las adyacencias IS-IS durante 300 segundos",
+     "C": "Los demás routers evitan usarlo como tránsito durante 300 segundos tras reiniciar, hasta que converja BGP",
+     "D": "Lo fuerza a ser DIS"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "What is the NET 49.0001.1921.6800.1001.00 composed of?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Area ID 49.0001, system ID 1921.6800.1001 and NSEL 00"
+    },
+    {
+     "id": "B",
+     "texto": "Area 0001 and IP address 192.168.0.1"
+    },
+    {
+     "id": "C",
+     "texto": "Area ID 49, system ID 0001.1921.6800 and NSEL 1001.00"
+    },
+    {
+     "id": "D",
+     "texto": "AFI 49.0001.1921 and router ID 6800.1001"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En el NET el último byte es el NSEL (00 para el router), los 6 bytes anteriores el system ID y el resto (que empieza por el AFI 49 privado) el área.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Cómo se compone el NET 49.0001.1921.6800.1001.00?",
+    "opciones": {
+     "A": "Área 49.0001, system ID 1921.6800.1001 y NSEL 00",
+     "B": "Área 0001 y dirección IP 192.168.0.1",
+     "C": "Área 49, system ID 0001.1921.6800 y NSEL 1001.00",
+     "D": "AFI 49.0001.1921 y router ID 6800.1001"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "Two IS-IS routers on a point-to-point link do not form an adjacency. One is configured with 'is-type level-1' and the other with 'is-type level-2-only'. What is the cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A Level 1 router can only form adjacencies at Level 1 and a Level 2-only router only at Level 2"
+    },
+    {
+     "id": "B",
+     "texto": "The MTU is too small"
+    },
+    {
+     "id": "C",
+     "texto": "Both routers need the same system ID"
+    },
+    {
+     "id": "D",
+     "texto": "Point-to-point links require a DIS"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para formar adyacencia deben compartir el nivel: L1 con L1 (y misma área) o L2 con L2. Un L1 puro y un L2 puro no se entienden.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "IS-IS troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "Dos routers IS-IS en un enlace punto a punto no forman adyacencia. Uno tiene 'is-type level-1' y el otro 'is-type level-2-only'. ¿Cuál es la causa?",
+    "opciones": {
+     "A": "Un router Level 1 solo forma adyacencias de nivel 1 y uno Level 2-only solo de nivel 2",
+     "B": "La MTU es demasiado chica",
+     "C": "Ambos routers necesitan el mismo system ID",
+     "D": "Los enlaces punto a punto requieren DIS"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "An IS-IS adjacency stays in INIT on Ethernet links with a large MTU on one side. Which IS-IS behavior explains this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IS-IS requires the same IP subnet only"
+    },
+    {
+     "id": "B",
+     "texto": "IS-IS pads hello packets to the interface MTU, so an MTU mismatch prevents the adjacency"
+    },
+    {
+     "id": "C",
+     "texto": "The authentication key is always ignored"
+    },
+    {
+     "id": "D",
+     "texto": "IS-IS never uses padding"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IS-IS rellena los hellos hasta la MTU (hello padding) para detectar diferencias de MTU. Si un lado tiene MTU mayor, el otro no recibe sus hellos y la adyacencia no sube.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "IS-IS troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "Una adyacencia IS-IS queda en INIT en enlaces Ethernet donde un lado tiene MTU más grande. ¿Qué comportamiento de IS-IS lo explica?",
+    "opciones": {
+     "A": "IS-IS solo requiere la misma subred IP",
+     "B": "IS-IS rellena los hellos hasta la MTU de la interfaz, así que una diferencia de MTU impide la adyacencia",
+     "C": "La clave de autenticación siempre se ignora",
+     "D": "IS-IS nunca usa relleno"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "Which IS-IS metric style must be enabled to support metrics above 63 and traffic engineering extensions?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Transition metrics only on Level 1"
+    },
+    {
+     "id": "B",
+     "texto": "Default metrics"
+    },
+    {
+     "id": "C",
+     "texto": "Wide metrics"
+    },
+    {
+     "id": "D",
+     "texto": "Narrow metrics"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las métricas narrow solo llegan a 63 por interfaz. 'metric-style wide' usa TLV extendidos (22 y 135), con métricas de 24 bits y extensiones de TE y segment routing.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué estilo de métrica de IS-IS hay que habilitar para usar métricas mayores a 63 y extensiones de ingeniería de tráfico?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "In a multiarea OSPF network, a router in area 2 has no direct link to area 0. What is a valid temporary solution?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Use a second router ID"
+    },
+    {
+     "id": "B",
+     "texto": "Configure area 2 as totally stubby"
+    },
+    {
+     "id": "C",
+     "texto": "Configure a virtual link through the transit area to the backbone"
+    },
+    {
+     "id": "D",
+     "texto": "Set all costs to 1"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Toda área debe tocar el área 0. Un virtual link a través de un área de tránsito (que no puede ser stub) conecta lógicamente el ABR con el backbone.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "En una red OSPF multiárea, un router del área 2 no tiene enlace directo con el área 0. ¿Qué solución temporal es válida?",
+    "opciones": {
+     "A": "Usar un segundo router ID",
+     "B": "Configurar el área 2 como totally stubby",
+     "C": "Configurar un virtual link a través del área de tránsito hasta el backbone",
+     "D": "Poner todos los costos en 1"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "Which OSPF LSA type is used in an NSSA to carry external routes until the ABR translates them?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type 5"
+    },
+    {
+     "id": "B",
+     "texto": "Type 4"
+    },
+    {
+     "id": "C",
+     "texto": "Type 7"
+    },
+    {
+     "id": "D",
+     "texto": "Type 3"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En una NSSA el ASBR genera LSA tipo 7, que el ABR traduce a tipo 5 hacia el resto del dominio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de LSA OSPF se usa en una NSSA para transportar rutas externas hasta que el ABR las traduce?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "An OSPF neighbor is stuck in EXSTART. Which mismatch is the most likely cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Interface MTU"
+    },
+    {
+     "id": "B",
+     "texto": "Hello interval"
+    },
+    {
+     "id": "C",
+     "texto": "Authentication type"
+    },
+    {
+     "id": "D",
+     "texto": "Area ID"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La MTU se compara en los paquetes DBD. Si difiere, el intercambio no avanza y queda en EXSTART/EXCHANGE. Los demás valores impiden siquiera pasar de INIT.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "OSPF troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "Un vecino OSPF queda trabado en EXSTART. ¿Qué diferencia es la causa más probable?",
+    "opciones": {
+     "A": "La MTU de la interfaz",
+     "B": "El intervalo de hello",
+     "C": "El tipo de autenticación",
+     "D": "El ID de área"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "Which BGP scalability feature lets an iBGP router reflect routes learned from one iBGP client to other iBGP clients?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Route reflector"
+    },
+    {
+     "id": "B",
+     "texto": "Peer group"
+    },
+    {
+     "id": "C",
+     "texto": "Confederation sub-AS only"
+    },
+    {
+     "id": "D",
+     "texto": "Route dampening"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El route reflector rompe la regla de split horizon de iBGP: refleja rutas de clientes a otros clientes y a no clientes, y evita la malla completa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "BGP scalability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué función de escalabilidad BGP permite que un router iBGP refleje rutas aprendidas de un cliente iBGP hacia otros clientes iBGP?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0014",
+   "numero": 14,
+   "tipo": "multiple",
+   "enunciado": "Which two attributes does a route reflector add to prevent loops? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "MED"
+    },
+    {
+     "id": "B",
+     "texto": "ORIGINATOR_ID"
+    },
+    {
+     "id": "C",
+     "texto": "CLUSTER_LIST"
+    },
+    {
+     "id": "D",
+     "texto": "AS_PATH prepend"
+    },
+    {
+     "id": "E",
+     "texto": "ATOMIC_AGGREGATE"
+    }
+   ],
+   "correctas": [
+    "B",
+    "C"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "El RR agrega ORIGINATOR_ID (router que originó la ruta en el AS) y su cluster ID en CLUSTER_LIST. Si un router ve su propio ID, descarta la ruta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "BGP scalability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué dos atributos agrega un route reflector para evitar bucles? (Elige dos.)"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Which statement about BGP confederations is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "LOCAL_PREF is reset between sub-ASs"
+    },
+    {
+     "id": "B",
+     "texto": "The AS is split into sub-ASs that use eBGP-like sessions between them while appearing as one AS to the outside"
+    },
+    {
+     "id": "C",
+     "texto": "Confederations require route reflectors in every sub-AS"
+    },
+    {
+     "id": "D",
+     "texto": "Each sub-AS is seen as a separate public AS by external peers"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La confederación divide el AS en sub-AS con sesiones confed-eBGP, pero conserva NEXT_HOP, MED y LOCAL_PREF entre ellos. Afuera solo se ve el AS de la confederación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "BGP scalability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre las confederaciones BGP es verdadera?",
+    "opciones": {
+     "A": "LOCAL_PREF se reinicia entre sub-AS",
+     "B": "El AS se divide en sub-AS que usan sesiones tipo eBGP entre sí y afuera se ven como un único AS",
+     "C": "Las confederaciones requieren route reflectors en cada sub-AS",
+     "D": "Cada sub-AS se ve como un AS público separado para los vecinos externos"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "What does BGP route dampening do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It increases the hold timer"
+    },
+    {
+     "id": "B",
+     "texto": "It aggregates prefixes automatically"
+    },
+    {
+     "id": "C",
+     "texto": "It removes the AS_PATH from updates"
+    },
+    {
+     "id": "D",
+     "texto": "It suppresses a flapping prefix by assigning penalties until they decay below the reuse limit"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada caída de la ruta suma penalidad. Al superar el umbral de supresión la ruta no se usa ni anuncia, y la penalidad decae con la vida media hasta el límite de reuso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "BGP scalability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace el dampening de rutas BGP?",
+    "opciones": {
+     "A": "Aumenta el hold timer",
+     "B": "Resume prefijos automáticamente",
+     "C": "Quita el AS_PATH de las actualizaciones",
+     "D": "Suprime un prefijo inestable asignándole penalidades hasta que bajan del límite de reuso"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "Which BGP feature allows a provider to distribute traffic filtering rules, such as dropping traffic to a DDoS target, using BGP NLRI?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "BGP FlowSpec"
+    },
+    {
+     "id": "B",
+     "texto": "BGP add-path"
+    },
+    {
+     "id": "C",
+     "texto": "BGP communities only"
+    },
+    {
+     "id": "D",
+     "texto": "Remote triggered black hole with static routes only"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "FlowSpec (RFC 8955) distribuye reglas de coincidencia (origen, destino, puertos, protocolo) y acciones (descartar, limitar tasa, redirigir) dentro de BGP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué función de BGP permite que un proveedor distribuya reglas de filtrado de tráfico, como descartar el tráfico hacia el blanco de un DDoS, mediante NLRI de BGP?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Which well-known BGP community prevents a route from being advertised to any eBGP peer?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "INTERNET"
+    },
+    {
+     "id": "B",
+     "texto": "NO_ADVERTISE"
+    },
+    {
+     "id": "C",
+     "texto": "NO_EXPORT"
+    },
+    {
+     "id": "D",
+     "texto": "LOCAL_AS"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NO_EXPORT: no se anuncia fuera del AS (ni de la confederación). NO_ADVERTISE: no se anuncia a ningún vecino. LOCAL_AS (NO_EXPORT_SUBCONFED): no sale del sub-AS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué comunidad BGP conocida impide que una ruta se anuncie a cualquier vecino eBGP?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "Which BGP feature allows a router to advertise more than one path for the same prefix to its iBGP peers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Route refresh"
+    },
+    {
+     "id": "B",
+     "texto": "Add-path"
+    },
+    {
+     "id": "C",
+     "texto": "Multipath"
+    },
+    {
+     "id": "D",
+     "texto": "Soft reconfiguration"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BGP add-path anuncia varias rutas por prefijo con un path ID, útil para convergencia rápida y balanceo detrás de route reflectors. Multipath solo instala varias rutas localmente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué función de BGP permite que un router anuncie más de un camino para el mismo prefijo a sus vecinos iBGP?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "What does BGP PIC (Prefix Independent Convergence) provide?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A precomputed backup path in the FIB so many prefixes can switch at once when a next hop fails"
+    },
+    {
+     "id": "B",
+     "texto": "Encryption of BGP updates"
+    },
+    {
+     "id": "C",
+     "texto": "Automatic route summarization"
+    },
+    {
+     "id": "D",
+     "texto": "Faster BGP session establishment"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PIC instala un camino de respaldo en la FIB (con estructura jerárquica), así cuando falla un next hop todos los prefijos cambian a la vez, sin esperar a recalcular uno por uno.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "Fast convergence",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué ofrece BGP PIC (Prefix Independent Convergence)?",
+    "opciones": {
+     "A": "Un camino de respaldo precalculado en la FIB para que muchos prefijos cambien a la vez cuando falla un next hop",
+     "B": "Cifrado de las actualizaciones BGP",
+     "C": "Resumen automático de rutas",
+     "D": "Establecimiento más rápido de la sesión BGP"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "A BGP session does not come up and 'show bgp neighbor' shows the state Active. Which issue is a likely cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The maximum-prefix limit was reached"
+    },
+    {
+     "id": "B",
+     "texto": "The local preference is too low"
+    },
+    {
+     "id": "C",
+     "texto": "The peers have exchanged all routes"
+    },
+    {
+     "id": "D",
+     "texto": "The TCP session cannot be established, for example because of a wrong neighbor address or missing route to it"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Active indica que BGP intenta abrir la conexión TCP y no lo logra: dirección o AS mal configurado, falta de ruta, ACL o update-source incorrecto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "BGP troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "Una sesión BGP no sube y 'show bgp neighbor' muestra el estado Active. ¿Qué problema es una causa probable?",
+    "opciones": {
+     "A": "Se alcanzó el límite maximum-prefix",
+     "B": "La local preference es muy baja",
+     "C": "Los vecinos ya intercambiaron todas las rutas",
+     "D": "No se puede establecer la sesión TCP, por ejemplo por una dirección de vecino errónea o falta de ruta hacia él"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "An iBGP-learned route is in the BGP table but not installed in the routing table. The next hop is an external address of a neighbor AS. What is a common fix?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Enable synchronization"
+    },
+    {
+     "id": "B",
+     "texto": "Configure next-hop-self on the border router toward its iBGP peers"
+    },
+    {
+     "id": "C",
+     "texto": "Increase the weight"
+    },
+    {
+     "id": "D",
+     "texto": "Configure a confederation"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "iBGP no cambia el next hop que trae la ruta eBGP. Si los routers internos no tienen ruta hacia ese next hop, la ruta no es válida. next-hop-self (o anunciar el enlace en el IGP) lo resuelve.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "BGP troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "Una ruta aprendida por iBGP está en la tabla BGP pero no se instala en la tabla de rutas. El next hop es una dirección externa del AS vecino. ¿Qué solución es habitual?",
+    "opciones": {
+     "A": "Habilitar la sincronización",
+     "B": "Configurar next-hop-self en el router de borde hacia sus vecinos iBGP",
+     "C": "Subir el weight",
+     "D": "Configurar una confederación"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "Which BGP command limits the number of prefixes accepted from a peer to protect the router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "maximum-prefix"
+    },
+    {
+     "id": "B",
+     "texto": "remove-private-as"
+    },
+    {
+     "id": "C",
+     "texto": "bgp bestpath med confed"
+    },
+    {
+     "id": "D",
+     "texto": "update-source"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "maximum-prefix corta la sesión (o solo avisa, con warning-only) si el vecino envía más prefijos que el límite, protegiendo memoria y CPU ante fugas de rutas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando BGP limita la cantidad de prefijos aceptados de un vecino para proteger al router?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "Which option removes private AS numbers from the AS_PATH when advertising routes to an upstream provider?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "remove-private-as"
+    },
+    {
+     "id": "B",
+     "texto": "local-as no-prepend"
+    },
+    {
+     "id": "C",
+     "texto": "as-override"
+    },
+    {
+     "id": "D",
+     "texto": "allowas-in"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "remove-private-as quita los AS privados (64512-65534) al anunciar a eBGP. as-override reemplaza el AS del cliente por el propio en L3VPN y allowas-in acepta el propio AS en el camino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué opción quita los números de AS privados del AS_PATH al anunciar rutas a un proveedor de tránsito?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Which IPv6 transition mechanism lets an ISP deliver IPv6 to customers over an IPv4-only access network by encapsulating IPv6 in IPv4 using a stateless prefix mapping?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "NAT64"
+    },
+    {
+     "id": "B",
+     "texto": "DS-Lite"
+    },
+    {
+     "id": "C",
+     "texto": "6rd"
+    },
+    {
+     "id": "D",
+     "texto": "Dual stack"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "6rd deriva el prefijo IPv6 del cliente a partir de su IPv4 y encapsula IPv6 en IPv4 hasta el border relay. DS-Lite hace lo inverso (IPv4 en IPv6 con CGN) y NAT64 traduce.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "IPv6 transition",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo de transición IPv6 permite a un ISP entregar IPv6 a los clientes sobre una red de acceso solo IPv4, encapsulando IPv6 en IPv4 con un mapeo de prefijo sin estado?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "Which IPv6 transition technique carries IPv4 traffic from the customer inside IPv6 to a carrier-grade NAT (AFTR)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "6rd"
+    },
+    {
+     "id": "B",
+     "texto": "ISATAP"
+    },
+    {
+     "id": "C",
+     "texto": "DS-Lite"
+    },
+    {
+     "id": "D",
+     "texto": "6to4"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En DS-Lite el CPE (B4) encapsula IPv4 en IPv6 hasta el AFTR, que hace NAT44 a nivel de operador. Así la red de acceso es solo IPv6.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "IPv6 transition",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué técnica de transición IPv6 transporta el tráfico IPv4 del cliente dentro de IPv6 hasta un NAT de operador (AFTR)?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "Which mechanism translates between IPv6-only clients and IPv4-only servers, usually combined with DNS64?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "6PE"
+    },
+    {
+     "id": "B",
+     "texto": "6VPE"
+    },
+    {
+     "id": "C",
+     "texto": "NAT64"
+    },
+    {
+     "id": "D",
+     "texto": "GRE over IPv4"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NAT64 traduce paquetes IPv6 a IPv4 con estado. DNS64 sintetiza registros AAAA (con el prefijo 64:ff9b::/96) para servidores que solo tienen A.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "IPv6 transition",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo traduce entre clientes solo IPv6 y servidores solo IPv4, normalmente junto con DNS64?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "How does 6PE transport IPv6 between sites over an IPv4 MPLS core?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "PE routers exchange IPv6 prefixes with labels over MP-BGP and forward them over IPv4 LSPs"
+    },
+    {
+     "id": "B",
+     "texto": "It uses LDP for IPv6 only"
+    },
+    {
+     "id": "C",
+     "texto": "IPv6 is encapsulated in GRE between each P router"
+    },
+    {
+     "id": "D",
+     "texto": "The core routers run IPv6 natively"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En 6PE los PE anuncian prefijos IPv6 con etiqueta por MP-BGP (con next hop IPv4 mapeado) y usan las LSP IPv4 del núcleo. Los P no necesitan IPv6.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "IPv6 transition",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Cómo transporta 6PE IPv6 entre sitios sobre un núcleo MPLS IPv4?",
+    "opciones": {
+     "A": "Los PE intercambian prefijos IPv6 con etiquetas por MP-BGP y los reenvían por LSP IPv4",
+     "B": "Usa LDP solo para IPv6",
+     "C": "IPv6 se encapsula en GRE entre cada router P",
+     "D": "Los routers del núcleo corren IPv6 nativo"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "Which protocol provides sub-second detection of a forwarding path failure and notifies routing protocols such as OSPF, IS-IS and BGP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "BFD"
+    },
+    {
+     "id": "B",
+     "texto": "LACP"
+    },
+    {
+     "id": "C",
+     "texto": "NTP"
+    },
+    {
+     "id": "D",
+     "texto": "CDP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BFD envía paquetes de control con intervalos de milisegundos. Si no llegan durante intervalo x multiplicador, avisa a los protocolos suscritos para que converjan rápido.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "Fast convergence",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo detecta en menos de un segundo la falla de un camino de reenvío y avisa a protocolos como OSPF, IS-IS y BGP?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "BFD is configured with a 50 ms interval and a multiplier of 3. How long does it take to declare the session down?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "50 ms"
+    },
+    {
+     "id": "B",
+     "texto": "150 ms"
+    },
+    {
+     "id": "C",
+     "texto": "3 seconds"
+    },
+    {
+     "id": "D",
+     "texto": "53 ms"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El tiempo de detección es intervalo x multiplicador = 50 ms x 3 = 150 ms.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "Fast convergence",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "BFD está configurado con intervalo de 50 ms y multiplicador 3. ¿Cuánto tarda en declarar la sesión caída?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "What does NSR (nonstop routing) provide compared to NSF/graceful restart?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The standby route processor keeps the protocol state, so neighbors do not notice the switchover and do not need to help"
+    },
+    {
+     "id": "B",
+     "texto": "Neighbors must support graceful restart helper mode"
+    },
+    {
+     "id": "C",
+     "texto": "It replaces BFD"
+    },
+    {
+     "id": "D",
+     "texto": "It speeds up BGP best path selection"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con NSR el RP standby mantiene las sesiones y tablas sincronizadas, y la conmutación es invisible para los vecinos. Con graceful restart (NSF) los vecinos deben actuar como helpers.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "Fast convergence",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué ofrece NSR (nonstop routing) en comparación con NSF/graceful restart?",
+    "opciones": {
+     "A": "El procesador standby mantiene el estado de los protocolos, así los vecinos no notan la conmutación ni tienen que ayudar",
+     "B": "Los vecinos deben soportar el modo helper de graceful restart",
+     "C": "Reemplaza a BFD",
+     "D": "Acelera la selección del mejor camino BGP"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of IP FRR loop-free alternate (LFA)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To precompute a backup next hop that will not loop traffic back, so traffic is repaired immediately after a link failure"
+    },
+    {
+     "id": "B",
+     "texto": "To replace the IGP with static routes"
+    },
+    {
+     "id": "C",
+     "texto": "To aggregate routes at ABRs"
+    },
+    {
+     "id": "D",
+     "texto": "To increase OSPF hello intervals"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "LFA calcula de antemano un vecino que tiene un camino al destino que no pasa por el router protegido, y lo instala como respaldo en la FIB para conmutar en decenas de ms.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "Fast convergence",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirve el IP FRR loop-free alternate (LFA)?",
+    "opciones": {
+     "A": "Para precalcular un next hop de respaldo que no devuelva el tráfico en bucle, así se repara de inmediato tras la falla de un enlace",
+     "B": "Para reemplazar el IGP por rutas estáticas",
+     "C": "Para resumir rutas en los ABR",
+     "D": "Para aumentar los intervalos de hello de OSPF"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "Neighbor N is an LFA for destination D from router S when which inequality is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Dist(S,N) = Dist(S,D)"
+    },
+    {
+     "id": "B",
+     "texto": "Dist(N,D) > Dist(S,D)"
+    },
+    {
+     "id": "C",
+     "texto": "Dist(N,S) < Dist(N,D)"
+    },
+    {
+     "id": "D",
+     "texto": "Dist(N,D) < Dist(N,S) + Dist(S,D)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La condición básica de LFA (RFC 5286) es que el camino de N a D no pase por S: Dist(N,D) < Dist(N,S) + Dist(S,D).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "Fast convergence",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Cuándo un vecino N es LFA para el destino D desde el router S?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "Which fast reroute mechanism guarantees full coverage for any topology by using segment routing to steer traffic along the post-convergence path?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Remote LFA with LDP only"
+    },
+    {
+     "id": "B",
+     "texto": "BGP PIC edge"
+    },
+    {
+     "id": "C",
+     "texto": "TI-LFA"
+    },
+    {
+     "id": "D",
+     "texto": "Basic per-prefix LFA"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "TI-LFA (Topology Independent LFA) usa una lista de segmentos para llevar el tráfico por el camino posconvergencia, con cobertura del 100 % en cualquier topología.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "Fast convergence",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo de fast reroute garantiza cobertura completa en cualquier topología usando segment routing para llevar el tráfico por el camino posconvergencia?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "Remote LFA builds the repair path to a PQ node. Which protocol does classic remote LFA use to tunnel traffic to that node?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "VXLAN"
+    },
+    {
+     "id": "B",
+     "texto": "IPsec"
+    },
+    {
+     "id": "C",
+     "texto": "GRE"
+    },
+    {
+     "id": "D",
+     "texto": "A targeted LDP session and an MPLS LSP"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Remote LFA tuneliza el tráfico hasta un nodo PQ con una LSP LDP (necesita una sesión LDP dirigida para conocer la etiqueta que ese nodo asigna al destino).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "Fast convergence",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "Remote LFA arma el camino de reparación hacia un nodo PQ. ¿Qué usa el remote LFA clásico para tunelizar el tráfico hasta ese nodo?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "Which IOS XR command enables BFD for all OSPF interfaces in an area?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "bfd fast-detect under router ospf area"
+    },
+    {
+     "id": "B",
+     "texto": "ospf bfd all-interfaces on"
+    },
+    {
+     "id": "C",
+     "texto": "bfd enable global"
+    },
+    {
+     "id": "D",
+     "texto": "fast-detect bfd interface all"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En IOS XR se configura 'bfd fast-detect' (junto con minimum-interval y multiplier) bajo el proceso, el área o la interfaz de OSPF, IS-IS o el vecino BGP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "Fast convergence",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando de IOS XR habilita BFD para todas las interfaces OSPF de un área?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "A large IS-IS network suffers from SPF recalculations after every flap. Which tuning reduces the CPU impact while keeping fast convergence?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Exponential SPF and LSP generation throttling (spf-interval / lsp-gen-interval)"
+    },
+    {
+     "id": "B",
+     "texto": "Disabling LSP refresh"
+    },
+    {
+     "id": "C",
+     "texto": "Increasing the hello multiplier to 100"
+    },
+    {
+     "id": "D",
+     "texto": "Using narrow metrics"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los temporizadores exponenciales dejan reaccionar rápido al primer evento y espacian los cálculos si hay inestabilidad, protegiendo la CPU.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "Una red IS-IS grande sufre recálculos de SPF tras cada flap. ¿Qué ajuste reduce el impacto en CPU manteniendo la convergencia rápida?",
+    "opciones": {
+     "A": "Temporizadores exponenciales de SPF y de generación de LSP (spf-interval / lsp-gen-interval)",
+     "B": "Desactivar el refresco de LSP",
+     "C": "Subir el multiplicador de hello a 100",
+     "D": "Usar métricas narrow"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Which BGP best path step comes directly after highest LOCAL_PREF on Cisco routers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Locally originated routes (network, aggregate or redistribute)"
+    },
+    {
+     "id": "B",
+     "texto": "Lowest MED"
+    },
+    {
+     "id": "C",
+     "texto": "Lowest IGP metric to the next hop"
+    },
+    {
+     "id": "D",
+     "texto": "Oldest eBGP route"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El orden en Cisco: weight, local preference, origen local, AS_PATH más corto, origin, MED, eBGP sobre iBGP, menor métrica IGP al next hop, más antigua, router ID.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "En routers Cisco, ¿qué paso de la selección del mejor camino BGP viene justo después de la mayor LOCAL_PREF?",
+    "opciones": {
+     "A": "Rutas originadas localmente (network, aggregate o redistribute)",
+     "B": "Menor MED",
+     "C": "Menor métrica IGP hacia el next hop",
+     "D": "Ruta eBGP más antigua"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "In IOS XR, why does a new eBGP neighbor not exchange any routes even though the session is Established?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The neighbor must be a route reflector client"
+    },
+    {
+     "id": "B",
+     "texto": "eBGP is disabled by default"
+    },
+    {
+     "id": "C",
+     "texto": "IOS XR blocks all IPv4 unicast"
+    },
+    {
+     "id": "D",
+     "texto": "IOS XR requires an inbound and outbound route policy on eBGP neighbors before routes are accepted or sent"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IOS XR aplica por defecto 'deny all' a vecinos eBGP sin route-policy de entrada y salida (RFC 8212). Hay que configurar 'route-policy ... in' y '... out', aunque sea pass.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Unicast Routing",
+   "subtema": "BGP troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "En IOS XR, ¿por qué un vecino eBGP nuevo no intercambia rutas aunque la sesión esté Established?",
+    "opciones": {
+     "A": "El vecino debe ser cliente de route reflector",
+     "B": "eBGP está desactivado por defecto",
+     "C": "IOS XR bloquea todo IPv4 unicast",
+     "D": "IOS XR exige una route-policy de entrada y de salida en los vecinos eBGP antes de aceptar o enviar rutas"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "Which protocol do IPv6 hosts use to signal multicast group membership to their router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IGMPv3"
+    },
+    {
+     "id": "B",
+     "texto": "ICMPv6 Echo"
+    },
+    {
+     "id": "C",
+     "texto": "PIMv6 hello"
+    },
+    {
+     "id": "D",
+     "texto": "MLD"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "MLD (Multicast Listener Discovery) es el equivalente IPv6 de IGMP: MLDv1 ~ IGMPv2 y MLDv2 ~ IGMPv3 (con filtros de fuente).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "Multicast concepts",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo usan los hosts IPv6 para indicar a su router que pertenecen a un grupo multicast?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "Which IGMP version is required for source-specific multicast because it lets the host specify the source?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IGMP snooping"
+    },
+    {
+     "id": "B",
+     "texto": "IGMPv3"
+    },
+    {
+     "id": "C",
+     "texto": "IGMPv1"
+    },
+    {
+     "id": "D",
+     "texto": "IGMPv2"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IGMPv3 permite incluir o excluir fuentes (INCLUDE/EXCLUDE), lo que SSM necesita para unirse directamente a (S,G).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "Multicast concepts",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué versión de IGMP se necesita para multicast de fuente específica, porque permite al host indicar la fuente?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "What is a key difference between ASM and SSM?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SSM works only with IPv6"
+    },
+    {
+     "id": "B",
+     "texto": "SSM needs an RP and ASM does not"
+    },
+    {
+     "id": "C",
+     "texto": "ASM needs an RP to discover sources, while SSM joins the (S,G) tree directly without an RP"
+    },
+    {
+     "id": "D",
+     "texto": "ASM uses only dense mode"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En ASM los receptores piden (*,G) y el RP conecta fuentes y receptores. En SSM el receptor ya conoce la fuente y se arma el árbol (S,G) sin RP, en 232.0.0.0/8 por defecto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "Multicast concepts",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es una diferencia clave entre ASM y SSM?",
+    "opciones": {
+     "A": "SSM solo funciona con IPv6",
+     "B": "SSM necesita RP y ASM no",
+     "C": "ASM necesita un RP para descubrir fuentes y SSM se une directamente al árbol (S,G) sin RP",
+     "D": "ASM solo usa modo denso"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "Which PIM message does a router send toward the RP or source to add itself to a distribution tree?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Hello"
+    },
+    {
+     "id": "B",
+     "texto": "Register"
+    },
+    {
+     "id": "C",
+     "texto": "Join"
+    },
+    {
+     "id": "D",
+     "texto": "Assert"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los routers envían PIM Join hacia el RP (*,G) o la fuente (S,G) salto a salto. Register lo usa el DR de la fuente para encapsular hacia el RP y Assert elige un reenviador único en un segmento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "PIM-SM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué mensaje PIM envía un router hacia el RP o la fuente para sumarse a un árbol de distribución?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "In PIM-SM, which router encapsulates the first multicast packets from a source in Register messages toward the RP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The RP itself"
+    },
+    {
+     "id": "B",
+     "texto": "The first-hop DR attached to the source"
+    },
+    {
+     "id": "C",
+     "texto": "The BSR"
+    },
+    {
+     "id": "D",
+     "texto": "The last-hop router attached to the receiver"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El DR del primer salto envía los datos encapsulados en Register al RP. Cuando el RP se une al árbol de la fuente, envía Register-Stop.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "PIM-SM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "En PIM-SM, ¿qué router encapsula los primeros paquetes multicast de una fuente en mensajes Register hacia el RP?",
+    "opciones": {
+     "A": "El propio RP",
+     "B": "El DR del primer salto conectado a la fuente",
+     "C": "El BSR",
+     "D": "El router de último salto conectado al receptor"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "Which Cisco-proprietary RP discovery method uses the groups 224.0.1.39 and 224.0.1.40?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "BSR"
+    },
+    {
+     "id": "B",
+     "texto": "Anycast RP"
+    },
+    {
+     "id": "C",
+     "texto": "Static RP"
+    },
+    {
+     "id": "D",
+     "texto": "Auto-RP"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Auto-RP los candidatos anuncian a 224.0.1.39 (RP-Announce) y el mapping agent distribuye el mapeo a 224.0.1.40 (RP-Discovery). BSR es el estándar en PIMv2.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "PIM-SM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué método propietario de Cisco para descubrir el RP usa los grupos 224.0.1.39 y 224.0.1.40?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "Which RP discovery mechanism is standardized in PIMv2 and floods candidate RP information hop by hop in PIM messages?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "BSR"
+    },
+    {
+     "id": "B",
+     "texto": "IGMP proxy"
+    },
+    {
+     "id": "C",
+     "texto": "Auto-RP"
+    },
+    {
+     "id": "D",
+     "texto": "MSDP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En BSR los candidatos RP se anuncian al bootstrap router elegido, que inunda el conjunto de RP salto a salto en mensajes PIM (sin depender de multicast denso).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "PIM-SM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo de descubrimiento de RP está estandarizado en PIMv2 e inunda la información de candidatos salto a salto en mensajes PIM?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "Which PIM variant uses only shared trees and lets traffic flow both up and down the tree, suitable for many-to-many applications?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "PIM-SSM"
+    },
+    {
+     "id": "B",
+     "texto": "PIM dense mode"
+    },
+    {
+     "id": "C",
+     "texto": "PIM-SM with SPT switchover"
+    },
+    {
+     "id": "D",
+     "texto": "BIDIR-PIM"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BIDIR-PIM no crea estado (S,G): todo va por el árbol compartido en ambos sentidos con un DF por enlace. Escala bien con muchas fuentes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "PIM-SM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué variante de PIM usa solo árboles compartidos y permite que el tráfico suba y baje por el árbol, apta para aplicaciones de muchos a muchos?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "How is Anycast RP implemented for redundancy within a PIM-SM domain?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Each router uses a different RP address"
+    },
+    {
+     "id": "B",
+     "texto": "Several RPs share the same loopback address and exchange source information with MSDP or PIM Anycast RP"
+    },
+    {
+     "id": "C",
+     "texto": "One RP is configured with a higher priority"
+    },
+    {
+     "id": "D",
+     "texto": "The BSR elects one RP per interface"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Varios RP usan la misma IP (anunciada en el IGP), así cada router llega al más cercano. MSDP (o PIM Anycast RP, RFC 4610) sincroniza las fuentes entre ellos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "PIM-SM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Cómo se implementa Anycast RP para dar redundancia dentro de un dominio PIM-SM?",
+    "opciones": {
+     "A": "Cada router usa una dirección de RP distinta",
+     "B": "Varios RP comparten la misma dirección de loopback e intercambian información de fuentes por MSDP o PIM Anycast RP",
+     "C": "Se configura un RP con mayor prioridad",
+     "D": "El BSR elige un RP por interfaz"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "Multicast traffic arrives on an interface that is not the RPF interface toward the source. What happens?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The router builds a new SPT on that interface"
+    },
+    {
+     "id": "B",
+     "texto": "The packet is flooded to all interfaces"
+    },
+    {
+     "id": "C",
+     "texto": "The packet is dropped"
+    },
+    {
+     "id": "D",
+     "texto": "The packet is sent to the RP"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El chequeo RPF exige que el paquete llegue por la interfaz que el router usaría para ir a la fuente. Si no, se descarta para evitar bucles.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "Multicast troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "Llega tráfico multicast por una interfaz que no es la interfaz RPF hacia la fuente. ¿Qué pasa?",
+    "opciones": {
+     "A": "El router arma un SPT nuevo en esa interfaz",
+     "B": "El paquete se inunda por todas las interfaces",
+     "C": "El paquete se descarta",
+     "D": "El paquete se envía al RP"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "Which command helps verify RPF information for source 10.1.1.10 on Cisco IOS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show ip rpf 10.1.1.10"
+    },
+    {
+     "id": "B",
+     "texto": "show ip mroute count"
+    },
+    {
+     "id": "C",
+     "texto": "show ip pim rp mapping"
+    },
+    {
+     "id": "D",
+     "texto": "show ip igmp groups"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'show ip rpf' indica la interfaz y el vecino RPF hacia la fuente y de qué tabla salió (unicast, estática, MBGP).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "Multicast troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando ayuda a verificar la información RPF de la fuente 10.1.1.10 en Cisco IOS?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "An RPF failure is caused by unicast routing pointing to a different interface than the multicast path. Which fix does not change unicast forwarding?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Configure a static mroute or use MBGP for multicast RPF"
+    },
+    {
+     "id": "B",
+     "texto": "Change the OSPF cost on all links"
+    },
+    {
+     "id": "C",
+     "texto": "Reload the RP"
+    },
+    {
+     "id": "D",
+     "texto": "Disable PIM on the incoming interface"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una ruta mroute estática o prefijos en la familia multicast de MBGP cambian solo la decisión RPF, sin tocar el reenvío unicast.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "Multicast troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "Una falla de RPF se debe a que el enrutamiento unicast apunta a otra interfaz distinta del camino multicast. ¿Qué solución no cambia el reenvío unicast?",
+    "opciones": {
+     "A": "Configurar un mroute estático o usar MBGP para el RPF multicast",
+     "B": "Cambiar el costo OSPF de todos los enlaces",
+     "C": "Reiniciar el RP",
+     "D": "Desactivar PIM en la interfaz de entrada"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "What is MSDP used for in interdomain multicast?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Mapping groups to RPs inside one domain"
+    },
+    {
+     "id": "B",
+     "texto": "Carrying multicast data over MPLS"
+    },
+    {
+     "id": "C",
+     "texto": "Advertising active sources (SA messages) between RPs in different PIM domains"
+    },
+    {
+     "id": "D",
+     "texto": "Electing the DR on a LAN"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "MSDP corre sobre TCP entre RP y envía Source-Active para que cada dominio sepa qué fuentes existen y pueda unirse a sus árboles.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "Interdomain multicast",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa MSDP en multicast entre dominios?",
+    "opciones": {
+     "A": "Para mapear grupos a RP dentro de un dominio",
+     "B": "Para transportar datos multicast sobre MPLS",
+     "C": "Para anunciar las fuentes activas (mensajes SA) entre RP de distintos dominios PIM",
+     "D": "Para elegir el DR en una LAN"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "Which technology builds point-to-multipoint and multipoint-to-multipoint LSPs to carry multicast over an MPLS core without PIM in the core?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "mLDP"
+    },
+    {
+     "id": "B",
+     "texto": "IGMP proxy"
+    },
+    {
+     "id": "C",
+     "texto": "Anycast RP"
+    },
+    {
+     "id": "D",
+     "texto": "MSDP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "mLDP (multipoint LDP) arma LSP P2MP y MP2MP. Se usa en mVPN para que el núcleo no necesite PIM.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "Multicast over MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué tecnología arma LSP punto a multipunto y multipunto a multipunto para transportar multicast sobre un núcleo MPLS sin PIM en el núcleo?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "On a LAN with two PIM routers that both forward the same multicast stream, which mechanism stops the duplicate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "DR priority"
+    },
+    {
+     "id": "B",
+     "texto": "IGMP querier election"
+    },
+    {
+     "id": "C",
+     "texto": "PIM Assert"
+    },
+    {
+     "id": "D",
+     "texto": "PIM Prune override"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cuando un router ve tráfico del mismo (S,G) llegando por su interfaz de salida, se envían Assert y gana el de menor AD y métrica hacia la fuente (o mayor IP).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "PIM-SM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "En una LAN con dos routers PIM que reenvían el mismo flujo multicast, ¿qué mecanismo elimina el duplicado?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "Which multicast address range is reserved for locally scoped link-local control traffic such as OSPF and PIM hellos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "233.0.0.0/8"
+    },
+    {
+     "id": "B",
+     "texto": "239.0.0.0/8"
+    },
+    {
+     "id": "C",
+     "texto": "232.0.0.0/8"
+    },
+    {
+     "id": "D",
+     "texto": "224.0.0.0/24"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "224.0.0.0/24 es de control local (TTL 1, no se enruta). 232/8 es SSM, 239/8 de alcance administrativo y 233/8 GLOP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "Multicast concepts",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué rango multicast está reservado para tráfico de control local del enlace, como los hellos de OSPF y PIM?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "Which tool can verify the multicast distribution tree hop by hop from a receiver toward a source on Cisco IOS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ping multicast all"
+    },
+    {
+     "id": "B",
+     "texto": "mtrace"
+    },
+    {
+     "id": "C",
+     "texto": "traceroute mpls"
+    },
+    {
+     "id": "D",
+     "texto": "show ip igmp snooping"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "mtrace sigue el camino RPF desde el receptor hacia la fuente y muestra cada salto, útil para encontrar dónde se corta el árbol.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "Multicast troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta verifica el árbol de distribución multicast salto a salto desde un receptor hacia la fuente en Cisco IOS?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "Which IOS XR feature replaces route maps and lets policies be built with if/then/else logic and parameters?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Prefix lists only"
+    },
+    {
+     "id": "B",
+     "texto": "Routing Policy Language (RPL)"
+    },
+    {
+     "id": "C",
+     "texto": "Policy-based routing"
+    },
+    {
+     "id": "D",
+     "texto": "Distribute lists"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RPL usa route-policy con if/elseif/else, sets (prefix-set, as-path-set, community-set) y parámetros reutilizables, y permite llamar políticas desde otras (apply).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "RPL",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué función de IOS XR reemplaza a los route-map y permite armar políticas con lógica if/then/else y parámetros?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "In IOS XR RPL, what is the default result if a route reaches the end of a route-policy without hitting 'pass', 'done' or a set statement?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The route is dropped"
+    },
+    {
+     "id": "B",
+     "texto": "The route is accepted unchanged"
+    },
+    {
+     "id": "C",
+     "texto": "The policy is ignored"
+    },
+    {
+     "id": "D",
+     "texto": "The route is accepted with local preference 0"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En RPL la ruta debe marcarse como aceptada con 'pass', 'done' o un 'set'. Si llega al final sin eso, se descarta (drop implícito).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "RPL",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "En RPL de IOS XR, ¿qué pasa por defecto si una ruta llega al final de una route-policy sin pasar por 'pass', 'done' ni un 'set'?",
+    "opciones": {
+     "A": "La ruta se descarta",
+     "B": "La ruta se acepta sin cambios",
+     "C": "La política se ignora",
+     "D": "La ruta se acepta con local preference 0"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "What does the 'done' keyword do in an IOS XR route-policy?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Drops the route"
+    },
+    {
+     "id": "B",
+     "texto": "Moves to the next policy statement"
+    },
+    {
+     "id": "C",
+     "texto": "Restarts the policy"
+    },
+    {
+     "id": "D",
+     "texto": "Accepts the route and stops processing the rest of the policy"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'done' acepta la ruta y termina la evaluación. 'pass' la marca como aceptada pero sigue evaluando, y 'drop' la descarta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "RPL",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace la palabra 'done' en una route-policy de IOS XR?",
+    "opciones": {
+     "A": "Descarta la ruta",
+     "B": "Pasa a la siguiente sentencia",
+     "C": "Reinicia la política",
+     "D": "Acepta la ruta y deja de procesar el resto de la política"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0060",
+   "numero": 60,
+   "tipo": "unica",
+   "enunciado": "Which prefix-list entry matches 10.0.0.0/8 and any more-specific prefix up to /24?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ip prefix-list P permit 10.0.0.0/8 ge 24"
+    },
+    {
+     "id": "B",
+     "texto": "ip prefix-list P permit 10.0.0.0/8 le 24"
+    },
+    {
+     "id": "C",
+     "texto": "ip prefix-list P permit 10.0.0.0/24 le 8"
+    },
+    {
+     "id": "D",
+     "texto": "ip prefix-list P permit 10.0.0.0/8"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'le 24' acepta longitudes desde /8 hasta /24 dentro de 10.0.0.0/8. Sin ge/le solo coincide exactamente /8.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "Conditional matching",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué entrada de prefix-list coincide con 10.0.0.0/8 y cualquier prefijo más específico hasta /24?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0061",
+   "numero": 61,
+   "tipo": "unica",
+   "enunciado": "Which prefix-list matches only prefixes of exactly /24 within 172.16.0.0/16?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ip prefix-list P permit 172.16.0.0/24"
+    },
+    {
+     "id": "B",
+     "texto": "ip prefix-list P permit 172.16.0.0/16 le 24"
+    },
+    {
+     "id": "C",
+     "texto": "ip prefix-list P permit 172.16.0.0/16 ge 24 le 24"
+    },
+    {
+     "id": "D",
+     "texto": "ip prefix-list P permit 172.16.0.0/16 ge 16"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con ge 24 le 24 se fija la longitud exacta /24 para cualquier subred dentro de 172.16.0.0/16.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "Conditional matching",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué prefix-list coincide solo con prefijos de exactamente /24 dentro de 172.16.0.0/16?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0062",
+   "numero": 62,
+   "tipo": "unica",
+   "enunciado": "Which AS path regular expression matches routes originated by the directly connected neighbor AS 65010 only?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "_65010_"
+    },
+    {
+     "id": "B",
+     "texto": "^65010$"
+    },
+    {
+     "id": "C",
+     "texto": "^65010_"
+    },
+    {
+     "id": "D",
+     "texto": "65010$"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "^65010$ exige que el AS_PATH tenga solo 65010 (originadas por ese vecino). ^65010_ incluye rutas que el vecino aprendió de otros, y 65010$ rutas originadas por 65010 desde cualquier lugar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "Conditional matching",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué expresión regular de AS path coincide solo con rutas originadas por el AS vecino directo 65010?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0063",
+   "numero": 63,
+   "tipo": "unica",
+   "enunciado": "Which AS path regular expression matches routes originated in the local AS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "_$"
+    },
+    {
+     "id": "B",
+     "texto": "^_"
+    },
+    {
+     "id": "C",
+     "texto": "^$"
+    },
+    {
+     "id": "D",
+     "texto": "^.*$"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las rutas propias tienen el AS_PATH vacío dentro del AS, así que coinciden con ^$. ^.*$ coincide con todo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "Conditional matching",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué expresión regular de AS path coincide con rutas originadas en el AS local?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0064",
+   "numero": 64,
+   "tipo": "unica",
+   "enunciado": "A provider wants customers to influence local preference in the provider network by tagging routes. Which mechanism is commonly used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AS_PATH prepending by the provider"
+    },
+    {
+     "id": "B",
+     "texto": "Changing the router ID"
+    },
+    {
+     "id": "C",
+     "texto": "MED values"
+    },
+    {
+     "id": "D",
+     "texto": "BGP communities that the provider matches in its inbound policy to set local preference"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los proveedores publican comunidades (por ejemplo 65000:80) que el cliente agrega, y la política de entrada del proveedor las traduce a local preference u otras acciones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "Route manipulation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "Un proveedor quiere que sus clientes influyan en la local preference de su red etiquetando rutas. ¿Qué mecanismo se usa habitualmente?",
+    "opciones": {
+     "A": "AS_PATH prepending hecho por el proveedor",
+     "B": "Cambiar el router ID",
+     "C": "Valores MED",
+     "D": "Comunidades BGP que el proveedor detecta en su política de entrada para fijar la local preference"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0065",
+   "numero": 65,
+   "tipo": "unica",
+   "enunciado": "A multihomed customer wants inbound traffic from the Internet to prefer link A over link B. Which technique on link B is the most common?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Higher LOCAL_PREF on link B"
+    },
+    {
+     "id": "B",
+     "texto": "Higher weight on link B"
+    },
+    {
+     "id": "C",
+     "texto": "AS_PATH prepending on routes advertised over link B"
+    },
+    {
+     "id": "D",
+     "texto": "Lower MED received over link B"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para el tráfico entrante se alarga el AS_PATH en el enlace menos preferido, así los otros AS lo ven peor. LOCAL_PREF y weight solo afectan al tráfico saliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "Route manipulation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "Un cliente con dos proveedores quiere que el tráfico entrante desde Internet prefiera el enlace A sobre el B. ¿Qué técnica en el enlace B es la más común?",
+    "opciones": {
+     "A": "Mayor LOCAL_PREF en el enlace B",
+     "B": "Mayor weight en el enlace B",
+     "C": "AS_PATH prepending en las rutas anunciadas por el enlace B",
+     "D": "Menor MED recibido por el enlace B"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0066",
+   "numero": 66,
+   "tipo": "unica",
+   "enunciado": "When is the MED attribute compared by default between two paths to the same prefix?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only when both paths are received from the same neighboring AS"
+    },
+    {
+     "id": "B",
+     "texto": "Always, regardless of the AS"
+    },
+    {
+     "id": "C",
+     "texto": "Only for iBGP routes"
+    },
+    {
+     "id": "D",
+     "texto": "Only when local preference is zero"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por defecto MED solo se compara entre caminos del mismo AS vecino. 'bgp always-compare-med' cambia ese comportamiento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "Route manipulation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Cuándo se compara por defecto el atributo MED entre dos caminos al mismo prefijo?",
+    "opciones": {
+     "A": "Solo cuando ambos caminos vienen del mismo AS vecino",
+     "B": "Siempre, sin importar el AS",
+     "C": "Solo en rutas iBGP",
+     "D": "Solo cuando la local preference es cero"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0067",
+   "numero": 67,
+   "tipo": "unica",
+   "enunciado": "Which tool prevents routing loops when mutual redistribution between OSPF and IS-IS is done at two points?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Using the same router ID on both routers"
+    },
+    {
+     "id": "B",
+     "texto": "Tagging routes on redistribution and filtering by tag at the other point"
+    },
+    {
+     "id": "C",
+     "texto": "Increasing the hello timers"
+    },
+    {
+     "id": "D",
+     "texto": "Disabling the IGP on the core"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se marca con un tag lo que entra desde un protocolo y en el otro punto se descarta lo que trae ese tag, para que las rutas no vuelvan a su origen. También se ajusta la AD.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "Route manipulation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta evita bucles cuando se hace redistribución mutua entre OSPF e IS-IS en dos puntos?",
+    "opciones": {
+     "A": "Usar el mismo router ID en ambos routers",
+     "B": "Marcar las rutas con un tag al redistribuir y filtrar por ese tag en el otro punto",
+     "C": "Subir los temporizadores de hello",
+     "D": "Desactivar el IGP en el núcleo"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0068",
+   "numero": 68,
+   "tipo": "unica",
+   "enunciado": "In IS-IS, which mechanism is used with route leaking to prevent a prefix leaked from Level 2 into Level 1 from being advertised back into Level 2?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The ATT bit"
+    },
+    {
+     "id": "B",
+     "texto": "The partition repair bit"
+    },
+    {
+     "id": "C",
+     "texto": "The up/down bit"
+    },
+    {
+     "id": "D",
+     "texto": "The overload bit"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El bit up/down (RFC 5302) marca los prefijos que bajaron de L2 a L1, así ningún L1/L2 los vuelve a subir a L2.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "Route manipulation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "En IS-IS, ¿qué mecanismo se usa con el route leaking para evitar que un prefijo bajado de Level 2 a Level 1 se vuelva a anunciar en Level 2?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0069",
+   "numero": 69,
+   "tipo": "unica",
+   "enunciado": "Which OSPF technique filters Type 3 LSAs at an ABR?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "distribute-list out on any router"
+    },
+    {
+     "id": "B",
+     "texto": "ip ospf network point-to-point"
+    },
+    {
+     "id": "C",
+     "texto": "area range not-advertise or area filter-list"
+    },
+    {
+     "id": "D",
+     "texto": "passive-interface default"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En el ABR se pueden filtrar los LSA tipo 3 con 'area X filter-list prefix ... in|out' o con 'area range ... not-advertise'. Un distribute-list in solo afecta la tabla local.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "Route manipulation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué técnica de OSPF filtra los LSA tipo 3 en un ABR?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0070",
+   "numero": 70,
+   "tipo": "unica",
+   "enunciado": "An OSPF 'distribute-list in' is applied on an internal router. What is the effect?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The LSAs are removed from the whole area"
+    },
+    {
+     "id": "B",
+     "texto": "Neighbors stop sending LSAs"
+    },
+    {
+     "id": "C",
+     "texto": "The routes are removed from that router's routing table, but the LSAs are still in the LSDB and flooded"
+    },
+    {
+     "id": "D",
+     "texto": "The routes are summarized"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En protocolos de estado de enlace, distribute-list in solo filtra lo que se instala en la RIB local. El LSA sigue en la LSDB y se inunda a los demás.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "Route manipulation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "Se aplica un 'distribute-list in' de OSPF en un router interno. ¿Qué efecto tiene?",
+    "opciones": {
+     "A": "Los LSA se eliminan de toda el área",
+     "B": "Los vecinos dejan de enviar LSA",
+     "C": "Las rutas se quitan de la tabla de ese router, pero los LSA siguen en la LSDB y se inundan",
+     "D": "Las rutas se resumen"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0071",
+   "numero": 71,
+   "tipo": "unica",
+   "enunciado": "Which IOS XR RPL statement sets the BGP local preference to 200?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "set local_pref 200"
+    },
+    {
+     "id": "B",
+     "texto": "local-preference 200 set"
+    },
+    {
+     "id": "C",
+     "texto": "set local-preference 200"
+    },
+    {
+     "id": "D",
+     "texto": "set bgp localpref = 200"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En RPL: 'set local-preference 200', 'set med 50', 'prepend as-path 65000 2', 'set community (65000:100) additive'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "RPL",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué sentencia RPL de IOS XR fija la local preference de BGP en 200?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0072",
+   "numero": 72,
+   "tipo": "unica",
+   "enunciado": "Which IOS XR RPL construct defines a reusable group of prefixes referenced by policies?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "as-path-set only"
+    },
+    {
+     "id": "B",
+     "texto": "community-set only"
+    },
+    {
+     "id": "C",
+     "texto": "prefix-set"
+    },
+    {
+     "id": "D",
+     "texto": "route-map"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los sets (prefix-set, as-path-set, community-set, extcommunity-set) son listas reutilizables que las políticas referencian con 'if destination in NOMBRE'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "RPL",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué construcción de RPL de IOS XR define un grupo reutilizable de prefijos al que hacen referencia las políticas?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0073",
+   "numero": 73,
+   "tipo": "unica",
+   "enunciado": "What is the benefit of hierarchical (nested) route policies in IOS XR using the 'apply' keyword?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It speeds up the BGP decision process"
+    },
+    {
+     "id": "B",
+     "texto": "Common logic can be written once and reused by several parent policies"
+    },
+    {
+     "id": "C",
+     "texto": "It removes the need to attach policies to neighbors"
+    },
+    {
+     "id": "D",
+     "texto": "It converts policies to route maps"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con 'apply POLITICA' una política llama a otra, así la lógica común (por ejemplo, filtros bogon) se escribe una vez y se reutiliza.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "RPL",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué ventaja tienen las políticas de ruta jerárquicas (anidadas) en IOS XR con la palabra 'apply'?",
+    "opciones": {
+     "A": "Acelera el proceso de decisión BGP",
+     "B": "La lógica común se escribe una vez y la reutilizan varias políticas padre",
+     "C": "Elimina la necesidad de aplicar políticas a los vecinos",
+     "D": "Convierte las políticas en route-map"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0074",
+   "numero": 74,
+   "tipo": "unica",
+   "enunciado": "A route-map has 'route-map R permit 10 / match ip address prefix-list A' and no other sequences. What happens to routes that do not match prefix-list A?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They are permitted unchanged"
+    },
+    {
+     "id": "B",
+     "texto": "They are permitted with a lower metric"
+    },
+    {
+     "id": "C",
+     "texto": "They are denied by the implicit deny at the end of the route-map"
+    },
+    {
+     "id": "D",
+     "texto": "They are sent to the default route"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Todo route-map termina con un deny implícito. Para dejar pasar el resto hay que agregar una secuencia permit sin match.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "Conditional matching",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "Un route-map tiene 'route-map R permit 10 / match ip address prefix-list A' y ninguna otra secuencia. ¿Qué pasa con las rutas que no coinciden con la prefix-list A?",
+    "opciones": {
+     "A": "Se permiten sin cambios",
+     "B": "Se permiten con menor métrica",
+     "C": "Se rechazan por el deny implícito al final del route-map",
+     "D": "Se envían a la ruta por defecto"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0075",
+   "numero": 75,
+   "tipo": "unica",
+   "enunciado": "Which BGP attribute manipulation affects only the local router's path choice and is not advertised to any peer?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Community"
+    },
+    {
+     "id": "B",
+     "texto": "MED"
+    },
+    {
+     "id": "C",
+     "texto": "Weight"
+    },
+    {
+     "id": "D",
+     "texto": "LOCAL_PREF"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Weight es propietario de Cisco, local al router y es lo primero que se compara. LOCAL_PREF se comparte en iBGP y MED se envía al AS vecino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "Route manipulation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué manipulación de atributo BGP afecta solo a la elección del router local y no se anuncia a ningún vecino?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0076",
+   "numero": 76,
+   "tipo": "unica",
+   "enunciado": "Which technique lets a provider tag customer routes with a community and drop them at peering points to prevent route leaks?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Use MED on all routes"
+    },
+    {
+     "id": "B",
+     "texto": "Set weight to zero"
+    },
+    {
+     "id": "C",
+     "texto": "Disable BGP at peering points"
+    },
+    {
+     "id": "D",
+     "texto": "Mark routes on ingress with a community and use egress policies that permit only allowed communities to peers"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se marcan las rutas al entrar según su origen (cliente, peer, tránsito) y en la salida hacia peers solo se dejan pasar las de cliente, lo que evita fugas de rutas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "Route manipulation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué técnica permite a un proveedor etiquetar con una comunidad las rutas según su origen y descartarlas en los puntos de peering para evitar fugas de rutas?",
+    "opciones": {
+     "A": "Usar MED en todas las rutas",
+     "B": "Poner el weight en cero",
+     "C": "Desactivar BGP en los puntos de peering",
+     "D": "Marcar las rutas al entrar con una comunidad y usar políticas de salida que hacia los peers permitan solo las comunidades autorizadas"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0077",
+   "numero": 77,
+   "tipo": "unica",
+   "enunciado": "Which IS-IS feature lets an administrator change the metric of redistributed routes or set a route type when redistributing into IS-IS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A route policy or route-map applied to the redistribute command"
+    },
+    {
+     "id": "B",
+     "texto": "The DIS priority"
+    },
+    {
+     "id": "C",
+     "texto": "The hello multiplier"
+    },
+    {
+     "id": "D",
+     "texto": "The overload bit"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al redistribuir en IS-IS se aplica un route-map (IOS) o route-policy (XR) para fijar métrica, nivel (L1, L2) o tag, y filtrar prefijos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "Route manipulation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué función de IS-IS permite cambiar la métrica de las rutas redistribuidas o el tipo de ruta al redistribuir en IS-IS?",
+    "opciones": {
+     "A": "Una route-policy o un route-map aplicado al comando redistribute",
+     "B": "La prioridad del DIS",
+     "C": "El multiplicador de hello",
+     "D": "El overload bit"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0078",
+   "numero": 78,
+   "tipo": "unica",
+   "enunciado": "Which ACL type is matched by route-map 'match ip address 10' when used for route filtering?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A VLAN map"
+    },
+    {
+     "id": "B",
+     "texto": "A MAC ACL"
+    },
+    {
+     "id": "C",
+     "texto": "A standard ACL matching the route's network address"
+    },
+    {
+     "id": "D",
+     "texto": "An extended ACL matching TCP ports"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al filtrar rutas con una ACL estándar se compara la dirección de red del prefijo, pero no su longitud. Por eso para rutas se prefieren las prefix-list.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "Conditional matching",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de ACL usa 'match ip address 10' en un route-map cuando se usa para filtrar rutas?",
+    "opciones": {
+     "A": "Un VLAN map",
+     "B": "Una ACL de MAC",
+     "C": "Una ACL estándar que compara la dirección de red de la ruta",
+     "D": "Una ACL extendida que compara puertos TCP"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0079",
+   "numero": 79,
+   "tipo": "unica",
+   "enunciado": "Which protocol distributes labels for IGP prefixes hop by hop in a traditional MPLS network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "LDP"
+    },
+    {
+     "id": "B",
+     "texto": "RSVP-TE only"
+    },
+    {
+     "id": "C",
+     "texto": "BGP-LS"
+    },
+    {
+     "id": "D",
+     "texto": "PIM"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "LDP asigna una etiqueta local a cada prefijo del IGP y la anuncia a sus vecinos, que la usan como etiqueta de salida.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo distribuye etiquetas para los prefijos del IGP salto a salto en una red MPLS tradicional?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0080",
+   "numero": 80,
+   "tipo": "unica",
+   "enunciado": "Which transport and port does LDP use for its session after neighbor discovery?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TCP 179"
+    },
+    {
+     "id": "B",
+     "texto": "UDP 646"
+    },
+    {
+     "id": "C",
+     "texto": "TCP 646"
+    },
+    {
+     "id": "D",
+     "texto": "UDP 4789"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "LDP descubre vecinos con hellos UDP 646 (a 224.0.0.2 o dirigidos) y luego abre la sesión TCP 646 usando la transport address, normalmente la loopback.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué transporte y puerto usa LDP para su sesión después de descubrir al vecino?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0081",
+   "numero": 81,
+   "tipo": "unica",
+   "enunciado": "An LDP session does not come up between two routers that see each other's hellos. Which issue is the most common cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The MTU is 1500"
+    },
+    {
+     "id": "B",
+     "texto": "PHP is enabled"
+    },
+    {
+     "id": "C",
+     "texto": "There is no route to the neighbor's LDP transport address (router ID loopback)"
+    },
+    {
+     "id": "D",
+     "texto": "The routers use different IGPs"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El TCP se abre hacia la transport address (por defecto el LDP router ID, una loopback). Si esa /32 no está en la tabla, la sesión no sube.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "Una sesión LDP no sube entre dos routers que se ven los hellos. ¿Cuál es la causa más común?",
+    "opciones": {
+     "A": "La MTU es 1500",
+     "B": "PHP está habilitado",
+     "C": "No hay ruta hacia la transport address LDP del vecino (la loopback del router ID)",
+     "D": "Los routers usan IGP distintos"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0082",
+   "numero": 82,
+   "tipo": "unica",
+   "enunciado": "What is penultimate hop popping (PHP)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The egress PE adds an extra label"
+    },
+    {
+     "id": "B",
+     "texto": "The ingress PE removes all labels"
+    },
+    {
+     "id": "C",
+     "texto": "The router before the egress PE removes the top label so the egress does only one lookup"
+    },
+    {
+     "id": "D",
+     "texto": "P routers swap labels twice"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con PHP el egress anuncia implicit-null (etiqueta 3) y el penúltimo salto quita la etiqueta superior, así el egress hace una sola búsqueda.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué es el penultimate hop popping (PHP)?",
+    "opciones": {
+     "A": "El PE de salida agrega una etiqueta extra",
+     "B": "El PE de entrada quita todas las etiquetas",
+     "C": "El router anterior al PE de salida quita la etiqueta superior para que el de salida haga una sola búsqueda",
+     "D": "Los routers P intercambian etiquetas dos veces"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0083",
+   "numero": 83,
+   "tipo": "unica",
+   "enunciado": "Why would an egress router advertise explicit-null (label 0) instead of implicit-null?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To disable MPLS on the link"
+    },
+    {
+     "id": "B",
+     "texto": "To increase the TTL"
+    },
+    {
+     "id": "C",
+     "texto": "To keep the MPLS EXP/TC QoS marking until the last hop"
+    },
+    {
+     "id": "D",
+     "texto": "To force process switching"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con explicit-null el penúltimo salto envía la etiqueta 0, que conserva los bits TC (EXP) hasta el egress, útil para mantener QoS en el último enlace.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Por qué un router de salida anunciaría explicit-null (etiqueta 0) en lugar de implicit-null?",
+    "opciones": {
+     "A": "Para desactivar MPLS en el enlace",
+     "B": "Para aumentar el TTL",
+     "C": "Para conservar el marcado QoS EXP/TC hasta el último salto",
+     "D": "Para forzar process switching"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0084",
+   "numero": 84,
+   "tipo": "unica",
+   "enunciado": "Which feature prevents traffic loss when an IGP adjacency comes up before LDP has exchanged labels on that link?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "PHP"
+    },
+    {
+     "id": "B",
+     "texto": "LDP session protection"
+    },
+    {
+     "id": "C",
+     "texto": "BFD echo"
+    },
+    {
+     "id": "D",
+     "texto": "LDP-IGP synchronization"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con LDP-IGP sync el IGP anuncia el enlace con métrica máxima hasta que LDP esté listo, así el tráfico no pasa por un enlace sin etiquetas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué función evita pérdida de tráfico cuando una adyacencia IGP sube antes de que LDP haya intercambiado etiquetas en ese enlace?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0085",
+   "numero": 85,
+   "tipo": "unica",
+   "enunciado": "What does LDP session protection do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Keeps a targeted LDP session up over an alternate path so labels are retained when the direct link fails"
+    },
+    {
+     "id": "B",
+     "texto": "Encrypts LDP messages"
+    },
+    {
+     "id": "C",
+     "texto": "Prevents LDP from using loopbacks"
+    },
+    {
+     "id": "D",
+     "texto": "Replaces LDP with RSVP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Session protection mantiene una sesión LDP dirigida por otro camino cuando cae el enlace directo, conservando las etiquetas aprendidas y acelerando la recuperación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace la protección de sesión LDP?",
+    "opciones": {
+     "A": "Mantiene una sesión LDP dirigida por un camino alternativo para conservar las etiquetas cuando falla el enlace directo",
+     "B": "Cifra los mensajes LDP",
+     "C": "Impide que LDP use loopbacks",
+     "D": "Reemplaza LDP por RSVP"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0086",
+   "numero": 86,
+   "tipo": "unica",
+   "enunciado": "Which command on IOS XR shows the label bindings (local and remote) learned through LDP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show route"
+    },
+    {
+     "id": "B",
+     "texto": "show mpls forwarding only"
+    },
+    {
+     "id": "C",
+     "texto": "show mpls ldp bindings"
+    },
+    {
+     "id": "D",
+     "texto": "show ldp neighbors mpls"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'show mpls ldp bindings' muestra la LIB (etiquetas locales y de cada vecino). 'show mpls forwarding' muestra la LFIB en uso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando de IOS XR muestra las asignaciones de etiquetas (locales y remotas) aprendidas por LDP?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0087",
+   "numero": 87,
+   "tipo": "unica",
+   "enunciado": "Which tool tests an MPLS LSP end to end and detects broken LSPs even when IP forwarding works?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SNMP traps"
+    },
+    {
+     "id": "B",
+     "texto": "CDP"
+    },
+    {
+     "id": "C",
+     "texto": "MPLS LSP ping and traceroute"
+    },
+    {
+     "id": "D",
+     "texto": "ICMP ping only"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'ping mpls ipv4 X/32' y 'traceroute mpls' envían paquetes MPLS echo por la LSP y devuelven códigos de retorno que indican dónde se rompe.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta prueba una LSP MPLS de punta a punta y detecta LSP rotas aunque el reenvío IP funcione?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0088",
+   "numero": 88,
+   "tipo": "unica",
+   "enunciado": "In a BGP-free core, which statement is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only the PE routers run BGP; P routers forward based on labels toward the PE loopbacks"
+    },
+    {
+     "id": "B",
+     "texto": "P routers must hold the full Internet table"
+    },
+    {
+     "id": "C",
+     "texto": "BGP routes are redistributed into the IGP"
+    },
+    {
+     "id": "D",
+     "texto": "All routers must run full-mesh iBGP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los PE resuelven el next hop BGP (loopback del otro PE) por una LSP. Los P solo conocen el IGP y etiquetas, así que no necesitan rutas BGP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "En un núcleo sin BGP (BGP-free core), ¿qué afirmación es verdadera?",
+    "opciones": {
+     "A": "Solo los PE corren BGP; los P reenvían por etiquetas hacia las loopbacks de los PE",
+     "B": "Los P deben tener la tabla completa de Internet",
+     "C": "Las rutas BGP se redistribuyen en el IGP",
+     "D": "Todos los routers deben correr iBGP en malla completa"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0089",
+   "numero": 89,
+   "tipo": "unica",
+   "enunciado": "Which protocol signals MPLS traffic engineering tunnels and reserves bandwidth along the path?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "BFD"
+    },
+    {
+     "id": "B",
+     "texto": "LDP"
+    },
+    {
+     "id": "C",
+     "texto": "RSVP-TE"
+    },
+    {
+     "id": "D",
+     "texto": "OSPF"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RSVP-TE envía PATH hacia el destino y RESV de vuelta, reservando ancho de banda y asignando etiquetas a lo largo de la ruta calculada.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo señaliza los túneles de ingeniería de tráfico MPLS y reserva ancho de banda a lo largo del camino?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0090",
+   "numero": 90,
+   "tipo": "unica",
+   "enunciado": "Which IGP extensions are required to support MPLS TE path computation?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "RIP version 2"
+    },
+    {
+     "id": "B",
+     "texto": "EIGRP stub"
+    },
+    {
+     "id": "C",
+     "texto": "OSPF type 5 LSAs only"
+    },
+    {
+     "id": "D",
+     "texto": "OSPF opaque LSAs (type 10) or IS-IS TE TLVs with wide metrics"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "CSPF necesita conocer ancho de banda disponible, atributos y métricas TE de cada enlace, que se inundan en LSA opacos tipo 10 de OSPF o TLV 22 de IS-IS (métricas wide).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué extensiones del IGP se necesitan para el cálculo de caminos de MPLS TE?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0091",
+   "numero": 91,
+   "tipo": "unica",
+   "enunciado": "What does CSPF do in MPLS TE?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Compresses headers"
+    },
+    {
+     "id": "B",
+     "texto": "Elects the DR"
+    },
+    {
+     "id": "C",
+     "texto": "Distributes labels for IGP prefixes"
+    },
+    {
+     "id": "D",
+     "texto": "Computes a path that satisfies constraints such as bandwidth and affinity"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "CSPF poda los enlaces que no cumplen las restricciones (ancho de banda, afinidad, SRLG) y luego calcula el camino más corto sobre lo que queda.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace CSPF en MPLS TE?",
+    "opciones": {
+     "A": "Comprime encabezados",
+     "B": "Elige el DR",
+     "C": "Distribuye etiquetas para los prefijos del IGP",
+     "D": "Calcula un camino que cumple restricciones como ancho de banda y afinidad"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0092",
+   "numero": 92,
+   "tipo": "unica",
+   "enunciado": "Which method sends traffic into an MPLS TE tunnel automatically by making the IGP consider the tunnel in its SPF?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Autoroute announce"
+    },
+    {
+     "id": "B",
+     "texto": "Forwarding adjacency disabled"
+    },
+    {
+     "id": "C",
+     "texto": "Policy-based routing only"
+    },
+    {
+     "id": "D",
+     "texto": "Static route to the tunnel only"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con autoroute announce el headend trata el túnel como un enlace directo hacia el tailend en su SPF, y el tráfico hacia destinos detrás del tailend entra al túnel.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué método envía tráfico a un túnel MPLS TE automáticamente haciendo que el IGP considere el túnel en su SPF?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0093",
+   "numero": 93,
+   "tipo": "unica",
+   "enunciado": "Which MPLS TE fast reroute option protects a single link by pre-signaling a bypass tunnel around it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Path protection only"
+    },
+    {
+     "id": "B",
+     "texto": "LDP session protection"
+    },
+    {
+     "id": "C",
+     "texto": "Link protection with a next-hop (NHOP) backup tunnel"
+    },
+    {
+     "id": "D",
+     "texto": "Node protection with an NNHOP tunnel"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La protección de enlace usa un túnel bypass hacia el siguiente salto evitando el enlace. La de nodo va al siguiente del siguiente (NNHOP) evitando el router. La conmutación tarda unos 50 ms.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué opción de fast reroute de MPLS TE protege un único enlace con un túnel bypass señalizado de antemano alrededor de él?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0094",
+   "numero": 94,
+   "tipo": "unica",
+   "enunciado": "What is the main advantage of segment routing over LDP and RSVP-TE?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Labels are distributed by the IGP and the path is encoded at the headend, so no per-flow state is kept in the core"
+    },
+    {
+     "id": "B",
+     "texto": "It needs a new protocol on every router"
+    },
+    {
+     "id": "C",
+     "texto": "It works only with IPv6"
+    },
+    {
+     "id": "D",
+     "texto": "It requires RSVP for all tunnels"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En SR el IGP anuncia los SID y el headend pone en el paquete la lista de segmentos. Los routers del núcleo no guardan estado por túnel y no se necesita LDP ni RSVP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "Segment routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la principal ventaja de segment routing sobre LDP y RSVP-TE?",
+    "opciones": {
+     "A": "Las etiquetas las distribuye el IGP y el camino se codifica en el headend, así el núcleo no guarda estado por flujo",
+     "B": "Necesita un protocolo nuevo en cada router",
+     "C": "Solo funciona con IPv6",
+     "D": "Requiere RSVP para todos los túneles"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0095",
+   "numero": 95,
+   "tipo": "unica",
+   "enunciado": "A router has an SRGB of 16000-23999 and advertises prefix SID index 5 for its loopback. Which label do other routers use to reach it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "5"
+    },
+    {
+     "id": "B",
+     "texto": "16000"
+    },
+    {
+     "id": "C",
+     "texto": "24005"
+    },
+    {
+     "id": "D",
+     "texto": "16005"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La etiqueta del prefix SID es base del SRGB + índice = 16000 + 5 = 16005, siempre que todos usen el mismo SRGB (lo recomendado).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "Segment routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "Un router tiene SRGB 16000-23999 y anuncia el prefix SID índice 5 para su loopback. ¿Qué etiqueta usan los demás para llegar a él?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0096",
+   "numero": 96,
+   "tipo": "unica",
+   "enunciado": "Which SID type identifies a specific IGP adjacency and is locally significant to the router that advertises it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Node SID"
+    },
+    {
+     "id": "B",
+     "texto": "Adjacency SID"
+    },
+    {
+     "id": "C",
+     "texto": "Prefix SID"
+    },
+    {
+     "id": "D",
+     "texto": "Anycast SID"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El adjacency SID representa un enlace concreto y es local (se toma del SRLB o del rango dinámico). Los prefix/node SID son globales dentro del dominio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "Segment routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de SID identifica una adyacencia IGP específica y tiene significado local en el router que lo anuncia?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0097",
+   "numero": 97,
+   "tipo": "unica",
+   "enunciado": "Which feature lets segment routing and LDP coexist during migration by advertising SIDs on behalf of LDP-only routers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SR mapping server"
+    },
+    {
+     "id": "B",
+     "texto": "SR-PCE only"
+    },
+    {
+     "id": "C",
+     "texto": "BGP-LU"
+    },
+    {
+     "id": "D",
+     "texto": "Flex-Algo"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El mapping server anuncia prefix SID para prefijos de routers que no soportan SR, permitiendo la interconexión SR-LDP durante la migración.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "Segment routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué función permite que segment routing y LDP convivan durante la migración, anunciando SID en nombre de routers que solo tienen LDP?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0098",
+   "numero": 98,
+   "tipo": "unica",
+   "enunciado": "What does an SR-TE policy consist of?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only an RSVP tunnel interface"
+    },
+    {
+     "id": "B",
+     "texto": "A headend, a color and an endpoint, with one or more candidate paths defined by segment lists"
+    },
+    {
+     "id": "C",
+     "texto": "An LDP label binding per hop"
+    },
+    {
+     "id": "D",
+     "texto": "A VRF and a route target"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una política SR-TE se identifica por (headend, color, endpoint) y tiene caminos candidatos explícitos o dinámicos, cada uno con su lista de segmentos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "Segment routing TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿De qué se compone una política SR-TE?",
+    "opciones": {
+     "A": "Solo una interfaz de túnel RSVP",
+     "B": "Un headend, un color y un endpoint, con uno o más caminos candidatos definidos por listas de segmentos",
+     "C": "Una etiqueta LDP por salto",
+     "D": "Un VRF y un route target"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0099",
+   "numero": 99,
+   "tipo": "unica",
+   "enunciado": "How is traffic automatically steered into an SR-TE policy based on BGP routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Through automated steering: a BGP route with a color extended community matches the policy with the same color and endpoint"
+    },
+    {
+     "id": "B",
+     "texto": "With a static route to a tunnel interface"
+    },
+    {
+     "id": "C",
+     "texto": "With PBR on every P router"
+    },
+    {
+     "id": "D",
+     "texto": "With autoroute announce only"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En automated steering el PE marca la ruta BGP con una comunidad extendida de color; el headend la asocia a la política con ese color y con endpoint igual al next hop.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "Segment routing TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Cómo se dirige automáticamente el tráfico a una política SR-TE en función de las rutas BGP?",
+    "opciones": {
+     "A": "Mediante automated steering: una ruta BGP con comunidad extendida de color coincide con la política del mismo color y endpoint",
+     "B": "Con una ruta estática a una interfaz de túnel",
+     "C": "Con PBR en cada router P",
+     "D": "Solo con autoroute announce"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0100",
+   "numero": 100,
+   "tipo": "unica",
+   "enunciado": "Which component can compute SR-TE paths across multiple IGP domains using topology learned through BGP-LS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SR-PCE"
+    },
+    {
+     "id": "B",
+     "texto": "Route reflector without BGP-LS"
+    },
+    {
+     "id": "C",
+     "texto": "DHCP server"
+    },
+    {
+     "id": "D",
+     "texto": "LDP mapping client"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "SR-PCE (Path Computation Element) aprende la topología por BGP-LS o el IGP y calcula caminos entre dominios a pedido de los headend (PCEP).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "Segment routing TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué componente puede calcular caminos SR-TE entre varios dominios IGP usando la topología aprendida por BGP-LS?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0101",
+   "numero": 101,
+   "tipo": "unica",
+   "enunciado": "What is Flexible Algorithm (Flex-Algo) in segment routing?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A method to compress labels"
+    },
+    {
+     "id": "B",
+     "texto": "A way to define additional IGP algorithms with their own metric and constraints, each with its own prefix SIDs"
+    },
+    {
+     "id": "C",
+     "texto": "A load-balancing hash"
+    },
+    {
+     "id": "D",
+     "texto": "A BGP best path tweak"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Flex-Algo (128-255) define un cálculo distinto (por ejemplo, métrica de retardo o excluir ciertos enlaces) y cada router anuncia un prefix SID por algoritmo, creando planos lógicos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "Segment routing TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué es Flexible Algorithm (Flex-Algo) en segment routing?",
+    "opciones": {
+     "A": "Un método para comprimir etiquetas",
+     "B": "Una forma de definir algoritmos IGP adicionales con su propia métrica y restricciones, cada uno con sus prefix SID",
+     "C": "Un hash de balanceo de carga",
+     "D": "Un ajuste de la selección BGP"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0102",
+   "numero": 102,
+   "tipo": "unica",
+   "enunciado": "How are segments encoded in the SRv6 data plane?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "As GRE keys"
+    },
+    {
+     "id": "B",
+     "texto": "As 20-bit MPLS labels"
+    },
+    {
+     "id": "C",
+     "texto": "As IPv6 addresses (SIDs), with a segment list carried in the Segment Routing Header when needed"
+    },
+    {
+     "id": "D",
+     "texto": "As VLAN tags"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En SRv6 cada SID es una dirección IPv6 (localizador + función). La lista de segmentos va en el SRH y la dirección destino se actualiza en cada nodo SR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "SRv6",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Cómo se codifican los segmentos en el plano de datos SRv6?",
+    "opciones": {
+     "A": "Como claves GRE",
+     "B": "Como etiquetas MPLS de 20 bits",
+     "C": "Como direcciones IPv6 (SID), con la lista de segmentos en el Segment Routing Header cuando hace falta",
+     "D": "Como etiquetas VLAN"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0103",
+   "numero": 103,
+   "tipo": "unica",
+   "enunciado": "In SRv6, what are the two main parts of a SID?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Label and TTL"
+    },
+    {
+     "id": "B",
+     "texto": "Area ID and system ID"
+    },
+    {
+     "id": "C",
+     "texto": "Locator and function"
+    },
+    {
+     "id": "D",
+     "texto": "Route distinguisher and route target"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El localizador es el prefijo enrutable del nodo (anunciado por el IGP) y la función indica qué hacer con el paquete (End, End.X, End.DT4...).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "SRv6",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "En SRv6, ¿cuáles son las dos partes principales de un SID?",
+    "opciones": {
+     "A": "Etiqueta y TTL",
+     "B": "ID de área y system ID",
+     "C": "Localizador y función",
+     "D": "Route distinguisher y route target"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0104",
+   "numero": 104,
+   "tipo": "unica",
+   "enunciado": "Which SRv6 endpoint behavior decapsulates the packet and looks up the inner IPv4 destination in a specific VRF table, used for L3VPN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "H.Encaps"
+    },
+    {
+     "id": "B",
+     "texto": "End"
+    },
+    {
+     "id": "C",
+     "texto": "End.X"
+    },
+    {
+     "id": "D",
+     "texto": "End.DT4"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "End.DT4 desencapsula y busca en la tabla IPv4 del VRF (End.DT6 para IPv6). End es el segmento de nodo, End.X de adyacencia y H.Encaps la encapsulación en el headend.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "SRv6",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué comportamiento de endpoint SRv6 desencapsula el paquete y busca el destino IPv4 interno en la tabla de un VRF, usado en L3VPN?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0105",
+   "numero": 105,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of SRv6 micro-SIDs (uSID)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To encrypt the SRH"
+    },
+    {
+     "id": "B",
+     "texto": "To replace the IGP"
+    },
+    {
+     "id": "C",
+     "texto": "To compress several SIDs into one IPv6 address and reduce header overhead"
+    },
+    {
+     "id": "D",
+     "texto": "To carry VLAN information"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los uSID (16 bits) permiten empaquetar varios segmentos en una sola dirección IPv6, reduciendo o eliminando el SRH y el overhead.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "SRv6",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirven los micro-SID (uSID) de SRv6?",
+    "opciones": {
+     "A": "Para cifrar el SRH",
+     "B": "Para reemplazar el IGP",
+     "C": "Para comprimir varios SID en una sola dirección IPv6 y reducir el overhead del encabezado",
+     "D": "Para transportar información de VLAN"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0106",
+   "numero": 106,
+   "tipo": "unica",
+   "enunciado": "Which IGP advertises SRv6 locators and SIDs in the SPRI scope?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "RIPng"
+    },
+    {
+     "id": "B",
+     "texto": "IS-IS (and OSPFv3) with SRv6 extensions"
+    },
+    {
+     "id": "C",
+     "texto": "Static routes only"
+    },
+    {
+     "id": "D",
+     "texto": "EIGRP for IPv6"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los localizadores y SID SRv6 se anuncian con extensiones de IS-IS (RFC 9352) u OSPFv3. En la práctica IS-IS es el más usado por los operadores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "SRv6",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué IGP anuncia los localizadores y SID SRv6 en el alcance de SPRI?"
+   }
+  },
+  {
+   "id": "300-510-v1.1-0107",
+   "numero": 107,
+   "tipo": "unica",
+   "enunciado": "Which statement about MPLS MTU is true when a packet carries two labels over Ethernet?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Labels do not change the packet size"
+    },
+    {
+     "id": "B",
+     "texto": "Each label adds 4 bytes, so the MPLS MTU must allow 8 extra bytes to avoid fragmentation of 1500-byte IP packets"
+    },
+    {
+     "id": "C",
+     "texto": "Each label adds 20 bytes"
+    },
+    {
+     "id": "D",
+     "texto": "MPLS packets cannot exceed 1492 bytes"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada etiqueta MPLS ocupa 4 bytes. Con dos etiquetas hacen falta 1508 bytes para transportar un paquete IP de 1500, así que el núcleo debe tener una MTU mayor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre la MTU MPLS es verdadera cuando un paquete lleva dos etiquetas sobre Ethernet?",
+    "opciones": {
+     "A": "Las etiquetas no cambian el tamaño del paquete",
+     "B": "Cada etiqueta agrega 4 bytes, así que la MTU MPLS debe permitir 8 bytes extra para no fragmentar paquetes IP de 1500",
+     "C": "Cada etiqueta agrega 20 bytes",
+     "D": "Los paquetes MPLS no pueden superar 1492 bytes"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0108",
+   "numero": 108,
+   "tipo": "unica",
+   "enunciado": "Which TTL behavior hides the internal MPLS hops from customer traceroutes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Disabling TTL propagation (no mpls ip propagate-ttl)"
+    },
+    {
+     "id": "B",
+     "texto": "Using explicit-null"
+    },
+    {
+     "id": "C",
+     "texto": "Setting the TTL to 255 on all hosts"
+    },
+    {
+     "id": "D",
+     "texto": "Enabling LDP session protection"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin propagación de TTL el ingress pone TTL 255 en la etiqueta en lugar de copiar el TTL IP, así el traceroute del cliente ve el núcleo como un solo salto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué comportamiento del TTL oculta los saltos MPLS internos en los traceroute de los clientes?",
+    "opciones": {
+     "A": "Desactivar la propagación del TTL (no mpls ip propagate-ttl)",
+     "B": "Usar explicit-null",
+     "C": "Poner TTL 255 en todos los hosts",
+     "D": "Habilitar la protección de sesión LDP"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0109",
+   "numero": 109,
+   "tipo": "unica",
+   "enunciado": "Which statement correctly compares the label stack fields?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The TC field is 6 bits like DSCP"
+    },
+    {
+     "id": "B",
+     "texto": "The bottom-of-stack bit is in the IP header"
+    },
+    {
+     "id": "C",
+     "texto": "A label entry has 20 bits of label, 3 bits of TC, 1 bit bottom of stack and 8 bits of TTL"
+    },
+    {
+     "id": "D",
+     "texto": "A label entry has 16 bits of label and 16 bits of TTL"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada entrada MPLS tiene 32 bits: etiqueta (20), TC/EXP (3), S o bottom of stack (1) y TTL (8).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación describe correctamente los campos de una entrada de la pila de etiquetas?",
+    "opciones": {
+     "A": "El campo TC tiene 6 bits como DSCP",
+     "B": "El bit de fondo de pila está en el encabezado IP",
+     "C": "Una entrada tiene 20 bits de etiqueta, 3 de TC, 1 de fondo de pila y 8 de TTL",
+     "D": "Una entrada tiene 16 bits de etiqueta y 16 de TTL"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0110",
+   "numero": 110,
+   "tipo": "multiple",
+   "enunciado": "Which two items are needed on IOS XR to enable segment routing MPLS with IS-IS? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "mpls ldp on every interface"
+    },
+    {
+     "id": "B",
+     "texto": "segment-routing mpls under the IS-IS address family"
+    },
+    {
+     "id": "C",
+     "texto": "A GRE tunnel between PE routers"
+    },
+    {
+     "id": "D",
+     "texto": "rsvp bandwidth on every link"
+    },
+    {
+     "id": "E",
+     "texto": "A prefix-sid index or absolute value on the loopback under IS-IS"
+    }
+   ],
+   "correctas": [
+    "B",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Se habilita 'segment-routing mpls' en la address family de IS-IS y se asigna 'prefix-sid index N' a la loopback. No hacen falta LDP ni RSVP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "Segment routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué dos elementos se necesitan en IOS XR para habilitar segment routing MPLS con IS-IS? (Elige dos.)",
+    "opciones": {
+     "A": "mpls ldp en cada interfaz",
+     "B": "segment-routing mpls dentro de la address family de IS-IS",
+     "C": "Un túnel GRE entre los PE",
+     "D": "rsvp bandwidth en cada enlace",
+     "E": "Un prefix-sid (índice o valor absoluto) en la loopback dentro de IS-IS"
+    }
+   }
+  },
+  {
+   "id": "300-510-v1.1-0111",
+   "numero": 111,
+   "tipo": "unica",
+   "enunciado": "What is a benefit of using the same SRGB on all routers in a segment routing domain?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It saves IGP bandwidth"
+    },
+    {
+     "id": "B",
+     "texto": "It enables LDP automatically"
+    },
+    {
+     "id": "C",
+     "texto": "It removes the need for loopbacks"
+    },
+    {
+     "id": "D",
+     "texto": "A prefix SID maps to the same label on every router, simplifying operations and troubleshooting"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con el mismo SRGB la etiqueta de cada nodo es igual en todo el dominio (por ejemplo, 16005 siempre es el router 5), lo que facilita el diagnóstico.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "Segment routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 300-510 SPRI v1.1 (Implementing Cisco Service Provider Advanced Routing Solutions)"
+   },
+   "es": {
+    "enunciado": "¿Qué ventaja tiene usar el mismo SRGB en todos los routers de un dominio de segment routing?",
+    "opciones": {
+     "A": "Ahorra ancho de banda del IGP",
+     "B": "Habilita LDP automáticamente",
+     "C": "Elimina la necesidad de loopbacks",
+     "D": "Un prefix SID corresponde a la misma etiqueta en cada router, lo que simplifica la operación y el diagnóstico"
+    }
+   }
+  }
+ ]
+}

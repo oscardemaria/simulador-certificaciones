@@ -1,0 +1,2782 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "MTCNA",
+  "titulo": "MikroTik MTCNA (banco propio según el temario oficial del curso)",
+  "fuente": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)",
+  "puntajeAprobacion": 60,
+  "tiempoMinutos": 60,
+  "preguntasExamen": 25,
+  "nota": "Formato oficial de MikroTik: 25 preguntas, 60 minutos, aprobación con 60 %. MikroTik no publica pruebas de práctica; estas preguntas son propias.",
+  "temas": [
+   {
+    "tema": "1. Introduction",
+    "peso": 20
+   },
+   {
+    "tema": "2. DHCP",
+    "peso": 10
+   },
+   {
+    "tema": "3. Bridging",
+    "peso": 10
+   },
+   {
+    "tema": "4. Routing",
+    "peso": 12
+   },
+   {
+    "tema": "5. Wireless",
+    "peso": 12
+   },
+   {
+    "tema": "6. Firewall",
+    "peso": 16
+   },
+   {
+    "tema": "7. QoS",
+    "peso": 8
+   },
+   {
+    "tema": "8. Tunnels",
+    "peso": 7
+   },
+   {
+    "tema": "9. Misc",
+    "peso": 5
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "MTCNA-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "Which MikroTik tool can connect to a router using its MAC address when the router has no IP configuration?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "FTP"
+    },
+    {
+     "id": "B",
+     "texto": "SSH"
+    },
+    {
+     "id": "C",
+     "texto": "WebFig"
+    },
+    {
+     "id": "D",
+     "texto": "WinBox"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "WinBox puede conectarse por MAC (MAC-WinBox) a un router del mismo segmento de capa 2 aunque no tenga IP. WebFig, SSH y FTP necesitan IP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction",
+   "subtema": "First access",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta de MikroTik puede conectarse a un router usando su dirección MAC cuando el router no tiene configuración IP?"
+   }
+  },
+  {
+   "id": "MTCNA-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "What is the default IP address of a MikroTik SOHO router with the default configuration on its LAN side?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "192.168.1.1/24"
+    },
+    {
+     "id": "B",
+     "texto": "10.0.0.1/24"
+    },
+    {
+     "id": "C",
+     "texto": "192.168.88.1/24"
+    },
+    {
+     "id": "D",
+     "texto": "192.168.0.1/24"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La configuración por defecto de los routers SOHO de MikroTik usa 192.168.88.1/24 en la LAN, con servidor DHCP y NAT hacia ether1.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction",
+   "subtema": "Default configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la dirección IP por defecto del lado LAN de un router SOHO de MikroTik con la configuración de fábrica?"
+   }
+  },
+  {
+   "id": "MTCNA-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "On a default-configured SOHO router, which interface is normally used as the WAN port with a DHCP client?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ether2"
+    },
+    {
+     "id": "B",
+     "texto": "wlan1"
+    },
+    {
+     "id": "C",
+     "texto": "bridge"
+    },
+    {
+     "id": "D",
+     "texto": "ether1"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En la configuración por defecto, ether1 es el puerto WAN con cliente DHCP. Los demás puertos (y el Wi-Fi) forman el bridge LAN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction",
+   "subtema": "Default configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En un router SOHO con la configuración por defecto, ¿qué interfaz se usa normalmente como puerto WAN con cliente DHCP?"
+   }
+  },
+  {
+   "id": "MTCNA-0004",
+   "numero": 4,
+   "tipo": "multiple",
+   "enunciado": "Which three items are needed for basic Internet access on a new router whose ISP provides an address by DHCP? (Choose three.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An IP address on the LAN interface"
+    },
+    {
+     "id": "B",
+     "texto": "A static ARP entry for the ISP gateway"
+    },
+    {
+     "id": "C",
+     "texto": "A DHCP client on the WAN interface"
+    },
+    {
+     "id": "D",
+     "texto": "A src-nat masquerade rule out the WAN interface"
+    },
+    {
+     "id": "E",
+     "texto": "A PPPoE server"
+    }
+   ],
+   "correctas": [
+    "A",
+    "C",
+    "D"
+   ],
+   "seleccionesRequeridas": 3,
+   "explicacion": "Lo mínimo es: cliente DHCP en la WAN (trae IP, gateway y DNS), IP en la LAN para los clientes y una regla masquerade para que la red privada salga con la IP pública.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction",
+   "subtema": "Initial Internet configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué tres elementos se necesitan para el acceso básico a Internet en un router nuevo cuyo ISP entrega dirección por DHCP? (Elige tres.)",
+    "opciones": {
+     "A": "Una dirección IP en la interfaz LAN",
+     "B": "Una entrada ARP estática para el gateway del ISP",
+     "C": "Un cliente DHCP en la interfaz WAN",
+     "D": "Una regla src-nat masquerade por la interfaz WAN",
+     "E": "Un servidor PPPoE"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "What is the difference between a binary backup and an export in RouterOS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A backup is a binary file meant for restoring the same device; an export is a readable script that can be edited and applied to other devices"
+    },
+    {
+     "id": "B",
+     "texto": "They are identical files with different names"
+    },
+    {
+     "id": "C",
+     "texto": "An export includes user passwords by default while a backup never does"
+    },
+    {
+     "id": "D",
+     "texto": "A backup can be edited in a text editor"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El backup (.backup) es binario y se restaura en el mismo equipo (incluye usuarios y MAC). El export (.rsc) es un script legible que se puede revisar, editar y aplicar en otro router.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction",
+   "subtema": "Configuration backup",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la diferencia entre un backup binario y un export en RouterOS?",
+    "opciones": {
+     "A": "El backup es un archivo binario para restaurar el mismo equipo; el export es un script legible que se puede editar y aplicar en otros equipos",
+     "B": "Son archivos idénticos con distinto nombre",
+     "C": "El export incluye por defecto las contraseñas de usuarios y el backup nunca",
+     "D": "El backup se puede editar en un editor de texto"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "Which command creates an export of the configuration to a file named config.rsc?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/file print config"
+    },
+    {
+     "id": "B",
+     "texto": "/system backup save name=config"
+    },
+    {
+     "id": "C",
+     "texto": "/system export config"
+    },
+    {
+     "id": "D",
+     "texto": "/export file=config"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'/export file=nombre' guarda la configuración como script .rsc. '/system backup save' genera el backup binario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction",
+   "subtema": "Configuration backup",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando exporta la configuración a un archivo llamado config.rsc?"
+   }
+  },
+  {
+   "id": "MTCNA-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of Netinstall?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To install third-party packages"
+    },
+    {
+     "id": "B",
+     "texto": "To configure several routers at once with a template"
+    },
+    {
+     "id": "C",
+     "texto": "To reinstall RouterOS over the network on a device, even if it cannot boot, erasing its configuration"
+    },
+    {
+     "id": "D",
+     "texto": "To upgrade RouterOS while keeping the configuration only"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Netinstall reinstala RouterOS desde una PC por la red (arranque por Etherboot/PXE). Sirve para recuperar equipos que no arrancan o se olvidó la contraseña, y borra la configuración.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction",
+   "subtema": "Reset and Netinstall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirve Netinstall?",
+    "opciones": {
+     "A": "Para instalar paquetes de terceros",
+     "B": "Para configurar varios routers a la vez con una plantilla",
+     "C": "Para reinstalar RouterOS por la red en un equipo, incluso si no arranca, borrando su configuración",
+     "D": "Para actualizar RouterOS conservando solo la configuración"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "After upgrading RouterOS packages, what else should be upgraded to match the new version?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The RouterBOOT firmware (/system routerboard upgrade, then reboot)"
+    },
+    {
+     "id": "B",
+     "texto": "The license level"
+    },
+    {
+     "id": "C",
+     "texto": "The WinBox loader on the router"
+    },
+    {
+     "id": "D",
+     "texto": "Nothing else can be upgraded"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RouterBOOT (el cargador de arranque) se actualiza aparte con '/system routerboard upgrade' y un reinicio, para que coincida con la versión de RouterOS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction",
+   "subtema": "Upgrading",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "Después de actualizar los paquetes de RouterOS, ¿qué más conviene actualizar para que coincida con la nueva versión?",
+    "opciones": {
+     "A": "El firmware RouterBOOT (/system routerboard upgrade y luego reiniciar)",
+     "B": "El nivel de licencia",
+     "C": "El cargador de WinBox en el router",
+     "D": "No se puede actualizar nada más"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "Which RouterOS menu disables unnecessary management services such as telnet, ftp and api?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/system services"
+    },
+    {
+     "id": "B",
+     "texto": "/ip service"
+    },
+    {
+     "id": "C",
+     "texto": "/ip firewall service-port"
+    },
+    {
+     "id": "D",
+     "texto": "/user settings"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En '/ip service' se habilitan o deshabilitan servicios de gestión (telnet, ftp, www, ssh, winbox, api) y se limitan las direcciones permitidas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction",
+   "subtema": "Logins and services",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué menú de RouterOS permite deshabilitar servicios de gestión innecesarios como telnet, ftp y api?"
+   }
+  },
+  {
+   "id": "MTCNA-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "Which user group should be assigned to a RouterOS user who must see the configuration but not change it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "admin-read"
+    },
+    {
+     "id": "B",
+     "texto": "read"
+    },
+    {
+     "id": "C",
+     "texto": "write"
+    },
+    {
+     "id": "D",
+     "texto": "full"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los grupos predefinidos son read (solo lectura), write (puede configurar pero no gestionar usuarios) y full (todo).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction",
+   "subtema": "Users",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué grupo de usuarios debe asignarse a un usuario de RouterOS que debe ver la configuración pero no cambiarla?"
+   }
+  },
+  {
+   "id": "MTCNA-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "Which RouterOS license level is the minimum that ships with most RouterBOARD devices and allows full routing and AP functionality?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Level 1"
+    },
+    {
+     "id": "B",
+     "texto": "Level 4"
+    },
+    {
+     "id": "C",
+     "texto": "Level 0"
+    },
+    {
+     "id": "D",
+     "texto": "Level 6"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La mayoría de los RouterBOARD traen licencia nivel 4 o superior. El nivel 1 es demo limitado, el 0 es la prueba de 24 h en x86 y el 6 es para equipos de carrier.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction",
+   "subtema": "License levels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué nivel de licencia de RouterOS es el mínimo que traen la mayoría de los RouterBOARD y permite enrutamiento completo y modo AP?",
+    "opciones": {
+     "A": "Nivel 1",
+     "B": "Nivel 4",
+     "C": "Nivel 0",
+     "D": "Nivel 6"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "How can a user undo the last configuration change from the RouterOS CLI or WinBox?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Changes cannot be undone"
+    },
+    {
+     "id": "B",
+     "texto": "Reboot the router"
+    },
+    {
+     "id": "C",
+     "texto": "Run /system reset-configuration"
+    },
+    {
+     "id": "D",
+     "texto": "Use the Undo function (/undo or Ctrl+Z in the CLI)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RouterOS guarda un historial de cambios: con '/undo' (o Ctrl+Z en la consola, o el botón Undo de WinBox) se revierte el último. Safe Mode (Ctrl+X) revierte los cambios si se corta la sesión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction",
+   "subtema": "CLI",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cómo puede un usuario deshacer el último cambio de configuración desde la CLI de RouterOS o WinBox?",
+    "opciones": {
+     "A": "Los cambios no se pueden deshacer",
+     "B": "Reiniciar el router",
+     "C": "Ejecutar /system reset-configuration",
+     "D": "Usar la función Undo (/undo o Ctrl+Z en la CLI)"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "Which RouterOS tool creates a DHCP server, address pool and network settings in a few steps?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/ip dhcp-client add"
+    },
+    {
+     "id": "B",
+     "texto": "/ip dhcp-relay add"
+    },
+    {
+     "id": "C",
+     "texto": "/ip dhcp-server setup"
+    },
+    {
+     "id": "D",
+     "texto": "/ip pool add"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'/ip dhcp-server setup' es un asistente que crea el servidor, el pool y la red (gateway, DNS) a partir de la interfaz elegida.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. DHCP",
+   "subtema": "DHCP server setup",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta de RouterOS crea en pocos pasos un servidor DHCP, el pool de direcciones y la configuración de red?"
+   }
+  },
+  {
+   "id": "MTCNA-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "How can a host always receive the same IP address from a RouterOS DHCP server?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Disable ARP on the interface"
+    },
+    {
+     "id": "B",
+     "texto": "Increase the lease time to 0"
+    },
+    {
+     "id": "C",
+     "texto": "Add the host to an address list"
+    },
+    {
+     "id": "D",
+     "texto": "Make its lease static (convert the dynamic lease to static)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En '/ip dhcp-server lease' se convierte la concesión dinámica en estática ('Make Static'), y la MAC del cliente recibe siempre esa IP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. DHCP",
+   "subtema": "Lease management",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cómo puede un host recibir siempre la misma dirección IP del servidor DHCP de RouterOS?",
+    "opciones": {
+     "A": "Desactivando ARP en la interfaz",
+     "B": "Subiendo el tiempo de concesión a 0",
+     "C": "Agregando el host a una address list",
+     "D": "Haciendo estática su concesión (convertir la concesión dinámica en estática)"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Where are the gateway and DNS servers that are handed to DHCP clients configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/ip pool"
+    },
+    {
+     "id": "B",
+     "texto": "/ip dns static"
+    },
+    {
+     "id": "C",
+     "texto": "/ip dhcp-server network"
+    },
+    {
+     "id": "D",
+     "texto": "/ip route"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En '/ip dhcp-server network' se define, para cada red, el gateway, los DNS y otras opciones que reciben los clientes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. DHCP",
+   "subtema": "DHCP network configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Dónde se configuran el gateway y los servidores DNS que se entregan a los clientes DHCP?"
+   }
+  },
+  {
+   "id": "MTCNA-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "An interface has arp=reply-only, and the DHCP server has add-arp-for-leases enabled. What is the result?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "All hosts can communicate normally"
+    },
+    {
+     "id": "B",
+     "texto": "No host can communicate"
+    },
+    {
+     "id": "C",
+     "texto": "Only hosts that received a lease from the DHCP server can communicate with the router"
+    },
+    {
+     "id": "D",
+     "texto": "ARP requests are flooded to all ports"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con reply-only el router solo responde a las entradas ARP estáticas. Si el DHCP agrega ARP para cada concesión, solo se comunican los hosts que recibieron IP por DHCP, lo que bloquea IP estáticas no autorizadas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. DHCP",
+   "subtema": "ARP modes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "Una interfaz tiene arp=reply-only y el servidor DHCP tiene activado add-arp-for-leases. ¿Cuál es el resultado?",
+    "opciones": {
+     "A": "Todos los hosts se comunican normalmente",
+     "B": "Ningún host puede comunicarse",
+     "C": "Solo los hosts que recibieron una concesión del DHCP pueden comunicarse con el router",
+     "D": "Las peticiones ARP se inundan a todos los puertos"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "Which ARP mode makes the interface never send or answer ARP, so all neighbors must be added statically?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "disabled"
+    },
+    {
+     "id": "B",
+     "texto": "reply-only"
+    },
+    {
+     "id": "C",
+     "texto": "local-proxy-arp"
+    },
+    {
+     "id": "D",
+     "texto": "proxy-arp"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con arp=disabled la interfaz no usa ARP: hay que cargar entradas estáticas en ambos lados. proxy-arp responde por hosts de otras redes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. DHCP",
+   "subtema": "ARP modes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué modo ARP hace que la interfaz nunca envíe ni responda ARP, así que todos los vecinos deben cargarse de forma estática?"
+   }
+  },
+  {
+   "id": "MTCNA-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "What does the DHCP client 'add-default-route=yes' option do on a RouterOS WAN interface?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Adds the DHCP server as a DNS server"
+    },
+    {
+     "id": "B",
+     "texto": "Creates a masquerade rule"
+    },
+    {
+     "id": "C",
+     "texto": "Installs a default route using the gateway received from the DHCP server"
+    },
+    {
+     "id": "D",
+     "texto": "Creates a static lease"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con add-default-route el cliente DHCP instala una ruta por defecto (dinámica) hacia el gateway recibido. use-peer-dns hace lo mismo con los DNS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. DHCP",
+   "subtema": "DHCP client",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace la opción 'add-default-route=yes' del cliente DHCP en una interfaz WAN de RouterOS?",
+    "opciones": {
+     "A": "Agrega el servidor DHCP como servidor DNS",
+     "B": "Crea una regla masquerade",
+     "C": "Instala una ruta por defecto usando el gateway recibido del servidor DHCP",
+     "D": "Crea una concesión estática"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "What is a bridge in RouterOS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A routing table"
+    },
+    {
+     "id": "B",
+     "texto": "A wireless security profile"
+    },
+    {
+     "id": "C",
+     "texto": "A type of VPN tunnel"
+    },
+    {
+     "id": "D",
+     "texto": "A logical interface that joins several interfaces into one Layer 2 broadcast domain"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un bridge une varias interfaces (Ethernet, Wi-Fi, túneles L2) en un mismo dominio de capa 2. La IP de la LAN se configura en el bridge, no en los puertos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Bridging",
+   "subtema": "Bridging concepts",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué es un bridge en RouterOS?",
+    "opciones": {
+     "A": "Una tabla de enrutamiento",
+     "B": "Un perfil de seguridad inalámbrica",
+     "C": "Un tipo de túnel VPN",
+     "D": "Una interfaz lógica que une varias interfaces en un único dominio de broadcast de capa 2"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "Where should the LAN IP address be configured when ether2–ether5 are ports of bridge1?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "On bridge1"
+    },
+    {
+     "id": "B",
+     "texto": "On ether2"
+    },
+    {
+     "id": "C",
+     "texto": "On each port"
+    },
+    {
+     "id": "D",
+     "texto": "On ether1"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cuando los puertos están en un bridge, la IP se asigna a la interfaz bridge. Poner IP en un puerto esclavo da problemas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Bridging",
+   "subtema": "Creating bridges",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Dónde debe configurarse la IP de la LAN cuando ether2 a ether5 son puertos de bridge1?",
+    "opciones": {
+     "A": "En bridge1",
+     "B": "En ether2",
+     "C": "En cada puerto",
+     "D": "En ether1"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Which feature should be enabled on a bridge to prevent Layer 2 loops when there are redundant links?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Hardware offload"
+    },
+    {
+     "id": "B",
+     "texto": "Proxy ARP"
+    },
+    {
+     "id": "C",
+     "texto": "RSTP (protocol-mode=rstp)"
+    },
+    {
+     "id": "D",
+     "texto": "IGMP snooping"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El bridge usa RSTP por defecto (protocol-mode=rstp), que bloquea enlaces redundantes para evitar bucles.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Bridging",
+   "subtema": "Bridge settings",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué función conviene habilitar en un bridge para evitar bucles de capa 2 cuando hay enlaces redundantes?"
+   }
+  },
+  {
+   "id": "MTCNA-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "What is the benefit of hardware offloading (hw=yes) on bridge ports of a device with a switch chip?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Firewall rules are applied faster"
+    },
+    {
+     "id": "B",
+     "texto": "The bridge can route between VLANs without a router"
+    },
+    {
+     "id": "C",
+     "texto": "Traffic is encrypted in hardware"
+    },
+    {
+     "id": "D",
+     "texto": "Frames between ports are switched by the switch chip without using the CPU"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con hw-offload, el chip de switch conmuta entre puertos sin pasar por la CPU, lo que da velocidad de línea. Ese tráfico no pasa por el firewall de bridge.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Bridging",
+   "subtema": "Bridge settings",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué ventaja tiene el hardware offloading (hw=yes) en los puertos de un bridge de un equipo con chip de switch?",
+    "opciones": {
+     "A": "Las reglas de firewall se aplican más rápido",
+     "B": "El bridge puede enrutar entre VLAN sin router",
+     "C": "El tráfico se cifra por hardware",
+     "D": "Las tramas entre puertos las conmuta el chip de switch sin usar la CPU"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "A wireless client router must be transparently bridged to the AP's LAN. Which station mode supports this between RouterOS devices?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "bridge"
+    },
+    {
+     "id": "B",
+     "texto": "station"
+    },
+    {
+     "id": "C",
+     "texto": "ap-bridge"
+    },
+    {
+     "id": "D",
+     "texto": "station-bridge"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "station-bridge permite poner la interfaz cliente en un bridge y pasar varias MAC de forma transparente hacia un AP RouterOS. En modo station normal solo pasa la MAC propia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Bridging",
+   "subtema": "Wireless bridging",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "Un router cliente inalámbrico debe quedar unido de forma transparente a la LAN del AP. ¿Qué modo de estación lo permite entre equipos RouterOS?"
+   }
+  },
+  {
+   "id": "MTCNA-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "In the RouterOS routing table, what does the flag 'D' mean?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Dynamic route, created automatically"
+    },
+    {
+     "id": "B",
+     "texto": "Default route"
+    },
+    {
+     "id": "C",
+     "texto": "Disabled route"
+    },
+    {
+     "id": "D",
+     "texto": "Discarded route"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "D indica ruta dinámica (por ejemplo, conectada o de un DHCP/protocolo). A indica activa, c conectada, s estática y X deshabilitada.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "Route flags",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En la tabla de rutas de RouterOS, ¿qué significa el flag 'D'?",
+    "opciones": {
+     "A": "Ruta dinámica, creada automáticamente",
+     "B": "Ruta por defecto",
+     "C": "Ruta deshabilitada",
+     "D": "Ruta descartada"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Which command adds a default route through gateway 10.0.0.1?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/ip address add gateway=10.0.0.1"
+    },
+    {
+     "id": "B",
+     "texto": "/ip route add dst-address=0.0.0.0/0 gateway=10.0.0.1"
+    },
+    {
+     "id": "C",
+     "texto": "/routing default add 10.0.0.1"
+    },
+    {
+     "id": "D",
+     "texto": "/ip route add default 10.0.0.1"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las rutas se agregan en '/ip route' con dst-address y gateway. La ruta por defecto es 0.0.0.0/0.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "Default route",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando agrega una ruta por defecto a través del gateway 10.0.0.1?"
+   }
+  },
+  {
+   "id": "MTCNA-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "Two routes to the same destination have distance 1 and distance 2. Which one is active?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The route with distance 1"
+    },
+    {
+     "id": "B",
+     "texto": "The route with distance 2"
+    },
+    {
+     "id": "C",
+     "texto": "Both, load balanced"
+    },
+    {
+     "id": "D",
+     "texto": "The most recently added route"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para el mismo destino gana la de menor distance. La de distance 2 queda como respaldo y se activa si la primera deja de ser válida.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "Route selection",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "Dos rutas al mismo destino tienen distance 1 y distance 2. ¿Cuál queda activa?"
+   }
+  },
+  {
+   "id": "MTCNA-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "What does check-gateway=ping do on a static route?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Pings the destination network"
+    },
+    {
+     "id": "B",
+     "texto": "Sends ICMP redirects to clients"
+    },
+    {
+     "id": "C",
+     "texto": "Load-balances traffic using ping results"
+    },
+    {
+     "id": "D",
+     "texto": "Pings the gateway periodically and deactivates the route if the gateway stops responding"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "check-gateway=ping (o arp) verifica el gateway cada 10 s. Si no responde, la ruta queda inactiva y entra la de respaldo (por ejemplo, con distance mayor).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "Static routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace check-gateway=ping en una ruta estática?",
+    "opciones": {
+     "A": "Hace ping a la red de destino",
+     "B": "Envía ICMP redirect a los clientes",
+     "C": "Balancea el tráfico según el resultado del ping",
+     "D": "Hace ping al gateway periódicamente y desactiva la ruta si deja de responder"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "A router has routes to 10.1.0.0/16 and 10.1.5.0/24. Which route is used for traffic to 10.1.5.9?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The one added first"
+    },
+    {
+     "id": "B",
+     "texto": "10.1.0.0/16"
+    },
+    {
+     "id": "C",
+     "texto": "10.1.5.0/24"
+    },
+    {
+     "id": "D",
+     "texto": "The one with the lower distance"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se elige la ruta más específica (prefijo más largo). La distance solo compara rutas al mismo destino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "Route selection",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "Un router tiene rutas a 10.1.0.0/16 y 10.1.5.0/24. ¿Qué ruta se usa para el tráfico hacia 10.1.5.9?",
+    "opciones": {
+     "A": "La que se agregó primero",
+     "B": "10.1.0.0/16",
+     "C": "10.1.5.0/24",
+     "D": "La de menor distance"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "In a simple network, R1 (LAN 192.168.1.0/24) and R2 (LAN 192.168.2.0/24) are connected by 10.0.0.0/30. What is needed for the LANs to reach each other without dynamic routing?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A static route on each router to the other LAN via the neighbor's link address"
+    },
+    {
+     "id": "B",
+     "texto": "NAT masquerade on both routers"
+    },
+    {
+     "id": "C",
+     "texto": "Only a default route on R1"
+    },
+    {
+     "id": "D",
+     "texto": "A bridge between the two LANs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada router conoce solo su LAN y el enlace. Hace falta una ruta estática en R1 hacia 192.168.2.0/24 vía R2 y otra en R2 hacia 192.168.1.0/24 vía R1, porque el tráfico debe poder ir y volver.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "Static routing in a simple network",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En una red simple, R1 (LAN 192.168.1.0/24) y R2 (LAN 192.168.2.0/24) están unidos por 10.0.0.0/30. ¿Qué se necesita para que las LAN se alcancen sin enrutamiento dinámico?",
+    "opciones": {
+     "A": "Una ruta estática en cada router hacia la otra LAN, vía la dirección del vecino en el enlace",
+     "B": "NAT masquerade en ambos routers",
+     "C": "Solo una ruta por defecto en R1",
+     "D": "Un bridge entre las dos LAN"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "Which 2.4 GHz channels do not overlap with 20 MHz channel width?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "1, 5 and 9"
+    },
+    {
+     "id": "B",
+     "texto": "2, 7 and 12"
+    },
+    {
+     "id": "C",
+     "texto": "1, 6 and 11"
+    },
+    {
+     "id": "D",
+     "texto": "1, 2 and 3"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En 2,4 GHz con 20 MHz, los canales 1, 6 y 11 no se solapan entre sí.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Wireless",
+   "subtema": "Channels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué canales de 2,4 GHz no se solapan con 20 MHz de ancho de canal?"
+   }
+  },
+  {
+   "id": "MTCNA-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Why does the country setting matter on a RouterOS wireless interface?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It enables WPA3"
+    },
+    {
+     "id": "B",
+     "texto": "It selects the SSID"
+    },
+    {
+     "id": "C",
+     "texto": "It enforces the legal channels and maximum transmit power for that country"
+    },
+    {
+     "id": "D",
+     "texto": "It sets the language of WinBox"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El país define los canales y la potencia permitidos por la regulación local. Usar frecuencias o potencias no permitidas puede ser ilegal.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Wireless",
+   "subtema": "Regulations",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué importa el ajuste de país en una interfaz inalámbrica de RouterOS?",
+    "opciones": {
+     "A": "Habilita WPA3",
+     "B": "Elige el SSID",
+     "C": "Aplica los canales legales y la potencia máxima de ese país",
+     "D": "Define el idioma de WinBox"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "Which wireless mode should be used on a RouterOS device acting as an access point for multiple clients?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "bridge"
+    },
+    {
+     "id": "B",
+     "texto": "ap-bridge"
+    },
+    {
+     "id": "C",
+     "texto": "station"
+    },
+    {
+     "id": "D",
+     "texto": "station-wds"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "ap-bridge es el modo de punto de acceso para varios clientes. El modo bridge solo admite un cliente y station es el modo cliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Wireless",
+   "subtema": "Access point setup",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué modo inalámbrico debe usar un equipo RouterOS que actúa como punto de acceso para varios clientes?"
+   }
+  },
+  {
+   "id": "MTCNA-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of the wireless Access List on a RouterOS AP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To list the APs a station may connect to"
+    },
+    {
+     "id": "B",
+     "texto": "To filter IP traffic"
+    },
+    {
+     "id": "C",
+     "texto": "To control which clients may connect (and with which parameters) based on MAC address and signal"
+    },
+    {
+     "id": "D",
+     "texto": "To assign IP addresses to clients"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La Access List del AP decide qué clientes se aceptan (por MAC, señal, horario). La Connect List es la del lado estación: a qué AP puede conectarse.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Wireless",
+   "subtema": "Access list and connect list",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la finalidad de la Access List inalámbrica en un AP RouterOS?",
+    "opciones": {
+     "A": "Listar los AP a los que puede conectarse una estación",
+     "B": "Filtrar tráfico IP",
+     "C": "Controlar qué clientes pueden conectarse (y con qué parámetros) según MAC y señal",
+     "D": "Asignar IP a los clientes"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "With default-authenticate=no on the AP, what happens to a client not present in the access list?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It connects with reduced rate"
+    },
+    {
+     "id": "B",
+     "texto": "It is added to the access list automatically"
+    },
+    {
+     "id": "C",
+     "texto": "It connects normally"
+    },
+    {
+     "id": "D",
+     "texto": "It is not allowed to connect"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "default-authenticate=no hace que solo los clientes que coinciden con una regla de la access list (con authenticate) puedan asociarse.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Wireless",
+   "subtema": "Default authenticate",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "Con default-authenticate=no en el AP, ¿qué pasa con un cliente que no está en la access list?",
+    "opciones": {
+     "A": "Se conecta con menor velocidad",
+     "B": "Se agrega automáticamente a la access list",
+     "C": "Se conecta normalmente",
+     "D": "No se le permite conectarse"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "What does default-forward=no do on a RouterOS AP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Blocks Internet access for all clients"
+    },
+    {
+     "id": "B",
+     "texto": "Disables roaming"
+    },
+    {
+     "id": "C",
+     "texto": "Disables the DHCP server"
+    },
+    {
+     "id": "D",
+     "texto": "Prevents wireless clients of the same AP from communicating directly with each other"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "default-forward=no impide el tráfico directo entre clientes del mismo AP (aislamiento de clientes). Siguen llegando al router y a la red cableada.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Wireless",
+   "subtema": "Default forward",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace default-forward=no en un AP RouterOS?",
+    "opciones": {
+     "A": "Bloquea el acceso a Internet de todos los clientes",
+     "B": "Desactiva el roaming",
+     "C": "Desactiva el servidor DHCP",
+     "D": "Impide que los clientes inalámbricos del mismo AP se comuniquen directamente entre sí"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "Which wireless security method is recommended for a small office network with a shared passphrase?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "WPA2-PSK (or WPA3-PSK) with AES/CCMP"
+    },
+    {
+     "id": "B",
+     "texto": "Open network with MAC filtering"
+    },
+    {
+     "id": "C",
+     "texto": "WPA-PSK with TKIP"
+    },
+    {
+     "id": "D",
+     "texto": "WEP with a 128-bit key"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para una clave compartida se recomienda WPA2/WPA3-PSK con AES (CCMP). WEP y TKIP son inseguros y el filtrado por MAC se evade fácilmente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Wireless",
+   "subtema": "Security and encryption",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué método de seguridad inalámbrica se recomienda para una oficina pequeña con una frase de acceso compartida?",
+    "opciones": {
+     "A": "WPA2-PSK (o WPA3-PSK) con AES/CCMP",
+     "B": "Red abierta con filtrado por MAC",
+     "C": "WPA-PSK con TKIP",
+     "D": "WEP con clave de 128 bits"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "Which RouterOS wireless tool shows the clients currently connected to the AP with their signal strength and rates?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Registration table"
+    },
+    {
+     "id": "B",
+     "texto": "Scan"
+    },
+    {
+     "id": "C",
+     "texto": "Frequency usage"
+    },
+    {
+     "id": "D",
+     "texto": "Snooper"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La registration table lista los clientes asociados con su señal, tasas y tiempo de conexión. Snooper y Scan analizan el entorno de RF.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Wireless",
+   "subtema": "Registration table",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta inalámbrica de RouterOS muestra los clientes conectados al AP con su señal y tasas?",
+    "opciones": {
+     "A": "Registration table",
+     "B": "Scan",
+     "C": "Frequency usage",
+     "D": "Snooper"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Which firewall filter chain processes packets addressed to the router itself?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "forward"
+    },
+    {
+     "id": "B",
+     "texto": "output"
+    },
+    {
+     "id": "C",
+     "texto": "input"
+    },
+    {
+     "id": "D",
+     "texto": "prerouting"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "input procesa lo que va al router, forward lo que pasa a través del router y output lo que genera el propio router.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Firewall",
+   "subtema": "Chains",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué chain del filtro de firewall procesa los paquetes dirigidos al propio router?"
+   }
+  },
+  {
+   "id": "MTCNA-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "Which chain should be used to protect LAN clients from unwanted traffic coming from the Internet?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "output"
+    },
+    {
+     "id": "B",
+     "texto": "forward"
+    },
+    {
+     "id": "C",
+     "texto": "srcnat"
+    },
+    {
+     "id": "D",
+     "texto": "input"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El tráfico de Internet hacia los clientes atraviesa el router, así que se filtra en forward.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Firewall",
+   "subtema": "Protecting customers",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué chain debe usarse para proteger a los clientes de la LAN del tráfico no deseado que viene de Internet?"
+   }
+  },
+  {
+   "id": "MTCNA-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "In what order are filter rules evaluated within a chain?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "From top to bottom; the first matching rule with a terminating action decides"
+    },
+    {
+     "id": "B",
+     "texto": "Drop rules first, then accept rules"
+    },
+    {
+     "id": "C",
+     "texto": "The most specific rule first"
+    },
+    {
+     "id": "D",
+     "texto": "From bottom to top"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las reglas se evalúan en orden de arriba hacia abajo. La primera que coincide con una acción terminal (accept, drop, reject) decide. Acciones como log o add-src-to-address-list continúan con la siguiente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Firewall",
+   "subtema": "Firewall principles",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿En qué orden se evalúan las reglas del filtro dentro de una chain?",
+    "opciones": {
+     "A": "De arriba hacia abajo; decide la primera regla que coincide con una acción terminal",
+     "B": "Primero las de drop, luego las de accept",
+     "C": "Primero la regla más específica",
+     "D": "De abajo hacia arriba"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "Which connection state identifies packets that belong to a connection already seen in both directions?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "invalid"
+    },
+    {
+     "id": "B",
+     "texto": "new"
+    },
+    {
+     "id": "C",
+     "texto": "established"
+    },
+    {
+     "id": "D",
+     "texto": "related"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "established son paquetes de conexiones ya establecidas. new inicia una conexión, related está asociado a otra (por ejemplo, datos FTP o ICMP de error) e invalid no pertenece a ninguna conexión conocida.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Firewall",
+   "subtema": "Connection tracking",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué estado de conexión identifica paquetes de una conexión ya vista en ambos sentidos?"
+   }
+  },
+  {
+   "id": "MTCNA-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "Why is it recommended to place 'accept established,related' and 'drop invalid' rules at the top of the input and forward chains?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Most packets match the first rule, reducing CPU usage, and invalid packets are discarded early"
+    },
+    {
+     "id": "B",
+     "texto": "It disables connection tracking"
+    },
+    {
+     "id": "C",
+     "texto": "It is required for NAT to work"
+    },
+    {
+     "id": "D",
+     "texto": "It allows all new connections from the Internet"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La mayoría de los paquetes pertenecen a conexiones existentes: aceptarlos primero ahorra CPU. Descartar invalid temprano elimina paquetes sin sentido. Luego se filtra solo lo 'new'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Firewall",
+   "subtema": "Connection tracking",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué se recomienda poner arriba de las chains input y forward las reglas 'accept established,related' y 'drop invalid'?",
+    "opciones": {
+     "A": "La mayoría de los paquetes coinciden con la primera regla, lo que reduce el uso de CPU, y los inválidos se descartan temprano",
+     "B": "Desactiva el connection tracking",
+     "C": "Es necesario para que funcione NAT",
+     "D": "Permite todas las conexiones nuevas desde Internet"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "Which difference between drop and reject is correct?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "drop discards silently; reject discards and sends an ICMP error back to the sender"
+    },
+    {
+     "id": "B",
+     "texto": "drop sends an ICMP error; reject discards silently"
+    },
+    {
+     "id": "C",
+     "texto": "Both accept the packet"
+    },
+    {
+     "id": "D",
+     "texto": "reject only works in the output chain"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "drop descarta sin avisar. reject descarta y responde con un ICMP (o TCP reset), lo que revela que hay un filtro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Firewall",
+   "subtema": "Filter actions",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué diferencia entre drop y reject es correcta?",
+    "opciones": {
+     "A": "drop descarta en silencio; reject descarta y devuelve un error ICMP al remitente",
+     "B": "drop envía un error ICMP; reject descarta en silencio",
+     "C": "Ambas aceptan el paquete",
+     "D": "reject solo funciona en la chain output"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "What is an address list used for in the RouterOS firewall?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To group IP addresses so that many rules can match them with src-address-list or dst-address-list"
+    },
+    {
+     "id": "B",
+     "texto": "To list routes"
+    },
+    {
+     "id": "C",
+     "texto": "To store the ARP table"
+    },
+    {
+     "id": "D",
+     "texto": "To configure DHCP leases"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una address list agrupa IP o rangos con un nombre. Las reglas la referencian con src/dst-address-list, y se puede completar de forma dinámica con add-src-to-address-list.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Firewall",
+   "subtema": "Address lists",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa una address list en el firewall de RouterOS?",
+    "opciones": {
+     "A": "Para agrupar direcciones IP y que muchas reglas las referencien con src-address-list o dst-address-list",
+     "B": "Para listar rutas",
+     "C": "Para guardar la tabla ARP",
+     "D": "Para configurar concesiones DHCP"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "When is action=masquerade preferred over action=src-nat with to-addresses?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "When translating destination ports"
+    },
+    {
+     "id": "B",
+     "texto": "When redirecting to the router itself"
+    },
+    {
+     "id": "C",
+     "texto": "When the public IP is static and never changes"
+    },
+    {
+     "id": "D",
+     "texto": "When the public IP on the WAN interface is dynamic (DHCP, PPPoE)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "masquerade toma automáticamente la IP actual de la interfaz de salida, ideal si cambia. Con IP fija conviene src-nat con to-addresses, que no limpia conexiones al cambiar la interfaz.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Firewall",
+   "subtema": "Source NAT",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cuándo conviene usar action=masquerade en lugar de action=src-nat con to-addresses?",
+    "opciones": {
+     "A": "Cuando se traducen puertos de destino",
+     "B": "Cuando se redirige al propio router",
+     "C": "Cuando la IP pública es fija y nunca cambia",
+     "D": "Cuando la IP pública de la interfaz WAN es dinámica (DHCP, PPPoE)"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "Which NAT rule publishes a web server at 192.168.88.10 so that it is reachable on the router's public address, TCP port 80?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "chain=forward protocol=tcp dst-port=80 action=accept"
+    },
+    {
+     "id": "B",
+     "texto": "chain=dstnat protocol=tcp dst-port=80 in-interface=ether1 action=dst-nat to-addresses=192.168.88.10 to-ports=80"
+    },
+    {
+     "id": "C",
+     "texto": "chain=dstnat protocol=tcp dst-port=80 action=redirect to-ports=80"
+    },
+    {
+     "id": "D",
+     "texto": "chain=srcnat protocol=tcp src-port=80 action=masquerade"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para publicar un servidor interno se usa dst-nat en la chain dstnat, cambiando el destino a la IP privada. redirect envía el tráfico al propio router.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Firewall",
+   "subtema": "Destination NAT",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué regla NAT publica un servidor web en 192.168.88.10 para que sea alcanzable en la IP pública del router, puerto TCP 80?"
+   }
+  },
+  {
+   "id": "MTCNA-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "What does FastTrack do in RouterOS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Compresses traffic on tunnels"
+    },
+    {
+     "id": "B",
+     "texto": "Speeds up DHCP lease assignment"
+    },
+    {
+     "id": "C",
+     "texto": "Lets established/related connections bypass most firewall, queue and connection-tracking processing to reduce CPU usage"
+    },
+    {
+     "id": "D",
+     "texto": "Accelerates wireless roaming"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "FastTrack (action=fasttrack-connection para established/related) hace que esos paquetes salteen gran parte del procesamiento. Ahorra mucha CPU, pero esos paquetes no pasan por queues ni por otras reglas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Firewall",
+   "subtema": "FastTrack",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace FastTrack en RouterOS?",
+    "opciones": {
+     "A": "Comprime el tráfico de los túneles",
+     "B": "Acelera la asignación de concesiones DHCP",
+     "C": "Hace que las conexiones established/related salteen la mayor parte del firewall, las colas y el connection tracking para reducir el uso de CPU",
+     "D": "Acelera el roaming inalámbrico"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "In a simple queue, what is the difference between limit-at and max-limit?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "limit-at is the guaranteed rate; max-limit is the maximum rate the target can reach if bandwidth is available"
+    },
+    {
+     "id": "B",
+     "texto": "limit-at is the maximum rate; max-limit is the guaranteed rate"
+    },
+    {
+     "id": "C",
+     "texto": "Both are the same value"
+    },
+    {
+     "id": "D",
+     "texto": "limit-at only applies to upload"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "limit-at es la tasa garantizada (CIR) y max-limit el máximo (MIR) que se alcanza si sobra ancho de banda.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. QoS",
+   "subtema": "Simple queues",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En una simple queue, ¿cuál es la diferencia entre limit-at y max-limit?",
+    "opciones": {
+     "A": "limit-at es la tasa garantizada; max-limit es la máxima que el destino puede alcanzar si hay ancho de banda disponible",
+     "B": "limit-at es la tasa máxima; max-limit es la garantizada",
+     "C": "Son el mismo valor",
+     "D": "limit-at solo se aplica a la subida"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "What is the target of a simple queue?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The parent queue"
+    },
+    {
+     "id": "B",
+     "texto": "The queue type"
+    },
+    {
+     "id": "C",
+     "texto": "The destination server on the Internet"
+    },
+    {
+     "id": "D",
+     "texto": "The IP address, subnet or interface whose traffic the queue limits"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El target indica a quién se aplica la cola (IP, subred o interfaz). Upload es lo que sale del target y download lo que llega a él.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. QoS",
+   "subtema": "Simple queue target",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué es el target de una simple queue?",
+    "opciones": {
+     "A": "La cola padre",
+     "B": "El tipo de cola",
+     "C": "El servidor de destino en Internet",
+     "D": "La IP, subred o interfaz cuyo tráfico limita la cola"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0050",
+   "numero": 50,
+   "tipo": "multiple",
+   "enunciado": "Which three parameters define burst behavior in a RouterOS queue? (Choose three.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "burst-threshold"
+    },
+    {
+     "id": "B",
+     "texto": "pcq-rate"
+    },
+    {
+     "id": "C",
+     "texto": "burst-time"
+    },
+    {
+     "id": "D",
+     "texto": "limit-at"
+    },
+    {
+     "id": "E",
+     "texto": "burst-limit"
+    }
+   ],
+   "correctas": [
+    "A",
+    "C",
+    "E"
+   ],
+   "seleccionesRequeridas": 3,
+   "explicacion": "El burst permite superar max-limit hasta burst-limit mientras la tasa promedio (calculada en burst-time) esté por debajo de burst-threshold.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. QoS",
+   "subtema": "Bursting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué tres parámetros definen el comportamiento de burst en una cola de RouterOS? (Elige tres.)"
+   }
+  },
+  {
+   "id": "MTCNA-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "What is the main advantage of PCQ queues?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They prioritize VoIP traffic"
+    },
+    {
+     "id": "B",
+     "texto": "They encrypt traffic"
+    },
+    {
+     "id": "C",
+     "texto": "They divide bandwidth equally among many users automatically, creating sub-queues per address"
+    },
+    {
+     "id": "D",
+     "texto": "They replace the firewall"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PCQ crea una subcola por clasificador (por ejemplo, dst-address) y reparte el ancho de banda por igual entre los usuarios activos sin una regla por cliente. pcq-rate puede fijar un tope por usuario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. QoS",
+   "subtema": "PCQ",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la principal ventaja de las colas PCQ?",
+    "opciones": {
+     "A": "Priorizan el tráfico VoIP",
+     "B": "Cifran el tráfico",
+     "C": "Reparten el ancho de banda por igual entre muchos usuarios automáticamente, creando subcolas por dirección",
+     "D": "Reemplazan al firewall"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "Which PPP component defines the usernames and passwords allowed to connect to a PPPoE or PPTP server?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IP pool"
+    },
+    {
+     "id": "B",
+     "texto": "PPP profiles"
+    },
+    {
+     "id": "C",
+     "texto": "PPP active"
+    },
+    {
+     "id": "D",
+     "texto": "PPP secrets"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En '/ppp secret' se definen usuarios, contraseñas, servicio y opcionalmente IP local/remota. Los profiles agrupan parámetros comunes como pools, DNS y límites.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "8. Tunnels",
+   "subtema": "PPP secrets",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué componente de PPP define los usuarios y contraseñas que pueden conectarse a un servidor PPPoE o PPTP?",
+    "opciones": {
+     "A": "IP pool",
+     "B": "PPP profiles",
+     "C": "PPP active",
+     "D": "PPP secrets"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "Where is the range of addresses assigned to PPP clients usually defined?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In the bridge settings"
+    },
+    {
+     "id": "B",
+     "texto": "In the firewall address list"
+    },
+    {
+     "id": "C",
+     "texto": "In the DHCP server network"
+    },
+    {
+     "id": "D",
+     "texto": "In an IP pool referenced by the PPP profile (remote-address)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El profile PPP usa remote-address=<pool> para asignar IP a los clientes desde un '/ip pool'. local-address es la IP del router en el túnel.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "8. Tunnels",
+   "subtema": "IP pools",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Dónde se define normalmente el rango de direcciones que se asigna a los clientes PPP?",
+    "opciones": {
+     "A": "En los ajustes del bridge",
+     "B": "En una address list del firewall",
+     "C": "En la red del servidor DHCP",
+     "D": "En un IP pool referenciado por el profile PPP (remote-address)"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "On which interface must a PPPoE server run?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A loopback interface"
+    },
+    {
+     "id": "B",
+     "texto": "The Layer 2 interface (or bridge) facing the clients"
+    },
+    {
+     "id": "C",
+     "texto": "Any interface with a public IP"
+    },
+    {
+     "id": "D",
+     "texto": "The WAN interface toward the ISP"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PPPoE funciona sobre capa 2, así que el servidor se activa en la interfaz o bridge donde están los clientes, que no necesitan IP previa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "8. Tunnels",
+   "subtema": "PPPoE server",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿En qué interfaz debe ejecutarse un servidor PPPoE?",
+    "opciones": {
+     "A": "Una interfaz loopback",
+     "B": "La interfaz de capa 2 (o el bridge) hacia los clientes",
+     "C": "Cualquier interfaz con IP pública",
+     "D": "La interfaz WAN hacia el ISP"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "Which VPN protocol available in RouterOS runs over TLS on TCP 443 and is preferred over PPTP for security?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "L2TP without IPsec"
+    },
+    {
+     "id": "B",
+     "texto": "SSTP"
+    },
+    {
+     "id": "C",
+     "texto": "PPTP"
+    },
+    {
+     "id": "D",
+     "texto": "PPPoE"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "SSTP encapsula PPP en TLS sobre TCP 443, atraviesa firewalls fácilmente y es seguro. PPTP usa MPPE, que se considera inseguro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "8. Tunnels",
+   "subtema": "SSTP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo VPN disponible en RouterOS funciona sobre TLS en TCP 443 y se prefiere a PPTP por seguridad?"
+   }
+  },
+  {
+   "id": "MTCNA-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "What is a point-to-point address (/32 on each side) in a PPP tunnel?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Each end has a /32 address and the other end as its network, without needing a shared subnet"
+    },
+    {
+     "id": "B",
+     "texto": "A /30 subnet shared by both ends"
+    },
+    {
+     "id": "C",
+     "texto": "A broadcast address"
+    },
+    {
+     "id": "D",
+     "texto": "An address assigned by DHCP inside the tunnel"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En PPP cada extremo tiene una IP /32 y como 'network' la del otro extremo, así no se necesita una subred compartida.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "8. Tunnels",
+   "subtema": "Point-to-point addresses",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué es una dirección punto a punto (/32 en cada extremo) en un túnel PPP?",
+    "opciones": {
+     "A": "Cada extremo tiene una IP /32 y la del otro extremo como red, sin necesitar una subred compartida",
+     "B": "Una subred /30 compartida por ambos extremos",
+     "C": "Una dirección de broadcast",
+     "D": "Una dirección asignada por DHCP dentro del túnel"
+    }
+   }
+  },
+  {
+   "id": "MTCNA-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "Which RouterOS tool monitors a host and runs a script when it goes up or down?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Netwatch"
+    },
+    {
+     "id": "B",
+     "texto": "Profiler"
+    },
+    {
+     "id": "C",
+     "texto": "Torch"
+    },
+    {
+     "id": "D",
+     "texto": "Graphing"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Netwatch hace ping periódico a un host y ejecuta scripts en los cambios de estado (up/down), por ejemplo para enviar un e-mail o cambiar rutas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "9. Misc",
+   "subtema": "Tools",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta de RouterOS monitorea un host y ejecuta un script cuando se cae o vuelve?"
+   }
+  },
+  {
+   "id": "MTCNA-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "Which tool shows real-time traffic on an interface broken down by source/destination address, protocol and port?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Log"
+    },
+    {
+     "id": "B",
+     "texto": "Netwatch"
+    },
+    {
+     "id": "C",
+     "texto": "Profiler"
+    },
+    {
+     "id": "D",
+     "texto": "Torch"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Torch muestra en tiempo real el tráfico de una interfaz por IP, protocolo y puerto. Sirve para ver quién consume ancho de banda. Profiler muestra el uso de CPU por proceso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "9. Misc",
+   "subtema": "Monitoring",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta muestra el tráfico en tiempo real de una interfaz, desglosado por dirección de origen y destino, protocolo y puerto?"
+   }
+  },
+  {
+   "id": "MTCNA-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "What file should be generated and sent to MikroTik support when reporting a problem?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A backup file"
+    },
+    {
+     "id": "B",
+     "texto": "An export file"
+    },
+    {
+     "id": "C",
+     "texto": "A supout.rif file"
+    },
+    {
+     "id": "D",
+     "texto": "The WinBox log"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "supout.rif contiene información de diagnóstico del sistema y es lo que pide el soporte de MikroTik. Se genera con '/system sup-output'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "9. Misc",
+   "subtema": "Support",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué archivo debe generarse y enviarse al soporte de MikroTik al reportar un problema?"
+   }
+  },
+  {
+   "id": "MTCNA-0060",
+   "numero": 60,
+   "tipo": "unica",
+   "enunciado": "Which MikroTik application is used to map and monitor a network of many devices?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Torch"
+    },
+    {
+     "id": "B",
+     "texto": "WinBox"
+    },
+    {
+     "id": "C",
+     "texto": "Netinstall"
+    },
+    {
+     "id": "D",
+     "texto": "The Dude"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "The Dude descubre los equipos, dibuja el mapa de red, los monitorea y genera alertas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "9. Misc",
+   "subtema": "Monitoring",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué aplicación de MikroTik se usa para mapear y monitorear una red de muchos equipos?"
+   }
+  },
+  {
+   "id": "MTCNA-0061",
+   "numero": 61,
+   "tipo": "unica",
+   "enunciado": "Why is it useful to add comments to configuration items in RouterOS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Because rules without comments are ignored"
+    },
+    {
+     "id": "B",
+     "texto": "To speed up packet processing"
+    },
+    {
+     "id": "C",
+     "texto": "To export the configuration"
+    },
+    {
+     "id": "D",
+     "texto": "To keep the configuration readable and easier to maintain and troubleshoot"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los comentarios no afectan el funcionamiento, pero documentan para qué está cada regla o interfaz, lo que facilita el mantenimiento. Junto con un diagrama de red, son buena práctica.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "9. Misc",
+   "subtema": "Readable configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCNA de MikroTik (RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué conviene agregar comentarios a los elementos de configuración en RouterOS?",
+    "opciones": {
+     "A": "Porque las reglas sin comentario se ignoran",
+     "B": "Para acelerar el procesamiento de paquetes",
+     "C": "Para exportar la configuración",
+     "D": "Para que la configuración sea legible y más fácil de mantener y diagnosticar"
+    }
+   }
+  }
+ ]
+}

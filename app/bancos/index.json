@@ -1,0 +1,104 @@
+[
+ {
+  "id": "200-301-v2",
+  "ruta": "bancos/200-301-v2/",
+  "titulo": "CCNA 200-301 v2.0 (banco propio según el temario oficial)",
+  "preguntas": 232
+ },
+ {
+  "id": "350-401-v1.2",
+  "ruta": "bancos/350-401-v1.2/",
+  "titulo": "ENCOR 350-401 v1.2 (banco propio según el temario oficial)",
+  "preguntas": 227
+ },
+ {
+  "id": "300-410-P",
+  "ruta": "bancos/300-410-P/",
+  "titulo": "ENARSI 300-410 (banco propio según el temario oficial)",
+  "preguntas": 74
+ },
+ {
+  "id": "350-501-v1.1",
+  "ruta": "bancos/350-501-v1.1/",
+  "titulo": "Cisco 350-501 SPCOR (banco propio según el temario oficial)",
+  "preguntas": 75
+ },
+ {
+  "id": "300-510-v1.1",
+  "ruta": "bancos/300-510-v1.1/",
+  "titulo": "Cisco 300-510 SPRI v1.1 (banco propio según el temario oficial)",
+  "preguntas": 111
+ },
+ {
+  "id": "NSE4_FGT_AD-8.0",
+  "ruta": "bancos/NSE4_FGT_AD-8.0/",
+  "titulo": "NSE 4 - FortiOS 8.0 Administrator (banco propio según el temario)",
+  "preguntas": 259
+ },
+ {
+  "id": "NSE7_FSN_AR-7.6",
+  "ruta": "bancos/NSE7_FSN_AR-7.6/",
+  "titulo": "NSE 7 - Secure Networking 7.6 Architect (banco propio según el temario)",
+  "preguntas": 92
+ },
+ {
+  "id": "FCP_FMG_AD-7.6",
+  "ruta": "bancos/FCP_FMG_AD-7.6/",
+  "titulo": "Fortinet FCP - FortiManager Administrator (banco propio)",
+  "preguntas": 47
+ },
+ {
+  "id": "JN0-106",
+  "ruta": "bancos/JN0-106/",
+  "titulo": "Juniper JNCIA-Junos JN0-106 (banco propio según los objetivos oficiales)",
+  "preguntas": 100
+ },
+ {
+  "id": "JN0-352",
+  "ruta": "bancos/JN0-352/",
+  "titulo": "Juniper JNCIS-ENT JN0-352 (banco propio según los objetivos oficiales)",
+  "preguntas": 90
+ },
+ {
+  "id": "4A0-100-P",
+  "ruta": "bancos/4A0-100-P/",
+  "titulo": "IP Networks and Services Fundamentals 4A0-100 (banco propio según el temario)",
+  "preguntas": 60
+ },
+ {
+  "id": "H12-811_V2.0",
+  "ruta": "bancos/H12-811_V2.0/",
+  "titulo": "HCIA-Datacom V2.0 (banco propio según el temario)",
+  "preguntas": 107
+ },
+ {
+  "id": "MTCNA",
+  "ruta": "bancos/MTCNA/",
+  "titulo": "MikroTik MTCNA (banco propio según el temario oficial del curso)",
+  "preguntas": 61
+ },
+ {
+  "id": "MTCRE",
+  "ruta": "bancos/MTCRE/",
+  "titulo": "MikroTik MTCRE - Routing Engineer (banco propio según el temario oficial)",
+  "preguntas": 76
+ },
+ {
+  "id": "MTCINE",
+  "ruta": "bancos/MTCINE/",
+  "titulo": "MikroTik MTCINE - Inter-Networking Engineer (banco propio según el temario oficial)",
+  "preguntas": 59
+ },
+ {
+  "id": "UI-UWA",
+  "ruta": "bancos/UI-UWA/",
+  "titulo": "Ubiquiti UniFi Wireless Admin (UWA) (banco propio según el temario oficial del curso)",
+  "preguntas": 60
+ },
+ {
+  "id": "UI-URSCA",
+  "ruta": "bancos/UI-URSCA/",
+  "titulo": "Ubiquiti UniFi Routing, Switching and Cybersecurity Admin (URSCA) (banco propio según el temario oficial del curso)",
+  "preguntas": 60
+ }
+]

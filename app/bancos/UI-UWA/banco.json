@@ -1,0 +1,2818 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "UI-UWA",
+  "titulo": "Ubiquiti UniFi Wireless Admin (UWA) (banco propio según el temario oficial del curso)",
+  "fuente": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti",
+  "puntajeAprobacion": 65,
+  "tiempoMinutos": 60,
+  "preguntasExamen": 40,
+  "nota": "El examen UWA dura 60 minutos y se aprueba con 65 %. Ubiquiti no publica la cantidad de preguntas; se usan 40 como referencia.",
+  "temas": [
+   {
+    "tema": "1. Intro to UniFi WLANs",
+    "peso": 12
+   },
+   {
+    "tema": "2. RF Fundamentals",
+    "peso": 22
+   },
+   {
+    "tema": "3. 802.11 Networking",
+    "peso": 22
+   },
+   {
+    "tema": "4. WLAN Planning and Design",
+    "peso": 20
+   },
+   {
+    "tema": "5. WLAN Deployment",
+    "peso": 12
+   },
+   {
+    "tema": "6. WLAN Troubleshooting",
+    "peso": 12
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "UI-UWA-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "In UniFi, what is the role of the UniFi Network application?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It replaces DHCP and DNS servers on the LAN"
+    },
+    {
+     "id": "B",
+     "texto": "It centrally configures, adopts and monitors UniFi APs, switches and gateways"
+    },
+    {
+     "id": "C",
+     "texto": "It forwards all client data traffic between APs"
+    },
+    {
+     "id": "D",
+     "texto": "It is required for APs to keep forwarding traffic at all times"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La aplicación UniFi Network (en un Cloud Gateway, CloudKey o servidor) adopta, configura y monitorea los equipos. El tráfico de los clientes no pasa por ella y los AP siguen funcionando si se apaga.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intro to UniFi WLANs",
+   "subtema": "Controller",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "En UniFi, ¿qué función cumple la aplicación UniFi Network?",
+    "opciones": {
+     "A": "Reemplaza los servidores DHCP y DNS de la LAN",
+     "B": "Configura, adopta y monitorea de forma centralizada los AP, switches y gateways UniFi",
+     "C": "Reenvía todo el tráfico de datos de los clientes entre AP",
+     "D": "Es necesaria para que los AP sigan reenviando tráfico en todo momento"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "How is a guest WLAN typically isolated from the corporate LAN in UniFi?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By using a different channel only"
+    },
+    {
+     "id": "B",
+     "texto": "By assigning it to a separate virtual network (VLAN) and enabling client device isolation"
+    },
+    {
+     "id": "C",
+     "texto": "By disabling WPA"
+    },
+    {
+     "id": "D",
+     "texto": "By reducing transmit power"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La red de invitados se pone en su propia red virtual (VLAN) con reglas que bloquean el acceso a la LAN, y se aísla a los clientes entre sí. Canal y potencia no separan el tráfico.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intro to UniFi WLANs",
+   "subtema": "Guest networks",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Cómo se aísla normalmente una WLAN de invitados de la LAN corporativa en UniFi?",
+    "opciones": {
+     "A": "Usando solo un canal distinto",
+     "B": "Asignándola a una red virtual (VLAN) separada y habilitando el aislamiento de clientes",
+     "C": "Desactivando WPA",
+     "D": "Bajando la potencia de transmisión"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "What is a hotspot portal used for on a guest WLAN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To assign channels automatically"
+    },
+    {
+     "id": "B",
+     "texto": "To bridge guests directly to the LAN"
+    },
+    {
+     "id": "C",
+     "texto": "To present a captive page where guests accept terms, enter a voucher or authenticate before getting access"
+    },
+    {
+     "id": "D",
+     "texto": "To encrypt the guest traffic"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El portal cautivo intercepta el primer acceso web y muestra una página para aceptar términos, ingresar un voucher o autenticarse. Solo después da acceso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intro to UniFi WLANs",
+   "subtema": "Hotspot portal",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa un portal hotspot en una WLAN de invitados?",
+    "opciones": {
+     "A": "Para asignar canales automáticamente",
+     "B": "Para unir a los invitados directamente con la LAN",
+     "C": "Para mostrar una página cautiva donde los invitados aceptan términos, ingresan un voucher o se autentican antes de tener acceso",
+     "D": "Para cifrar el tráfico de invitados"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Several SSIDs are broadcast by the same AP radio. What is a downside of adding many SSIDs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They require separate physical APs"
+    },
+    {
+     "id": "B",
+     "texto": "Each SSID sends its own beacons, increasing management overhead and reducing airtime for data"
+    },
+    {
+     "id": "C",
+     "texto": "They force all clients to 2.4 GHz"
+    },
+    {
+     "id": "D",
+     "texto": "They disable roaming"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada SSID envía beacons a la tasa mínima, y muchos SSID consumen airtime en tramas de gestión. Se recomienda usar pocos (idealmente 4 o menos por radio).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intro to UniFi WLANs",
+   "subtema": "Virtual networks",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Un mismo radio de AP emite varios SSID. ¿Qué desventaja tiene agregar muchos SSID?",
+    "opciones": {
+     "A": "Requieren AP físicos separados",
+     "B": "Cada SSID envía sus propios beacons, lo que aumenta la sobrecarga de gestión y reduce el airtime para datos",
+     "C": "Obligan a todos los clientes a usar 2,4 GHz",
+     "D": "Desactivan el roaming"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "Which UniFi AP uplink option lets an AP connect to the network wirelessly through another AP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Port isolation"
+    },
+    {
+     "id": "B",
+     "texto": "Wireless meshing (wireless uplink)"
+    },
+    {
+     "id": "C",
+     "texto": "PoE passthrough"
+    },
+    {
+     "id": "D",
+     "texto": "Link aggregation"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con mesh (uplink inalámbrico), un AP sin cable de red se conecta a la red a través de otro AP cableado, a costa de usar airtime y reducir el rendimiento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intro to UniFi WLANs",
+   "subtema": "Mesh",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué opción de uplink de un AP UniFi le permite conectarse a la red de forma inalámbrica a través de otro AP?",
+    "opciones": {
+     "A": "Aislamiento de puertos",
+     "B": "Mesh (uplink inalámbrico)",
+     "C": "PoE passthrough",
+     "D": "Agregación de enlaces"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "A signal is increased by 3 dB. How does its power change?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It triples"
+    },
+    {
+     "id": "B",
+     "texto": "It is reduced by half"
+    },
+    {
+     "id": "C",
+     "texto": "It roughly doubles"
+    },
+    {
+     "id": "D",
+     "texto": "It increases tenfold"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "+3 dB es aproximadamente el doble de potencia, −3 dB la mitad, +10 dB diez veces y −10 dB un décimo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. RF Fundamentals",
+   "subtema": "Decibels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Una señal aumenta 3 dB. ¿Cómo cambia su potencia?",
+    "opciones": {
+     "A": "Se triplica",
+     "B": "Se reduce a la mitad",
+     "C": "Aproximadamente se duplica",
+     "D": "Aumenta diez veces"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "An AP transmits at 20 dBm. What is that power in milliwatts?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "10 mW"
+    },
+    {
+     "id": "B",
+     "texto": "200 mW"
+    },
+    {
+     "id": "C",
+     "texto": "20 mW"
+    },
+    {
+     "id": "D",
+     "texto": "100 mW"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "0 dBm = 1 mW y cada +10 dB multiplica por 10: 10 dBm = 10 mW y 20 dBm = 100 mW.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. RF Fundamentals",
+   "subtema": "Decibels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Un AP transmite a 20 dBm. ¿Cuánto es esa potencia en milivatios?"
+   }
+  },
+  {
+   "id": "UI-UWA-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "Which received signal value represents the strongest signal?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "-90 dBm"
+    },
+    {
+     "id": "B",
+     "texto": "-55 dBm"
+    },
+    {
+     "id": "C",
+     "texto": "-67 dBm"
+    },
+    {
+     "id": "D",
+     "texto": "-75 dBm"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El RSSI es negativo en dBm: cuanto más cerca de 0, más fuerte. −55 dBm es mejor que −67 dBm, el valor recomendado para voz.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. RF Fundamentals",
+   "subtema": "Signal strength",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué valor de señal recibida representa la señal más fuerte?"
+   }
+  },
+  {
+   "id": "UI-UWA-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "What is free-space path loss?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Signal loss caused only by walls"
+    },
+    {
+     "id": "B",
+     "texto": "Loss caused by a damaged cable"
+    },
+    {
+     "id": "C",
+     "texto": "The natural weakening of an RF signal as it spreads over distance, even with no obstacles"
+    },
+    {
+     "id": "D",
+     "texto": "Interference from other APs"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La pérdida en espacio libre es la atenuación por la dispersión de la onda con la distancia, aun sin obstáculos. Crece con la distancia y la frecuencia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. RF Fundamentals",
+   "subtema": "Path loss",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué es la pérdida en espacio libre (free-space path loss)?",
+    "opciones": {
+     "A": "La pérdida causada solo por las paredes",
+     "B": "La pérdida causada por un cable dañado",
+     "C": "El debilitamiento natural de una señal de RF al expandirse con la distancia, aunque no haya obstáculos",
+     "D": "La interferencia de otros AP"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "Why does a 5 GHz or 6 GHz signal usually cover less area than 2.4 GHz at the same power?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "5/6 GHz radios are always limited to 1 mW"
+    },
+    {
+     "id": "B",
+     "texto": "Higher frequencies use less bandwidth"
+    },
+    {
+     "id": "C",
+     "texto": "Higher frequencies suffer more path loss and more attenuation through walls"
+    },
+    {
+     "id": "D",
+     "texto": "2.4 GHz uses more antennas"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "A mayor frecuencia, mayor pérdida en el espacio y más atenuación en paredes y materiales, así que el alcance es menor con la misma potencia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. RF Fundamentals",
+   "subtema": "Bands",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Por qué una señal de 5 o 6 GHz suele cubrir menos área que una de 2,4 GHz con la misma potencia?",
+    "opciones": {
+     "A": "Las radios de 5/6 GHz siempre están limitadas a 1 mW",
+     "B": "Las frecuencias más altas usan menos ancho de banda",
+     "C": "Las frecuencias más altas sufren más pérdida de trayecto y más atenuación al atravesar paredes",
+     "D": "2,4 GHz usa más antenas"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "What is DFS in the 5 GHz band?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A method of combining channels"
+    },
+    {
+     "id": "B",
+     "texto": "A roaming standard"
+    },
+    {
+     "id": "C",
+     "texto": "A security protocol"
+    },
+    {
+     "id": "D",
+     "texto": "Dynamic Frequency Selection, which requires APs on certain channels to detect radar and move away from it"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En los canales DFS el AP debe vigilar si hay radares (meteorológicos o militares) y cambiar de canal si los detecta. Eso puede causar cortes breves.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. RF Fundamentals",
+   "subtema": "DFS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué es DFS en la banda de 5 GHz?",
+    "opciones": {
+     "A": "Un método para combinar canales",
+     "B": "Un estándar de roaming",
+     "C": "Un protocolo de seguridad",
+     "D": "Dynamic Frequency Selection, que obliga a los AP en ciertos canales a detectar radares y cambiar de canal"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "What is EIRP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The channel width"
+    },
+    {
+     "id": "B",
+     "texto": "The noise floor"
+    },
+    {
+     "id": "C",
+     "texto": "The effective radiated power: transmitter power minus cable loss plus antenna gain"
+    },
+    {
+     "id": "D",
+     "texto": "The receiver sensitivity"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EIRP = potencia del transmisor − pérdidas de cable + ganancia de antena. Es lo que regulan las normas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. RF Fundamentals",
+   "subtema": "EIRP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué es el EIRP?",
+    "opciones": {
+     "A": "El ancho del canal",
+     "B": "El piso de ruido",
+     "C": "La potencia radiada efectiva: potencia del transmisor menos la pérdida del cable más la ganancia de la antena",
+     "D": "La sensibilidad del receptor"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "What does antenna gain (dBi) actually represent?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "How the antenna focuses energy in certain directions compared to an isotropic radiator, not extra power"
+    },
+    {
+     "id": "B",
+     "texto": "The antenna's cable length"
+    },
+    {
+     "id": "C",
+     "texto": "The number of spatial streams"
+    },
+    {
+     "id": "D",
+     "texto": "Additional power created by the antenna"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La ganancia no crea energía: concentra la potencia en ciertas direcciones respecto de un radiador isotrópico. Más ganancia significa un haz más estrecho.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. RF Fundamentals",
+   "subtema": "Antenna gain",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué representa realmente la ganancia de una antena (dBi)?",
+    "opciones": {
+     "A": "Cuánto concentra la energía en ciertas direcciones respecto de un radiador isotrópico, no potencia extra",
+     "B": "La longitud del cable de la antena",
+     "C": "La cantidad de flujos espaciales",
+     "D": "Potencia adicional creada por la antena"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "What is the main benefit of MIMO in Wi-Fi?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It reduces the number of channels needed to zero"
+    },
+    {
+     "id": "B",
+     "texto": "Multiple antennas send several spatial streams at once, increasing throughput and reliability"
+    },
+    {
+     "id": "C",
+     "texto": "It increases the legal maximum power"
+    },
+    {
+     "id": "D",
+     "texto": "It removes the need for encryption"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "MIMO usa varias antenas para transmitir varios flujos espaciales en paralelo (más velocidad) y mejorar la recepción (diversidad).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. RF Fundamentals",
+   "subtema": "MIMO",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el principal beneficio de MIMO en Wi-Fi?",
+    "opciones": {
+     "A": "Reduce a cero la cantidad de canales necesarios",
+     "B": "Varias antenas envían varios flujos espaciales a la vez, lo que aumenta el rendimiento y la fiabilidad",
+     "C": "Aumenta la potencia máxima legal",
+     "D": "Elimina la necesidad de cifrado"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Which Wi-Fi generation introduced the 6 GHz band?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Wi-Fi 5"
+    },
+    {
+     "id": "B",
+     "texto": "Wi-Fi 6E"
+    },
+    {
+     "id": "C",
+     "texto": "Wi-Fi 4"
+    },
+    {
+     "id": "D",
+     "texto": "Wi-Fi 6 only on 2.4 GHz"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Wi-Fi 6E es 802.11ax extendido a la banda de 6 GHz. Wi-Fi 7 (802.11be) también la usa, con canales de hasta 320 MHz.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. 802.11 Networking",
+   "subtema": "802.11 versions",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué generación de Wi-Fi incorporó la banda de 6 GHz?",
+    "opciones": {
+     "A": "Wi-Fi 5",
+     "B": "Wi-Fi 6E",
+     "C": "Wi-Fi 4",
+     "D": "Wi-Fi 6 solo en 2,4 GHz"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "Which Wi-Fi 6 feature divides a channel into resource units so the AP can serve several clients in the same transmission?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Band steering"
+    },
+    {
+     "id": "B",
+     "texto": "Beamforming"
+    },
+    {
+     "id": "C",
+     "texto": "DFS"
+    },
+    {
+     "id": "D",
+     "texto": "OFDMA"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OFDMA divide el canal en resource units y atiende a varios clientes a la vez, lo que reduce la latencia en ambientes con muchos clientes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. 802.11 Networking",
+   "subtema": "Wi-Fi 6 features",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué función de Wi-Fi 6 divide el canal en resource units para que el AP atienda a varios clientes en la misma transmisión?"
+   }
+  },
+  {
+   "id": "UI-UWA-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "What is the main new capability of Wi-Fi 7 (802.11be)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Removal of OFDMA"
+    },
+    {
+     "id": "B",
+     "texto": "Multi-Link Operation (MLO), 320 MHz channels and 4096-QAM"
+    },
+    {
+     "id": "C",
+     "texto": "Only 2.4 GHz operation"
+    },
+    {
+     "id": "D",
+     "texto": "WEP support"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Wi-Fi 7 agrega MLO (usar varias bandas a la vez), canales de 320 MHz en 6 GHz y 4096-QAM.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. 802.11 Networking",
+   "subtema": "Wi-Fi 7",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la principal novedad de Wi-Fi 7 (802.11be)?",
+    "opciones": {
+     "A": "Eliminación de OFDMA",
+     "B": "Multi-Link Operation (MLO), canales de 320 MHz y 4096-QAM",
+     "C": "Operación solo en 2,4 GHz",
+     "D": "Soporte de WEP"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "What does dynamic rate selection do when a client moves away from the AP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It lowers the data rate (modulation and coding) to keep the link reliable"
+    },
+    {
+     "id": "B",
+     "texto": "It increases transmit power above legal limits"
+    },
+    {
+     "id": "C",
+     "texto": "It switches the SSID"
+    },
+    {
+     "id": "D",
+     "texto": "It disconnects the client immediately"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al bajar la señal o el SNR, el cliente y el AP pasan a un MCS más robusto y más lento para mantener el enlace. Esto consume más airtime por dato.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. 802.11 Networking",
+   "subtema": "Rate selection",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué hace la selección dinámica de tasa cuando un cliente se aleja del AP?",
+    "opciones": {
+     "A": "Baja la tasa de datos (modulación y codificación) para mantener el enlace fiable",
+     "B": "Sube la potencia por encima de los límites legales",
+     "C": "Cambia el SSID",
+     "D": "Desconecta al cliente de inmediato"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "Who decides when a Wi-Fi client roams to another AP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Mainly the client, although the network can assist with standards such as 802.11k/v/r"
+    },
+    {
+     "id": "B",
+     "texto": "Always the AP with the strongest signal"
+    },
+    {
+     "id": "C",
+     "texto": "Always the controller"
+    },
+    {
+     "id": "D",
+     "texto": "The DHCP server"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Wi-Fi el cliente decide cuándo cambiar de AP. La red puede ayudar con 802.11k (listas de vecinos), 802.11v (sugerencias de transición) y 802.11r (roaming rápido).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. 802.11 Networking",
+   "subtema": "Roaming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Quién decide cuándo un cliente Wi-Fi cambia (hace roaming) a otro AP?",
+    "opciones": {
+     "A": "Principalmente el cliente, aunque la red puede ayudar con estándares como 802.11k/v/r",
+     "B": "Siempre el AP con la señal más fuerte",
+     "C": "Siempre el controlador",
+     "D": "El servidor DHCP"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "Which amendment provides fast BSS transition to speed up roaming with WPA2/WPA3-Enterprise?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "802.11r"
+    },
+    {
+     "id": "B",
+     "texto": "802.11e"
+    },
+    {
+     "id": "C",
+     "texto": "802.11k"
+    },
+    {
+     "id": "D",
+     "texto": "802.11v"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "802.11r (Fast BSS Transition) reduce el tiempo de reautenticación al cambiar de AP, algo clave para voz con 802.1X.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. 802.11 Networking",
+   "subtema": "Roaming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué enmienda ofrece fast BSS transition para acelerar el roaming con WPA2/WPA3-Enterprise?"
+   }
+  },
+  {
+   "id": "UI-UWA-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Which security mode is recommended for an enterprise WLAN where each user has individual credentials?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "WPA2-Personal with a shared key"
+    },
+    {
+     "id": "B",
+     "texto": "WEP"
+    },
+    {
+     "id": "C",
+     "texto": "WPA3/WPA2-Enterprise with 802.1X and a RADIUS server"
+    },
+    {
+     "id": "D",
+     "texto": "Open network"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Enterprise (802.1X/RADIUS) autentica a cada usuario con sus credenciales o certificados y genera claves por sesión. Personal usa una clave compartida.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. 802.11 Networking",
+   "subtema": "Wireless security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué modo de seguridad se recomienda para una WLAN empresarial donde cada usuario tiene credenciales individuales?",
+    "opciones": {
+     "A": "WPA2-Personal con clave compartida",
+     "B": "WEP",
+     "C": "WPA3/WPA2-Enterprise con 802.1X y un servidor RADIUS",
+     "D": "Red abierta"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "Which WPA3 mechanism replaces the PSK 4-way handshake to protect against offline dictionary attacks?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SAE (Simultaneous Authentication of Equals)"
+    },
+    {
+     "id": "B",
+     "texto": "EAP-TLS"
+    },
+    {
+     "id": "C",
+     "texto": "TKIP"
+    },
+    {
+     "id": "D",
+     "texto": "WPS"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "WPA3-Personal usa SAE, que evita que un atacante pruebe contraseñas offline con un handshake capturado. Además da forward secrecy.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. 802.11 Networking",
+   "subtema": "Wireless security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo de WPA3 reemplaza el 4-way handshake de PSK para proteger contra ataques de diccionario offline?"
+   }
+  },
+  {
+   "id": "UI-UWA-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "How does Wi-Fi QoS (WMM) prioritize traffic?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By mapping traffic into access categories (voice, video, best effort, background) with different contention parameters"
+    },
+    {
+     "id": "B",
+     "texto": "By assigning dedicated channels to voice"
+    },
+    {
+     "id": "C",
+     "texto": "By increasing power for voice clients"
+    },
+    {
+     "id": "D",
+     "texto": "By using a separate SSID per application"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "WMM clasifica el tráfico en 4 categorías de acceso con distintos tiempos de espera y ventanas de contención, así voz y video acceden antes al medio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. 802.11 Networking",
+   "subtema": "Wireless QoS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Cómo prioriza el tráfico la QoS de Wi-Fi (WMM)?",
+    "opciones": {
+     "A": "Asignando el tráfico a categorías de acceso (voz, video, best effort, background) con distintos parámetros de contención",
+     "B": "Asignando canales dedicados a la voz",
+     "C": "Subiendo la potencia para los clientes de voz",
+     "D": "Usando un SSID por aplicación"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "Two nearby APs use the same channel and hear each other. What is this called, and what is its effect?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Hidden node; clients cannot associate"
+    },
+    {
+     "id": "B",
+     "texto": "Co-channel interference; the APs must share airtime, reducing capacity"
+    },
+    {
+     "id": "C",
+     "texto": "Adjacent channel interference; frames are corrupted"
+    },
+    {
+     "id": "D",
+     "texto": "Multipath; signals cancel"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En la interferencia cocanal, los equipos del mismo canal se escuchan y esperan su turno (CSMA/CA), así que comparten el airtime. Se reduce con buen plan de canales y potencia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. WLAN Planning and Design",
+   "subtema": "Interference",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Dos AP cercanos usan el mismo canal y se escuchan entre sí. ¿Cómo se llama esto y qué efecto tiene?",
+    "opciones": {
+     "A": "Nodo oculto; los clientes no pueden asociarse",
+     "B": "Interferencia cocanal; los AP deben compartir el airtime, lo que reduce la capacidad",
+     "C": "Interferencia de canal adyacente; las tramas se corrompen",
+     "D": "Multitrayecto; las señales se cancelan"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Why is adjacent channel interference often worse than co-channel interference?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Overlapping channels do not decode each other's frames, so transmissions collide and corrupt data instead of waiting"
+    },
+    {
+     "id": "B",
+     "texto": "It improves roaming"
+    },
+    {
+     "id": "C",
+     "texto": "It increases channel width"
+    },
+    {
+     "id": "D",
+     "texto": "It only affects 6 GHz"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con canales solapados, los equipos no interpretan las tramas del otro como Wi-Fi válido y transmiten a la vez, lo que genera colisiones y retransmisiones. Por eso en 2,4 GHz se usan solo 1, 6 y 11.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. WLAN Planning and Design",
+   "subtema": "Interference",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Por qué la interferencia de canal adyacente suele ser peor que la cocanal?",
+    "opciones": {
+     "A": "Los canales solapados no decodifican las tramas del otro, así que las transmisiones chocan y se corrompen en lugar de esperar",
+     "B": "Mejora el roaming",
+     "C": "Aumenta el ancho del canal",
+     "D": "Solo afecta a 6 GHz"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "A client sees a signal of -65 dBm and a noise floor of -92 dBm. What is the SNR?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "-27 dB"
+    },
+    {
+     "id": "B",
+     "texto": "65 dB"
+    },
+    {
+     "id": "C",
+     "texto": "157 dB"
+    },
+    {
+     "id": "D",
+     "texto": "27 dB"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "SNR = señal − ruido = −65 − (−92) = 27 dB. Para datos se busca al menos 20 a 25 dB y para voz unos 25 dB o más.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. WLAN Planning and Design",
+   "subtema": "SNR",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Un cliente ve una señal de −65 dBm y un piso de ruido de −92 dBm. ¿Cuál es el SNR?"
+   }
+  },
+  {
+   "id": "UI-UWA-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "What does a higher MCS (modulation and coding scheme) require?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Less SNR"
+    },
+    {
+     "id": "B",
+     "texto": "A higher SNR, because denser modulations are more sensitive to noise"
+    },
+    {
+     "id": "C",
+     "texto": "Wider spacing between APs"
+    },
+    {
+     "id": "D",
+     "texto": "2.4 GHz operation"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los MCS altos (por ejemplo, 1024-QAM) dan más velocidad pero exigen buena señal y SNR alto. Con poca señal se cae a MCS más bajos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. WLAN Planning and Design",
+   "subtema": "MCS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué requiere un MCS (esquema de modulación y codificación) más alto?",
+    "opciones": {
+     "A": "Menos SNR",
+     "B": "Un SNR más alto, porque las modulaciones más densas son más sensibles al ruido",
+     "C": "Más separación entre AP",
+     "D": "Operar en 2,4 GHz"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "Why do designers raise the minimum data rate on a high-density WLAN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To allow legacy 802.11b clients"
+    },
+    {
+     "id": "B",
+     "texto": "To increase legal power"
+    },
+    {
+     "id": "C",
+     "texto": "To disable roaming"
+    },
+    {
+     "id": "D",
+     "texto": "To prevent clients from using slow rates that consume a lot of airtime and to shrink the effective cell size"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Subir la tasa mínima elimina las tasas lentas que ocupan mucho airtime (incluidos los beacons) y achica la celda efectiva, lo que fomenta el roaming.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. WLAN Planning and Design",
+   "subtema": "Minimum rate control",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Por qué los diseñadores suben la tasa mínima de datos en una WLAN de alta densidad?",
+    "opciones": {
+     "A": "Para permitir clientes antiguos 802.11b",
+     "B": "Para aumentar la potencia legal",
+     "C": "Para desactivar el roaming",
+     "D": "Para evitar que los clientes usen tasas lentas que consumen mucho airtime y achicar la celda efectiva"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "What does a minimum RSSI setting do on a UniFi AP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Sets the AP transmit power"
+    },
+    {
+     "id": "B",
+     "texto": "Increases the channel width"
+    },
+    {
+     "id": "C",
+     "texto": "Blocks all clients below 6 GHz"
+    },
+    {
+     "id": "D",
+     "texto": "Disconnects clients whose signal falls below the threshold so they look for a better AP"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El mínimo de RSSI desconecta a clientes con señal débil para que busquen otro AP ('clientes pegajosos'). Un valor muy agresivo puede causar desconexiones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. WLAN Planning and Design",
+   "subtema": "Minimum RSSI",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué hace el ajuste de RSSI mínimo en un AP UniFi?",
+    "opciones": {
+     "A": "Fija la potencia de transmisión del AP",
+     "B": "Aumenta el ancho del canal",
+     "C": "Bloquea a todos los clientes fuera de 6 GHz",
+     "D": "Desconecta a los clientes cuya señal cae por debajo del umbral para que busquen un AP mejor"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "For a high-density venue on 5 GHz, which channel width is usually preferred?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "160 MHz for maximum speed"
+    },
+    {
+     "id": "B",
+     "texto": "80 MHz on every AP"
+    },
+    {
+     "id": "C",
+     "texto": "40 MHz on 2.4 GHz"
+    },
+    {
+     "id": "D",
+     "texto": "20 MHz, to have more non-overlapping channels and less co-channel interference"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En alta densidad importa la capacidad total más que la velocidad pico: canales de 20 MHz (o 40) dan más canales distintos y menos interferencia cocanal.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. WLAN Planning and Design",
+   "subtema": "Channel planning",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Para un lugar de alta densidad en 5 GHz, ¿qué ancho de canal se suele preferir?",
+    "opciones": {
+     "A": "160 MHz para máxima velocidad",
+     "B": "80 MHz en todos los AP",
+     "C": "40 MHz en 2,4 GHz",
+     "D": "20 MHz, para tener más canales sin solapamiento y menos interferencia cocanal"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Why should cells of neighboring APs overlap moderately (for example around 15–20%)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To allow clients to roam without losing coverage while limiting co-channel interference"
+    },
+    {
+     "id": "B",
+     "texto": "To reduce the number of SSIDs"
+    },
+    {
+     "id": "C",
+     "texto": "To make all APs use the same channel"
+    },
+    {
+     "id": "D",
+     "texto": "To avoid DHCP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un solapamiento moderado da cobertura continua para el roaming. Demasiado solapamiento aumenta la interferencia cocanal y los clientes pegajosos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. WLAN Planning and Design",
+   "subtema": "Coverage and overlap",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Por qué las celdas de AP vecinos deben solaparse en forma moderada (por ejemplo, alrededor de 15 a 20 %)?",
+    "opciones": {
+     "A": "Para que los clientes hagan roaming sin perder cobertura, limitando la interferencia cocanal",
+     "B": "Para reducir la cantidad de SSID",
+     "C": "Para que todos los AP usen el mismo canal",
+     "D": "Para evitar DHCP"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "Airtime is a shared resource. Which client behavior consumes the most airtime per megabit transferred?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A wired client"
+    },
+    {
+     "id": "B",
+     "texto": "A nearby Wi-Fi 6 client using a high MCS"
+    },
+    {
+     "id": "C",
+     "texto": "A client in power save"
+    },
+    {
+     "id": "D",
+     "texto": "A distant client using a low data rate"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un cliente lejano a baja tasa tarda mucho más en enviar los mismos datos y ocupa el canal por más tiempo, lo que afecta a todos los de la celda.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. WLAN Planning and Design",
+   "subtema": "Airtime vs capacity",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "El airtime es un recurso compartido. ¿Qué comportamiento de cliente consume más airtime por megabit transferido?",
+    "opciones": {
+     "A": "Un cliente cableado",
+     "B": "Un cliente Wi-Fi 6 cercano con un MCS alto",
+     "C": "Un cliente en ahorro de energía",
+     "D": "Un cliente lejano con una tasa de datos baja"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of a predictive or on-site wireless survey before deployment?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To determine AP placement, channels and power to meet coverage and capacity requirements"
+    },
+    {
+     "id": "B",
+     "texto": "To test the Internet link"
+    },
+    {
+     "id": "C",
+     "texto": "To update AP firmware"
+    },
+    {
+     "id": "D",
+     "texto": "To configure VLANs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El relevamiento (predictivo o en sitio) define dónde poner los AP, con qué canales y potencias, para cumplir los requisitos de cobertura y capacidad. Luego se valida tras instalar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. WLAN Deployment",
+   "subtema": "Site surveys",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la finalidad de un relevamiento inalámbrico predictivo o en sitio antes del despliegue?",
+    "opciones": {
+     "A": "Determinar la ubicación, los canales y la potencia de los AP para cumplir los requisitos de cobertura y capacidad",
+     "B": "Probar el enlace a Internet",
+     "C": "Actualizar el firmware de los AP",
+     "D": "Configurar VLAN"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "What does spectrum analysis reveal that a normal Wi-Fi scan cannot?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "DHCP lease times"
+    },
+    {
+     "id": "B",
+     "texto": "The SSIDs of hidden networks only"
+    },
+    {
+     "id": "C",
+     "texto": "Client passwords"
+    },
+    {
+     "id": "D",
+     "texto": "Non-Wi-Fi interference sources such as microwave ovens, Bluetooth or analog cameras"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El análisis de espectro mide la energía de RF en cada frecuencia y detecta fuentes que no son Wi-Fi (microondas, cámaras, radares). Un escaneo Wi-Fi solo ve tramas 802.11.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. WLAN Deployment",
+   "subtema": "Spectral analysis",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué revela el análisis de espectro que un escaneo Wi-Fi normal no puede?",
+    "opciones": {
+     "A": "Los tiempos de concesión DHCP",
+     "B": "Solo los SSID de redes ocultas",
+     "C": "Las contraseñas de los clientes",
+     "D": "Fuentes de interferencia que no son Wi-Fi, como hornos de microondas, Bluetooth o cámaras analógicas"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "What does band steering do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Combines two bands into one channel"
+    },
+    {
+     "id": "B",
+     "texto": "Forces all clients onto 2.4 GHz"
+    },
+    {
+     "id": "C",
+     "texto": "Encourages dual-band clients to connect to 5 GHz (or 6 GHz) instead of the crowded 2.4 GHz band"
+    },
+    {
+     "id": "D",
+     "texto": "Changes channels automatically"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Band steering empuja a los clientes de doble banda hacia 5/6 GHz, que tiene más canales y capacidad, y deja 2,4 GHz para equipos que solo la soportan.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. WLAN Deployment",
+   "subtema": "Band steering",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué hace band steering?",
+    "opciones": {
+     "A": "Combina dos bandas en un canal",
+     "B": "Obliga a todos los clientes a usar 2,4 GHz",
+     "C": "Incentiva a los clientes de doble banda a conectarse en 5 GHz (o 6 GHz) en lugar de la congestionada 2,4 GHz",
+     "D": "Cambia los canales automáticamente"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "What is a drawback of using wireless mesh uplinks between APs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The backhaul uses airtime on the same radios, reducing throughput, especially with multiple hops"
+    },
+    {
+     "id": "B",
+     "texto": "Mesh APs cannot be managed"
+    },
+    {
+     "id": "C",
+     "texto": "Mesh APs cannot use WPA2"
+    },
+    {
+     "id": "D",
+     "texto": "Mesh requires fiber"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En mesh, el AP repite el tráfico por aire: cada salto consume airtime y reduce el rendimiento a la mitad o más. Conviene usarlo solo cuando no hay cable.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. WLAN Deployment",
+   "subtema": "Mesh uplinks",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué desventaja tiene usar uplinks mesh inalámbricos entre AP?",
+    "opciones": {
+     "A": "El backhaul usa airtime en las mismas radios y reduce el rendimiento, sobre todo con varios saltos",
+     "B": "Los AP mesh no se pueden gestionar",
+     "C": "Los AP mesh no pueden usar WPA2",
+     "D": "Mesh requiere fibra"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "Users report Wi-Fi drops in one area. Which tool in the UniFi ecosystem helps measure coverage and run speed and stress tests from a mobile device?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "WiFiman"
+    },
+    {
+     "id": "B",
+     "texto": "Netinstall"
+    },
+    {
+     "id": "C",
+     "texto": "CAPWAP"
+    },
+    {
+     "id": "D",
+     "texto": "Torch"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "WiFiman (app móvil y escritorio) mide señal, velocidad y hace pruebas, lo que ayuda a encontrar zonas con poca cobertura.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. WLAN Troubleshooting",
+   "subtema": "Coverage analysis",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Los usuarios reportan cortes de Wi-Fi en una zona. ¿Qué herramienta del ecosistema UniFi ayuda a medir cobertura y hacer pruebas de velocidad y estrés desde un móvil?"
+   }
+  },
+  {
+   "id": "UI-UWA-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "A client is connected to a distant AP with a weak signal even though a closer AP is available. What is this problem usually called?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Hidden SSID"
+    },
+    {
+     "id": "B",
+     "texto": "Rogue AP"
+    },
+    {
+     "id": "C",
+     "texto": "Sticky client"
+    },
+    {
+     "id": "D",
+     "texto": "DFS event"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un cliente pegajoso no hace roaming aunque haya un AP mejor. Se mitiga con buen diseño de celdas, RSSI mínimo y 802.11k/v.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. WLAN Troubleshooting",
+   "subtema": "Connectivity problems",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Un cliente sigue conectado a un AP lejano con señal débil aunque haya uno más cerca. ¿Cómo se suele llamar este problema?",
+    "opciones": {
+     "A": "SSID oculto",
+     "B": "AP no autorizado (rogue)",
+     "C": "Cliente pegajoso (sticky client)",
+     "D": "Evento DFS"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "Why can heavy broadcast and multicast traffic hurt Wi-Fi performance?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Broadcast/multicast frames are sent at low basic rates without acknowledgments, consuming a lot of airtime"
+    },
+    {
+     "id": "B",
+     "texto": "They are always encrypted twice"
+    },
+    {
+     "id": "C",
+     "texto": "They disable WPA3"
+    },
+    {
+     "id": "D",
+     "texto": "They force all clients to 6 GHz"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El broadcast y multicast se transmiten a tasas básicas bajas y sin ACK, así que ocupan mucho airtime. Se mitiga con multicast enhancement (conversión a unicast), bloqueo de multicast o proxy ARP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. WLAN Troubleshooting",
+   "subtema": "Multicast and broadcast mitigation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Por qué el tráfico broadcast y multicast intenso puede afectar el rendimiento del Wi-Fi?",
+    "opciones": {
+     "A": "Las tramas broadcast/multicast se envían a tasas básicas bajas y sin acuse, y consumen mucho airtime",
+     "B": "Siempre se cifran dos veces",
+     "C": "Desactivan WPA3",
+     "D": "Obligan a todos los clientes a usar 6 GHz"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "A client is associated with good signal but cannot reach any network resource. What should be checked first?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Whether the client received a valid IP address, gateway and DNS from DHCP"
+    },
+    {
+     "id": "B",
+     "texto": "The AP transmit power"
+    },
+    {
+     "id": "C",
+     "texto": "The channel width"
+    },
+    {
+     "id": "D",
+     "texto": "The antenna gain"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si la asociación y la señal están bien, el problema suele estar en capa 3: DHCP (IP, gateway, DNS), VLAN mal asignada o reglas de firewall.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. WLAN Troubleshooting",
+   "subtema": "Connectivity problems",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Un cliente está asociado con buena señal pero no llega a ningún recurso de la red. ¿Qué conviene revisar primero?",
+    "opciones": {
+     "A": "Si el cliente recibió por DHCP una IP, gateway y DNS válidos",
+     "B": "La potencia de transmisión del AP",
+     "C": "El ancho del canal",
+     "D": "La ganancia de la antena"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of UniFi device adoption?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To bring a new device under management of a UniFi Network application"
+    },
+    {
+     "id": "B",
+     "texto": "To reset a device to factory defaults"
+    },
+    {
+     "id": "C",
+     "texto": "To assign the device a public IP address"
+    },
+    {
+     "id": "D",
+     "texto": "To upgrade the device firmware automatically"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La adopción vincula el equipo a la aplicación UniFi Network para que reciba configuración y se administre desde allí.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intro to UniFi WLANs",
+   "subtema": "Adoption",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirve la adopción de un equipo UniFi?",
+    "opciones": {
+     "A": "Para ponerlo bajo la gestión de una aplicación UniFi Network",
+     "B": "Para restablecerlo de fábrica",
+     "C": "Para asignarle una IP pública",
+     "D": "Para actualizar su firmware automáticamente"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "Which network setting is commonly used to place each SSID in its own Layer 2 segment?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Assigning a different VLAN to each SSID"
+    },
+    {
+     "id": "B",
+     "texto": "Hiding the SSID"
+    },
+    {
+     "id": "C",
+     "texto": "Using a different transmit power per SSID"
+    },
+    {
+     "id": "D",
+     "texto": "Using a different channel per SSID"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada SSID se asocia a una red (VLAN). El AP etiqueta el tráfico hacia el switch, que debe tener el puerto en trunk con esas VLAN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intro to UniFi WLANs",
+   "subtema": "SSIDs and VLANs",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué ajuste se usa normalmente para que cada SSID quede en su propio segmento de capa 2?",
+    "opciones": {
+     "A": "Asignar una VLAN distinta a cada SSID",
+     "B": "Ocultar el SSID",
+     "C": "Usar una potencia distinta por SSID",
+     "D": "Usar un canal distinto por SSID"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "Which 2.4 GHz channels are non-overlapping in most regions?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "2, 7 and 12"
+    },
+    {
+     "id": "B",
+     "texto": "3, 8 and 13"
+    },
+    {
+     "id": "C",
+     "texto": "1, 5, 9 and 13"
+    },
+    {
+     "id": "D",
+     "texto": "1, 6 and 11"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con canales de 20 MHz separados 5 MHz, solo 1, 6 y 11 no se solapan en la mayoría de los países.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. RF Fundamentals",
+   "subtema": "2.4 GHz channels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué canales de 2,4 GHz no se solapan en la mayoría de las regiones?",
+    "opciones": {
+     "A": "2, 7 y 12",
+     "B": "3, 8 y 13",
+     "C": "1, 5, 9 y 13",
+     "D": "1, 6 y 11"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "A signal drops from -50 dBm to -60 dBm. How has the received power changed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It is twice as strong"
+    },
+    {
+     "id": "B",
+     "texto": "It is ten times weaker"
+    },
+    {
+     "id": "C",
+     "texto": "It is half as strong"
+    },
+    {
+     "id": "D",
+     "texto": "It is 10% weaker"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada 10 dB equivale a un factor 10 en potencia. Pasar de -50 a -60 dBm es una décima parte de la potencia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. RF Fundamentals",
+   "subtema": "dB math",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Una señal baja de -50 dBm a -60 dBm. ¿Cómo cambió la potencia recibida?",
+    "opciones": {
+     "A": "Es el doble",
+     "B": "Es diez veces más débil",
+     "C": "Es la mitad",
+     "D": "Es un 10 % más débil"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "What is multipath?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The AP uses several channels at once"
+    },
+    {
+     "id": "B",
+     "texto": "Several SSIDs share one radio"
+    },
+    {
+     "id": "C",
+     "texto": "A client connects to several APs at the same time"
+    },
+    {
+     "id": "D",
+     "texto": "The signal reaches the receiver through several reflected paths at slightly different times"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las reflexiones hacen que lleguen copias desfasadas de la señal. En equipos antiguos degradaba la señal; MIMO lo aprovecha para enviar varios flujos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. RF Fundamentals",
+   "subtema": "RF behavior",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué es el multitrayecto (multipath)?",
+    "opciones": {
+     "A": "El AP usa varios canales a la vez",
+     "B": "Varios SSID comparten una radio",
+     "C": "Un cliente se conecta a varios AP a la vez",
+     "D": "La señal llega al receptor por varias rutas reflejadas con pequeños retrasos"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "Which material typically causes the highest attenuation for Wi-Fi signals?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Glass without metal coating"
+    },
+    {
+     "id": "B",
+     "texto": "Drywall"
+    },
+    {
+     "id": "C",
+     "texto": "Wooden doors"
+    },
+    {
+     "id": "D",
+     "texto": "Concrete and metal"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El hormigón (sobre todo armado) y el metal atenúan o reflejan mucho más que el yeso, la madera o el vidrio común.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. RF Fundamentals",
+   "subtema": "Attenuation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué material suele causar la mayor atenuación a la señal Wi-Fi?",
+    "opciones": {
+     "A": "Vidrio sin recubrimiento metálico",
+     "B": "Placa de yeso",
+     "C": "Puertas de madera",
+     "D": "Hormigón y metal"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "What is the Fresnel zone, important for outdoor point-to-point links?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The coverage area behind an antenna"
+    },
+    {
+     "id": "B",
+     "texto": "The maximum distance of a link"
+    },
+    {
+     "id": "C",
+     "texto": "The area where DFS is required"
+    },
+    {
+     "id": "D",
+     "texto": "An elliptical area around the line of sight that should be mostly free of obstructions"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Además de la visión directa, la zona de Fresnel debe estar libre en al menos un 60 % para evitar pérdidas por difracción.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. RF Fundamentals",
+   "subtema": "Outdoor links",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué es la zona de Fresnel, importante en enlaces exteriores punto a punto?",
+    "opciones": {
+     "A": "El área de cobertura detrás de una antena",
+     "B": "La distancia máxima de un enlace",
+     "C": "La zona donde se exige DFS",
+     "D": "Un área elíptica alrededor de la línea de vista que debe estar casi libre de obstáculos"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "What is the role of the 802.11 beacon frame?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It carries encrypted user data"
+    },
+    {
+     "id": "B",
+     "texto": "The AP periodically announces the SSID, supported rates and capabilities"
+    },
+    {
+     "id": "C",
+     "texto": "It acknowledges data frames"
+    },
+    {
+     "id": "D",
+     "texto": "The client requests to join the network"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los beacons se envían periódicamente (aprox. cada 102 ms) con SSID, tasas y capacidades. Cada SSID suma beacons, por eso muchos SSID consumen airtime.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. 802.11 Networking",
+   "subtema": "Management frames",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la función de la trama beacon de 802.11?",
+    "opciones": {
+     "A": "Transporta datos de usuario cifrados",
+     "B": "El AP anuncia periódicamente el SSID, las tasas soportadas y sus capacidades",
+     "C": "Confirma tramas de datos",
+     "D": "El cliente pide unirse a la red"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "Which mechanism do Wi-Fi stations use to share the medium?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TDMA scheduled by GPS"
+    },
+    {
+     "id": "B",
+     "texto": "CSMA/CA"
+    },
+    {
+     "id": "C",
+     "texto": "Token passing"
+    },
+    {
+     "id": "D",
+     "texto": "CSMA/CD"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Wi-Fi no puede detectar colisiones mientras transmite, así que usa CSMA/CA: escucha, espera un tiempo aleatorio y espera ACK.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. 802.11 Networking",
+   "subtema": "Medium access",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo usan las estaciones Wi-Fi para compartir el medio?",
+    "opciones": {
+     "A": "TDMA programado por GPS",
+     "B": "CSMA/CA",
+     "C": "Paso de testigo",
+     "D": "CSMA/CD"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "Which 802.11 amendment helps clients make better roaming decisions by providing neighbor reports?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "802.11w"
+    },
+    {
+     "id": "B",
+     "texto": "802.11k"
+    },
+    {
+     "id": "C",
+     "texto": "802.11h"
+    },
+    {
+     "id": "D",
+     "texto": "802.11r"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "802.11k da listas de AP vecinos; 802.11v permite sugerir la transición y 802.11r acelera la reautenticación. 802.11w protege tramas de gestión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. 802.11 Networking",
+   "subtema": "Roaming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué enmienda 802.11 ayuda al cliente a decidir mejor el roaming con informes de vecinos?",
+    "opciones": {
+     "A": "802.11w",
+     "B": "802.11k",
+     "C": "802.11h",
+     "D": "802.11r"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "What does 802.11w (protected management frames) protect against?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Forged deauthentication and disassociation attacks"
+    },
+    {
+     "id": "B",
+     "texto": "DHCP exhaustion"
+    },
+    {
+     "id": "C",
+     "texto": "Weak signal"
+    },
+    {
+     "id": "D",
+     "texto": "Co-channel interference"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PMF protege tramas de gestión como deauth y disassoc. Es obligatorio con WPA3.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. 802.11 Networking",
+   "subtema": "Security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Contra qué protege 802.11w (tramas de gestión protegidas)?",
+    "opciones": {
+     "A": "Ataques con desautenticaciones y desasociaciones falsificadas",
+     "B": "Agotamiento de DHCP",
+     "C": "Señal débil",
+     "D": "Interferencia cocanal"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "What is a common design target for signal strength for voice-grade Wi-Fi coverage?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "About -30 dBm everywhere"
+    },
+    {
+     "id": "B",
+     "texto": "About -85 dBm at the edge of the cell"
+    },
+    {
+     "id": "C",
+     "texto": "Any signal above -95 dBm"
+    },
+    {
+     "id": "D",
+     "texto": "About -67 dBm or better at the edge of the cell"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para voz y aplicaciones exigentes se suele diseñar a -67 dBm o mejor con buena SNR (25 dB o más). -85 dBm solo sirve para datos básicos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. WLAN Planning and Design",
+   "subtema": "Coverage design",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué objetivo de señal se suele usar para cobertura Wi-Fi apta para voz?",
+    "opciones": {
+     "A": "Alrededor de -30 dBm en todas partes",
+     "B": "Alrededor de -85 dBm en el borde",
+     "C": "Cualquier señal mayor de -95 dBm",
+     "D": "Alrededor de -67 dBm o mejor en el borde de la celda"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "Why is it recommended to lower AP transmit power in dense deployments?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To enable mesh"
+    },
+    {
+     "id": "B",
+     "texto": "To save electricity only"
+    },
+    {
+     "id": "C",
+     "texto": "To make cells smaller, reduce co-channel interference and keep power closer to clients' power"
+    },
+    {
+     "id": "D",
+     "texto": "To increase the range of each AP"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Potencias altas agrandan la celda y aumentan la contención cocanal. Además los clientes transmiten con menos potencia, y una potencia del AP más pareja evita enlaces asimétricos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. WLAN Planning and Design",
+   "subtema": "Power planning",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Por qué se recomienda bajar la potencia de los AP en despliegues densos?",
+    "opciones": {
+     "A": "Para habilitar mesh",
+     "B": "Solo para ahorrar electricidad",
+     "C": "Para achicar las celdas, reducir interferencia cocanal y acercarse a la potencia de los clientes",
+     "D": "Para aumentar el alcance de cada AP"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "How should APs normally be mounted for omnidirectional coverage in an office?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Inside a metal cabinet"
+    },
+    {
+     "id": "B",
+     "texto": "On the floor under desks"
+    },
+    {
+     "id": "C",
+     "texto": "On the ceiling, facing down, away from metal obstructions"
+    },
+    {
+     "id": "D",
+     "texto": "Behind a wall-mounted TV"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las antenas internas de los AP de techo están pensadas para montarse en el cielorraso. Gabinetes metálicos u obstáculos degradan mucho la cobertura.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. WLAN Planning and Design",
+   "subtema": "AP placement",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Cómo se suelen montar los AP para cobertura omnidireccional en una oficina?",
+    "opciones": {
+     "A": "Dentro de un gabinete metálico",
+     "B": "En el piso debajo de los escritorios",
+     "C": "En el techo, mirando hacia abajo, lejos de obstáculos metálicos",
+     "D": "Detrás de un televisor de pared"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "What capacity factor matters most when planning a WLAN for a lecture hall?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The number of simultaneous clients and their applications"
+    },
+    {
+     "id": "B",
+     "texto": "The brand of laptops used"
+    },
+    {
+     "id": "C",
+     "texto": "The number of floors"
+    },
+    {
+     "id": "D",
+     "texto": "The size of the building's parking lot"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En alta densidad manda la capacidad: cuántos clientes simultáneos, qué apps usan y su throughput. De ahí salen los AP y radios necesarios.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. WLAN Planning and Design",
+   "subtema": "Capacity planning",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué factor de capacidad importa más al planificar una WLAN para un auditorio?",
+    "opciones": {
+     "A": "La cantidad de clientes simultáneos y sus aplicaciones",
+     "B": "La marca de las laptops",
+     "C": "La cantidad de pisos",
+     "D": "El tamaño del estacionamiento"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "Which power source is commonly used to power UniFi access points through the network cable?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "USB-C"
+    },
+    {
+     "id": "B",
+     "texto": "PoE (802.3af/at/bt)"
+    },
+    {
+     "id": "C",
+     "texto": "Battery only"
+    },
+    {
+     "id": "D",
+     "texto": "Power over Wi-Fi"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los AP UniFi se alimentan por PoE desde un switch o inyector. Hay que verificar que el presupuesto PoE y el estándar (af/at/bt) alcancen.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. WLAN Deployment",
+   "subtema": "PoE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué alimentación se usa habitualmente para los AP UniFi a través del cable de red?",
+    "opciones": {
+     "A": "USB-C",
+     "B": "PoE (802.3af/at/bt)",
+     "C": "Solo batería",
+     "D": "Alimentación por Wi-Fi"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "Why should firmware be kept consistent and up to date across UniFi APs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To change the radio frequency band"
+    },
+    {
+     "id": "B",
+     "texto": "To increase the AP warranty"
+    },
+    {
+     "id": "C",
+     "texto": "To get bug fixes and security patches and ensure consistent features"
+    },
+    {
+     "id": "D",
+     "texto": "It is not recommended to update firmware"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las actualizaciones traen correcciones y parches de seguridad; versiones mezcladas pueden causar comportamientos distintos entre AP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. WLAN Deployment",
+   "subtema": "Firmware",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Por qué conviene mantener el firmware de los AP UniFi actualizado y homogéneo?",
+    "opciones": {
+     "A": "Para cambiar de banda de frecuencia",
+     "B": "Para ampliar la garantía",
+     "C": "Para obtener correcciones y parches de seguridad y tener funciones coherentes",
+     "D": "No se recomienda actualizar"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "Clients on 2.4 GHz experience poor throughput even with strong signal. What is a likely cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Minimum RSSI disabled"
+    },
+    {
+     "id": "B",
+     "texto": "DHCP lease time too long"
+    },
+    {
+     "id": "C",
+     "texto": "Too few SSIDs"
+    },
+    {
+     "id": "D",
+     "texto": "Interference and channel congestion from neighboring networks and devices"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "2,4 GHz tiene solo 3 canales limpios y compite con redes vecinas, Bluetooth y microondas. Buena señal no implica buena SNR ni airtime libre.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. WLAN Troubleshooting",
+   "subtema": "Interference",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Los clientes en 2,4 GHz tienen bajo rendimiento aunque la señal es fuerte. ¿Cuál es una causa probable?",
+    "opciones": {
+     "A": "RSSI mínimo desactivado",
+     "B": "Tiempo de préstamo DHCP muy largo",
+     "C": "Muy pocos SSID",
+     "D": "Interferencia y congestión de canal por redes y equipos vecinos"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "A client authenticates with WPA2-Enterprise intermittently failing. Which component should be checked besides the AP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The RADIUS server and its certificates"
+    },
+    {
+     "id": "B",
+     "texto": "The PoE budget"
+    },
+    {
+     "id": "C",
+     "texto": "The channel width"
+    },
+    {
+     "id": "D",
+     "texto": "The DNS forwarders only"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En 802.1X la autenticación depende del RADIUS: alcanzabilidad, secreto compartido y certificados válidos que el cliente confíe.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. WLAN Troubleshooting",
+   "subtema": "Authentication troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Un cliente con WPA2-Enterprise falla la autenticación de forma intermitente. ¿Qué componente hay que revisar además del AP?",
+    "opciones": {
+     "A": "El servidor RADIUS y sus certificados",
+     "B": "El presupuesto PoE",
+     "C": "El ancho de canal",
+     "D": "Solo los reenviadores DNS"
+    }
+   }
+  },
+  {
+   "id": "UI-UWA-0060",
+   "numero": 60,
+   "tipo": "unica",
+   "enunciado": "What does a high retry rate on a radio usually indicate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "That the AP is working optimally"
+    },
+    {
+     "id": "B",
+     "texto": "That WPA3 is enabled"
+    },
+    {
+     "id": "C",
+     "texto": "Interference, collisions or weak signal causing frames to be retransmitted"
+    },
+    {
+     "id": "D",
+     "texto": "That too few clients are connected"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Muchos reintentos significan tramas perdidas por interferencia, nodo oculto o señal pobre. Consumen airtime y bajan el rendimiento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. WLAN Troubleshooting",
+   "subtema": "Retries",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso UWA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué indica normalmente una tasa alta de reintentos en una radio?",
+    "opciones": {
+     "A": "Que el AP funciona de forma óptima",
+     "B": "Que WPA3 está habilitado",
+     "C": "Interferencia, colisiones o señal débil que obligan a retransmitir tramas",
+     "D": "Que hay muy pocos clientes"
+    }
+   }
+  }
+ ]
+}

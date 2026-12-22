@@ -1,0 +1,2842 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "UI-URSCA",
+  "titulo": "Ubiquiti UniFi Routing, Switching and Cybersecurity Admin (URSCA) (banco propio según el temario oficial del curso)",
+  "fuente": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti",
+  "puntajeAprobacion": 65,
+  "tiempoMinutos": 60,
+  "preguntasExamen": 40,
+  "nota": "El examen URSCA dura 60 minutos y se aprueba con 65 %. Ubiquiti no publica la cantidad de preguntas; se usan 40 como referencia.",
+  "temas": [
+   {
+    "tema": "1. Network Theory",
+    "peso": 14
+   },
+   {
+    "tema": "2. Network Design",
+    "peso": 16
+   },
+   {
+    "tema": "3. Switching",
+    "peso": 18
+   },
+   {
+    "tema": "4. Routing",
+    "peso": 16
+   },
+   {
+    "tema": "5. Services",
+    "peso": 20
+   },
+   {
+    "tema": "6. Cybersecurity",
+    "peso": 16
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "UI-URSCA-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "At which OSI layer do IP addresses and routers operate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Layer 3 (network)"
+    },
+    {
+     "id": "B",
+     "texto": "Layer 1 (physical)"
+    },
+    {
+     "id": "C",
+     "texto": "Layer 4 (transport)"
+    },
+    {
+     "id": "D",
+     "texto": "Layer 2 (data link)"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La capa 3 (red) usa direcciones IP y routers. La capa 2 usa MAC y switches, y la 4 usa puertos TCP/UDP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Network Theory",
+   "subtema": "OSI model",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿En qué capa del modelo OSI operan las direcciones IP y los routers?",
+    "opciones": {
+     "A": "Capa 3 (red)",
+     "B": "Capa 1 (física)",
+     "C": "Capa 4 (transporte)",
+     "D": "Capa 2 (enlace de datos)"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "Which transport protocol and port does DNS mainly use for normal queries?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TCP 443"
+    },
+    {
+     "id": "B",
+     "texto": "UDP 53"
+    },
+    {
+     "id": "C",
+     "texto": "TCP 80"
+    },
+    {
+     "id": "D",
+     "texto": "UDP 67"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las consultas DNS normales usan UDP 53 (TCP 53 para respuestas grandes o transferencias de zona). DHCP usa UDP 67/68 y HTTPS TCP 443.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Network Theory",
+   "subtema": "Ports",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo de transporte y puerto usa principalmente DNS para las consultas normales?"
+   }
+  },
+  {
+   "id": "UI-URSCA-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "Which IPv6 mechanism replaces ARP for resolving neighbor link-layer addresses?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Router Advertisement only"
+    },
+    {
+     "id": "B",
+     "texto": "Neighbor Discovery (NS/NA messages)"
+    },
+    {
+     "id": "C",
+     "texto": "DHCPv6"
+    },
+    {
+     "id": "D",
+     "texto": "Proxy ARP"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IPv6 usa Neighbor Discovery: Neighbor Solicitation y Neighbor Advertisement (ICMPv6) resuelven la MAC del vecino, sin broadcast.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Network Theory",
+   "subtema": "IPv6 communication",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo de IPv6 reemplaza a ARP para resolver la dirección de enlace de los vecinos?",
+    "opciones": {
+     "A": "Solo Router Advertisement",
+     "B": "Neighbor Discovery (mensajes NS/NA)",
+     "C": "DHCPv6",
+     "D": "Proxy ARP"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0004",
+   "numero": 4,
+   "tipo": "multiple",
+   "enunciado": "Which two statements describe UDP? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It guarantees ordered delivery"
+    },
+    {
+     "id": "B",
+     "texto": "It is connectionless"
+    },
+    {
+     "id": "C",
+     "texto": "It is used only by web traffic"
+    },
+    {
+     "id": "D",
+     "texto": "It uses a three-way handshake"
+    },
+    {
+     "id": "E",
+     "texto": "It has no built-in retransmission"
+    }
+   ],
+   "correctas": [
+    "B",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "UDP es sin conexión y no retransmite: es liviano y apto para voz, video o DNS. TCP es el que usa handshake y entrega ordenada.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Network Theory",
+   "subtema": "Transport protocols",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué dos afirmaciones describen a UDP? (Elige dos.)",
+    "opciones": {
+     "A": "Garantiza la entrega en orden",
+     "B": "Es sin conexión",
+     "C": "Solo lo usa el tráfico web",
+     "D": "Usa un three-way handshake",
+     "E": "No tiene retransmisión incorporada"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "How does a host decide whether to send a packet directly or to its default gateway?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It always sends to the gateway"
+    },
+    {
+     "id": "B",
+     "texto": "It asks the DHCP server"
+    },
+    {
+     "id": "C",
+     "texto": "It compares the destination with its own subnet using the subnet mask; remote destinations go to the gateway"
+    },
+    {
+     "id": "D",
+     "texto": "It uses the MAC address of the destination"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El host aplica su máscara: si el destino está en su subred, lo entrega directo (ARP del destino); si no, lo envía al gateway (ARP del gateway).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Network Theory",
+   "subtema": "IPv4 communication",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Cómo decide un host si envía un paquete directo o a su gateway predeterminado?",
+    "opciones": {
+     "A": "Siempre lo envía al gateway",
+     "B": "Le pregunta al servidor DHCP",
+     "C": "Compara el destino con su propia subred usando la máscara; los destinos remotos van al gateway",
+     "D": "Usa la MAC del destino"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "A network has 200 hosts in one flat VLAN and suffers from excessive broadcast traffic. What design change helps most?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Segment hosts into multiple VLANs/subnets routed by the gateway"
+    },
+    {
+     "id": "B",
+     "texto": "Increase the subnet to /16"
+    },
+    {
+     "id": "C",
+     "texto": "Replace switches with hubs"
+    },
+    {
+     "id": "D",
+     "texto": "Disable the default gateway"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Dividir en varias VLAN (subredes) achica cada dominio de broadcast y permite aplicar reglas entre segmentos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Network Design",
+   "subtema": "Broadcast domains",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Una red tiene 200 hosts en una sola VLAN plana y sufre exceso de broadcast. ¿Qué cambio de diseño ayuda más?",
+    "opciones": {
+     "A": "Segmentar los hosts en varias VLAN/subredes enrutadas por el gateway",
+     "B": "Ampliar la subred a /16",
+     "C": "Reemplazar los switches por hubs",
+     "D": "Desactivar el gateway predeterminado"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "How many usable host addresses does a /26 IPv4 subnet provide?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "62"
+    },
+    {
+     "id": "B",
+     "texto": "64"
+    },
+    {
+     "id": "C",
+     "texto": "126"
+    },
+    {
+     "id": "D",
+     "texto": "30"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "/26 deja 6 bits de host: 2^6 = 64 direcciones, menos red y broadcast = 62 utilizables.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Network Design",
+   "subtema": "Subnetting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Cuántas direcciones de host utilizables ofrece una subred IPv4 /26?"
+   }
+  },
+  {
+   "id": "UI-URSCA-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "Which IPv6 prefix size is recommended for a single LAN segment so that SLAAC works?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/56"
+    },
+    {
+     "id": "B",
+     "texto": "/64"
+    },
+    {
+     "id": "C",
+     "texto": "/127"
+    },
+    {
+     "id": "D",
+     "texto": "/48"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "SLAAC necesita un /64 en cada LAN (64 bits de identificador de interfaz). Los /48 o /56 se delegan a un sitio para crear varias /64.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Network Design",
+   "subtema": "IPv6 addressing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué tamaño de prefijo IPv6 se recomienda para un segmento LAN para que funcione SLAAC?"
+   }
+  },
+  {
+   "id": "UI-URSCA-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "A site has two Internet connections. Which UniFi gateway WAN mode uses both links at the same time according to weights?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Load balancing"
+    },
+    {
+     "id": "B",
+     "texto": "Mesh mode"
+    },
+    {
+     "id": "C",
+     "texto": "Failover only"
+    },
+    {
+     "id": "D",
+     "texto": "Bridge mode"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En balanceo de carga el tráfico se reparte entre las WAN según pesos. En failover, la segunda solo se usa si cae la principal.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Network Design",
+   "subtema": "High availability and load balancing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Un sitio tiene dos conexiones a Internet. ¿Qué modo WAN del gateway UniFi usa ambos enlaces a la vez según pesos?",
+    "opciones": {
+     "A": "Balanceo de carga",
+     "B": "Modo mesh",
+     "C": "Solo failover",
+     "D": "Modo bridge"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "In a hierarchical LAN design, which layer connects end devices such as PCs, phones and APs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Core layer"
+    },
+    {
+     "id": "B",
+     "texto": "WAN layer"
+    },
+    {
+     "id": "C",
+     "texto": "Access layer"
+    },
+    {
+     "id": "D",
+     "texto": "Data center layer"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La capa de acceso conecta los equipos finales. La distribución agrega y aplica políticas, y el núcleo da transporte rápido.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Network Design",
+   "subtema": "LAN hierarchy",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "En un diseño LAN jerárquico, ¿qué capa conecta los equipos finales como PC, teléfonos y AP?",
+    "opciones": {
+     "A": "Capa de núcleo",
+     "B": "Capa WAN",
+     "C": "Capa de acceso",
+     "D": "Capa de centro de datos"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "Which statement about collision domains on modern switched networks is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "All switch ports share one collision domain"
+    },
+    {
+     "id": "B",
+     "texto": "VLANs merge collision domains"
+    },
+    {
+     "id": "C",
+     "texto": "Each switch port in full duplex is its own collision domain, so collisions practically do not occur"
+    },
+    {
+     "id": "D",
+     "texto": "Routers create collision domains"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada puerto de switch es un dominio de colisión. En full dúplex no hay colisiones. Los hubs compartían un único dominio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Network Design",
+   "subtema": "Collision domains",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre los dominios de colisión en redes conmutadas modernas es correcta?",
+    "opciones": {
+     "A": "Todos los puertos de un switch comparten un dominio de colisión",
+     "B": "Las VLAN unen dominios de colisión",
+     "C": "Cada puerto de switch en full dúplex es su propio dominio de colisión, así que las colisiones prácticamente no ocurren",
+     "D": "Los routers crean dominios de colisión"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "What information does a switch store in its MAC address table?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IP address and gateway"
+    },
+    {
+     "id": "B",
+     "texto": "DNS names"
+    },
+    {
+     "id": "C",
+     "texto": "Routes and metrics"
+    },
+    {
+     "id": "D",
+     "texto": "MAC address, port and VLAN"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La tabla MAC asocia cada MAC con el puerto y la VLAN donde se aprendió. Así el switch reenvía las tramas solo al puerto correcto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Switching",
+   "subtema": "MAC tables",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué información guarda un switch en su tabla de direcciones MAC?",
+    "opciones": {
+     "A": "Dirección IP y gateway",
+     "B": "Nombres DNS",
+     "C": "Rutas y métricas",
+     "D": "Dirección MAC, puerto y VLAN"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "On a UniFi switch, a port connects to an AP that serves several SSIDs on different VLANs. How should the port be configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With the management (native) network untagged and the SSID VLANs tagged"
+    },
+    {
+     "id": "B",
+     "texto": "Untagged in only one SSID VLAN"
+    },
+    {
+     "id": "C",
+     "texto": "As a mirror port"
+    },
+    {
+     "id": "D",
+     "texto": "Port isolation enabled and no tagged VLANs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El AP necesita su red de gestión (nativa, sin etiqueta) y las VLAN de cada SSID etiquetadas en el mismo puerto (trunk).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Switching",
+   "subtema": "VLANs",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "En un switch UniFi, un puerto conecta un AP que sirve varios SSID en distintas VLAN. ¿Cómo debe configurarse el puerto?",
+    "opciones": {
+     "A": "Con la red de gestión (nativa) sin etiqueta y las VLAN de los SSID etiquetadas",
+     "B": "Sin etiqueta en una sola VLAN de SSID",
+     "C": "Como puerto espejo",
+     "D": "Con aislamiento de puertos y sin VLAN etiquetadas"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "What problem does Spanning Tree Protocol solve?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Weak Wi-Fi signals"
+    },
+    {
+     "id": "B",
+     "texto": "Slow DHCP leases"
+    },
+    {
+     "id": "C",
+     "texto": "IP address conflicts"
+    },
+    {
+     "id": "D",
+     "texto": "Layer 2 loops caused by redundant links"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "STP/RSTP bloquea enlaces redundantes para evitar bucles de capa 2, que causan tormentas de broadcast e inestabilidad de la tabla MAC. Si falla el camino principal, desbloquea el alternativo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Switching",
+   "subtema": "Spanning Tree",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué problema resuelve Spanning Tree Protocol?",
+    "opciones": {
+     "A": "Las señales Wi-Fi débiles",
+     "B": "Las concesiones DHCP lentas",
+     "C": "Los conflictos de direcciones IP",
+     "D": "Los bucles de capa 2 causados por enlaces redundantes"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Which switch should be configured as the STP root bridge?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The switch with the highest MAC address"
+    },
+    {
+     "id": "B",
+     "texto": "A central core/aggregation switch, by giving it the lowest bridge priority"
+    },
+    {
+     "id": "C",
+     "texto": "The access switch with the fewest ports"
+    },
+    {
+     "id": "D",
+     "texto": "Any switch; the root does not matter"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El root debe ser un switch central para que los caminos sean óptimos. Se fuerza bajándole la prioridad. Si no se configura, gana la MAC más baja y puede quedar un switch de borde.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Switching",
+   "subtema": "Spanning Tree",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué switch conviene configurar como root bridge de STP?",
+    "opciones": {
+     "A": "El switch con la MAC más alta",
+     "B": "Un switch central de núcleo o agregación, dándole la prioridad de bridge más baja",
+     "C": "El switch de acceso con menos puertos",
+     "D": "Cualquiera; el root no importa"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "What does port isolation do on a UniFi switch?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Mirrors traffic to another port"
+    },
+    {
+     "id": "B",
+     "texto": "Prevents isolated ports from communicating with each other while still reaching the uplink"
+    },
+    {
+     "id": "C",
+     "texto": "Aggregates ports into a LAG"
+    },
+    {
+     "id": "D",
+     "texto": "Disables the port"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El aislamiento de puertos impide el tráfico entre puertos aislados (por ejemplo, entre habitaciones de hotel) pero permite llegar al uplink o gateway.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Switching",
+   "subtema": "Port isolation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué hace el aislamiento de puertos en un switch UniFi?",
+    "opciones": {
+     "A": "Espeja el tráfico a otro puerto",
+     "B": "Impide que los puertos aislados se comuniquen entre sí, aunque siguen llegando al uplink",
+     "C": "Agrupa puertos en una LAG",
+     "D": "Desactiva el puerto"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "What is the benefit of link aggregation (LACP) between two switches?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Combines several links into one logical link for more bandwidth and redundancy"
+    },
+    {
+     "id": "B",
+     "texto": "Removes the need for VLANs"
+    },
+    {
+     "id": "C",
+     "texto": "Encrypts the link"
+    },
+    {
+     "id": "D",
+     "texto": "Increases the length limit of copper cables"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La agregación une varios puertos en un enlace lógico: más ancho de banda total (repartido por flujos) y tolerancia a la falla de un miembro, sin que STP bloquee puertos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Switching",
+   "subtema": "Link aggregation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué beneficio tiene la agregación de enlaces (LACP) entre dos switches?",
+    "opciones": {
+     "A": "Combina varios enlaces en uno lógico para tener más ancho de banda y redundancia",
+     "B": "Elimina la necesidad de VLAN",
+     "C": "Cifra el enlace",
+     "D": "Aumenta el límite de longitud de los cables de cobre"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "In 802.1X port-based authentication, which role does the UniFi switch play?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Authenticator"
+    },
+    {
+     "id": "B",
+     "texto": "Authentication server"
+    },
+    {
+     "id": "C",
+     "texto": "Supplicant"
+    },
+    {
+     "id": "D",
+     "texto": "Certificate authority"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El cliente es el suplicante, el switch el autenticador y el servidor RADIUS el servidor de autenticación. El switch habilita el puerto (y puede asignar VLAN) según la respuesta de RADIUS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Switching",
+   "subtema": "802.1X and RADIUS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "En la autenticación por puerto 802.1X, ¿qué rol cumple el switch UniFi?",
+    "opciones": {
+     "A": "Autenticador",
+     "B": "Servidor de autenticación",
+     "C": "Suplicante",
+     "D": "Autoridad certificadora"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "A printer does not support 802.1X. How can it still be admitted on an 802.1X-protected port?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Disabling RADIUS for the whole switch"
+    },
+    {
+     "id": "B",
+     "texto": "Using MAC-based authentication (MAB) against RADIUS"
+    },
+    {
+     "id": "C",
+     "texto": "Configuring port mirroring"
+    },
+    {
+     "id": "D",
+     "texto": "Using a stronger Wi-Fi password"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "MAB autentica el equipo por su MAC contra RADIUS cuando no tiene suplicante. Es menos seguro (la MAC se puede falsificar), así que conviene ponerlo en una VLAN restringida.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Switching",
+   "subtema": "802.1X and RADIUS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Una impresora no soporta 802.1X. ¿Cómo puede igualmente admitirse en un puerto protegido con 802.1X?",
+    "opciones": {
+     "A": "Desactivando RADIUS en todo el switch",
+     "B": "Usando autenticación por MAC (MAB) contra RADIUS",
+     "C": "Configurando port mirroring",
+     "D": "Usando una contraseña Wi-Fi más fuerte"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "A router has a static route and an OSPF route to the same prefix. Which one is normally installed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The route with the lower administrative distance (the static route, by default)"
+    },
+    {
+     "id": "B",
+     "texto": "The OSPF route, always"
+    },
+    {
+     "id": "C",
+     "texto": "Both, load balanced"
+    },
+    {
+     "id": "D",
+     "texto": "The route learned last"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para el mismo prefijo gana la menor distancia administrativa. Por defecto las estáticas tienen menor distancia que OSPF, salvo que se configure una estática flotante.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "Static and dynamic routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Un router tiene una ruta estática y una ruta OSPF al mismo prefijo. ¿Cuál se instala normalmente?",
+    "opciones": {
+     "A": "La de menor distancia administrativa (por defecto, la estática)",
+     "B": "Siempre la OSPF",
+     "C": "Ambas, balanceadas",
+     "D": "La aprendida en último lugar"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "What is policy-based routing used for on a UniFi gateway?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Creating VLANs"
+    },
+    {
+     "id": "B",
+     "texto": "Assigning IP addresses"
+    },
+    {
+     "id": "C",
+     "texto": "Blocking all traffic"
+    },
+    {
+     "id": "D",
+     "texto": "Sending selected traffic (by source, destination or application) through a specific WAN or VPN instead of the normal route"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El enrutamiento por políticas (policy-based routes, traffic routes) decide la salida según criterios como origen o destino. Por ejemplo, puede mandar una VLAN por la WAN2 o por una VPN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "Policy-based routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa el enrutamiento basado en políticas en un gateway UniFi?",
+    "opciones": {
+     "A": "Para crear VLAN",
+     "B": "Para asignar direcciones IP",
+     "C": "Para bloquear todo el tráfico",
+     "D": "Para enviar cierto tráfico (por origen, destino o aplicación) por una WAN o VPN específica en lugar de la ruta normal"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "Which statement about OSPF is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It requires static routes to work"
+    },
+    {
+     "id": "B",
+     "texto": "It is a distance-vector protocol limited to 15 hops"
+    },
+    {
+     "id": "C",
+     "texto": "It is a link-state protocol that uses cost (based on bandwidth) as its metric"
+    },
+    {
+     "id": "D",
+     "texto": "It is used only between ISPs on the Internet"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OSPF es de estado de enlace: cada router tiene el mapa del área y calcula con SPF usando el costo. El límite de 15 saltos es de RIP y entre ISP se usa BGP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre OSPF es correcta?",
+    "opciones": {
+     "A": "Requiere rutas estáticas para funcionar",
+     "B": "Es un protocolo vector distancia limitado a 15 saltos",
+     "C": "Es un protocolo de estado de enlace que usa como métrica el costo (basado en el ancho de banda)",
+     "D": "Solo se usa entre ISP en Internet"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "Which OSPF area must every multi-area OSPF design include?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A stub area"
+    },
+    {
+     "id": "B",
+     "texto": "A totally stubby area"
+    },
+    {
+     "id": "C",
+     "texto": "Area 1"
+    },
+    {
+     "id": "D",
+     "texto": "Area 0 (backbone)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Toda red OSPF de varias áreas necesita el área 0 (backbone), y las demás áreas se conectan a ella.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué área OSPF debe incluir todo diseño OSPF de varias áreas?",
+    "opciones": {
+     "A": "Un área stub",
+     "B": "Un área totally stubby",
+     "C": "Área 1",
+     "D": "Área 0 (backbone)"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "Two OSPF routers on the same link do not form an adjacency. Which mismatch can cause this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Different hello/dead intervals or area IDs"
+    },
+    {
+     "id": "B",
+     "texto": "Different hostnames"
+    },
+    {
+     "id": "C",
+     "texto": "Different SSIDs"
+    },
+    {
+     "id": "D",
+     "texto": "Different DHCP pools"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para ser vecinos deben coincidir el área, los temporizadores hello/dead, la subred, la autenticación y (para avanzar a Full) el MTU.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Dos routers OSPF en el mismo enlace no forman adyacencia. ¿Qué desajuste puede causarlo?",
+    "opciones": {
+     "A": "Intervalos hello/dead o ID de área distintos",
+     "B": "Hostnames distintos",
+     "C": "SSID distintos",
+     "D": "Pools DHCP distintos"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "When is a default route (0.0.0.0/0) used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "When no more specific route matches the destination"
+    },
+    {
+     "id": "B",
+     "texto": "When DNS fails"
+    },
+    {
+     "id": "C",
+     "texto": "Only for local subnets"
+    },
+    {
+     "id": "D",
+     "texto": "Only for multicast traffic"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La ruta por defecto es la menos específica: se usa solo si no hay otra ruta que coincida. En un gateway suele apuntar al ISP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "Static routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Cuándo se usa una ruta por defecto (0.0.0.0/0)?",
+    "opciones": {
+     "A": "Cuando ninguna ruta más específica coincide con el destino",
+     "B": "Cuando falla el DNS",
+     "C": "Solo para las subredes locales",
+     "D": "Solo para tráfico multicast"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "Which DHCP option provides clients with their default gateway?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Option 3 (router)"
+    },
+    {
+     "id": "B",
+     "texto": "Option 43"
+    },
+    {
+     "id": "C",
+     "texto": "Option 66"
+    },
+    {
+     "id": "D",
+     "texto": "Option 6 (DNS)"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La opción 3 entrega el gateway, la 6 los DNS, la 43 información del fabricante (por ejemplo, para adoptar equipos) y la 66 el servidor TFTP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Services",
+   "subtema": "DHCPv4",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué opción DHCP entrega a los clientes su gateway predeterminado?",
+    "opciones": {
+     "A": "Opción 3 (router)",
+     "B": "Opción 43",
+     "C": "Opción 66",
+     "D": "Opción 6 (DNS)"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "How do IPv6 hosts typically learn their default gateway?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "From ARP"
+    },
+    {
+     "id": "B",
+     "texto": "From the DNS server"
+    },
+    {
+     "id": "C",
+     "texto": "From Router Advertisements sent by the router"
+    },
+    {
+     "id": "D",
+     "texto": "From DHCPv6 option 3"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En IPv6 el gateway se aprende de los Router Advertisement (la dirección link-local del router). DHCPv6 no entrega gateway.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Services",
+   "subtema": "DHCPv6",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Cómo aprenden normalmente los hosts IPv6 su gateway predeterminado?",
+    "opciones": {
+     "A": "Por ARP",
+     "B": "Del servidor DNS",
+     "C": "De los Router Advertisement que envía el router",
+     "D": "De la opción 3 de DHCPv6"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "Which NAT feature is needed to publish an internal web server so that it is reachable from the Internet?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Hairpin disabled"
+    },
+    {
+     "id": "B",
+     "texto": "Masquerade only"
+    },
+    {
+     "id": "C",
+     "texto": "Port forwarding (destination NAT)"
+    },
+    {
+     "id": "D",
+     "texto": "DHCP reservation"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El port forwarding (NAT de destino) traduce un puerto de la IP pública a la IP y puerto del servidor interno. Masquerade solo traduce el tráfico saliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Services",
+   "subtema": "NAT",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué función de NAT se necesita para publicar un servidor web interno y que sea accesible desde Internet?",
+    "opciones": {
+     "A": "Hairpin desactivado",
+     "B": "Solo masquerade",
+     "C": "Port forwarding (NAT de destino)",
+     "D": "Reserva DHCP"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "Firewall rules on a stateful gateway allow outbound connections from the LAN. Why is return traffic from the Internet allowed without an explicit inbound rule?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The firewall tracks connection state and allows established/related return traffic"
+    },
+    {
+     "id": "B",
+     "texto": "Because DNS opens the ports"
+    },
+    {
+     "id": "C",
+     "texto": "Because NAT disables the firewall"
+    },
+    {
+     "id": "D",
+     "texto": "Because all inbound traffic is allowed by default"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un firewall con estado recuerda las conexiones salientes y permite sus respuestas (established/related). Las conexiones nuevas desde Internet siguen bloqueadas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Services",
+   "subtema": "Firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "En un gateway con firewall con estado, las reglas permiten conexiones salientes desde la LAN. ¿Por qué se permite el tráfico de vuelta desde Internet sin una regla de entrada explícita?",
+    "opciones": {
+     "A": "El firewall sigue el estado de las conexiones y permite el tráfico de vuelta established/related",
+     "B": "Porque el DNS abre los puertos",
+     "C": "Porque NAT desactiva el firewall",
+     "D": "Porque todo el tráfico entrante se permite por defecto"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "Which UniFi firewall approach blocks traffic between a guest network and the corporate network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Enabling DHCP on the guest network"
+    },
+    {
+     "id": "B",
+     "texto": "Lowering the guest Wi-Fi power"
+    },
+    {
+     "id": "C",
+     "texto": "Using a different SSID name"
+    },
+    {
+     "id": "D",
+     "texto": "A rule (or zone policy) that blocks traffic from the guest zone/network to the internal networks"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La separación se logra con reglas de firewall o políticas por zonas que bloquean el tráfico de la red de invitados hacia las internas, permitiendo solo Internet.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Services",
+   "subtema": "Firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Con qué enfoque de firewall de UniFi se bloquea el tráfico entre una red de invitados y la red corporativa?",
+    "opciones": {
+     "A": "Habilitando DHCP en la red de invitados",
+     "B": "Bajando la potencia del Wi-Fi de invitados",
+     "C": "Usando otro nombre de SSID",
+     "D": "Una regla (o política por zonas) que bloquea el tráfico de la zona o red de invitados hacia las redes internas"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Which VPN type connects two office gateways permanently over the Internet?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Remote-access (client) VPN"
+    },
+    {
+     "id": "B",
+     "texto": "Site-to-site VPN"
+    },
+    {
+     "id": "C",
+     "texto": "PPPoE"
+    },
+    {
+     "id": "D",
+     "texto": "Port forwarding"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La VPN sitio a sitio une dos redes de forma permanente a través de sus gateways (por ejemplo, IPsec, WireGuard o Site Magic). La de acceso remoto conecta usuarios individuales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Services",
+   "subtema": "VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de VPN conecta de forma permanente los gateways de dos oficinas por Internet?",
+    "opciones": {
+     "A": "VPN de acceso remoto (cliente)",
+     "B": "VPN sitio a sitio",
+     "C": "PPPoE",
+     "D": "Port forwarding"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "Why is QoS (or smart queues) useful on an asymmetric Internet link?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It increases the ISP's contracted speed"
+    },
+    {
+     "id": "B",
+     "texto": "It replaces the firewall"
+    },
+    {
+     "id": "C",
+     "texto": "It manages queues to reduce latency and bufferbloat for interactive traffic like voice and video calls"
+    },
+    {
+     "id": "D",
+     "texto": "It encrypts traffic"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "QoS y Smart Queues controlan las colas para que una descarga grande no aumente la latencia (bufferbloat), lo que protege las llamadas y videollamadas. No aumentan el ancho de banda.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Services",
+   "subtema": "QoS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Por qué es útil QoS (o smart queues) en un enlace a Internet asimétrico?",
+    "opciones": {
+     "A": "Aumenta la velocidad contratada con el ISP",
+     "B": "Reemplaza al firewall",
+     "C": "Gestiona las colas para reducir la latencia y el bufferbloat del tráfico interactivo como llamadas de voz y video",
+     "D": "Cifra el tráfico"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "Which DNS record type maps a hostname to an IPv4 address?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A"
+    },
+    {
+     "id": "B",
+     "texto": "MX"
+    },
+    {
+     "id": "C",
+     "texto": "AAAA"
+    },
+    {
+     "id": "D",
+     "texto": "PTR"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "A asocia un nombre con IPv4, AAAA con IPv6, MX indica el servidor de correo y PTR hace la resolución inversa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Services",
+   "subtema": "DNS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de registro DNS asocia un nombre de host con una dirección IPv4?"
+   }
+  },
+  {
+   "id": "UI-URSCA-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "Which practice improves the security of management access to UniFi devices?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Share one admin account among all technicians"
+    },
+    {
+     "id": "B",
+     "texto": "Expose the management interface to the Internet with default credentials"
+    },
+    {
+     "id": "C",
+     "texto": "Disable all logging"
+    },
+    {
+     "id": "D",
+     "texto": "Use strong credentials with MFA and restrict management to a dedicated network"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Conviene usar credenciales fuertes con MFA, cuentas individuales y limitar el acceso de gestión a una red dedicada o a una VPN. Así queda trazabilidad y se reduce la superficie de ataque.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cybersecurity",
+   "subtema": "Secure management",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué práctica mejora la seguridad del acceso de gestión a los equipos UniFi?",
+    "opciones": {
+     "A": "Compartir una cuenta de administrador entre todos los técnicos",
+     "B": "Exponer la interfaz de gestión a Internet con las credenciales por defecto",
+     "C": "Desactivar todo el registro",
+     "D": "Usar credenciales fuertes con MFA y limitar la gestión a una red dedicada"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "What is the difference between IDS and IPS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IDS blocks and IPS only alerts"
+    },
+    {
+     "id": "B",
+     "texto": "IDS is for Wi-Fi only"
+    },
+    {
+     "id": "C",
+     "texto": "IDS detects and alerts; IPS detects and blocks the threat inline"
+    },
+    {
+     "id": "D",
+     "texto": "They are the same"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IDS solo detecta y alerta. IPS está en línea y además bloquea el tráfico malicioso. En el gateway UniFi se elige el modo y las categorías.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cybersecurity",
+   "subtema": "IDS/IPS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la diferencia entre IDS e IPS?",
+    "opciones": {
+     "A": "IDS bloquea e IPS solo alerta",
+     "B": "IDS es solo para Wi-Fi",
+     "C": "IDS detecta y alerta; IPS detecta y bloquea la amenaza en línea",
+     "D": "Son lo mismo"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "Which cryptographic concept guarantees that data was not modified in transit?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Integrity, using hashes or message authentication codes"
+    },
+    {
+     "id": "B",
+     "texto": "Availability"
+    },
+    {
+     "id": "C",
+     "texto": "Non-repudiation without keys"
+    },
+    {
+     "id": "D",
+     "texto": "Confidentiality, using encryption only"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La integridad se garantiza con hashes o MAC (HMAC). El cifrado da confidencialidad y las firmas digitales dan autenticidad y no repudio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cybersecurity",
+   "subtema": "Cryptography",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué concepto criptográfico garantiza que los datos no fueron modificados en tránsito?",
+    "opciones": {
+     "A": "Integridad, mediante hashes o códigos de autenticación de mensajes",
+     "B": "Disponibilidad",
+     "C": "No repudio sin claves",
+     "D": "Confidencialidad, solo mediante cifrado"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "What is the main difference between symmetric and asymmetric encryption?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Symmetric is used only for hashing"
+    },
+    {
+     "id": "B",
+     "texto": "Asymmetric needs no keys"
+    },
+    {
+     "id": "C",
+     "texto": "Symmetric uses the same key to encrypt and decrypt; asymmetric uses a public/private key pair"
+    },
+    {
+     "id": "D",
+     "texto": "Symmetric is always slower"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La simétrica (AES) usa una sola clave compartida y es rápida. La asimétrica (RSA, ECC) usa un par de claves pública y privada, y se usa para intercambiar claves y firmar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cybersecurity",
+   "subtema": "Cryptography",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la principal diferencia entre el cifrado simétrico y el asimétrico?",
+    "opciones": {
+     "A": "El simétrico se usa solo para hash",
+     "B": "El asimétrico no necesita claves",
+     "C": "El simétrico usa la misma clave para cifrar y descifrar; el asimétrico usa un par de claves pública y privada",
+     "D": "El simétrico siempre es más lento"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Why should a gateway send logs to a remote syslog server or SIEM?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Because local logs are not supported"
+    },
+    {
+     "id": "B",
+     "texto": "To keep a tamper-resistant history for investigation and correlation even if the device is compromised or rebooted"
+    },
+    {
+     "id": "C",
+     "texto": "To speed up routing"
+    },
+    {
+     "id": "D",
+     "texto": "To reduce Internet usage"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El registro remoto conserva los eventos fuera del equipo (no se pierden al reiniciar ni los borra un atacante) y permite correlacionarlos en un SIEM.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cybersecurity",
+   "subtema": "Remote logging",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Por qué conviene que un gateway envíe sus logs a un servidor syslog remoto o a un SIEM?",
+    "opciones": {
+     "A": "Porque no se admiten logs locales",
+     "B": "Para conservar un historial difícil de alterar, útil para investigar y correlacionar, aunque el equipo sea comprometido o se reinicie",
+     "C": "Para acelerar el enrutamiento",
+     "D": "Para reducir el uso de Internet"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "How can a gateway identify devices and applications to apply security policies?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only by MAC address prefixes"
+    },
+    {
+     "id": "B",
+     "texto": "By disabling encryption"
+    },
+    {
+     "id": "C",
+     "texto": "Only by the SSID name"
+    },
+    {
+     "id": "D",
+     "texto": "Using traffic/device identification (DPI and fingerprinting) to classify clients and applications"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La identificación de tráfico (DPI) y de equipos (fingerprinting) clasifica aplicaciones y tipos de dispositivos, lo que permite políticas más precisas que con IP o puertos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cybersecurity",
+   "subtema": "Device and traffic identification",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Cómo puede un gateway identificar equipos y aplicaciones para aplicar políticas de seguridad?",
+    "opciones": {
+     "A": "Solo por los prefijos de MAC",
+     "B": "Desactivando el cifrado",
+     "C": "Solo por el nombre del SSID",
+     "D": "Con identificación de tráfico y de equipos (DPI y fingerprinting) para clasificar clientes y aplicaciones"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "Which measure helps protect the network from malware-hosting and phishing domains?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Using a /16 subnet"
+    },
+    {
+     "id": "B",
+     "texto": "Enabling port mirroring"
+    },
+    {
+     "id": "C",
+     "texto": "DNS/content filtering and threat-intelligence-based blocking on the gateway"
+    },
+    {
+     "id": "D",
+     "texto": "Increasing DHCP lease time"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El filtrado DNS o de contenido con listas de amenazas bloquea el acceso a dominios maliciosos antes de establecer la conexión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cybersecurity",
+   "subtema": "Malware and threat detection",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué medida ayuda a proteger la red de dominios que alojan malware o hacen phishing?",
+    "opciones": {
+     "A": "Usar una subred /16",
+     "B": "Habilitar port mirroring",
+     "C": "Filtrado DNS o de contenido y bloqueo basado en inteligencia de amenazas en el gateway",
+     "D": "Aumentar el tiempo de concesión DHCP"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "Which protocol uses a three-way handshake to establish a connection?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TCP"
+    },
+    {
+     "id": "B",
+     "texto": "ARP"
+    },
+    {
+     "id": "C",
+     "texto": "ICMP"
+    },
+    {
+     "id": "D",
+     "texto": "UDP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "TCP establece sesión con SYN, SYN-ACK y ACK. UDP no tiene conexión; ICMP y ARP no usan handshake.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Network Theory",
+   "subtema": "TCP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo usa un saludo de tres vías para establecer una conexión?",
+    "opciones": {
+     "A": "TCP",
+     "B": "ARP",
+     "C": "ICMP",
+     "D": "UDP"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of ARP in an IPv4 network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To resolve an IPv4 address to a MAC address on the local segment"
+    },
+    {
+     "id": "B",
+     "texto": "To find the route to a remote network"
+    },
+    {
+     "id": "C",
+     "texto": "To resolve hostnames"
+    },
+    {
+     "id": "D",
+     "texto": "To assign IP addresses"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "ARP pregunta por broadcast quién tiene una IP y obtiene la MAC. DHCP asigna IP y DNS resuelve nombres.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Network Theory",
+   "subtema": "ARP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirve ARP en una red IPv4?",
+    "opciones": {
+     "A": "Para resolver una IPv4 en una dirección MAC en el segmento local",
+     "B": "Para encontrar la ruta a una red remota",
+     "C": "Para resolver nombres",
+     "D": "Para asignar direcciones IP"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "Which port does HTTPS use by default?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TCP 22"
+    },
+    {
+     "id": "B",
+     "texto": "TCP 443"
+    },
+    {
+     "id": "C",
+     "texto": "UDP 443 only"
+    },
+    {
+     "id": "D",
+     "texto": "TCP 80"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "HTTPS usa TCP 443 (HTTP/3 también usa UDP 443). HTTP usa 80 y SSH 22.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Network Theory",
+   "subtema": "Ports",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué puerto usa HTTPS por defecto?",
+    "opciones": {
+     "A": "TCP 22",
+     "B": "TCP 443",
+     "C": "Solo UDP 443",
+     "D": "TCP 80"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "Which subnet mask provides at least 500 usable hosts with the fewest wasted addresses?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "255.255.255.0 (/24)"
+    },
+    {
+     "id": "B",
+     "texto": "255.255.252.0 (/22)"
+    },
+    {
+     "id": "C",
+     "texto": "255.255.255.128 (/25)"
+    },
+    {
+     "id": "D",
+     "texto": "255.255.254.0 (/23)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "/23 da 510 hosts utilizables. /24 da solo 254 y /22 da 1022, más de lo necesario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Network Design",
+   "subtema": "Subnetting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué máscara da al menos 500 hosts utilizables desperdiciando la menor cantidad de direcciones?",
+    "opciones": {
+     "A": "255.255.255.0 (/24)",
+     "B": "255.255.252.0 (/22)",
+     "C": "255.255.255.128 (/25)",
+     "D": "255.255.254.0 (/23)"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "Why is it good practice to put IoT devices in their own VLAN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Because IoT devices cannot use DHCP"
+    },
+    {
+     "id": "B",
+     "texto": "To avoid using a firewall"
+    },
+    {
+     "id": "C",
+     "texto": "To limit their access to other networks and contain possible compromises"
+    },
+    {
+     "id": "D",
+     "texto": "To make them faster"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los IoT suelen ser poco seguros. Separarlos en su VLAN con reglas de firewall limita el daño si uno se compromete.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Network Design",
+   "subtema": "Segmentation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Por qué es buena práctica poner los dispositivos IoT en su propia VLAN?",
+    "opciones": {
+     "A": "Porque los IoT no pueden usar DHCP",
+     "B": "Para evitar usar firewall",
+     "C": "Para limitar su acceso a otras redes y contener posibles compromisos",
+     "D": "Para que sean más rápidos"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "A WAN failover setup uses two ISPs. What happens when the primary link fails?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Traffic moves to the backup link automatically"
+    },
+    {
+     "id": "B",
+     "texto": "All traffic is dropped until manual intervention"
+    },
+    {
+     "id": "C",
+     "texto": "Both links are disabled"
+    },
+    {
+     "id": "D",
+     "texto": "Only DNS traffic continues"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En failover el gateway monitorea la WAN principal y al detectar la caída pasa el tráfico a la secundaria. En load balance usa ambas a la vez.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Network Design",
+   "subtema": "WAN redundancy",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Un esquema de failover WAN usa dos proveedores. ¿Qué pasa cuando falla el enlace principal?",
+    "opciones": {
+     "A": "El tráfico pasa automáticamente al enlace de respaldo",
+     "B": "Todo el tráfico se descarta hasta una intervención manual",
+     "C": "Ambos enlaces se desactivan",
+     "D": "Solo continúa el tráfico DNS"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "What does the native (untagged) VLAN on a trunk port mean?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Its frames are always encrypted"
+    },
+    {
+     "id": "B",
+     "texto": "Frames of that VLAN are sent without an 802.1Q tag"
+    },
+    {
+     "id": "C",
+     "texto": "It is the only VLAN allowed on the trunk"
+    },
+    {
+     "id": "D",
+     "texto": "It is a VLAN used only for management"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En un trunk, la VLAN nativa viaja sin etiqueta; las demás llevan etiqueta 802.1Q. Debe coincidir en ambos extremos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Switching",
+   "subtema": "Trunking",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué significa la VLAN nativa (sin etiqueta) en un puerto trunk?",
+    "opciones": {
+     "A": "Sus tramas siempre van cifradas",
+     "B": "Las tramas de esa VLAN se envían sin etiqueta 802.1Q",
+     "C": "Es la única VLAN permitida en el trunk",
+     "D": "Es una VLAN solo para gestión"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "What is the effect of enabling storm control on a switch port?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It limits broadcast, multicast or unknown unicast traffic to a configured rate"
+    },
+    {
+     "id": "B",
+     "texto": "It disables STP on the port"
+    },
+    {
+     "id": "C",
+     "texto": "It encrypts the port"
+    },
+    {
+     "id": "D",
+     "texto": "It blocks all broadcast traffic"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Storm control descarta el exceso de broadcast/multicast/unicast desconocido por encima de un umbral, para que un bucle o fallo no sature la red.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Switching",
+   "subtema": "Storm control",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué efecto tiene habilitar storm control en un puerto de switch?",
+    "opciones": {
+     "A": "Limita el tráfico broadcast, multicast o unicast desconocido a una tasa configurada",
+     "B": "Desactiva STP en el puerto",
+     "C": "Cifra el puerto",
+     "D": "Bloquea todo el broadcast"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "Why is port mirroring used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To share PoE power between ports"
+    },
+    {
+     "id": "B",
+     "texto": "To copy traffic from one port to another for analysis"
+    },
+    {
+     "id": "C",
+     "texto": "To duplicate links for redundancy"
+    },
+    {
+     "id": "D",
+     "texto": "To speed up a port"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El mirroring copia el tráfico de un puerto a otro donde hay un analizador (Wireshark, IDS).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Switching",
+   "subtema": "Port mirroring",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa el espejado de puertos (port mirroring)?",
+    "opciones": {
+     "A": "Para compartir PoE entre puertos",
+     "B": "Para copiar el tráfico de un puerto a otro y analizarlo",
+     "C": "Para duplicar enlaces por redundancia",
+     "D": "Para acelerar un puerto"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "What is administrative distance (route distance) used for?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To measure the physical length of a link"
+    },
+    {
+     "id": "B",
+     "texto": "To choose between routes to the same prefix learned from different sources"
+    },
+    {
+     "id": "C",
+     "texto": "To limit the TTL of packets"
+    },
+    {
+     "id": "D",
+     "texto": "To select the OSPF DR"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La distancia administrativa indica la confianza de cada fuente de rutas; la más baja se instala. La métrica solo compara dentro del mismo protocolo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "Route selection",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa la distancia administrativa?",
+    "opciones": {
+     "A": "Para medir la longitud física de un enlace",
+     "B": "Para elegir entre rutas al mismo prefijo aprendidas de distintas fuentes",
+     "C": "Para limitar el TTL de los paquetes",
+     "D": "Para elegir el DR de OSPF"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "A router has routes to 10.0.0.0/8 and 10.1.2.0/24. Which route is used for traffic to 10.1.2.50?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "10.1.2.0/24, because it is the longest prefix match"
+    },
+    {
+     "id": "B",
+     "texto": "10.0.0.0/8, because it was learned first"
+    },
+    {
+     "id": "C",
+     "texto": "Both, with load balancing"
+    },
+    {
+     "id": "D",
+     "texto": "Neither; the default route is used"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El router siempre usa la coincidencia de prefijo más largo, en este caso /24.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "Longest prefix match",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "Un router tiene rutas a 10.0.0.0/8 y 10.1.2.0/24. ¿Qué ruta usa para tráfico hacia 10.1.2.50?",
+    "opciones": {
+     "A": "10.1.2.0/24, porque es la coincidencia de prefijo más largo",
+     "B": "10.0.0.0/8, porque se aprendió primero",
+     "C": "Ambas, con balanceo",
+     "D": "Ninguna; se usa la ruta por defecto"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "What does OSPF use to calculate the best path?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Bellman-Ford with distance vectors"
+    },
+    {
+     "id": "B",
+     "texto": "Hop count only"
+    },
+    {
+     "id": "C",
+     "texto": "Random selection"
+    },
+    {
+     "id": "D",
+     "texto": "Dijkstra SPF algorithm with cost based on bandwidth"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OSPF es de estado de enlace: cada router tiene el mapa del área y calcula con Dijkstra usando costo (inverso al ancho de banda). RIP usa saltos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué usa OSPF para calcular el mejor camino?",
+    "opciones": {
+     "A": "Bellman-Ford con vectores de distancia",
+     "B": "Solo la cantidad de saltos",
+     "C": "Selección aleatoria",
+     "D": "El algoritmo SPF de Dijkstra con costo basado en ancho de banda"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "What is a DHCP reservation?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A backup DHCP server"
+    },
+    {
+     "id": "B",
+     "texto": "A range of addresses excluded from DHCP"
+    },
+    {
+     "id": "C",
+     "texto": "An address leased for less than one hour"
+    },
+    {
+     "id": "D",
+     "texto": "A fixed IP address that the DHCP server always assigns to a specific MAC address"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una reserva asocia una MAC a una IP fija dentro del servicio DHCP, útil para impresoras o servidores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Services",
+   "subtema": "DHCP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué es una reserva DHCP?",
+    "opciones": {
+     "A": "Un servidor DHCP de respaldo",
+     "B": "Un rango excluido del DHCP",
+     "C": "Una dirección prestada por menos de una hora",
+     "D": "Una IP fija que el servidor DHCP siempre asigna a una MAC concreta"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "Why can source NAT (masquerade) break inbound connections to internal hosts without extra configuration?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "NAT only works with IPv6"
+    },
+    {
+     "id": "B",
+     "texto": "NAT changes MAC addresses"
+    },
+    {
+     "id": "C",
+     "texto": "The gateway has no mapping for unsolicited inbound connections, so a port forward is needed"
+    },
+    {
+     "id": "D",
+     "texto": "NAT blocks all outbound traffic"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La NAT de salida crea entradas solo para conexiones iniciadas desde adentro. Para publicar un servicio hace falta un port forward (DNAT).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Services",
+   "subtema": "NAT",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Por qué la NAT de origen (masquerade) impide conexiones entrantes hacia hosts internos sin configuración extra?",
+    "opciones": {
+     "A": "La NAT solo funciona con IPv6",
+     "B": "La NAT cambia las direcciones MAC",
+     "C": "El gateway no tiene mapeo para conexiones entrantes no solicitadas, así que hace falta un port forward",
+     "D": "La NAT bloquea todo el tráfico saliente"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "Which VPN type is typically used for remote users connecting from laptops or phones?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Site-to-site VPN only"
+    },
+    {
+     "id": "B",
+     "texto": "GRE without encryption"
+    },
+    {
+     "id": "C",
+     "texto": "VLAN trunking"
+    },
+    {
+     "id": "D",
+     "texto": "Remote access (client) VPN such as WireGuard, OpenVPN or L2TP"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los usuarios remotos usan VPN de acceso remoto con cliente en su equipo. Site-to-site une gateways de dos sedes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Services",
+   "subtema": "VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de VPN se usa normalmente para usuarios remotos desde laptops o teléfonos?",
+    "opciones": {
+     "A": "Solo VPN site-to-site",
+     "B": "GRE sin cifrado",
+     "C": "Trunk de VLAN",
+     "D": "VPN de acceso remoto (cliente) como WireGuard, OpenVPN o L2TP"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "What does a DNS CNAME record do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It maps a name to an IPv6 address"
+    },
+    {
+     "id": "B",
+     "texto": "It creates an alias pointing one hostname to another hostname"
+    },
+    {
+     "id": "C",
+     "texto": "It identifies the mail server for a domain"
+    },
+    {
+     "id": "D",
+     "texto": "It defines the authoritative name server"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "CNAME es un alias hacia otro nombre. AAAA es IPv6, MX es correo y NS el servidor autoritativo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Services",
+   "subtema": "DNS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué hace un registro DNS CNAME?",
+    "opciones": {
+     "A": "Asocia un nombre a una IPv6",
+     "B": "Crea un alias que apunta un nombre a otro nombre",
+     "C": "Identifica el servidor de correo del dominio",
+     "D": "Define el servidor de nombres autoritativo"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "What is the principle of least privilege?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Firewalls allow everything by default"
+    },
+    {
+     "id": "B",
+     "texto": "Users and devices get only the access they need to do their job"
+    },
+    {
+     "id": "C",
+     "texto": "Guests get full access but are monitored"
+    },
+    {
+     "id": "D",
+     "texto": "All administrators share one account"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Dar solo los permisos necesarios reduce el impacto de errores y compromisos. Cuentas compartidas impiden la trazabilidad.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cybersecurity",
+   "subtema": "Security principles",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué es el principio de mínimo privilegio?",
+    "opciones": {
+     "A": "Los firewalls permiten todo por defecto",
+     "B": "Usuarios y equipos reciben solo el acceso que necesitan para su trabajo",
+     "C": "Los invitados tienen acceso total pero monitoreado",
+     "D": "Todos los administradores comparten una cuenta"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "Which practice best protects against credential theft for network administrators?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Allowing management from the WAN"
+    },
+    {
+     "id": "B",
+     "texto": "Multi-factor authentication"
+    },
+    {
+     "id": "C",
+     "texto": "Using the same password on all devices"
+    },
+    {
+     "id": "D",
+     "texto": "Disabling logging"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "MFA evita que una contraseña robada alcance para entrar. Repetir contraseñas y exponer la gestión a Internet aumentan el riesgo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cybersecurity",
+   "subtema": "Access security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué práctica protege mejor contra el robo de credenciales de administradores?",
+    "opciones": {
+     "A": "Permitir la gestión desde la WAN",
+     "B": "Autenticación multifactor",
+     "C": "Usar la misma contraseña en todos los equipos",
+     "D": "Desactivar los logs"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "What is a phishing attack?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A scan of open ports"
+    },
+    {
+     "id": "B",
+     "texto": "A loop in the switching network"
+    },
+    {
+     "id": "C",
+     "texto": "An attack that floods a server with traffic"
+    },
+    {
+     "id": "D",
+     "texto": "A message that tricks users into revealing credentials or running malware"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El phishing engaña al usuario con correos o sitios falsos. La inundación es DoS y el escaneo es reconocimiento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cybersecurity",
+   "subtema": "Threats",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué es un ataque de phishing?",
+    "opciones": {
+     "A": "Un escaneo de puertos abiertos",
+     "B": "Un bucle en la red conmutada",
+     "C": "Un ataque que inunda un servidor de tráfico",
+     "D": "Un mensaje que engaña al usuario para que entregue credenciales o ejecute malware"
+    }
+   }
+  },
+  {
+   "id": "UI-URSCA-0060",
+   "numero": 60,
+   "tipo": "unica",
+   "enunciado": "What does a geo-IP block rule on a gateway do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Limits bandwidth per user"
+    },
+    {
+     "id": "B",
+     "texto": "Blocks devices by MAC address"
+    },
+    {
+     "id": "C",
+     "texto": "Blocks traffic to or from IP addresses associated with selected countries"
+    },
+    {
+     "id": "D",
+     "texto": "Translates private addresses"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El filtrado geográfico usa bases de datos IP-país para bloquear tráfico de regiones donde no hay negocio, reduciendo la superficie de ataque.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cybersecurity",
+   "subtema": "Threat management",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario publicado del curso URSCA de Ubiquiti"
+   },
+   "es": {
+    "enunciado": "¿Qué hace una regla de bloqueo geo-IP en un gateway?",
+    "opciones": {
+     "A": "Limita el ancho de banda por usuario",
+     "B": "Bloquea equipos por MAC",
+     "C": "Bloquea tráfico hacia o desde IP asociadas a países elegidos",
+     "D": "Traduce direcciones privadas"
+    }
+   }
+  }
+ ]
+}

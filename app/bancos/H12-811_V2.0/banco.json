@@ -1,0 +1,4792 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "H12-811_V2.0",
+  "titulo": "HCIA-Datacom V2.0 (banco propio según el temario)",
+  "fuente": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP",
+  "puntajeAprobacion": 60,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 60,
+  "nota": "90 min y 600/1000 para aprobar. Huawei no publica la cantidad exacta de preguntas de V2.0; se usan 60 como en V1.0. Incluye preguntas de verdadero/falso como el examen real.",
+  "temas": [
+   {
+    "tema": "01 Data Communication Network Basics",
+    "peso": 10
+   },
+   {
+    "tema": "02 Ethernet Technology Basics",
+    "peso": 20
+   },
+   {
+    "tema": "03 IP Technology Basics",
+    "peso": 25
+   },
+   {
+    "tema": "04 Network Security and Services",
+    "peso": 15
+   },
+   {
+    "tema": "05 Data Center Network Basics",
+    "peso": 5
+   },
+   {
+    "tema": "06 WLAN Technology Basics",
+    "peso": 10
+   },
+   {
+    "tema": "07 Network O&M and Troubleshooting",
+    "peso": 10
+   },
+   {
+    "tema": "08 Typical Campus Networking Solution",
+    "peso": 5
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "H12-811_V2.0-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "Which layer of the OSI reference model is responsible for end-to-end segmentation, reliability and flow control?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Transport layer"
+    },
+    {
+     "id": "B",
+     "texto": "Data link layer"
+    },
+    {
+     "id": "C",
+     "texto": "Session layer"
+    },
+    {
+     "id": "D",
+     "texto": "Network layer"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La capa de transporte (TCP/UDP) segmenta y, con TCP, da confiabilidad y control de flujo extremo a extremo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "01 Data Communication Network Basics",
+   "subtema": "Reference models",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué capa del modelo de referencia OSI se encarga de la segmentación de extremo a extremo, la fiabilidad y el control de flujo?",
+    "opciones": {
+     "A": "Capa de transporte",
+     "B": "Capa de enlace de datos",
+     "C": "Capa de sesión",
+     "D": "Capa de red"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "During data encapsulation, what is the PDU at the network layer called?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Bit"
+    },
+    {
+     "id": "B",
+     "texto": "Segment"
+    },
+    {
+     "id": "C",
+     "texto": "Frame"
+    },
+    {
+     "id": "D",
+     "texto": "Packet"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Transporte = segmento, red = paquete, enlace = trama, física = bits.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "01 Data Communication Network Basics",
+   "subtema": "Reference models",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "Durante el encapsulamiento de datos, ¿cómo se llama la PDU en la capa de red?",
+    "opciones": {
+     "A": "Bit",
+     "B": "Segmento",
+     "C": "Trama",
+     "D": "Paquete"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0003",
+   "numero": 3,
+   "tipo": "multiple",
+   "enunciado": "Which two fields are part of the TCP header but not the UDP header? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Destination port"
+    },
+    {
+     "id": "B",
+     "texto": "Window size"
+    },
+    {
+     "id": "C",
+     "texto": "Sequence number"
+    },
+    {
+     "id": "D",
+     "texto": "Source port"
+    },
+    {
+     "id": "E",
+     "texto": "Checksum"
+    }
+   ],
+   "correctas": [
+    "B",
+    "C"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "UDP solo tiene puertos, longitud y checksum. TCP agrega número de secuencia, acuse, flags, ventana, etc.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "01 Data Communication Network Basics",
+   "subtema": "TCP/UDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué dos campos forman parte de la cabecera TCP pero no de la UDP? (Elige dos.)",
+    "opciones": {
+     "A": "Puerto de destino",
+     "B": "Tamaño de ventana",
+     "C": "Número de secuencia",
+     "D": "Puerto de origen",
+     "E": "Checksum"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Which flags are set in the second segment of the TCP three-way handshake?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SYN and ACK"
+    },
+    {
+     "id": "B",
+     "texto": "ACK only"
+    },
+    {
+     "id": "C",
+     "texto": "FIN and ACK"
+    },
+    {
+     "id": "D",
+     "texto": "SYN only"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Saludo de tres vías: SYN → SYN+ACK → ACK.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "01 Data Communication Network Basics",
+   "subtema": "TCP/UDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué flags se activan en el segundo segmento del three-way handshake de TCP?",
+    "opciones": {
+     "A": "SYN y ACK",
+     "B": "Solo ACK",
+     "C": "FIN y ACK",
+     "D": "Solo SYN"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "Which well-known port does SSH use?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TCP 22"
+    },
+    {
+     "id": "B",
+     "texto": "UDP 69"
+    },
+    {
+     "id": "C",
+     "texto": "TCP 21"
+    },
+    {
+     "id": "D",
+     "texto": "TCP 23"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "SSH 22, Telnet 23, TFTP UDP 69, FTP control 21.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "01 Data Communication Network Basics",
+   "subtema": "TCP/UDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué puerto conocido usa SSH?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "ARP is used to obtain the MAC address corresponding to a known IP address.",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "True"
+    },
+    {
+     "id": "B",
+     "texto": "False"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Verdadero. ARP resuelve IPv4 a MAC dentro del segmento local mediante una solicitud broadcast y una respuesta unicast.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "01 Data Communication Network Basics",
+   "subtema": "Protocols",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "ARP se usa para obtener la dirección MAC correspondiente a una dirección IP conocida.",
+    "opciones": {
+     "A": "Verdadero",
+     "B": "Falso"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "Which network device forwards frames based on MAC addresses and separates collision domains?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Repeater"
+    },
+    {
+     "id": "B",
+     "texto": "Router only"
+    },
+    {
+     "id": "C",
+     "texto": "Hub"
+    },
+    {
+     "id": "D",
+     "texto": "Layer 2 switch"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El switch aprende MACs y cada puerto es un dominio de colisión. El router además separa dominios de broadcast.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "01 Data Communication Network Basics",
+   "subtema": "Network devices",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué equipo de red reenvía tramas según direcciones MAC y separa dominios de colisión?",
+    "opciones": {
+     "A": "Repetidor",
+     "B": "Solo un router",
+     "C": "Hub",
+     "D": "Switch de capa 2"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "What does the VRP command 'display current-configuration' show?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The configuration saved for next startup"
+    },
+    {
+     "id": "B",
+     "texto": "The interface counters"
+    },
+    {
+     "id": "C",
+     "texto": "The device logs"
+    },
+    {
+     "id": "D",
+     "texto": "The configuration currently running on the device"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "display current-configuration = configuración en ejecución; display saved-configuration = la guardada para el próximo arranque. Se guarda con 'save'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "01 Data Communication Network Basics",
+   "subtema": "VRP basics",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué muestra el comando de VRP 'display current-configuration'?",
+    "opciones": {
+     "A": "La configuración guardada para el próximo arranque",
+     "B": "Los contadores de las interfaces",
+     "C": "Los logs del equipo",
+     "D": "La configuración que está en ejecución en el equipo"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "What does a switch do when it receives a unicast frame whose destination MAC address is not in its MAC address table?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Drops the frame"
+    },
+    {
+     "id": "B",
+     "texto": "Sends the frame back to the source"
+    },
+    {
+     "id": "C",
+     "texto": "Forwards the frame to the router"
+    },
+    {
+     "id": "D",
+     "texto": "Floods the frame out all ports in the same VLAN except the receiving port"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una unicast desconocida se inunda en la VLAN (excepto el puerto de entrada).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "Ethernet switching",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué hace un switch cuando recibe una trama unicast cuya MAC de destino no está en su tabla de direcciones MAC?",
+    "opciones": {
+     "A": "Descarta la trama",
+     "B": "Devuelve la trama al origen",
+     "C": "Reenvía la trama al router",
+     "D": "Inunda la trama por todos los puertos de la misma VLAN excepto el de entrada"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "Which Huawei interface type is typically used to connect a switch to a PC and sends frames untagged?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Eth-Trunk"
+    },
+    {
+     "id": "B",
+     "texto": "Hybrid with all VLANs tagged"
+    },
+    {
+     "id": "C",
+     "texto": "Access"
+    },
+    {
+     "id": "D",
+     "texto": "Trunk"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Access: una VLAN (PVID) sin etiqueta, para terminales. Trunk: varias VLAN etiquetadas (salvo PVID). Hybrid: lista de VLAN con o sin etiqueta por configuración.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "VLAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de interfaz de Huawei se usa normalmente para conectar un switch a una PC y envía las tramas sin etiqueta?",
+    "opciones": {
+     "A": "Eth-Trunk",
+     "B": "Hybrid con todas las VLAN etiquetadas",
+     "C": "Access",
+     "D": "Trunk"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "On a Huawei trunk interface, frames from the VLAN equal to the PVID are sent untagged by default.",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "True"
+    },
+    {
+     "id": "B",
+     "texto": "False"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Verdadero. En un trunk, la VLAN del PVID (por defecto VLAN 1) sale sin etiqueta si está permitida.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "VLAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "En una interfaz trunk de Huawei, las tramas de la VLAN igual al PVID se envían sin etiqueta por defecto.",
+    "opciones": {
+     "A": "Verdadero",
+     "B": "Falso"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "Which command allows VLANs 10 and 20 on a Huawei trunk interface?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "port default vlan 10 20"
+    },
+    {
+     "id": "B",
+     "texto": "switchport trunk allowed vlan 10,20"
+    },
+    {
+     "id": "C",
+     "texto": "port link-type trunk 10 20"
+    },
+    {
+     "id": "D",
+     "texto": "port trunk allow-pass vlan 10 20"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En VRP: 'port link-type trunk' y luego 'port trunk allow-pass vlan 10 20'. El comando 'switchport...' es de Cisco.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "VLAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué comando permite las VLAN 10 y 20 en una interfaz trunk de Huawei?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "Which command assigns an access port to VLAN 10 on a Huawei switch?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "port access vlan 10"
+    },
+    {
+     "id": "B",
+     "texto": "port trunk pvid vlan 10"
+    },
+    {
+     "id": "C",
+     "texto": "port default vlan 10"
+    },
+    {
+     "id": "D",
+     "texto": "vlan 10 port"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Tras 'port link-type access', se usa 'port default vlan 10'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "VLAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué comando asigna un puerto de acceso a la VLAN 10 en un switch Huawei?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "Which interface type can send frames of some VLANs tagged and others untagged on the same port?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Hybrid"
+    },
+    {
+     "id": "B",
+     "texto": "QinQ"
+    },
+    {
+     "id": "C",
+     "texto": "Trunk only for VLAN 1"
+    },
+    {
+     "id": "D",
+     "texto": "Access"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El tipo hybrid (por defecto en muchos switches Huawei) permite 'port hybrid tagged vlan' y 'port hybrid untagged vlan'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "VLAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de interfaz puede enviar en el mismo puerto tramas de algunas VLAN con etiqueta y de otras sin etiqueta?",
+    "opciones": {
+     "A": "Hybrid",
+     "B": "QinQ",
+     "C": "Trunk solo para la VLAN 1",
+     "D": "Access"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "In STP, which bridge becomes the root bridge?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The bridge with the most ports"
+    },
+    {
+     "id": "B",
+     "texto": "The bridge with the smallest bridge ID"
+    },
+    {
+     "id": "C",
+     "texto": "The bridge with the largest MAC address"
+    },
+    {
+     "id": "D",
+     "texto": "The bridge with the highest priority value"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Gana el BID más pequeño (prioridad + MAC). La prioridad por defecto es 32768, en pasos de 4096.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "STP/RSTP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "En STP, ¿qué bridge se convierte en root bridge?",
+    "opciones": {
+     "A": "El bridge con más puertos",
+     "B": "El bridge con el bridge ID más pequeño",
+     "C": "El bridge con la MAC más grande",
+     "D": "El bridge con el valor de prioridad más alto"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0016",
+   "numero": 16,
+   "tipo": "multiple",
+   "enunciado": "Which RSTP port roles are new compared with STP? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Disabled port"
+    },
+    {
+     "id": "B",
+     "texto": "Designated port"
+    },
+    {
+     "id": "C",
+     "texto": "Alternate port"
+    },
+    {
+     "id": "D",
+     "texto": "Backup port"
+    },
+    {
+     "id": "E",
+     "texto": "Root port"
+    }
+   ],
+   "correctas": [
+    "C",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "RSTP agrega roles alternate y backup (en STP eran puertos bloqueados). Root y designated ya existían.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "STP/RSTP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué roles de puerto de RSTP son nuevos respecto de STP? (Elige dos.)",
+    "opciones": {
+     "A": "Disabled port (deshabilitado)",
+     "B": "Designated port (designado)",
+     "C": "Alternate port (alternativo)",
+     "D": "Backup port (respaldo)",
+     "E": "Root port (raíz)"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of configuring an RSTP edge port?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It disables VLAN tagging"
+    },
+    {
+     "id": "B",
+     "texto": "It becomes the root port"
+    },
+    {
+     "id": "C",
+     "texto": "It always discards traffic"
+    },
+    {
+     "id": "D",
+     "texto": "It transitions directly to forwarding because it connects to a terminal, not a switch"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El edge port (equivalente a PortFast) pasa inmediatamente a forwarding. Con BPDU protection se apaga si recibe BPDUs.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "STP/RSTP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la finalidad de configurar un puerto de borde (edge port) en RSTP?",
+    "opciones": {
+     "A": "Desactiva el etiquetado de VLAN",
+     "B": "Se convierte en el root port",
+     "C": "Siempre descarta tráfico",
+     "D": "Pasa directamente a forwarding porque conecta a un terminal, no a un switch"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Which feature shuts down an edge port that receives BPDUs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TC protection"
+    },
+    {
+     "id": "B",
+     "texto": "BPDU protection"
+    },
+    {
+     "id": "C",
+     "texto": "Loop protection"
+    },
+    {
+     "id": "D",
+     "texto": "Root protection"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'stp bpdu-protection' (global) pone en error-down los edge ports que reciben BPDUs.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "STP/RSTP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué función apaga un edge port que recibe BPDU?",
+    "opciones": {
+     "A": "TC protection",
+     "B": "BPDU protection",
+     "C": "Loop protection",
+     "D": "Root protection"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "What is the default STP mode on most Huawei switches?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "RSTP"
+    },
+    {
+     "id": "B",
+     "texto": "STP"
+    },
+    {
+     "id": "C",
+     "texto": "MSTP"
+    },
+    {
+     "id": "D",
+     "texto": "PVST"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los switches Huawei usan MSTP por defecto y son compatibles con STP/RSTP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "STP/RSTP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el modo STP predeterminado en la mayoría de los switches Huawei?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "In Eth-Trunk LACP mode, which device becomes the actor that determines the active links?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The device with the higher system priority (lower value)"
+    },
+    {
+     "id": "B",
+     "texto": "The device with more member links"
+    },
+    {
+     "id": "C",
+     "texto": "The device with the higher MAC address"
+    },
+    {
+     "id": "D",
+     "texto": "Both devices decide independently"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La prioridad de sistema LACP más baja (en valor) decide; en empate, la MAC más baja. Ese extremo elige los enlaces activos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "Link aggregation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "En Eth-Trunk modo LACP, ¿qué equipo pasa a ser el actor que determina los enlaces activos?",
+    "opciones": {
+     "A": "El de mayor prioridad de sistema (valor más bajo)",
+     "B": "El que tiene más enlaces miembro",
+     "C": "El de MAC más alta",
+     "D": "Ambos deciden de forma independiente"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Which statement about Eth-Trunk in manual load balancing mode is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Members can have different rates"
+    },
+    {
+     "id": "B",
+     "texto": "LACPDUs are required"
+    },
+    {
+     "id": "C",
+     "texto": "Only one member link is active"
+    },
+    {
+     "id": "D",
+     "texto": "All member links forward traffic and no LACP negotiation occurs"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En modo manual todos los miembros activos reparten carga, sin LACPDUs. Los miembros deben tener tasa y dúplex iguales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "Link aggregation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre Eth-Trunk en modo de balanceo manual es correcta?",
+    "opciones": {
+     "A": "Los miembros pueden tener velocidades distintas",
+     "B": "Se requieren LACPDU",
+     "C": "Solo un enlace miembro está activo",
+     "D": "Todos los enlaces miembro reenvían tráfico y no hay negociación LACP"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "Which technology virtualizes multiple physical switches into one logical switch for management and forwarding?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "MSTP"
+    },
+    {
+     "id": "B",
+     "texto": "VRRP"
+    },
+    {
+     "id": "C",
+     "texto": "iStack / CSS (stacking)"
+    },
+    {
+     "id": "D",
+     "texto": "Eth-Trunk only"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "iStack (y CSS en chasis) combinan varios switches en uno lógico, simplificando la gestión y permitiendo Eth-Trunk entre miembros.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "Stacking",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué tecnología virtualiza varios switches físicos en un solo switch lógico para la gestión y el reenvío?",
+    "opciones": {
+     "A": "MSTP",
+     "B": "VRRP",
+     "C": "iStack / CSS (apilamiento)",
+     "D": "Solo Eth-Trunk"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "Which method lets hosts in different VLANs communicate through a Layer 3 switch?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Port isolation"
+    },
+    {
+     "id": "B",
+     "texto": "A hybrid port untagging all VLANs"
+    },
+    {
+     "id": "C",
+     "texto": "VLANIF interfaces with IP addresses"
+    },
+    {
+     "id": "D",
+     "texto": "MSTP instances"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada VLANIF actúa como gateway de su VLAN y el switch enruta entre ellas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "Inter-VLAN routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué método permite que hosts de distintas VLAN se comuniquen a través de un switch de capa 3?",
+    "opciones": {
+     "A": "Aislamiento de puertos",
+     "B": "Un puerto hybrid que quita la etiqueta a todas las VLAN",
+     "C": "Interfaces VLANIF con direcciones IP",
+     "D": "Instancias MSTP"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "Which command creates a Dot1q termination subinterface on a Huawei router for VLAN 10?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "interface GigabitEthernet0/0/1.10 then dot1q termination vid 10"
+    },
+    {
+     "id": "B",
+     "texto": "port trunk allow-pass vlan 10"
+    },
+    {
+     "id": "C",
+     "texto": "encapsulation dot1Q 10"
+    },
+    {
+     "id": "D",
+     "texto": "vlan 10 subinterface"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En VRP: 'dot1q termination vid 10' y luego 'arp broadcast enable' para que la subinterfaz responda ARP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "Inter-VLAN routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué comando crea en un router Huawei una subinterfaz de terminación Dot1q para la VLAN 10?",
+    "opciones": {
+     "A": "interface GigabitEthernet0/0/1.10 y luego dot1q termination vid 10"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "How many usable host addresses does the network 192.168.1.0/26 provide?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "62"
+    },
+    {
+     "id": "B",
+     "texto": "126"
+    },
+    {
+     "id": "C",
+     "texto": "64"
+    },
+    {
+     "id": "D",
+     "texto": "30"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "/26 = 64 direcciones − red − broadcast = 62.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "IPv4 addressing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Cuántas direcciones de host utilizables ofrece la red 192.168.1.0/26?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "Which address is a Class B private address?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "192.169.1.1"
+    },
+    {
+     "id": "B",
+     "texto": "172.20.1.1"
+    },
+    {
+     "id": "C",
+     "texto": "172.32.1.1"
+    },
+    {
+     "id": "D",
+     "texto": "11.0.0.1"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El rango privado de clase B es 172.16.0.0–172.31.255.255.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "IPv4 addressing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué dirección es una dirección privada de clase B?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "What is the main purpose of the TTL field in the IPv4 header?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To identify fragments"
+    },
+    {
+     "id": "B",
+     "texto": "To prevent packets from looping forever"
+    },
+    {
+     "id": "C",
+     "texto": "To indicate packet priority"
+    },
+    {
+     "id": "D",
+     "texto": "To specify the upper-layer protocol"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada router decrementa el TTL; al llegar a 0 se descarta el paquete y se envía ICMP Time Exceeded.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "IPv4 header",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la finalidad principal del campo TTL de la cabecera IPv4?",
+    "opciones": {
+     "A": "Identificar fragmentos",
+     "B": "Evitar que los paquetes circulen en bucle para siempre",
+     "C": "Indicar la prioridad del paquete",
+     "D": "Indicar el protocolo de capa superior"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "Which value in the IPv4 Protocol field indicates that the payload is OSPF?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "89"
+    },
+    {
+     "id": "B",
+     "texto": "17"
+    },
+    {
+     "id": "C",
+     "texto": "6"
+    },
+    {
+     "id": "D",
+     "texto": "1"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "1 = ICMP, 6 = TCP, 17 = UDP, 89 = OSPF.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "IPv4 header",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué valor del campo Protocol de IPv4 indica que la carga útil es OSPF?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "What is the default route preference of OSPF internal routes on Huawei devices?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "60"
+    },
+    {
+     "id": "B",
+     "texto": "10"
+    },
+    {
+     "id": "C",
+     "texto": "110"
+    },
+    {
+     "id": "D",
+     "texto": "255"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Preferencias en VRP: Direct 0, OSPF interno 10, IS-IS 15, Static 60, RIP 100, OSPF ASE 150, BGP 255. Menor es mejor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "Routing basics",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la preferencia de ruta predeterminada de las rutas internas OSPF en equipos Huawei?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "What is the default preference of a static route on Huawei devices?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "1"
+    },
+    {
+     "id": "B",
+     "texto": "60"
+    },
+    {
+     "id": "C",
+     "texto": "100"
+    },
+    {
+     "id": "D",
+     "texto": "10"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En VRP las rutas estáticas tienen preferencia 60 por defecto (en Cisco la AD es 1).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "Routing basics",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la preferencia predeterminada de una ruta estática en equipos Huawei?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "When a router has multiple routes to the same destination learned from different protocols, which route is installed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The route with the lowest preference value"
+    },
+    {
+     "id": "B",
+     "texto": "The route with the lowest cost regardless of protocol"
+    },
+    {
+     "id": "C",
+     "texto": "The most recently learned route"
+    },
+    {
+     "id": "D",
+     "texto": "All of them, always load balanced"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Entre protocolos se compara la preferencia; dentro del mismo protocolo, la métrica (cost).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "Routing basics",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "Cuando un router tiene varias rutas al mismo destino aprendidas por distintos protocolos, ¿qué ruta se instala?",
+    "opciones": {
+     "A": "La de menor valor de preferencia",
+     "B": "La de menor costo sin importar el protocolo",
+     "C": "La aprendida más recientemente",
+     "D": "Todas, siempre con balanceo"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "Which command configures a default static route on a Huawei router with next hop 10.0.0.1?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ip route-static 0.0.0.0 0 10.0.0.1"
+    },
+    {
+     "id": "B",
+     "texto": "ip route 0.0.0.0 0.0.0.0 10.0.0.1"
+    },
+    {
+     "id": "C",
+     "texto": "ip default-gateway 10.0.0.1"
+    },
+    {
+     "id": "D",
+     "texto": "route default 10.0.0.1"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "VRP: 'ip route-static <red> <máscara o longitud> <siguiente salto>'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "Static routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué comando configura una ruta estática predeterminada en un router Huawei con siguiente salto 10.0.0.1?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "A floating static route is configured with a higher preference value than the primary route so that it is used only as a backup.",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "True"
+    },
+    {
+     "id": "B",
+     "texto": "False"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Verdadero. Con 'preference' mayor (por ejemplo 70 vs 60) la ruta de respaldo solo se instala si falla la principal.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "Static routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "Una ruta estática flotante se configura con un valor de preferencia mayor que la ruta principal para que solo se use como respaldo.",
+    "opciones": {
+     "A": "Verdadero",
+     "B": "Falso"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "Which OSPF neighbor state indicates that the link-state databases are fully synchronized?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Full"
+    },
+    {
+     "id": "B",
+     "texto": "Loading"
+    },
+    {
+     "id": "C",
+     "texto": "ExStart"
+    },
+    {
+     "id": "D",
+     "texto": "2-way"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Full indica LSDB sincronizada. 2-way es normal entre DROthers.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué estado de vecino OSPF indica que las bases de datos de estado de enlace están totalmente sincronizadas?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "Which OSPF packet type is used to discover and maintain neighbors?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "DD"
+    },
+    {
+     "id": "B",
+     "texto": "LSR"
+    },
+    {
+     "id": "C",
+     "texto": "Hello"
+    },
+    {
+     "id": "D",
+     "texto": "LSAck"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Hello descubre y mantiene vecinos; DD describe la LSDB; LSR solicita LSAs; LSU las envía; LSAck confirma.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de paquete OSPF se usa para descubrir y mantener vecinos?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "What is the default OSPF hello interval on a broadcast network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "10 seconds"
+    },
+    {
+     "id": "B",
+     "texto": "30 seconds"
+    },
+    {
+     "id": "C",
+     "texto": "40 seconds"
+    },
+    {
+     "id": "D",
+     "texto": "5 seconds"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En broadcast y P2P: hello 10 s y dead 40 s. En NBMA: 30/120.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el intervalo hello predeterminado de OSPF en una red broadcast?",
+    "opciones": {
+     "A": "10 segundos",
+     "B": "30 segundos",
+     "C": "40 segundos",
+     "D": "5 segundos"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0037",
+   "numero": 37,
+   "tipo": "multiple",
+   "enunciado": "Which two conditions prevent two OSPF routers from becoming neighbors? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Different area IDs on the connected interfaces"
+    },
+    {
+     "id": "B",
+     "texto": "Different interface costs"
+    },
+    {
+     "id": "C",
+     "texto": "Different hello intervals"
+    },
+    {
+     "id": "D",
+     "texto": "Different router IDs"
+    },
+    {
+     "id": "E",
+     "texto": "Different OSPF process IDs"
+    }
+   ],
+   "correctas": [
+    "A",
+    "C"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Área, hello/dead, autenticación y máscara (en broadcast) deben coincidir. El process ID es local; los costos pueden diferir.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué dos condiciones impiden que dos routers OSPF sean vecinos? (Elige dos.)",
+    "opciones": {
+     "A": "Area ID distintos en las interfaces conectadas",
+     "B": "Costos de interfaz distintos",
+     "C": "Intervalos hello distintos",
+     "D": "Router ID distintos",
+     "E": "ID de proceso OSPF distintos"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "On Huawei devices, how is OSPF cost calculated by default?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Reference bandwidth 100 Mbit/s divided by the interface bandwidth"
+    },
+    {
+     "id": "B",
+     "texto": "Always 1 for all interfaces"
+    },
+    {
+     "id": "C",
+     "texto": "Based on hop count"
+    },
+    {
+     "id": "D",
+     "texto": "Based on delay"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Costo = 100 Mbit/s / ancho de banda (mínimo 1); se cambia con 'bandwidth-reference'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "En equipos Huawei, ¿cómo se calcula por defecto el costo OSPF?",
+    "opciones": {
+     "A": "Ancho de banda de referencia de 100 Mbit/s dividido por el ancho de banda de la interfaz",
+     "B": "Siempre 1 en todas las interfaces",
+     "C": "Según la cantidad de saltos",
+     "D": "Según el retardo"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "Which command enables OSPF on interfaces in 10.1.1.0/24 in area 0 on a Huawei router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "network 10.1.1.0 0.0.0.255 (in the area 0 view)"
+    },
+    {
+     "id": "B",
+     "texto": "network 10.1.1.0 255.255.255.0 area 0"
+    },
+    {
+     "id": "C",
+     "texto": "ospf enable 10.1.1.0"
+    },
+    {
+     "id": "D",
+     "texto": "ip ospf area 0"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En VRP: 'ospf 1' → 'area 0' → 'network 10.1.1.0 0.0.0.255' (wildcard).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué comando habilita OSPF en las interfaces de 10.1.1.0/24 en el área 0 de un router Huawei?",
+    "opciones": {
+     "A": "network 10.1.1.0 0.0.0.255 (en la vista area 0)"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "What does the OSPF DR do on a broadcast network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It forms full adjacencies with all routers and generates the Type 2 LSA for the segment"
+    },
+    {
+     "id": "B",
+     "texto": "It summarizes routes between areas"
+    },
+    {
+     "id": "C",
+     "texto": "It assigns router IDs"
+    },
+    {
+     "id": "D",
+     "texto": "It forwards all user traffic"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El DR reduce adyacencias y genera la LSA de red (tipo 2). El BDR es su respaldo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué hace el DR de OSPF en una red broadcast?",
+    "opciones": {
+     "A": "Forma adyacencias completas con todos los routers y genera la LSA tipo 2 del segmento",
+     "B": "Sumariza rutas entre áreas",
+     "C": "Asigna los router ID",
+     "D": "Reenvía todo el tráfico de usuarios"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "Which IPv6 address type replaces broadcast in IPv6?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Link-local"
+    },
+    {
+     "id": "B",
+     "texto": "Anycast"
+    },
+    {
+     "id": "C",
+     "texto": "Multicast"
+    },
+    {
+     "id": "D",
+     "texto": "Unicast"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IPv6 no tiene broadcast; usa multicast (por ejemplo FF02::1 para todos los nodos).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "IPv6",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de dirección IPv6 reemplaza al broadcast en IPv6?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0042",
+   "numero": 42,
+   "tipo": "multiple",
+   "enunciado": "Which ICMPv6 message types does NDP use to perform address resolution? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Redirect"
+    },
+    {
+     "id": "B",
+     "texto": "Router Solicitation (RS)"
+    },
+    {
+     "id": "C",
+     "texto": "Neighbor Solicitation (NS)"
+    },
+    {
+     "id": "D",
+     "texto": "Neighbor Advertisement (NA)"
+    },
+    {
+     "id": "E",
+     "texto": "Echo Request"
+    }
+   ],
+   "correctas": [
+    "C",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "La resolución de direcciones usa NS (tipo 135) al solicited-node multicast y NA (tipo 136) como respuesta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "IPv6",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué tipos de mensaje ICMPv6 usa NDP para resolver direcciones? (Elige dos.)"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "What is the length of an IPv6 address?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "128 bits"
+    },
+    {
+     "id": "B",
+     "texto": "64 bits"
+    },
+    {
+     "id": "C",
+     "texto": "32 bits"
+    },
+    {
+     "id": "D",
+     "texto": "48 bits"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IPv6 = 128 bits, escrito en 8 grupos hexadecimales de 16 bits.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "IPv6",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la longitud de una dirección IPv6?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "Which mechanism does DAD (Duplicate Address Detection) use?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A Router Advertisement"
+    },
+    {
+     "id": "B",
+     "texto": "A DHCPv6 Solicit"
+    },
+    {
+     "id": "C",
+     "texto": "An ARP request"
+    },
+    {
+     "id": "D",
+     "texto": "An NS message for the tentative address; if an NA is received, the address is duplicated"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "DAD envía un NS con origen :: hacia el solicited-node de la dirección tentativa; si alguien responde, la dirección está duplicada.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "IPv6",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo usa DAD (detección de direcciones duplicadas)?",
+    "opciones": {
+     "A": "Un Router Advertisement",
+     "B": "Un DHCPv6 Solicit",
+     "C": "Una petición ARP",
+     "D": "Un mensaje NS para la dirección tentativa; si se recibe un NA, la dirección está duplicada"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "Which statement about VRRP on Huawei devices is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Preemption is disabled by default"
+    },
+    {
+     "id": "B",
+     "texto": "The device with the lowest priority becomes Master"
+    },
+    {
+     "id": "C",
+     "texto": "VRRP requires a separate virtual MAC per host"
+    },
+    {
+     "id": "D",
+     "texto": "The device with the highest priority becomes Master; preemption is enabled by default"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En VRRP gana la prioridad más alta (por defecto 100); el modo preempt está habilitado por defecto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "VRRP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre VRRP en equipos Huawei es correcta?",
+    "opciones": {
+     "A": "La preferencia está desactivada por defecto",
+     "B": "El equipo con menor prioridad pasa a Master",
+     "C": "VRRP requiere una MAC virtual distinta por host",
+     "D": "El equipo con mayor prioridad pasa a Master; la preferencia (preemption) está habilitada por defecto"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "Which IGP is a link-state protocol commonly used by carriers and also supported on Huawei campus devices?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "BGP"
+    },
+    {
+     "id": "B",
+     "texto": "EIGRP"
+    },
+    {
+     "id": "C",
+     "texto": "RIP"
+    },
+    {
+     "id": "D",
+     "texto": "IS-IS"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OSPF e IS-IS son link-state. RIP es vector distancia, BGP es vector de rutas y EIGRP es propietario de Cisco.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "Routing basics",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué IGP de estado de enlace usan habitualmente los operadores y también admiten los equipos de campus de Huawei?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "In a Huawei ACL, which number range identifies a basic ACL that matches only the source IP address?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "2000-2999"
+    },
+    {
+     "id": "B",
+     "texto": "3000-3999"
+    },
+    {
+     "id": "C",
+     "texto": "4000-4999"
+    },
+    {
+     "id": "D",
+     "texto": "6000-6999"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Básica 2000–2999 (origen), avanzada 3000–3999 (origen, destino, protocolo, puertos), capa 2 4000–4999.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "ACL",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "En una ACL de Huawei, ¿qué rango de números identifica una ACL básica que solo compara la IP de origen?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "When an ACL is used by traffic-filter on an interface, packets that do not match any rule are permitted by default on Huawei devices.",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "True"
+    },
+    {
+     "id": "B",
+     "texto": "False"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Verdadero. En traffic-filter, lo que no coincide con ninguna regla se permite por defecto (a diferencia de Cisco). Por eso se suele agregar un 'rule deny' final.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "ACL",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "Cuando una ACL se usa con traffic-filter en una interfaz, los paquetes que no coinciden con ninguna regla se permiten por defecto en equipos Huawei.",
+    "opciones": {
+     "A": "Verdadero",
+     "B": "Falso"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "How are ACL rules matched on a Huawei device in config order?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In random order"
+    },
+    {
+     "id": "B",
+     "texto": "In ascending order of rule ID; matching stops at the first match"
+    },
+    {
+     "id": "C",
+     "texto": "The most specific rule first"
+    },
+    {
+     "id": "D",
+     "texto": "Deny rules before permit rules"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con 'match-order config' (por defecto) se evalúan por ID ascendente y se detiene en la primera coincidencia. El paso por defecto entre IDs es 5.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "ACL",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Cómo se comparan las reglas de una ACL en un equipo Huawei en orden config?",
+    "opciones": {
+     "A": "En orden aleatorio",
+     "B": "En orden ascendente de rule ID; se detiene en la primera coincidencia",
+     "C": "Primero la regla más específica",
+     "D": "Las reglas deny antes que las permit"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "Which AAA scheme component defines the authentication method, such as local or RADIUS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Domain only"
+    },
+    {
+     "id": "B",
+     "texto": "Accounting scheme"
+    },
+    {
+     "id": "C",
+     "texto": "Authentication scheme"
+    },
+    {
+     "id": "D",
+     "texto": "VTY user-interface"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En VRP se crean authentication-scheme, authorization-scheme y accounting-scheme, y se asocian a un dominio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "AAA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué componente del esquema AAA define el método de autenticación, como local o RADIUS?",
+    "opciones": {
+     "A": "Solo el dominio",
+     "B": "Esquema de accounting",
+     "C": "Esquema de autenticación",
+     "D": "User-interface VTY"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "Which protocol is used by Huawei devices to communicate with a RADIUS server for authentication?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "UDP 1812 (or 1645)"
+    },
+    {
+     "id": "B",
+     "texto": "TCP 1812"
+    },
+    {
+     "id": "C",
+     "texto": "UDP 514"
+    },
+    {
+     "id": "D",
+     "texto": "TCP 49"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RADIUS usa UDP (1812/1813, o 1645/1646 heredados). HWTACACS usa TCP 49.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "AAA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo usan los equipos Huawei para comunicarse con un servidor RADIUS para autenticación?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "Which NAT mode allows many private hosts to share one public IP address by translating ports?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Dynamic NAT without port translation"
+    },
+    {
+     "id": "B",
+     "texto": "Static NAT"
+    },
+    {
+     "id": "C",
+     "texto": "NAPT"
+    },
+    {
+     "id": "D",
+     "texto": "NAT server"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NAPT traduce IP y puerto; Easy IP es NAPT con la IP de la interfaz de salida.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "NAT",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué modo de NAT permite que muchos hosts privados compartan una IP pública traduciendo puertos?",
+    "opciones": {
+     "A": "NAT dinámico sin traducción de puertos",
+     "B": "NAT estático",
+     "C": "NAPT",
+     "D": "NAT server"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "Which Huawei NAT function publishes an internal server so that external users can access it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "No-PAT"
+    },
+    {
+     "id": "B",
+     "texto": "Easy IP"
+    },
+    {
+     "id": "C",
+     "texto": "NAT Server"
+    },
+    {
+     "id": "D",
+     "texto": "NAPT with address-group"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'nat server' mapea IP/puerto público al servidor interno.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "NAT",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué función NAT de Huawei publica un servidor interno para que usuarios externos accedan a él?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "Which message does a DHCP client broadcast first to locate available servers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "DHCP Discover"
+    },
+    {
+     "id": "B",
+     "texto": "DHCP Request"
+    },
+    {
+     "id": "C",
+     "texto": "DHCP Ack"
+    },
+    {
+     "id": "D",
+     "texto": "DHCP Offer"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Discover (cliente) → Offer (servidor) → Request (cliente) → Ack (servidor).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "DHCP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué mensaje difunde primero un cliente DHCP para localizar servidores disponibles?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "Which Huawei command enables DHCP relay on a VLANIF so that clients can obtain addresses from a server at 10.1.1.1?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ip helper-address 10.1.1.1"
+    },
+    {
+     "id": "B",
+     "texto": "dhcp enable 10.1.1.1"
+    },
+    {
+     "id": "C",
+     "texto": "dhcp select relay and dhcp relay server-ip 10.1.1.1"
+    },
+    {
+     "id": "D",
+     "texto": "dhcp server ip-pool relay"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En VRP: 'dhcp enable' global, y en la interfaz 'dhcp select relay' + 'dhcp relay server-ip'. 'ip helper-address' es de Cisco.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "DHCP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué comando de Huawei habilita DHCP relay en una VLANIF para que los clientes obtengan direcciones de un servidor en 10.1.1.1?",
+    "opciones": {
+     "C": "dhcp select relay y dhcp relay server-ip 10.1.1.1"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "Which protocol and port does a Huawei device use to send logs to a syslog server?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "UDP 161"
+    },
+    {
+     "id": "B",
+     "texto": "TCP 22"
+    },
+    {
+     "id": "C",
+     "texto": "UDP 514"
+    },
+    {
+     "id": "D",
+     "texto": "TCP 179"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Syslog usa UDP 514 por defecto. SNMP 161/162, SSH 22, BGP 179.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "Network services",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo y puerto usa un equipo Huawei para enviar logs a un servidor syslog?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "Which transfer protocol provides encrypted file transfer to a Huawei device?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TFTP"
+    },
+    {
+     "id": "B",
+     "texto": "SFTP"
+    },
+    {
+     "id": "C",
+     "texto": "Telnet"
+    },
+    {
+     "id": "D",
+     "texto": "FTP"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "SFTP corre sobre SSH; TFTP y FTP envían en claro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "Network services",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo de transferencia ofrece transferencia de archivos cifrada hacia un equipo Huawei?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "Which attack is mitigated by DHCP snooping on access switches?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SYN flood against a web server"
+    },
+    {
+     "id": "B",
+     "texto": "OSPF route injection"
+    },
+    {
+     "id": "C",
+     "texto": "MAC flooding only"
+    },
+    {
+     "id": "D",
+     "texto": "Bogus (rogue) DHCP server attacks"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "DHCP snooping solo permite respuestas DHCP desde interfaces trusted, bloqueando servidores falsos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "Network security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué ataque mitiga DHCP snooping en los switches de acceso?",
+    "opciones": {
+     "A": "SYN flood contra un servidor web",
+     "B": "Inyección de rutas OSPF",
+     "C": "Solo inundación de MAC",
+     "D": "Servidores DHCP falsos (rogue)"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "Which architecture is most common in modern data center networks?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Bus"
+    },
+    {
+     "id": "B",
+     "texto": "Spine-leaf"
+    },
+    {
+     "id": "C",
+     "texto": "Ring"
+    },
+    {
+     "id": "D",
+     "texto": "Three-layer campus with STP blocking"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Spine-leaf con ECMP ofrece latencia predecible y escalado horizontal.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "05 Data Center Network Basics",
+   "subtema": "DC architecture",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué arquitectura es la más común en las redes de centro de datos modernas?",
+    "opciones": {
+     "A": "Bus",
+     "B": "Spine-leaf",
+     "C": "Anillo",
+     "D": "Campus de tres capas con bloqueo STP"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0060",
+   "numero": 60,
+   "tipo": "unica",
+   "enunciado": "Which overlay technology is widely used in data centers to extend Layer 2 networks over a Layer 3 underlay?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Frame Relay"
+    },
+    {
+     "id": "B",
+     "texto": "PPP"
+    },
+    {
+     "id": "C",
+     "texto": "QinQ only"
+    },
+    {
+     "id": "D",
+     "texto": "VXLAN"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "VXLAN encapsula tramas L2 en UDP y suele usar BGP EVPN como plano de control.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "05 Data Center Network Basics",
+   "subtema": "DC technologies",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué tecnología overlay se usa mucho en centros de datos para extender redes de capa 2 sobre un underlay de capa 3?",
+    "opciones": {
+     "C": "Solo QinQ"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0061",
+   "numero": 61,
+   "tipo": "unica",
+   "enunciado": "In a VXLAN network, which identifier distinguishes tenant segments?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "VNI"
+    },
+    {
+     "id": "B",
+     "texto": "RD"
+    },
+    {
+     "id": "C",
+     "texto": "AS number"
+    },
+    {
+     "id": "D",
+     "texto": "VLAN ID only"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El VNI de 24 bits identifica cada segmento (hasta ~16 millones).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "05 Data Center Network Basics",
+   "subtema": "DC technologies",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "En una red VXLAN, ¿qué identificador distingue los segmentos de cada cliente (tenant)?",
+    "opciones": {
+     "C": "Número de AS",
+     "D": "Solo el VLAN ID"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0062",
+   "numero": 62,
+   "tipo": "unica",
+   "enunciado": "What is a main benefit of server virtualization in data centers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Removal of the need for storage"
+    },
+    {
+     "id": "B",
+     "texto": "Guaranteed zero latency"
+    },
+    {
+     "id": "C",
+     "texto": "Elimination of all network devices"
+    },
+    {
+     "id": "D",
+     "texto": "Higher resource utilization and faster service provisioning"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La virtualización consolida cargas en menos servidores físicos y acelera el despliegue de servicios.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "05 Data Center Network Basics",
+   "subtema": "DC architecture",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Cuál es un beneficio principal de la virtualización de servidores en centros de datos?",
+    "opciones": {
+     "A": "Eliminar la necesidad de almacenamiento",
+     "B": "Latencia cero garantizada",
+     "C": "Eliminar todos los equipos de red",
+     "D": "Mayor aprovechamiento de recursos y aprovisionamiento más rápido de servicios"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0063",
+   "numero": 63,
+   "tipo": "unica",
+   "enunciado": "Which Wi-Fi generation corresponds to IEEE 802.11ax?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Wi-Fi 4"
+    },
+    {
+     "id": "B",
+     "texto": "Wi-Fi 5"
+    },
+    {
+     "id": "C",
+     "texto": "Wi-Fi 7"
+    },
+    {
+     "id": "D",
+     "texto": "Wi-Fi 6"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "802.11n = Wi-Fi 4, 802.11ac = Wi-Fi 5, 802.11ax = Wi-Fi 6/6E, 802.11be = Wi-Fi 7.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "06 WLAN Technology Basics",
+   "subtema": "WLAN standards",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué generación de Wi-Fi corresponde a IEEE 802.11ax?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0064",
+   "numero": 64,
+   "tipo": "unica",
+   "enunciado": "In a Huawei WLAN with WAC and Fit APs, which protocol is used between the AP and the AC for management and data tunneling?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "L2TP"
+    },
+    {
+     "id": "B",
+     "texto": "LWAPP only"
+    },
+    {
+     "id": "C",
+     "texto": "GRE"
+    },
+    {
+     "id": "D",
+     "texto": "CAPWAP"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "CAPWAP (UDP 5246 control, 5247 datos) se usa entre AP y AC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "06 WLAN Technology Basics",
+   "subtema": "WLAN architecture",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "En una WLAN Huawei con AC y Fit AP, ¿qué protocolo se usa entre el AP y el AC para la gestión y el túnel de datos?",
+    "opciones": {
+     "B": "Solo LWAPP"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0065",
+   "numero": 65,
+   "tipo": "unica",
+   "enunciado": "Which CAPWAP forwarding mode sends user data directly from the AP to the wired network without passing through the AC?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Direct forwarding (local forwarding)"
+    },
+    {
+     "id": "B",
+     "texto": "Mesh forwarding"
+    },
+    {
+     "id": "C",
+     "texto": "Centralized forwarding"
+    },
+    {
+     "id": "D",
+     "texto": "Tunnel forwarding"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En direct forwarding los datos salen por el switch del AP; en tunnel forwarding van encapsulados en CAPWAP hasta el AC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "06 WLAN Technology Basics",
+   "subtema": "WLAN architecture",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué modo de reenvío de CAPWAP envía los datos de usuario directamente del AP a la red cableada sin pasar por el AC?",
+    "opciones": {
+     "A": "Reenvío directo (local)",
+     "B": "Reenvío mesh",
+     "C": "Reenvío centralizado",
+     "D": "Reenvío por túnel"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0066",
+   "numero": 66,
+   "tipo": "unica",
+   "enunciado": "Which frequency band offers more non-overlapping channels and less interference but shorter range?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "900 MHz"
+    },
+    {
+     "id": "B",
+     "texto": "2.4 GHz"
+    },
+    {
+     "id": "C",
+     "texto": "60 GHz only"
+    },
+    {
+     "id": "D",
+     "texto": "5 GHz"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "5 GHz tiene muchos más canales no solapados que 2,4 GHz (solo 3), con menor alcance.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "06 WLAN Technology Basics",
+   "subtema": "WLAN principles",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué banda de frecuencia ofrece más canales sin solapamiento y menos interferencia, pero menor alcance?",
+    "opciones": {
+     "C": "Solo 60 GHz"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0067",
+   "numero": 67,
+   "tipo": "unica",
+   "enunciado": "Which security mechanism is recommended for enterprise WLAN user authentication?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "WPA-PSK with a shared password for all employees"
+    },
+    {
+     "id": "B",
+     "texto": "WPA2/WPA3-Enterprise with 802.1X"
+    },
+    {
+     "id": "C",
+     "texto": "WEP"
+    },
+    {
+     "id": "D",
+     "texto": "Open system without encryption"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "802.1X con RADIUS da credenciales individuales y claves por sesión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "06 WLAN Technology Basics",
+   "subtema": "WLAN security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo de seguridad se recomienda para la autenticación de usuarios en una WLAN empresarial?",
+    "opciones": {
+     "A": "WPA-PSK con una contraseña compartida por todos los empleados",
+     "B": "WPA2/WPA3-Enterprise con 802.1X",
+     "C": "WEP",
+     "D": "Sistema abierto sin cifrado"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0068",
+   "numero": 68,
+   "tipo": "unica",
+   "enunciado": "In a Huawei WLAN configuration, which profile binds an SSID profile and a security profile and is then applied to AP radios?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AP system profile"
+    },
+    {
+     "id": "B",
+     "texto": "Regulatory domain profile"
+    },
+    {
+     "id": "C",
+     "texto": "VAP profile"
+    },
+    {
+     "id": "D",
+     "texto": "Radio profile"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El VAP profile reúne SSID, seguridad, VLAN de servicio y modo de reenvío; se aplica al AP group.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "06 WLAN Technology Basics",
+   "subtema": "WLAN configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "En una configuración WLAN de Huawei, ¿qué perfil asocia un perfil SSID y un perfil de seguridad y luego se aplica a las radios del AP?",
+    "opciones": {
+     "A": "Perfil de sistema del AP",
+     "B": "Perfil de dominio regulatorio",
+     "C": "Perfil VAP",
+     "D": "Perfil de radio"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0069",
+   "numero": 69,
+   "tipo": "unica",
+   "enunciado": "What must be configured so that APs in a given country use legal channels and power levels?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "VAP profile"
+    },
+    {
+     "id": "B",
+     "texto": "Security profile"
+    },
+    {
+     "id": "C",
+     "texto": "SSID profile"
+    },
+    {
+     "id": "D",
+     "texto": "Regulatory domain profile with the country code"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El regulatory domain profile fija el código de país y los canales permitidos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "06 WLAN Technology Basics",
+   "subtema": "WLAN configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué debe configurarse para que los AP de un país usen canales y potencias legales?",
+    "opciones": {
+     "A": "Perfil VAP",
+     "B": "Perfil de seguridad",
+     "C": "Perfil SSID",
+     "D": "Perfil de dominio regulatorio con el código de país"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0070",
+   "numero": 70,
+   "tipo": "unica",
+   "enunciado": "How does a Fit AP typically discover the AC when they are in different Layer 3 subnets?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Through DHCP option 43 or DNS"
+    },
+    {
+     "id": "B",
+     "texto": "Through STP BPDUs"
+    },
+    {
+     "id": "C",
+     "texto": "Through LLDP only"
+    },
+    {
+     "id": "D",
+     "texto": "Through broadcast only"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En L3, el AP obtiene la IP del AC por la opción 43 de DHCP o por DNS; el broadcast solo funciona en la misma subred.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "06 WLAN Technology Basics",
+   "subtema": "WLAN architecture",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Cómo descubre normalmente un Fit AP al AC cuando están en subredes de capa 3 distintas?",
+    "opciones": {
+     "A": "Mediante la opción 43 de DHCP o DNS",
+     "B": "Mediante BPDU de STP",
+     "C": "Solo mediante LLDP",
+     "D": "Solo por broadcast"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0071",
+   "numero": 71,
+   "tipo": "unica",
+   "enunciado": "Which SNMP version supports authentication and encryption?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SNMPv1"
+    },
+    {
+     "id": "B",
+     "texto": "SNMPv2c"
+    },
+    {
+     "id": "C",
+     "texto": "All versions"
+    },
+    {
+     "id": "D",
+     "texto": "SNMPv3"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "SNMPv3 con USM soporta autenticación y cifrado (authPriv).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "07 Network O&M and Troubleshooting",
+   "subtema": "Network management",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué versión de SNMP admite autenticación y cifrado?",
+    "opciones": {
+     "C": "Todas las versiones"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0072",
+   "numero": 72,
+   "tipo": "unica",
+   "enunciado": "Which protocol and default port does NETCONF use?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "UDP 161"
+    },
+    {
+     "id": "B",
+     "texto": "HTTP, TCP 80"
+    },
+    {
+     "id": "C",
+     "texto": "SSH, TCP 830"
+    },
+    {
+     "id": "D",
+     "texto": "Telnet, TCP 23"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NETCONF sobre SSH en TCP 830; datos en XML, modelados con YANG.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "07 Network O&M and Troubleshooting",
+   "subtema": "Network management",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo y puerto predeterminado usa NETCONF?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0073",
+   "numero": 73,
+   "tipo": "unica",
+   "enunciado": "Which command tests the reachability of a remote host and displays round-trip times on a Huawei device?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ping"
+    },
+    {
+     "id": "B",
+     "texto": "display arp"
+    },
+    {
+     "id": "C",
+     "texto": "display ip routing-table"
+    },
+    {
+     "id": "D",
+     "texto": "tracert only"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "ping verifica alcance y RTT; tracert muestra el camino salto a salto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "07 Network O&M and Troubleshooting",
+   "subtema": "Troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué comando comprueba la alcanzabilidad de un host remoto y muestra los tiempos de ida y vuelta en un equipo Huawei?",
+    "opciones": {
+     "D": "solo tracert"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0074",
+   "numero": 74,
+   "tipo": "unica",
+   "enunciado": "Which command displays the IP routing table on a Huawei device?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "display route all"
+    },
+    {
+     "id": "B",
+     "texto": "display ip routing-table"
+    },
+    {
+     "id": "C",
+     "texto": "get router info"
+    },
+    {
+     "id": "D",
+     "texto": "show ip route"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "VRP usa 'display'; 'show ip route' es de Cisco.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "07 Network O&M and Troubleshooting",
+   "subtema": "Troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra la tabla de enrutamiento IP en un equipo Huawei?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0075",
+   "numero": 75,
+   "tipo": "unica",
+   "enunciado": "Which command displays the brief status of all interfaces including physical and protocol state?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "display current-configuration"
+    },
+    {
+     "id": "B",
+     "texto": "display version"
+    },
+    {
+     "id": "C",
+     "texto": "display device"
+    },
+    {
+     "id": "D",
+     "texto": "display interface brief"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'display interface brief' (o 'display ip interface brief' para IP) muestra estado PHY/Protocol.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "07 Network O&M and Troubleshooting",
+   "subtema": "Troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra el estado resumido de todas las interfaces, incluidos el estado físico y de protocolo?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0076",
+   "numero": 76,
+   "tipo": "unica",
+   "enunciado": "Which step comes first in a structured troubleshooting process?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Change the configuration"
+    },
+    {
+     "id": "B",
+     "texto": "Collect information and define the problem"
+    },
+    {
+     "id": "C",
+     "texto": "Reload the device"
+    },
+    {
+     "id": "D",
+     "texto": "Replace hardware"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Primero se recopila información y se define el problema; luego se analiza, se aplica la solución y se verifica/documenta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "07 Network O&M and Troubleshooting",
+   "subtema": "Troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué paso va primero en un proceso de diagnóstico estructurado?",
+    "opciones": {
+     "A": "Cambiar la configuración",
+     "B": "Recopilar información y definir el problema",
+     "C": "Reiniciar el equipo",
+     "D": "Reemplazar hardware"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0077",
+   "numero": 77,
+   "tipo": "unica",
+   "enunciado": "Which command saves the current configuration so that it persists after a reboot?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "write memory"
+    },
+    {
+     "id": "B",
+     "texto": "save"
+    },
+    {
+     "id": "C",
+     "texto": "commit"
+    },
+    {
+     "id": "D",
+     "texto": "copy run start"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En VRP se usa 'save'. ('commit' existe en equipos con modo de dos fases.) 'write memory' y 'copy run start' son de Cisco.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "07 Network O&M and Troubleshooting",
+   "subtema": "Device management",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué comando guarda la configuración actual para que se mantenga tras un reinicio?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0078",
+   "numero": 78,
+   "tipo": "unica",
+   "enunciado": "Which command displays the device's software version and uptime?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "display clock"
+    },
+    {
+     "id": "B",
+     "texto": "display startup"
+    },
+    {
+     "id": "C",
+     "texto": "display version"
+    },
+    {
+     "id": "D",
+     "texto": "display users"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'display version' muestra versión de VRP, modelo y tiempo de funcionamiento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "07 Network O&M and Troubleshooting",
+   "subtema": "Device management",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra la versión de software y el tiempo de actividad del equipo?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0079",
+   "numero": 79,
+   "tipo": "unica",
+   "enunciado": "In a typical small or medium campus network, which layer connects terminals such as PCs and APs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Egress layer"
+    },
+    {
+     "id": "B",
+     "texto": "Access layer"
+    },
+    {
+     "id": "C",
+     "texto": "Data center layer"
+    },
+    {
+     "id": "D",
+     "texto": "Core layer"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El acceso conecta terminales; agregación y núcleo concentran y enrutan; la salida (egress) conecta a WAN/Internet.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "08 Typical Campus Networking Solution",
+   "subtema": "Campus design",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "En una red de campus pequeña o mediana típica, ¿qué capa conecta terminales como PC y AP?",
+    "opciones": {
+     "A": "Capa de salida (egress)",
+     "B": "Capa de acceso",
+     "C": "Capa de centro de datos",
+     "D": "Capa de núcleo"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0080",
+   "numero": 80,
+   "tipo": "unica",
+   "enunciado": "Which design principle improves reliability in a campus network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Using a single core switch without redundancy"
+    },
+    {
+     "id": "B",
+     "texto": "Disabling STP on all switches"
+    },
+    {
+     "id": "C",
+     "texto": "Redundant links and devices with technologies such as stacking, Eth-Trunk and VRRP"
+    },
+    {
+     "id": "D",
+     "texto": "Connecting all users to the egress router"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La redundancia de equipos y enlaces (stack, Eth-Trunk, VRRP) evita puntos únicos de falla.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "08 Typical Campus Networking Solution",
+   "subtema": "Campus design",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué principio de diseño mejora la fiabilidad de una red de campus?",
+    "opciones": {
+     "A": "Usar un solo switch de núcleo sin redundancia",
+     "B": "Desactivar STP en todos los switches",
+     "C": "Enlaces y equipos redundantes con tecnologías como apilamiento, Eth-Trunk y VRRP",
+     "D": "Conectar a todos los usuarios al router de salida"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0081",
+   "numero": 81,
+   "tipo": "unica",
+   "enunciado": "Which device is typically deployed at the campus egress to provide NAT and security for Internet access?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Fit AP"
+    },
+    {
+     "id": "B",
+     "texto": "Access switch"
+    },
+    {
+     "id": "C",
+     "texto": "Hub"
+    },
+    {
+     "id": "D",
+     "texto": "Firewall or AR router"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En la salida se usan firewalls (USG) o routers AR con NAT, ACL y VPN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "08 Typical Campus Networking Solution",
+   "subtema": "Campus design",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué equipo se despliega normalmente en la salida del campus para dar NAT y seguridad en el acceso a Internet?",
+    "opciones": {
+     "A": "Fit AP",
+     "B": "Switch de acceso",
+     "C": "Hub",
+     "D": "Firewall o router AR"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0082",
+   "numero": 82,
+   "tipo": "unica",
+   "enunciado": "In the typical campus solution, where are user VLAN gateways usually placed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "On the aggregation or core switch VLANIF interfaces"
+    },
+    {
+     "id": "B",
+     "texto": "On each PC"
+    },
+    {
+     "id": "C",
+     "texto": "On the access APs"
+    },
+    {
+     "id": "D",
+     "texto": "On the egress firewall for every VLAN"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las VLANIF del switch de agregación/núcleo suelen ser el gateway de las VLAN de usuarios, con DHCP en el mismo switch o un servidor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "08 Typical Campus Networking Solution",
+   "subtema": "Campus design",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "En la solución de campus típica, ¿dónde se ubican normalmente los gateways de las VLAN de usuario?",
+    "opciones": {
+     "A": "En las interfaces VLANIF de los switches de agregación o núcleo",
+     "B": "En cada PC",
+     "C": "En los AP de acceso",
+     "D": "En el firewall de salida para cada VLAN"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0083",
+   "numero": 83,
+   "tipo": "unica",
+   "enunciado": "Which TCP/IP layer corresponds to the OSI data link and physical layers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Network access (link) layer"
+    },
+    {
+     "id": "B",
+     "texto": "Application layer"
+    },
+    {
+     "id": "C",
+     "texto": "Internet layer"
+    },
+    {
+     "id": "D",
+     "texto": "Transport layer"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En el modelo TCP/IP, la capa de acceso a red (enlace) agrupa las capas física y de enlace de datos de OSI.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "01 Data Communication Network Basics",
+   "subtema": "TCP/IP model",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué capa TCP/IP corresponde a las capas de enlace de datos y física de OSI?",
+    "opciones": {
+     "A": "Capa de acceso a red (enlace)",
+     "B": "Capa de aplicación",
+     "C": "Capa de Internet",
+     "D": "Capa de transporte"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0084",
+   "numero": 84,
+   "tipo": "unica",
+   "enunciado": "UDP provides retransmission of lost segments.",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "True"
+    },
+    {
+     "id": "B",
+     "texto": "False"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Falso. UDP no tiene acuse ni retransmisión; si la aplicación necesita fiabilidad debe implementarla ella o usar TCP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "01 Data Communication Network Basics",
+   "subtema": "UDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "UDP retransmite los segmentos perdidos.",
+    "opciones": {
+     "A": "Verdadero",
+     "B": "Falso"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0085",
+   "numero": 85,
+   "tipo": "unica",
+   "enunciado": "Which VRP view is entered with the 'system-view' command?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "User view"
+    },
+    {
+     "id": "B",
+     "texto": "Interface view"
+    },
+    {
+     "id": "C",
+     "texto": "Protocol view"
+    },
+    {
+     "id": "D",
+     "texto": "System view"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "VRP empieza en la vista de usuario (<Huawei>); system-view entra a la vista de sistema ([Huawei]), desde donde se entra a interfaces y protocolos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "01 Data Communication Network Basics",
+   "subtema": "VRP views",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿A qué vista de VRP se entra con el comando 'system-view'?",
+    "opciones": {
+     "A": "Vista de usuario",
+     "B": "Vista de interfaz",
+     "C": "Vista de protocolo",
+     "D": "Vista de sistema"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0086",
+   "numero": 86,
+   "tipo": "unica",
+   "enunciado": "Which field in an 802.1Q tag carries the VLAN ID, and how many bits long is it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "VID, 12 bits"
+    },
+    {
+     "id": "B",
+     "texto": "PRI, 3 bits"
+    },
+    {
+     "id": "C",
+     "texto": "CFI, 1 bit"
+    },
+    {
+     "id": "D",
+     "texto": "TPID, 16 bits"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El VID tiene 12 bits (VLAN 0-4095, utilizables 1-4094). PRI (3 bits) marca prioridad y el TPID 0x8100 identifica la etiqueta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "802.1Q",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué campo de la etiqueta 802.1Q lleva el ID de VLAN y cuántos bits mide?",
+    "opciones": {
+     "A": "VID, 12 bits",
+     "B": "PRI, 3 bits",
+     "C": "CFI, 1 bit",
+     "D": "TPID, 16 bits"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0087",
+   "numero": 87,
+   "tipo": "unica",
+   "enunciado": "What is the default VLAN on Huawei switches?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "VLAN 100"
+    },
+    {
+     "id": "B",
+     "texto": "VLAN 4094"
+    },
+    {
+     "id": "C",
+     "texto": "VLAN 1"
+    },
+    {
+     "id": "D",
+     "texto": "VLAN 0"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por defecto todas las interfaces pertenecen a la VLAN 1 (PVID 1).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "VLAN basics",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la VLAN por defecto en los switches Huawei?",
+    "opciones": {
+     "A": "VLAN 100",
+     "B": "VLAN 4094",
+     "C": "VLAN 1",
+     "D": "VLAN 0"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0088",
+   "numero": 88,
+   "tipo": "unica",
+   "enunciado": "In STP, which port on a non-root bridge becomes the root port?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The port with the highest bandwidth only"
+    },
+    {
+     "id": "B",
+     "texto": "The port with the highest port number"
+    },
+    {
+     "id": "C",
+     "texto": "The port with the lowest root path cost to the root bridge"
+    },
+    {
+     "id": "D",
+     "texto": "Any port chosen randomly"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El root port es el de menor costo hasta el root; con empate se compara BID del emisor, luego PID del emisor y luego PID local.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "STP roles",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "En STP, ¿qué puerto de un puente no raíz se convierte en root port?",
+    "opciones": {
+     "A": "Solo el de mayor ancho de banda",
+     "B": "El de mayor número de puerto",
+     "C": "El de menor costo de camino al root bridge",
+     "D": "Uno elegido al azar"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0089",
+   "numero": 89,
+   "tipo": "unica",
+   "enunciado": "Which command sets the STP priority of a Huawei switch to 4096?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "stp priority 4096"
+    },
+    {
+     "id": "B",
+     "texto": "set stp priority 4096"
+    },
+    {
+     "id": "C",
+     "texto": "spanning-tree priority 4096"
+    },
+    {
+     "id": "D",
+     "texto": "stp root-priority 4096"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En la vista de sistema: stp priority 4096 (múltiplo de 4096). También existe stp root primary, que fija 0.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "STP configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué comando fija la prioridad STP de un switch Huawei en 4096?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0090",
+   "numero": 90,
+   "tipo": "unica",
+   "enunciado": "A switch learns MAC addresses from the source address of received frames.",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "True"
+    },
+    {
+     "id": "B",
+     "texto": "False"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Verdadero. El switch aprende la MAC de origen y la asocia al puerto de entrada; reenvía según la MAC de destino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "MAC learning",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "Un switch aprende direcciones MAC a partir de la dirección de origen de las tramas recibidas.",
+    "opciones": {
+     "A": "Verdadero",
+     "B": "Falso"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0091",
+   "numero": 91,
+   "tipo": "unica",
+   "enunciado": "Which address is the network address of host 172.16.45.200/20?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "172.16.45.0"
+    },
+    {
+     "id": "B",
+     "texto": "172.16.0.0"
+    },
+    {
+     "id": "C",
+     "texto": "172.16.32.0"
+    },
+    {
+     "id": "D",
+     "texto": "172.16.40.0"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "/20 deja bloques de 16 en el tercer octeto: 32-47. 45 cae en 32, así que la red es 172.16.32.0.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "Subnetting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la dirección de red del host 172.16.45.200/20?",
+    "opciones": {
+     "A": "172.16.45.0",
+     "B": "172.16.0.0",
+     "C": "172.16.32.0",
+     "D": "172.16.40.0"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0092",
+   "numero": 92,
+   "tipo": "unica",
+   "enunciado": "Which OSPF network type elects a DR and BDR?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Broadcast and NBMA"
+    },
+    {
+     "id": "B",
+     "texto": "Point-to-multipoint"
+    },
+    {
+     "id": "C",
+     "texto": "Virtual link"
+    },
+    {
+     "id": "D",
+     "texto": "Point-to-point"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se elige DR/BDR en redes broadcast (Ethernet) y NBMA. En P2P y P2MP no hay DR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "OSPF network types",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de red OSPF elige DR y BDR?",
+    "opciones": {
+     "A": "Broadcast y NBMA",
+     "B": "Punto a multipunto",
+     "C": "Enlace virtual",
+     "D": "Punto a punto"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0093",
+   "numero": 93,
+   "tipo": "unica",
+   "enunciado": "On Huawei devices, the default OSPF bandwidth reference value is 100 Mbit/s.",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "True"
+    },
+    {
+     "id": "B",
+     "texto": "False"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Verdadero. Costo = 100 Mbit/s / ancho de banda de la interfaz; se cambia con bandwidth-reference.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "OSPF cost",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "En equipos Huawei, el valor de referencia de ancho de banda de OSPF por defecto es 100 Mbit/s.",
+    "opciones": {
+     "A": "Verdadero",
+     "B": "Falso"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0094",
+   "numero": 94,
+   "tipo": "unica",
+   "enunciado": "Which command displays OSPF neighbor information on a Huawei router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "display ospf peer"
+    },
+    {
+     "id": "B",
+     "texto": "show ip ospf neighbor"
+    },
+    {
+     "id": "C",
+     "texto": "display ospf lsdb neighbor"
+    },
+    {
+     "id": "D",
+     "texto": "display ospf neighbor-table"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "display ospf peer (o display ospf peer brief) muestra vecinos y estados. show ip ospf neighbor es de Cisco.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "OSPF verification",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra los vecinos OSPF en un router Huawei?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0095",
+   "numero": 95,
+   "tipo": "unica",
+   "enunciado": "Which IPv6 address is the loopback address?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "FE80::1"
+    },
+    {
+     "id": "B",
+     "texto": "FF02::1"
+    },
+    {
+     "id": "C",
+     "texto": "::"
+    },
+    {
+     "id": "D",
+     "texto": "::1"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "::1 es loopback y :: es la dirección no especificada. FF02::1 es multicast de todos los nodos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "IPv6 addressing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la dirección loopback de IPv6?",
+    "opciones": {
+     "A": "FE80::1",
+     "B": "FF02::1",
+     "C": "::",
+     "D": "::1"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0096",
+   "numero": 96,
+   "tipo": "unica",
+   "enunciado": "Which mechanism allows an IPv6 host to generate its own global address from the prefix advertised by the router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "DHCPv4"
+    },
+    {
+     "id": "B",
+     "texto": "SLAAC"
+    },
+    {
+     "id": "C",
+     "texto": "ARP"
+    },
+    {
+     "id": "D",
+     "texto": "NAT64"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con SLAAC el host toma el prefijo del RA y genera el identificador de interfaz (EUI-64 o aleatorio).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "IPv6 addressing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo permite a un host IPv6 generar su propia dirección global a partir del prefijo anunciado por el router?",
+    "opciones": {
+     "A": "DHCPv4",
+     "B": "SLAAC",
+     "C": "ARP",
+     "D": "NAT64"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0097",
+   "numero": 97,
+   "tipo": "unica",
+   "enunciado": "What is the default VRRP priority on Huawei devices?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "255"
+    },
+    {
+     "id": "B",
+     "texto": "0"
+    },
+    {
+     "id": "C",
+     "texto": "100"
+    },
+    {
+     "id": "D",
+     "texto": "1"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La prioridad por defecto es 100; la más alta gana. 255 es para el dueño de la IP y 0 indica que el master deja de participar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "VRRP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la prioridad VRRP por defecto en equipos Huawei?",
+    "opciones": {
+     "A": "255",
+     "B": "0",
+     "C": "100",
+     "D": "1"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0098",
+   "numero": 98,
+   "tipo": "unica",
+   "enunciado": "Which ACL number range identifies an advanced ACL on Huawei devices?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "2000-2999"
+    },
+    {
+     "id": "B",
+     "texto": "1000-1999"
+    },
+    {
+     "id": "C",
+     "texto": "3000-3999"
+    },
+    {
+     "id": "D",
+     "texto": "4000-4999"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Básicas 2000-2999 (solo origen), avanzadas 3000-3999 (origen, destino, protocolo y puertos), capa 2 4000-4999.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "ACL",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué rango de números identifica una ACL avanzada en equipos Huawei?",
+    "opciones": {
+     "A": "2000-2999",
+     "B": "1000-1999",
+     "C": "3000-3999",
+     "D": "4000-4999"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0099",
+   "numero": 99,
+   "tipo": "unica",
+   "enunciado": "In an ACL rule, what does the wildcard mask 0.0.0.255 mean?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The first three octets must match and the last octet can be any value"
+    },
+    {
+     "id": "B",
+     "texto": "Only the last octet must match"
+    },
+    {
+     "id": "C",
+     "texto": "No bits must match"
+    },
+    {
+     "id": "D",
+     "texto": "All bits must match"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En la wildcard, 0 = debe coincidir y 1 = cualquiera. 0.0.0.255 obliga a coincidir los tres primeros octetos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "ACL wildcard",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "En una regla ACL, ¿qué significa la máscara wildcard 0.0.0.255?",
+    "opciones": {
+     "A": "Los tres primeros octetos deben coincidir y el último puede ser cualquiera",
+     "B": "Solo el último octeto debe coincidir",
+     "C": "No debe coincidir ningún bit",
+     "D": "Deben coincidir todos los bits"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0100",
+   "numero": 100,
+   "tipo": "unica",
+   "enunciado": "Which NAT type maps one private address permanently to one public address?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Dynamic NAT"
+    },
+    {
+     "id": "B",
+     "texto": "Easy IP"
+    },
+    {
+     "id": "C",
+     "texto": "Static NAT"
+    },
+    {
+     "id": "D",
+     "texto": "NAPT"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La NAT estática es 1:1 fija. La dinámica usa un pool; NAPT y Easy IP traducen también puertos (Easy IP usa la IP de la interfaz).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "NAT",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de NAT asocia de forma permanente una dirección privada a una pública?",
+    "opciones": {
+     "A": "NAT dinámica",
+     "B": "Easy IP",
+     "C": "NAT estática",
+     "D": "NAPT"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0101",
+   "numero": 101,
+   "tipo": "unica",
+   "enunciado": "Which Huawei NAT mode translates addresses and ports using the IP address of the outbound interface?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Dynamic NAT without port translation"
+    },
+    {
+     "id": "B",
+     "texto": "Easy IP"
+    },
+    {
+     "id": "C",
+     "texto": "Static NAT"
+    },
+    {
+     "id": "D",
+     "texto": "NAT Server"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Easy IP es NAPT con la IP de la interfaz de salida; ideal cuando la IP pública es dinámica.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "NAT",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué modo NAT de Huawei traduce direcciones y puertos usando la IP de la interfaz de salida?",
+    "opciones": {
+     "A": "NAT dinámica sin traducción de puertos",
+     "B": "Easy IP",
+     "C": "NAT estática",
+     "D": "NAT Server"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0102",
+   "numero": 102,
+   "tipo": "unica",
+   "enunciado": "Telnet transmits data, including passwords, in plain text.",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "True"
+    },
+    {
+     "id": "B",
+     "texto": "False"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Verdadero. Por eso se recomienda STelnet (SSH) para la gestión remota.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "Secure management",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "Telnet transmite los datos, incluidas las contraseñas, en texto plano.",
+    "opciones": {
+     "A": "Verdadero",
+     "B": "Falso"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0103",
+   "numero": 103,
+   "tipo": "unica",
+   "enunciado": "In a spine-leaf architecture, how are leaf switches connected?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Leaf switches connect only to each other"
+    },
+    {
+     "id": "B",
+     "texto": "Each leaf connects to every spine switch"
+    },
+    {
+     "id": "C",
+     "texto": "Each leaf connects to one spine only"
+    },
+    {
+     "id": "D",
+     "texto": "Leaf switches connect directly to the Internet"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada leaf se conecta a todos los spine, así cualquier par de servidores está a la misma cantidad de saltos y se usa ECMP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "05 Data Center Network Basics",
+   "subtema": "Data center architecture",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "En una arquitectura spine-leaf, ¿cómo se conectan los switches leaf?",
+    "opciones": {
+     "A": "Los leaf se conectan solo entre sí",
+     "B": "Cada leaf se conecta a todos los spine",
+     "C": "Cada leaf se conecta a un solo spine",
+     "D": "Los leaf se conectan directamente a Internet"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0104",
+   "numero": 104,
+   "tipo": "unica",
+   "enunciado": "Which device manages Fit APs centrally in a Huawei WLAN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Layer 2 switch"
+    },
+    {
+     "id": "B",
+     "texto": "DHCP server"
+    },
+    {
+     "id": "C",
+     "texto": "Fat AP"
+    },
+    {
+     "id": "D",
+     "texto": "Wireless access controller (WAC/AC)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los Fit AP no funcionan solos: el AC les entrega configuración por CAPWAP y gestiona roaming, RF y seguridad.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "06 WLAN Technology Basics",
+   "subtema": "WLAN architecture",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué equipo gestiona de forma centralizada los Fit AP en una WLAN Huawei?",
+    "opciones": {
+     "A": "Switch de capa 2",
+     "B": "Servidor DHCP",
+     "C": "Fat AP",
+     "D": "Controlador inalámbrico (WAC/AC)"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0105",
+   "numero": 105,
+   "tipo": "unica",
+   "enunciado": "In tunnel forwarding mode, user data from a Fit AP is encapsulated in CAPWAP and sent to the AC.",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "True"
+    },
+    {
+     "id": "B",
+     "texto": "False"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Verdadero. En modo túnel los datos van al AC dentro de CAPWAP; en reenvío directo salen del AP al switch.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "06 WLAN Technology Basics",
+   "subtema": "CAPWAP forwarding",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "En el modo de reenvío por túnel, los datos de usuario de un Fit AP se encapsulan en CAPWAP y se envían al AC.",
+    "opciones": {
+     "A": "Verdadero",
+     "B": "Falso"
+    }
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0106",
+   "numero": 106,
+   "tipo": "unica",
+   "enunciado": "Which command shows the brief information of the IPv4 routing table on a Huawei device?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show ip route"
+    },
+    {
+     "id": "B",
+     "texto": "display ip routing-table"
+    },
+    {
+     "id": "C",
+     "texto": "display route-table ipv4"
+    },
+    {
+     "id": "D",
+     "texto": "display routing brief"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "display ip routing-table muestra la tabla IPv4; con protocol ospf o un prefijo se filtra.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "07 Network O&M and Troubleshooting",
+   "subtema": "Verification",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra la tabla de rutas IPv4 en un equipo Huawei?"
+   }
+  },
+  {
+   "id": "H12-811_V2.0-0107",
+   "numero": 107,
+   "tipo": "unica",
+   "enunciado": "Which tool displays each hop to a destination on a Huawei device?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ping -r"
+    },
+    {
+     "id": "B",
+     "texto": "netstat"
+    },
+    {
+     "id": "C",
+     "texto": "display trace"
+    },
+    {
+     "id": "D",
+     "texto": "tracert"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En VRP el comando es tracert, que usa TTL crecientes para mostrar los saltos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "07 Network O&M and Troubleshooting",
+   "subtema": "Troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de las áreas de conocimiento de HCIA-Datacom V2.0 y la documentación pública de Huawei VRP"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta muestra cada salto hasta un destino en un equipo Huawei?"
+   }
+  }
+ ]
+}

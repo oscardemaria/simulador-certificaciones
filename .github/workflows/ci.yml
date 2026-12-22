@@ -1,0 +1,66 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  probar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.8", "3.12"]
+        exclude:
+          - os: macos-latest
+            python: "3.8"
+          - os: ubuntu-latest
+            python: "3.8"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Validar bancos
+        run: python tools/validar_bancos.py
+      - name: Arrancar el servidor y pedir páginas
+        shell: bash
+        run: |
+          python server.py --puerto 8765 &
+          for i in 1 2 3 4 5 6 7 8 9 10; do sleep 1; python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/')" && break; done
+          python - <<'PY'
+          import json, urllib.request
+          u = 'http://127.0.0.1:8765/'
+          assert b'Simulador' in urllib.request.urlopen(u).read()
+          idx = json.load(urllib.request.urlopen(u + 'bancos/index.json'))
+          for it in idx:
+              b = json.load(urllib.request.urlopen(u + it['ruta'] + 'banco.json'))
+              assert b['preguntas'], it['id']
+          print('OK', len(idx), 'bancos servidos')
+          PY
+      - name: Sintaxis de scripts
+        run: python -m py_compile server.py actualizar.py tools/extraer_pdf.py tools/empaquetar_imagenes.py tools/validar_bancos.py
+  redhat:
+    # RedHat compatible (Rocky Linux 9) con el python3 del sistema
+    runs-on: ubuntu-latest
+    container: quay.io/rockylinux/rockylinux:9
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar bancos y servidor con el python3 del sistema
+        run: |
+          python3 --version
+          python3 tools/validar_bancos.py
+          python3 server.py --puerto 8765 &
+          for i in 1 2 3 4 5 6 7 8 9 10; do sleep 1; python3 -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/')" && break; done
+          python3 -c "import json,urllib.request; idx=json.load(urllib.request.urlopen('http://127.0.0.1:8765/bancos/index.json')); print('OK', len(idx), 'bancos')"
+          sh -n iniciar.sh
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir y probar la imagen
+        run: |
+          docker build -t simulador-examenes:ci .
+          docker run -d --name sim -p 8080:8080 simulador-examenes:ci
+          for i in $(seq 1 20); do sleep 1; curl -fs http://127.0.0.1:8080/bancos/index.json >/dev/null && break; done
+          curl -fs http://127.0.0.1:8080/ | grep -q Simulador

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador de exámenes</title>
+<meta name="claude:search" content="Simulador de exámenes de certificación de redes. En la sección Examen se elige un banco por fabricante, el modo examen o entrenamiento, y se responde en una ventana al estilo de un reproductor de exámenes de escritorio, con resultados por tema y reintento de falladas. En la sección Cargar bancos se sube un PDF o un JSON de preguntas y queda listo para practicar. Parecido a un VCE player o test engine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta de estudio seria y familiar, como el reproductor de escritorio que ya conoce quien se prepara para certificar, pero más limpio.
+   IDEA: la ventana de un exam player: barra de título azul marino, barra de pregunta, hoja blanca, botonera inferior.
+   PICTURE: la pregunta en curso a pantalla completa, con sus exhibits grandes y la botonera siempre visible.
+   COLOUR/TYPE: marino #0e3555, azul acción #1c6fc4, naranja de revisión #f39a2b, papel blanco; Source Sans 3 + JetBrains Mono para configs.
+   LAYOUT: app de altura completa (cabecera, subbarra, contenido con scroll, dos filas de botones); lista lateral opcional; se apila en móvil. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#e9eef3,#0b1620);--paper:light-dark(#fff,#13212d);--ink:light-dark(#16212b,#e6edf3);--mute:light-dark(#5b6b7a,#93a4b4);
+ --line:light-dark(#d5dde5,#243646);--navy:#0e3555;--navy2:light-dark(#16466f,#0a2a45);--blue:#1c6fc4;--orange:#f39a2b;--ok:#1f9d60;--bad:#d43c4e;--sub:light-dark(#f4f7fa,#182838);--sel:light-dark(#e8f1fb,#16324d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}h1{font-size:clamp(30px,4vw,44px);font-weight:700}h2{font-size:22px}h3{font-size:17px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:40px;padding:0 16px;border-radius:4px;border:1px solid transparent;cursor:pointer;background:var(--sub);border-color:var(--line)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.b-blue{background:var(--blue);color:#fff;border-color:var(--blue)}.b-blue:hover:not(:disabled){background:#155aa1}
+.b-or{background:var(--orange);color:#fff;border-color:var(--orange)}.b-or:hover:not(:disabled){background:#dc8417}
+.b-navy{background:var(--navy);color:#fff;border-color:var(--navy)}.b-navy:hover{background:#09263e}
+.b-ghost{background:none;border-color:var(--line)}
+input[type=number],input[type=text],input[type=search],select,textarea{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-size:16px;width:100%}
+textarea{min-height:120px;font:13px/1.45 "JetBrains Mono",monospace}
+label{display:block}.mute{color:var(--mute)}.small{font-size:14px}
+.hide{display:none!important}
+/* ventana */
+.win{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;height:100vh;height:100dvh;max-width:1400px;margin:0 auto;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 10px 40px rgba(0,0,0,.12)}
+.title{background:linear-gradient(180deg,#14476f,var(--navy));color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:12px 18px;border-bottom:3px solid #0a2740}
+.logo{font-weight:700;letter-spacing:.02em;font-size:18px;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:5px;background:var(--orange);display:inline-grid;place-items:center;font-style:normal;color:#0e3555;font-size:13px}
+.ttl{font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock{justify-self:end;font:600 20px "JetBrains Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap;background:rgba(255,255,255,.1);padding:2px 10px;border-radius:4px}
+.clock.low{background:var(--bad)}
+.subbar{display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;gap:10px;padding:8px 18px;background:var(--sub);border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}.mark input{width:18px;height:18px;accent-color:var(--orange)}
+.qn{font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap}
+.qn input{width:64px;text-align:center;padding:2px 4px;font-weight:700;border:2px solid var(--ink)}
+.qn .ref{font-weight:400;color:var(--mute)}
+.lnk{justify-self:end;background:none;border:0;color:var(--blue);text-decoration:underline;font-weight:600;padding:0 4px}
+.body{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.body.list{grid-template-columns:minmax(0,1fr) 280px}
+.content{overflow:auto;padding:18px 22px 28px}
+.qtype{font-weight:700;letter-spacing:.04em;font-size:14px;color:var(--mute);margin-bottom:6px}
+.stem{white-space:pre-wrap;font-size:17px;max-width:110ch}
+.shots{display:grid;gap:10px;margin:14px 0;justify-items:start}
+.shots img,.opt img,details img{max-width:100%;border:1px solid var(--line);background:#fff;cursor:zoom-in;display:block}
+.opts{margin-top:16px;display:grid;gap:6px;max-width:110ch}
+.opt{display:grid;grid-template-columns:28px 28px minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;border-radius:4px;cursor:pointer;border:1px solid transparent}
+.opt:hover{background:var(--sub)}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--blue)}
+.opt .k{font-weight:700}
+.opt .t{white-space:pre-wrap;overflow-wrap:anywhere}
+.opt.sel{background:var(--sel);border-color:#9cc3ec}
+.opt.good{background:light-dark(#e6f6ee,#123526);border-color:var(--ok)}.opt.good .k{color:var(--ok)}
+.opt.wrong{background:light-dark(#fdecee,#3a1820);border-color:var(--bad)}
+.ans{margin-top:18px;border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:4px;padding:12px 16px;background:var(--sub);max-width:110ch}
+.ans.bad{border-left-color:var(--bad)}
+.ans h3{margin-bottom:6px}
+.lang{display:inline-flex;border:1px solid #9fb3c8;border-radius:4px;overflow:hidden;margin-inline-start:auto}.lang button{border:0;border-radius:0;min-height:30px;padding:2px 10px;background:transparent;font-weight:700}.lang button[aria-pressed=true]{background:#1f4e79;color:#fff}
+.trad{font-size:13px;background:#fff6d6;border:1px solid #e8cf7a;color:#5a4500;padding:6px 10px;border-radius:4px;margin-bottom:8px}
+.verd{font-size:20px;font-weight:700;margin-bottom:6px}
+.exp{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.side{border-left:1px solid var(--line);overflow:auto;background:var(--sub)}
+.side table{width:100%;border-collapse:collapse;font-size:14px}
+.side th{position:sticky;top:0;background:var(--navy2);color:#fff;text-align:left;padding:6px 8px;font-weight:600}
+.side td{padding:5px 8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+.side tr.cur td{background:var(--sel);font-weight:700}
+.st-a{color:var(--blue)}.st-m{color:var(--orange)}.st-g{color:var(--ok)}.st-b{color:var(--bad)}
+.zoom{position:sticky;bottom:0;float:right;display:grid;gap:4px}
+.zoom button{width:34px;min-height:34px;padding:0;font-weight:700;background:var(--paper)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 18px;border-top:1px solid var(--line)}
+.btns .sp{flex:1}
+.btns .b-or{min-width:150px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btns .b-or input{width:16px;height:16px;margin:0;accent-color:#fff;pointer-events:none}
+.foot{display:flex;justify-content:flex-end;gap:10px;padding:10px 18px;background:repeating-linear-gradient(135deg,var(--sub) 0 6px,var(--line) 6px 7px);border-top:1px solid var(--line)}
+.foot button{min-width:150px}
+.menu{position:relative}.menu .pop{position:absolute;bottom:46px;left:0;background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.18);min-width:230px;z-index:5;display:grid}
+.pop button{border:0;border-radius:0;background:none;text-align:left;min-height:42px}.pop button:hover{background:var(--sub)}
+/* inicio */
+.top{background:var(--navy);color:#fff}
+.top>div,.band>div,.main{max-width:1240px;margin:0 auto;padding-inline:max(3vw,16px)}
+.top>div{display:flex;align-items:stretch;gap:8px 32px;flex-wrap:wrap;min-height:60px}
+nav{display:flex;gap:4px}
+nav a{display:flex;align-items:center;min-height:48px;padding:0 16px;color:#c8d8e6;text-decoration:none;font-weight:600;border-bottom:4px solid transparent;border-top:4px solid transparent}
+nav a:hover{color:#fff}nav a[aria-current]{color:#fff;border-bottom-color:var(--orange)}
+.band{background:#14476f;color:#fff}
+.band>div{display:flex;flex-wrap:wrap;gap:18px 48px;justify-content:space-between;align-items:end;padding-block:30px 32px}
+.band p{color:#cfdfec;margin:8px 0 0;max-width:62ch}
+.figs{display:flex;gap:32px;margin:0}.figs div{display:flex;flex-direction:column-reverse}.figs dt{font-size:14px;color:#cfdfec}.figs dd{margin:0;font-size:34px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.main{padding-block:26px 56px;display:grid;gap:26px}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;align-items:start}
+.stack2{display:grid;gap:26px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.card>h2,.card>.hd{padding:14px 18px;border-bottom:1px solid var(--line)}
+.card .in{padding:16px 18px;display:grid;gap:14px}
+.tools{display:grid;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.vend{display:flex;flex-wrap:wrap;gap:6px}
+.vend button{min-height:36px;padding:0 12px;font-size:15px;background:none}.vend button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.cat{max-height:660px;overflow:auto;overscroll-behavior:contain}
+.cat h3{position:sticky;top:0;background:var(--sub);padding:8px 18px;font-size:15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.cat h3 span{font-weight:400;color:var(--mute)}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) 84px 92px;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 18px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;line-height:1.3}
+.ex:hover{background:var(--sub)}.ex[aria-pressed=true]{background:var(--sel);box-shadow:inset 0 0 0 2px var(--blue)}
+.ex:focus-visible{outline-offset:-3px}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cfg{position:sticky;top:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:60px;line-height:1.2;background:var(--paper)}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.g3 label{display:flex;flex-direction:column;justify-content:end;gap:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer}
+.chip input{accent-color:var(--blue);width:16px;height:16px;margin:0}
+.sess{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.sess:last-child{border:0}
+.err{color:var(--bad)}.okc{color:var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* cargar bancos */
+.drop{display:grid;justify-items:center;text-align:center;gap:10px;padding:44px 20px;border:2px dashed var(--blue);border-radius:6px;background:var(--sel)}
+.drop.over{background:var(--orange);border-color:var(--orange);color:#16212b}.drop b{font-size:24px;line-height:1.15}.drop p{margin:0;max-width:52ch}
+.fmt{width:100%;border-collapse:collapse}.fmt th,.fmt td{text-align:left;vertical-align:top;padding:12px 18px;border-top:1px solid var(--line)}.fmt th{width:74px;font-size:18px}
+.bar{height:12px;border-radius:6px;background:var(--sub);border:1px solid var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--blue)}
+.pre3{border:1px solid var(--line);border-radius:4px;max-height:430px;overflow:auto}.pre3>div{padding:12px 14px;border-bottom:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}.pre3 img{max-width:min(100%,420px);display:block;margin:8px 0;background:#fff}
+.steps{margin:0;padding-left:22px;display:grid;gap:8px}
+code{font:14px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+/* resultados */
+.res{max-width:1100px;margin:0 auto;padding:24px max(4vw,16px) 40px;display:grid;gap:18px}
+.verdict{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px}
+.scorebar{position:relative;height:34px;background:var(--sub);border:1px solid var(--line);border-radius:4px;margin:16px 0 26px}
+.scorebar i{position:absolute;inset:0 auto 0 0;border-radius:3px}
+.scorebar b{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}
+.scorebar b span{position:absolute;top:100%;transform:translateX(-50%);font-size:13px;white-space:nowrap;margin-top:4px}
+.big{font:700 clamp(44px,7vw,72px)/1 "Source Sans 3"}
+table.t{width:100%;border-collapse:collapse}table.t th,table.t td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+.meter{height:10px;background:var(--sub);border-radius:5px;overflow:hidden;min-width:80px}.meter i{display:block;height:100%}
+details{border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0;background:var(--paper)}
+summary{cursor:pointer;font-weight:600}
+/* modales */
+.modal{position:fixed;inset:0;background:rgba(5,15,25,.6);display:none;place-items:center;z-index:30;padding:16px}
+.modal.on{display:grid}
+.dlg{background:var(--paper);border-radius:6px;max-width:min(760px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dlg .hd{background:var(--navy);color:#fff;padding:12px 18px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.dlg .hd button{background:none;border:0;color:#fff;min-height:30px;font-size:20px}
+.dlg .in{padding:18px;display:grid;gap:12px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.rgrid button{padding:0;min-height:40px;font-variant-numeric:tabular-nums;position:relative}
+.rgrid .a{background:var(--sel);border-color:#9cc3ec}.rgrid .m::after{content:"";position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.rgrid .g{background:light-dark(#e6f6ee,#123526);border-color:var(--ok)}.rgrid .b{background:light-dark(#fdecee,#3a1820);border-color:var(--bad)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+#imgModal{cursor:zoom-out}#imgModal img{max-width:100%;max-height:100%;background:#fff}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}.cfg{position:static}.cat{max-height:420px}.body.list{grid-template-columns:minmax(0,1fr)}.body.list .content{display:none}.verdict{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ex{grid-template-columns:1fr auto;gap:2px 12px}.ex>span:first-child{grid-column:1/-1}.ex>.n:nth-child(2){text-align:left}.title{grid-template-columns:1fr auto}.ttl{display:none}.subbar{grid-template-columns:auto 1fr;padding:8px 12px}.lnk{grid-column:1/-1;justify-self:start}.content{padding:14px}
+ .btns,.foot{padding:8px 10px;gap:6px}.btns button,.foot button{flex:1 1 40%;min-width:0;padding:0 8px}.btns .sp{display:none}.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.content{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<!-- ============ INICIO ============ -->
+<div id="v-home">
+  <header class="top"><div>
+    <div class="logo"><i>✓</i> Simulador de exámenes</div>
+    <nav aria-label="Secciones"><a href="#examen" data-tab="examen">Examen</a><a href="#cargar" data-tab="cargar">Cargar bancos</a></nav>
+  </div></header>
+
+  <section id="t-examen">
+    <div class="band"><div>
+      <div><h1>Elige un examen y empieza</h1><p id="loadmsg">Cargando la lista de exámenes…</p></div>
+      <dl class="figs" id="figs"></dl>
+    </div></div>
+    <div class="main"><div class="cols">
+      <div class="stack2">
+        <section class="card">
+          <div class="tools"><input type="search" id="buscar" placeholder="Buscar por código o nombre" aria-label="Buscar examen"><div class="vend" id="vend" role="group" aria-label="Fabricante"></div></div>
+          <div class="cat" id="exList"></div>
+        </section>
+        <section class="card"><h2>Sesiones sin terminar</h2><div class="in" id="sessList" style="gap:0"></div></section>
+        <section class="card hide" id="histCard"><h2>Últimos resultados</h2><div style="padding:6px"><table class="t"><tbody id="histList"></tbody></table></div></section>
+      </div>
+      <section class="card cfg" id="cfg">
+        <div class="hd"><h2 id="cfgTitle">Configurar examen</h2><div class="small mute" id="cfgSub">Elige un examen de la lista.</div></div>
+        <div class="in" id="cfgIn">
+          <div class="seg" id="modeSeg">
+            <button type="button" data-m="examen" aria-pressed="true"><b>Modo examen</b><br><span class="small">resultado al terminar</span></button>
+            <button type="button" data-m="practica" aria-pressed="false"><b>Modo estudio</b><br><span class="small">corrige y explica cada una</span></button>
+          </div>
+          <div class="g3">
+            <label>Preguntas<input type="number" id="nQ" min="1" value="60"></label>
+            <label><span>Minutos <span class="small mute">(0 = libre)</span></span><input type="number" id="nMin" min="0" value="90"></label>
+            <label>% aprobación<input type="number" id="nPass" min="1" max="100" value="82"></label>
+          </div>
+          <button class="b-blue" id="btnStart" style="min-height:52px;font-weight:700;font-size:18px">Comenzar</button>
+          <p class="small mute" id="poolInfo" style="margin:0"></p>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" id="optShuffle" checked> Orden aleatorio</label>
+            <label class="chip"><input type="checkbox" id="optSelf"> Incluir arrastrar y laboratorios</label>
+            <label class="chip hide" id="wPeso" title="Reparte las preguntas por tema según el peso del temario oficial"><input type="checkbox" id="optPeso" checked> Reparto por tema como el examen real</label>
+          </div>
+          <div><div class="small mute" style="margin-bottom:6px">Temas</div><div class="chips" id="topics"></div></div>
+          <label>Rango de preguntas
+            <div style="display:flex;gap:8px;align-items:center"><input type="number" id="rFrom" min="1" value="1" aria-label="Desde la pregunta"><span>a</span><input type="number" id="rTo" min="1" aria-label="Hasta la pregunta"></div></label>
+          <p class="small mute" id="exNota" style="margin:0"></p>
+        </div>
+      </section>
+    </div></div>
+  </section>
+
+  <section id="t-cargar" class="hide">
+    <div class="band"><div><div><h1>Carga tus propios bancos</h1><p>Sube un PDF de preguntas o un JSON. El archivo se procesa en este navegador y no se envía a ningún servidor.</p></div></div></div>
+    <div class="main"><div class="cols">
+      <div class="stack2">
+        <section class="card">
+          <div class="in">
+            <div class="drop" id="drop"><b>Arrastra aquí tu PDF o JSON</b><p class="mute">o búscalo en tu equipo</p>
+              <button class="b-blue" id="btnFile">Elegir archivo</button><input type="file" id="file" class="hide" accept=".json,.pdf,.vce,application/json,application/pdf"></div>
+            <div id="prog" class="hide"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span id="progT" role="status"></span><button class="b-ghost" id="btnCancel">Cancelar</button></div><div class="bar"><i id="progB"></i></div></div>
+            <div id="loadReport" role="status"></div>
+          </div>
+          <table class="fmt"><tbody>
+            <tr><th>PDF</th><td>Se extraen preguntas, opciones, respuestas, explicaciones e imágenes. Antes de guardar ves un informe con lo que haya que revisar.</td></tr>
+            <tr><th>JSON</th><td>Un banco ya convertido, tuyo o de un colega. Se valida y queda listo.</td></tr>
+            <tr><th>VCE</th><td>Está cifrado por el programa que lo creó y no se puede leer directamente. Imprímelo a PDF y sube ese PDF.</td></tr>
+          </tbody></table>
+        </section>
+        <section class="card"><h2>Pegar JSON</h2><div class="in">
+          <textarea id="paste" aria-label="JSON del banco" placeholder='{"examen":{"codigo":"300-510"},"preguntas":[{"enunciado":"…","opciones":["…","…"],"correctas":["A"]}]}'></textarea>
+          <div class="row"><button id="btnPaste" class="b-blue">Revisar JSON pegado</button><button id="btnSample" class="b-ghost">Usar un ejemplo</button></div>
+        </div></section>
+      </div>
+      <div class="stack2">
+        <section class="card"><h2>Bancos que cargaste</h2><div class="in" id="ownList" style="gap:0"></div></section>
+        <section class="card" id="vceGuide"><h2>Pasar un .vce a PDF</h2><div class="in"><ol class="steps">
+          <li>Abre el .vce en el programa con el que lo usas siempre, si puede ser en su editor.</li>
+          <li>Elige <b>Archivo → Imprimir</b> y marca que incluya las respuestas y explicaciones.</li>
+          <li>Como impresora usa <b>Microsoft Print to PDF</b> en Windows o <b>Guardar como PDF</b> en Mac.</li>
+          <li>Sube aquí el PDF que se generó.</li></ol></div></section>
+        <section class="card"><h2>Qué necesita el PDF</h2><div class="in"><ul class="steps">
+          <li>Preguntas numeradas: <code>Question 1</code>, <code>Pregunta 1</code> o <code>1.</code></li>
+          <li>Opciones con letra: <code>A.</code> o <code>A)</code>, de la A a la H.</li>
+          <li>Una línea <code>Answer: B</code> o <code>Respuesta: B</code>, o la clave completa al final.</li>
+          <li>Texto que se pueda seleccionar. Un escaneo necesita OCR antes.</li></ul></div></section>
+      </div>
+    </div></div>
+  </section>
+</div>
+
+<!-- ============ EXAMEN ============ -->
+<div id="v-exam" class="win hide">
+  <header class="title"><div class="logo"><i>✓</i><span id="exCode"></span></div><div class="ttl" id="exTitle"></div><div class="clock" id="clock">--:--</div></header>
+  <div class="subbar">
+    <label class="mark"><input type="checkbox" id="chkMark"><span><u>M</u>arcar</span></label>
+    <div class="qn">Pregunta <input type="number" id="qJump" min="1" aria-label="Ir a la pregunta"> de <span id="qTotal"></span> <span class="ref" id="qRef"></span></div>
+    <div class="lang" role="group" aria-label="Idioma de las preguntas"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div>
+    <button class="lnk" id="btnHelp">Instrucciones</button>
+  </div>
+  <div class="body" id="body">
+    <main class="content" id="qView"></main>
+    <aside class="side hide" id="side"></aside>
+  </div>
+  <div class="btns">
+    <button class="b-blue" id="btnPrev">‹ Anterior</button><button class="b-blue" id="btnNext">Siguiente ›</button>
+    <span class="sp"></span>
+    <div class="menu"><button class="b-or" id="btnReview">Revisar ▴</button>
+      <div class="pop hide" id="revPop"><button data-rev="all">Revisar todas</button><button data-rev="m">Revisar marcadas</button><button data-rev="i">Revisar sin responder</button></div></div>
+    <button class="b-or" id="btnShowAns"><input type="checkbox" tabindex="-1" id="cbAns"> Mostrar respuesta</button>
+    <button class="b-or" id="btnShowList"><input type="checkbox" tabindex="-1" id="cbList"> Mostrar lista</button>
+  </div>
+  <div class="foot"><button class="b-navy" id="btnSave">Guardar sesión</button><button class="b-navy" id="btnEnd">Terminar examen</button></div>
+</div>
+
+<!-- ============ RESULTADOS ============ -->
+<div id="v-res" class="hide">
+  <header class="top"><div><div class="logo"><i>✓</i> Resultado del examen</div></div></header>
+  <div class="res" id="resView"></div>
+</div>
+
+<!-- ============ MODALES ============ -->
+<div class="modal" id="dlg"><div class="dlg"><div class="hd"><span id="dlgT"></span><button id="dlgX" aria-label="Cerrar">×</button></div><div class="in" id="dlgB"></div></div></div>
+<div class="modal" id="imgModal"><img alt="Imagen ampliada" id="imgBig"></div>
+
+<script src="extraer-pdf.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const L='ABCDEFGHIJ';
+let banks=[],bank=null,cfg={modo:'examen'},S=null,tick=null,zoomPct=100;
+
+/* ---------- normalización ---------- */
+function normalize(raw,name,base){
+  const arr=Array.isArray(raw)?raw:(raw.preguntas||raw.questions||[]);const meta=Array.isArray(raw)?{}:(raw.examen||raw.exam||{});
+  const errs=[],qs=[],seen=new Set();
+  arr.forEach((r,i)=>{const n=i+1;let ops=r.opciones||r.options||r.choices||[];
+    ops=ops.map((o,j)=>typeof o==='string'?{id:L[j],texto:o.replace(/^[A-J][.)]\s*/,'')}:{id:o.id||o.letra||L[j],texto:o.texto??o.text??'',imagen:o.imagen||o.image});
+    let c=r.correctas??r.correct??r.answer??r.respuesta_correcta??r.respuesta??[];
+    if(typeof c==='string')c=c.replace(/[^A-J]/gi,'').toUpperCase().split('');if(typeof c==='number')c=[c];
+    c=c.map(x=>typeof x==='number'?L[x]:String(x).toUpperCase());
+    let tipo=r.tipo||r.type||(c.length>1?'multiple':'unica');if(!['unica','multiple','arrastrar','laboratorio'].includes(tipo))tipo=c.length>1?'multiple':'unica';
+    let id=String(r.id??(meta.codigo||'Q')+'-'+n);if(seen.has(id)){errs.push(`#${n}: id repetido ${id}`);id+='_'+n}seen.add(id);
+    const q={id,numero:r.numero??n,tipo,enunciado:r.enunciado||r.pregunta||r.question||'',imagenes:r.imagenes||r.images||[],opciones:ops,correctas:c,
+      req:r.seleccionesRequeridas||Math.max(1,c.length),es:r.es&&typeof r.es==='object'?r.es:null,explicacion:r.explicacion||r.explanation||'',imagenesRespuesta:r.imagenesRespuesta||[],
+      imagenesExplicacion:r.imagenesExplicacion||[],tema:r.tema||r.dominio||r.topic||'General',subtema:r.subtema||'',base};
+    if(tipo==='unica'||tipo==='multiple'){
+      if(!c.length)errs.push(`#${q.numero}: sin respuesta correcta (se omite)`);
+      else if(c.some(x=>!ops.find(o=>o.id===x)))errs.push(`#${q.numero}: respuesta ${c.join('')} no está entre las opciones (se omite)`);
+      else if(ops.length<2)errs.push(`#${q.numero}: menos de 2 opciones (se omite)`);else qs.push(q);
+    }else qs.push(q);
+  });
+  return{key:name,titulo:meta.titulo||meta.title||name,codigo:meta.codigo||'',aprob:meta.puntajeAprobacion,min:meta.tiempoMinutos,nEx:+meta.preguntasExamen||0,pesos:Array.isArray(meta.temas)?meta.temas.filter(t=>t&&t.tema&&+t.peso>0):[],nota:meta.nota||'',qs,errs,total:arr.length};
+}
+
+/* ---------- imágenes del banco precargado (paquetes bajo demanda) ---------- */
+const img=(q,p,alt)=>/^(data:|blob:|https?:)/.test(p)||q.base==null?`<img loading="lazy" src="${esc(p)}" alt="${esc(alt)}">`:`<img data-p="${esc(p)}" data-b="${esc(q.base)}" alt="${esc(alt)}">`;
+/* imágenes de bancos servidos: archivos img/ sueltos o paquetes img-pack-N.json (se descargan bajo demanda) */
+const IDX={},packs={},PACKED=new Set();
+const getIdx=b=>IDX[b]||(IDX[b]=fetch(b+'img-index.json').then(r=>r.ok?r.json():{}).catch(()=>({})));
+const getPack=(b,i)=>packs[b+i]||(packs[b+i]=fetch(`${b}img-pack-${i}.json`).then(r=>r.json()));
+async function hydrate(root){const els=[...root.querySelectorAll('img[data-p]')];if(!els.length)return;
+  for(const el of els){const p=el.dataset.p,b=el.dataset.b||'';if(!p)continue;el.removeAttribute('data-p');
+    if(!PACKED.has(b)){el.src=b+p;continue}const idx=await getIdx(b),n=p.replace(/^img\//,'');
+    if(idx[n]===undefined){el.src=b+p;continue}getPack(b,idx[n]).then(pk=>{el.src='data:image/jpeg;base64,'+pk[n]}).catch(()=>{el.alt='No se pudo cargar '+n})}}
+const mo=new MutationObserver(()=>hydrate(document.body));mo.observe(document.body,{childList:true,subtree:true});
+
+/* ---------- bancos e inicio ---------- */
+/* banks = fichas {key,codigo,titulo,prov,n,own}; el contenido se descarga al elegir el examen */
+const PROV=[[/^(200|300|350|400)-\d/,'Cisco'],[/^(NSE|FCP|FCSS|FCX)/i,'Fortinet'],[/^JN0/i,'Juniper'],[/^4A0/i,'Nokia'],[/^H\d\d-/i,'Huawei'],[/^MTC/i,'MikroTik'],[/^UI-/i,'Ubiquiti'],[/^Cambium/i,'Cambium']];
+const MIOS='Mis bancos',provDe=c=>(PROV.find(([re])=>re.test(c))||[0,'Otros'])[1];
+let provF='',selKey=null,selN=0;
+/* bancos propios en IndexedDB: entran imágenes, que no caben en localStorage */
+const db={open:()=>db.p||(db.p=new Promise((ok,no)=>{const r=indexedDB.open('simulador-examenes',1);r.onupgradeneeded=()=>r.result.createObjectStore('bancos',{keyPath:'key'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})),
+  run:async(m,f)=>{const d=await db.open();return new Promise((ok,no)=>{const t=d.transaction('bancos',m),q=f(t.objectStore('bancos'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})},
+  all:()=>db.run('readonly',o=>o.getAll()),put:v=>db.run('readwrite',o=>o.put(v)),del:k=>db.run('readwrite',o=>o.delete(k))};
+const ficha=(b,extra)=>({key:b.key,codigo:b.codigo,titulo:b.titulo,n:b.qs.length,full:b,...extra});
+const propio=(key,raw)=>{const b=normalize(raw,key,null);return ficha(b,{own:true,prov:MIOS,raw})};
+async function cargarBanco(m){if(m.full)return m.full;const r=await fetch(m.ruta+'banco.json',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);
+  m.full=normalize(await r.json(),m.key,m.ruta);m.n??=m.full.qs.length;m.codigo=m.full.codigo||m.codigo;m.titulo=m.full.titulo||m.titulo;return m.full}
+
+function renderCat(){
+  const orden=[MIOS,...PROV.map(p=>p[1]),'Otros'],pv=orden.filter(p=>banks.some(b=>b.prov===p));if(provF&&!pv.includes(provF))provF='';
+  $('#vend').innerHTML=['',...pv].map(p=>`<button data-prov="${esc(p)}" aria-pressed="${p===provF}">${esc(p||'Todos')}</button>`).join('');
+  const hist=store.get('simx.hist')||[],t=$('#buscar').value.trim().toLowerCase();
+  const ok=banks.filter(b=>(!provF||b.prov===provF)&&(!t||(b.codigo+' '+b.titulo+' '+b.prov).toLowerCase().includes(t)));
+  $('#exList').innerHTML=pv.map(p=>{const l=ok.filter(b=>b.prov===p);if(!l.length)return'';return `<h3>${esc(p)} <span>${l.length} ${l.length===1?'examen':'exámenes'}</span></h3>`+l.map(b=>{
+    const h=hist.filter(x=>x.bank===b.key),mejor=h.length?Math.max(...h.map(x=>x.pct)):null;
+    return `<button class="ex" data-bank="${esc(b.key)}" aria-pressed="${b.key===selKey}"><span><b>${esc(b.codigo||b.titulo)}</b><br><span class="small mute">${esc(b.codigo?b.titulo:'')}</span></span><span class="n small">${b.n??'…'} preg.</span><span class="n small">${mejor===null?'<span class="mute">sin intentos</span>':`mejor <b>${esc(mejor)}%</b>`}</span></button>`}).join('')}).join('')||`<p class="mute" style="padding:18px;margin:0">${banks.length?'Ningún examen coincide con la búsqueda.':'Todavía no hay exámenes. Agrega uno en “Cargar bancos”.'}</p>`;
+  const tq=banks.reduce((a,b)=>a+(b.n||0),0);
+  $('#figs').innerHTML=[[banks.length,'exámenes'],[tq.toLocaleString('es'),'preguntas'],[hist.length>=30?'30+':hist.length,'intentos']].map(([n,l])=>`<div><dt>${l}</dt><dd>${n}</dd></div>`).join('');
+}
+async function elegir(k,ir){
+  const m=banks.find(b=>b.key===k);if(!m)return;selKey=k;const turno=++selN;bank=null;
+  document.querySelectorAll('.ex').forEach(e=>e.setAttribute('aria-pressed',e.dataset.bank===k));
+  $('#cfgTitle').textContent=m.codigo||m.titulo;$('#cfgSub').textContent='Cargando preguntas…';$('#btnStart').disabled=true;
+  if(ir&&innerWidth<=860)$('#cfg').scrollIntoView();
+  let b;try{b=await cargarBanco(m)}catch(e){if(turno===selN)$('#cfgSub').textContent='No se pudo descargar este banco. Revisa la conexión y vuelve a elegirlo.';return}
+  if(turno!==selN)return;bank=b;$('#btnStart').disabled=false;
+  $('#cfgTitle').textContent=b.codigo||b.titulo;$('#cfgSub').textContent=b.codigo?b.titulo:'';
+  $('#nPass').value=b.aprob||80;$('#nMin').value=b.min??90;$('#nQ').value=Math.min(b.nEx||60,b.qs.length);
+  $('#wPeso').classList.toggle('hide',!b.pesos.length);$('#exNota').textContent=b.nota;
+  const nums=b.qs.map(q=>+q.numero||0);$('#rFrom').value=nums.length?nums.reduce((a,x)=>Math.min(a,x))||1:1;$('#rTo').value=nums.reduce((a,x)=>Math.max(a,x),0)||b.qs.length;
+  const temas=[...new Set(b.qs.map(q=>q.tema))].sort();
+  $('#topics').innerHTML=temas.map(t=>`<label class="chip"><input type="checkbox" value="${esc(t)}" checked> ${esc(t)} <span class="mute">${b.qs.filter(q=>q.tema===t).length}</span></label>`).join('');
+  pool();
+}
+function renderHome(k){
+  renderCat();renderSessions();renderOwn();
+  const h=(store.get('simx.hist')||[]).slice(0,6);$('#histCard').classList.toggle('hide',!h.length);
+  $('#histList').innerHTML=h.map(x=>`<tr><td><b>${esc(banks.find(b=>b.key===x.bank)?.codigo||x.bank)}</b><div class="small mute">${esc(x.fecha)}</div></td><td>${x.modo==='examen'?'Examen':'Estudio'}</td><td class="n">${esc(x.n)} preg.</td><td class="n"><b>${esc(x.pct)}%</b></td></tr>`).join('');
+  const q=k||bank?.key||selKey;if(q&&banks.some(b=>b.key===q)){if(q!==selKey||!bank||bank.key!==q)elegir(q)}else if(banks[0])elegir(banks[0].key);
+}
+const TABS=['examen','cargar'];
+function tab(){if($('#v-home').classList.contains('hide'))return;const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'examen';
+  TABS.forEach(x=>$('#t-'+x).classList.toggle('hide',x!==t));document.querySelectorAll('nav a').forEach(a=>a.dataset.tab===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',tab);
+
+/* ---------- cargar bancos ---------- */
+let pend0=null,cancelar=false,ocupado=false;
+const aviso=h=>$('#loadReport').innerHTML=h;
+function renderOwn(){const l=banks.filter(b=>b.own);
+  $('#ownList').innerHTML=l.length?l.map(b=>`<div class="sess"><div><b>${esc(b.codigo||b.titulo)}</b><div class="small mute">${b.n} ${b.n===1?'pregunta':'preguntas'}${b.temporal?' · solo hasta cerrar la página':''}</div></div><button class="b-ghost" data-dl="${esc(b.key)}">Descargar</button><button class="b-ghost" data-delbank="${esc(b.key)}">Borrar</button></div>`).join('')
+    :'<p class="mute" style="margin:0">Aún no cargaste ninguno. Los que guardes quedan en este navegador, y puedes descargarlos en JSON para pasarlos a otro equipo.</p>'}
+async function recibir(f){
+  if(!f||ocupado)return;ocupado=true;pend0=null;aviso('');
+  try{const b=new Uint8Array(await f.slice(0,8).arrayBuffer()),nom=f.name;
+    if(String.fromCharCode(...b.slice(0,4))==='%PDF'){
+      cancelar=false;$('#prog').classList.remove('hide');$('#progB').style.width='0';$('#progT').textContent='Abriendo el PDF…';
+      const r=await window.extraerPdf(f,{cancelado:()=>cancelar,progreso:(n,t)=>{$('#progT').textContent=`Leyendo página ${n} de ${t}`;$('#progB').style.width=n/t*100+'%'}});
+      const av=r.avisos;delete r.avisos;revisar(r,nom.replace(/\.pdf$/i,''),av);
+    }else{let raw;try{if(f.size>2e8)throw 0;raw=JSON.parse(await f.text())}catch(e){
+        if(/\.vcex?$/i.test(nom)||(b[0]===0x85&&b[1]===0xA8)){aviso(`<div class="ans bad"><h3>${esc(nom)} está cifrado</h3><p style="margin:0">El simulador no puede leer un .vce directamente y no va a inventar preguntas. Imprímelo a PDF con respuestas desde tu programa y sube ese PDF: los pasos están en “Pasar un .vce a PDF”.</p></div>`);$('#vceGuide').scrollIntoView({block:'nearest'});return}
+        throw new Error(/\.json$/i.test(nom)?'El JSON no es válido: '+(e.message||''):'Ese tipo de archivo no se puede cargar. Usa un PDF o un JSON.')}
+      revisar(raw,nom.replace(/\.json$/i,''),[])}
+  }catch(e){aviso(e.message==='cancelado'?'<p class="mute">Carga cancelada.</p>':`<p class="err">${esc(e.message)}</p>`)}
+  finally{ocupado=false;$('#prog').classList.add('hide');$('#file').value=''}}
+/* informe previo: nada se guarda hasta que la persona lo confirma */
+function revisar(raw,nombre,avisos){
+  if(!raw||typeof raw!=='object')throw new Error('El JSON no tiene preguntas.');
+  if(Array.isArray(raw))raw={formato:'simulador-examenes/v1',examen:{},preguntas:raw};
+  const b=normalize(raw,nombre,null);if(!b.total)throw new Error('El archivo no tiene preguntas: falta la lista “preguntas”.');
+  const sueltas=b.qs.reduce((a,q)=>a+[...q.imagenes,...q.imagenesRespuesta,...q.imagenesExplicacion,...q.opciones.map(o=>o.imagen)].filter(p=>p&&!/^(data:|https?:)/.test(p)).length,0);
+  const av=[...avisos,...b.errs.filter(e=>!avisos.length||!/sin respuesta|no está entre|menos de 2/.test(e))];if(sueltas)av.unshift(`${sueltas} imágenes están en archivos aparte y no se verán. Pide el JSON con las imágenes incluidas.`);
+  const om=b.total-b.qs.length;pend0={raw,nombre};
+  aviso(`<div class="stack2" style="gap:14px"><div><h2>${b.qs.length} de ${b.total} preguntas listas</h2><p class="mute" style="margin:6px 0 0">${b.qs.filter(q=>q.explicacion||q.imagenesExplicacion.length).length} con explicación, ${b.qs.filter(q=>q.imagenes.length).length} con imagen.${om?` ${om} se omiten porque les falta la respuesta o las opciones.`:''}</p></div>
+   ${av.length?`<details ${av.length<6?'open':''}><summary>${av.length} ${av.length===1?'aviso para revisar':'avisos para revisar'}</summary><ul>${av.slice(0,200).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:'<p class="okc" style="margin:0">Sin problemas detectados.</p>'}
+   <div class="pre3" tabindex="0" aria-label="Primeras preguntas">${b.qs.slice(0,3).map(q=>`<div><b>${esc(q.numero)}.</b> ${esc(q.enunciado)}${q.imagenes.map(p=>img(q,p,'Imagen')).join('')}\n${q.opciones.map(o=>`<span class="${q.correctas.includes(o.id)?'okc':''}">${q.correctas.includes(o.id)?'✔':'　'} ${esc(o.id)}. ${esc(o.texto)}</span>`).join('\n')}</div>`).join('')}</div>
+   <div class="g3" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr)"><label>Código<input type="text" id="mCod" maxlength="40" value="${esc(b.codigo)}"></label><label>Nombre<input type="text" id="mTit" maxlength="160" value="${esc(b.titulo)}"></label></div>
+   <div class="g3"><label>Preguntas por examen<input type="number" id="mN" min="1" value="${Math.min(b.nEx||60,b.qs.length)}"></label><label>Minutos<input type="number" id="mMin" min="0" value="${esc(b.min??90)}"></label><label>% aprobación<input type="number" id="mPass" min="1" max="100" value="${esc(b.aprob||80)}"></label></div>
+   <div class="row"><button class="b-blue" id="btnGuardar" ${b.qs.length?'':'disabled'}>Guardar banco</button><button class="b-ghost" id="btnDescartar">Descartar</button></div></div>`);
+  $('#loadReport').scrollIntoView({block:'nearest'})}
+async function guardar(){
+  if(!pend0)return;const {raw,nombre}=pend0,cod=$('#mCod').value.trim(),tit=$('#mTit').value.trim()||nombre;
+  raw.examen={...(raw.examen||raw.exam||{}),codigo:cod,titulo:tit,preguntasExamen:Math.max(1,+$('#mN').value||60),tiempoMinutos:Math.max(0,+$('#mMin').value||0),puntajeAprobacion:Math.min(100,Math.max(1,+$('#mPass').value||80))};
+  const base=cod||tit;let key=base,k=2;while(banks.some(b=>b.key===key))key=`${base} (${k++})`;
+  const m=propio(key,raw);if(key!==base){raw.examen[cod?'codigo':'titulo']=key;m.full=null;Object.assign(m,propio(key,raw))}
+  try{await db.put({key,raw})}catch(e){m.temporal=true}
+  banks.unshift(m);pend0=null;$('#paste').value='';provF='';$('#buscar').value='';renderHome(key);
+  aviso(`<div class="ans"><h3>${esc(m.codigo||m.titulo)} ya está en tu lista</h3><p>${m.temporal?'Este navegador no permitió guardarlo: funciona hasta que cierres la página. Descárgalo en JSON para volver a cargarlo.':`Quedó guardado en este navegador con ${m.n} preguntas.`}</p><button class="b-blue" data-ir="1">Ir a practicar</button></div>`)}
+async function descargar(m){const data=JSON.stringify(m.raw,null,1),nom=(m.codigo||m.titulo).replace(/[^\w.-]+/g,'_')+'.json';
+  if(window.claude?.use){try{const d=await window.claude.use('downloads');if(d){await d.save({filename:nom,data});return}}catch(e){return}
+    dialog('Descargar banco','<p class="mute" style="margin:0">Aquí no se puede descargar. Abre el simulador en tu equipo para exportarlo.</p>');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=nom;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function pool(){if(!bank)return[];const ts=new Set([...document.querySelectorAll('#topics input:checked')].map(i=>i.value));const self=$('#optSelf').checked;
+  const a=+$('#rFrom').value||0,z=+$('#rTo').value||1e9;
+  const p=bank.qs.filter(q=>ts.has(q.tema)&&(self||q.tipo==='unica'||q.tipo==='multiple')&&q.numero>=a&&q.numero<=z);
+  $('#poolInfo').textContent=p.length===1?'1 pregunta disponible con estos filtros.':`${p.length} preguntas disponibles con estos filtros.`;return p}
+function renderSessions(){
+  const ss=(store.get('simx.sessions')||[]).filter(s=>!s.done);
+  $('#sessList').innerHTML=ss.length?ss.map((s,k)=>{const b=banks.find(x=>x.key===s.bank);const ans=Object.values(s.resp).filter(r=>r.length).length+Object.keys(s.self).length;
+    return `<div class="sess"><div><b>${esc(b?.codigo||s.bank)}</b> · ${s.modo==='examen'?'Examen':'Estudio'}<div class="small mute">${esc(s.saved||'')} · ${ans}/${s.ids.length} respondidas · pregunta ${s.i+1}</div></div><button class="b-blue" data-resume="${esc(s.sid)}" ${b?'':'disabled'}>Reanudar</button><button class="b-ghost" data-delsess="${esc(s.sid)}" aria-label="Borrar sesión">Borrar</button></div>`}).join(''):'<p class="small mute" style="margin:0">Si dejas un examen a medias, aparece aquí para que lo retomes.</p>';
+}
+/* reparto por tema según el peso del temario: cuota proporcional (restos mayores) y relleno con lo que sobre */
+function porPeso(p,n,pesos){const by={};p.forEach(q=>(by[q.tema]||(by[q.tema]=[])).push(q));
+  const ws=pesos.filter(t=>by[t.tema]),tot=ws.reduce((a,t)=>a+ +t.peso,0)||1;
+  let cu=ws.map(t=>{const x=n*t.peso/tot;return{t:t.tema,k:Math.floor(x),r:x-Math.floor(x)}});
+  let falta=n-cu.reduce((a,c)=>a+c.k,0);[...cu].sort((a,b)=>b.r-a.r).forEach(c=>{if(falta>0){c.k++;falta--}});
+  let sel=[];cu.forEach(c=>{sel.push(...shuffle(by[c.t]).slice(0,c.k))});
+  if(sel.length<n){const ids=new Set(sel.map(q=>q.id));sel.push(...shuffle(p.filter(q=>!ids.has(q.id))).slice(0,n-sel.length))}
+  return $('#optShuffle').checked?shuffle(sel):sel}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- sesión ---------- */
+function start(ids,o){S={sid:'s'+Date.now(),bank:bank.key,ids,i:0,resp:{},mk:[],self:{},shown:{},modo:o.modo,min:o.min,aprob:o.aprob,
+  left:o.min?o.min*60:null,used:0,done:false,review:false,filter:null};showAns=false;show('exam')}
+function saveSession(){if(!S)return;S.saved=new Date().toLocaleString();const ss=(store.get('simx.sessions')||[]).filter(s=>s.sid!==S.sid);ss.unshift(S);return store.set('simx.sessions',ss.slice(0,10))}
+const Q=id=>bank.qs.find(q=>q.id===id);
+const isSelf=q=>q.tipo==='arrastrar'||q.tipo==='laboratorio';
+function grade(q){if(isSelf(q))return S.self[q.id]===true?1:S.self[q.id]===false?0:null;const r=S.resp[q.id];if(!r||!r.length)return null;return r.length===q.correctas.length&&r.every(x=>q.correctas.includes(x))?1:0}
+const answered=id=>(S.resp[id]||[]).length>0||id in S.self;
+let showAns=false;
+let lang=(()=>{try{return localStorage.getItem('simx.lang')||'en'}catch(e){return 'en'}})();
+const setLang=l=>{lang=l;try{localStorage.setItem('simx.lang',l)}catch(e){}};
+
+function show(v){['home','exam','res'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));clearInterval(tick);
+  if(v==='exam'){$('#exCode').textContent=bank.codigo||'Examen';$('#exTitle').textContent=(bank.titulo||'')+(S.review?' · Revisión':S.modo==='examen'?' · Modo examen':' · Modo estudio');
+    $('#qTotal').textContent=S.ids.length;$('#qJump').max=S.ids.length;renderQ();tick=setInterval(clock,1000);clock()}
+  if(v==='res')renderRes();if(v==='home'){renderHome();tab()}scrollTo(0,0)}
+function clock(){const el=$('#clock');if(S.review){el.textContent='Revisión';el.classList.remove('low');return}
+  S.used++;if(S.left!==null)S.left--;
+  if(S.left===null){el.textContent=fmt(S.used);return}
+  el.textContent=fmt(Math.max(0,S.left));el.classList.toggle('low',S.left<300);if(S.left<=0)finish(true)}
+const fmt=s=>`${Math.floor(s/3600)?Math.floor(s/3600)+':':''}${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+const tipoTxt={unica:'OPCIÓN ÚNICA',multiple:'OPCIÓN MÚLTIPLE',arrastrar:'ARRASTRAR Y SOLTAR',laboratorio:'SIMULACIÓN / LABORATORIO'};
+
+function renderQ(){
+  if(!S.review&&!S.done)saveSession(); /* autoguardado: cerrar la página no pierde el avance */
+  const q=Q(S.ids[S.i]),r=S.resp[q.id]||[],multi=q.tipo==='multiple';
+  const reveal=S.review||showAns||S.shown[q.id];
+  $('#qJump').value=S.i+1;$('#qRef').textContent=`(${q.tema.replace(/^\d+\.\d+\s*/,'')}, Q${q.numero})`;
+  $('#chkMark').checked=S.mk.includes(q.id);$('#chkMark').disabled=S.review;
+  $('#cbAns').checked=reveal;$('#btnShowAns').disabled=S.modo==='examen'&&!S.review;
+  $('#btnPrev').disabled=S.i===0;$('#btnNext').disabled=S.i===S.ids.length-1&&!pend();$('#btnNext').textContent=pend()?'Comprobar y seguir ›':'Siguiente ›';
+  $('#btnEnd').textContent=S.review?'Volver a resultados':'Terminar examen';$('#btnSave').classList.toggle('hide',S.review);
+  const hayEs=bank.qs.some(x=>x.es),es=lang==='es'?q.es:null,stemTxt=es?.enunciado||q.enunciado,optTxt=o=>es?.opciones?.[o.id]??o.texto;
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $('#v-exam .lang').classList.toggle('hide',!hayEs);
+  let h=(lang==='es'&&hayEs?(es?'<div class="trad">Traducción al español: algunos términos técnicos pueden prestarse a confusión. Ante la duda, cambia a EN para ver el texto original del examen.</div>':'<div class="trad">Esta pregunta todavía no tiene traducción: se muestra en inglés.</div>'):'')+`<div class="qtype">${tipoTxt[q.tipo]}${multi?` · ELIGE ${q.req}`:''}</div><div class="stem" style="font-size:${17*zoomPct/100}px">${esc(stemTxt)}</div>`;
+  if(q.imagenes.length)h+=`<div class="shots">${q.imagenes.map((p,k)=>img(q,p,'Exhibit '+(k+1))).join('')}</div>`;
+  if(!isSelf(q)){
+    h+=`<div class="opts" role="${multi?'group':'radiogroup'}">`+q.opciones.map(o=>{let c='opt'+(r.includes(o.id)?' sel':'');
+      if(reveal){if(q.correctas.includes(o.id))c+=' good';else if(r.includes(o.id))c+=' wrong'}
+      return `<label class="${c}" data-o="${esc(o.id)}"><input type="${multi?'checkbox':'radio'}" name="opt" ${r.includes(o.id)?'checked':''} ${S.review?'disabled':''}><span class="k">${esc(o.id)}.</span><div><div class="t">${esc(optTxt(o))}</div>${o.imagen?img(q,o.imagen,'Opción '+o.id):''}</div></label>`}).join('')+'</div>';
+    if(multi&&r.length>q.req)h+=`<p class="small err">Seleccionaste ${r.length}; la pregunta pide ${q.req}.</p>`;
+    if(reveal){const g=grade(q);h+=`<div class="ans ${g===1?'':'bad'}">${g===1?'<div class="verd okc">✔ Correcto</div>':g===0?`<div class="verd err">✘ Incorrecto. Marcaste ${esc(r.join(', '))}.</div>`:''}<h3>Respuesta correcta: ${q.correctas.join(', ')}</h3>${expl(q)||'<p class="small mute">Esta pregunta no trae explicación en su fuente.</p>'}</div>`}
+  }else{
+    h+=reveal?`<div class="ans"><h3>Solución</h3>${q.imagenesRespuesta.length?`<div class="shots">${q.imagenesRespuesta.map((p,k)=>img(q,p,'Respuesta '+(k+1))).join('')}</div>`:''}${expl(q)}
+      ${S.review?'':`<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button data-self="1" class="${S.self[q.id]===true?'b-blue':''}">La acerté</button><button data-self="0" class="${S.self[q.id]===false?'b-blue':''}">La fallé</button></div>`}</div>`
+      :`<p class="mute">Esta pregunta se autoevalúa: resuélvela y pulsa “Ver solución” para comparar.</p><button class="b-or" data-reveal="1">Ver solución</button>`;
+  }
+  h+=`<div class="zoom"><button data-zoom="10" aria-label="Agrandar texto">+</button><button data-zoom="-10" aria-label="Reducir texto">−</button></div>`;
+  $('#qView').innerHTML=h;$('#qView').querySelectorAll('.t,.exp').forEach(e=>e.style.fontSize=(zoomPct/100)+'em');$('#qView').scrollTop=0;
+  if(!$('#side').classList.contains('hide'))renderList();
+}
+function expl(q){return `${q.explicacion?`<div class="exp">${esc(q.explicacion)}</div>`:''}${q.imagenesExplicacion.length?`<div class="shots">${q.imagenesExplicacion.map(p=>img(q,p,'Explicación')).join('')}</div>`:''}`}
+function stat(id){const q=Q(id);if(S.review||S.shown[id]||showAns){const g=grade(q);if(g===1)return['✔','st-g'];if(g===0)return['✘','st-b']}
+  if(S.mk.includes(id))return['★','st-m'];return answered(id)?['●','st-a']:['○','mute']}
+function renderList(){
+  $('#side').innerHTML=`<table><thead><tr><th>#</th><th>Estado</th><th>Respuesta</th></tr></thead><tbody>${S.ids.map((id,k)=>{const[s,c]=stat(id);
+    return `<tr data-go="${k}" class="${k===S.i?'cur':''}"><td>${k+1}</td><td class="${c}">${s}${S.mk.includes(id)&&s!=='★'?' <span class="st-m">★</span>':''}</td><td>${esc((S.resp[id]||[]).join(',')||(id in S.self?(S.self[id]?'✔':'✘'):'—'))}</td></tr>`}).join('')}</tbody></table>`;
+  $('#side').querySelector('tr.cur')?.scrollIntoView({block:'nearest'});
+}
+function pick(o){const q=Q(S.ids[S.i]);if(S.review||isSelf(q))return;if(S.modo==='practica'&&(S.shown[q.id]||showAns)&&(S.resp[q.id]||[]).length)return;
+  let r=S.resp[q.id]||[];r=q.tipo==='multiple'?(r.includes(o)?r.filter(x=>x!==o):[...r,o].sort()):[o];S.resp[q.id]=r;
+renderQ()}
+/* modo estudio: Siguiente primero corrige la respuesta y muestra la explicación; el segundo clic avanza */
+const pend=()=>{if(!S||S.review||S.modo!=='practica')return false;const q=Q(S.ids[S.i]);return !isSelf(q)&&!S.shown[q.id]&&!showAns&&(S.resp[q.id]||[]).length>0};
+function next(){if(pend()){S.shown[S.ids[S.i]]=1;renderQ();const a=$('#qView .ans');if(a){a.scrollIntoView({block:'nearest',behavior:'smooth'})}return}go(S.i+1)}
+function go(k){if(S.filter){const list=S.filter;const pos=list.indexOf(S.i);if(k===S.i+1||k===S.i-1){const nx=list[pos+(k>S.i?1:-1)];if(nx===undefined){S.filter=null;dialog('Revisión','<p>Llegaste al final de la lista filtrada. La navegación vuelve a ser normal.</p>');return}k=nx}}
+  S.i=Math.max(0,Math.min(S.ids.length-1,k));renderQ()}
+
+/* ---------- diálogos ---------- */
+function dialog(t,html){$('#dlgT').textContent=t;$('#dlgB').innerHTML=html;$('#dlg').classList.add('on')}
+const closeDlg=()=>$('#dlg').classList.remove('on');
+function reviewDlg(f){
+  const ids=S.ids.map((id,k)=>({id,k})).filter(({id})=>f==='m'?S.mk.includes(id):f==='i'?!answered(id):true);
+  const cls=id=>{const[s]=stat(id);return(s==='✔'?'g':s==='✘'?'b':answered(id)?'a':'')+(S.mk.includes(id)?' m':'')};
+  dialog('Revisar preguntas',`<div class="tabs">${[['all','Todas'],['m','Marcadas'],['i','Sin responder']].map(([k,t])=>`<button data-rev="${k}" aria-pressed="${k===f}">${t}</button>`).join('')}</div>
+    <p class="small mute" style="margin:0">${ids.length} preguntas. ${S.ids.filter(answered).length} de ${S.ids.length} respondidas · ${S.mk.length} marcadas. Al elegir una, Anterior/Siguiente recorren solo esta lista.</p>
+    <div class="rgrid">${ids.map(({id,k})=>`<button class="${cls(id)}" data-jump="${k}" data-filter="${f}">${k+1}</button>`).join('')||'<span class="mute">Nada en esta lista.</span>'}</div>`);
+}
+function endDlg(){const pend=S.ids.filter(id=>!answered(id)).length;
+  dialog('Terminar examen',`<p style="margin:0">${pend?`Tienes <b>${pend}</b> preguntas sin responder y <b>${S.mk.length}</b> marcadas.`:`Respondiste todas las preguntas${S.mk.length?` y tienes ${S.mk.length} marcadas`:''}.`} ¿Quieres terminar y ver el resultado?</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="b-ghost" data-close="1">Seguir respondiendo</button>${pend||S.mk.length?`<button class="b-or" data-rev="${pend?'i':'m'}">Revisar ${pend?'sin responder':'marcadas'}</button>`:''}<button class="b-navy" id="btnConfirmEnd">Terminar</button></div>`)}
+function finish(){S.done=true;S.review=false;S.filter=null;showAns=false;closeDlg();
+  const ss=(store.get('simx.sessions')||[]).filter(s=>s.sid!==S.sid);store.set('simx.sessions',ss);
+  const r=summary(),hist=store.get('simx.hist')||[];hist.unshift({bank:bank.key,fecha:new Date().toLocaleString(),pct:r.pct,n:S.ids.length,modo:S.modo});store.set('simx.hist',hist.slice(0,30));show('res')}
+function summary(){const rows=S.ids.map(id=>({q:Q(id),g:grade(Q(id))}));const ok=rows.filter(r=>r.g===1).length;
+  return{rows,ok,bad:rows.filter(r=>r.g===0).length,blank:rows.filter(r=>r.g===null).length,pct:Math.round(ok/rows.length*1000)/10}}
+
+/* ---------- resultados ---------- */
+function renderRes(){
+  const r=summary(),pass=r.pct>=S.aprob,col=pass?'var(--ok)':'var(--bad)';
+  const temas={};r.rows.forEach(({q,g})=>{const t=temas[q.tema]||(temas[q.tema]={n:0,ok:0});t.n++;if(g===1)t.ok++});
+  const failed=r.rows.filter(x=>x.g!==1);const hist=(store.get('simx.hist')||[]).filter(h=>h.bank===bank.key).slice(0,8);
+  $('#resView').innerHTML=`
+  <section class="card verdict"><div>
+    <div class="small mute">${esc(bank.codigo)} · ${esc(bank.titulo)} · ${S.modo==='examen'?'Modo examen':'Modo estudio'} · tiempo usado ${fmt(S.used)}</div>
+    <h1 style="color:${col};margin-top:6px">${pass?'Aprobado':'No aprobado'}</h1>
+    <div class="scorebar" role="img" aria-label="Puntaje ${r.pct}% de ${S.aprob}% requerido"><i style="width:${r.pct}%;background:${col}"></i><b style="left:${S.aprob}%"><span>Requerido ${S.aprob}%</span></b></div>
+    <div style="display:flex;gap:24px;flex-wrap:wrap"><span><b class="okc">${r.ok}</b> correctas</span><span><b class="err">${r.bad}</b> incorrectas</span><span><b>${r.blank}</b> sin responder</span><span><b>${S.ids.length}</b> en total</span></div>
+  </div><div class="big" style="color:${col}">${r.pct}%</div></section>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="b-blue" id="btnRetry" ${failed.length?'':'disabled'}>Reintentar solo las ${failed.length} falladas</button><button class="b-or" id="btnRevAll">Revisar respuestas</button><button class="b-ghost" id="btnHome">Volver a exámenes</button></div>
+  <section class="card"><h2>Resultado por tema</h2><div style="padding:6px 6px 10px"><table class="t"><thead><tr><th>Tema</th><th class="n">Aciertos</th><th class="n">%</th><th style="width:34%"></th></tr></thead><tbody>
+   ${Object.entries(temas).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n).map(([t,v])=>{const p=Math.round(v.ok/v.n*100);return `<tr><td>${esc(t)}</td><td class="n">${v.ok}/${v.n}</td><td class="n">${p}%</td><td><div class="meter"><i style="width:${p}%;background:${p>=S.aprob?'var(--ok)':'var(--orange)'}"></i></div></td></tr>`}).join('')}</tbody></table></div></section>
+  <section class="card"><h2>Falladas y sin responder (${failed.length})</h2><div style="padding:8px 14px 14px">
+   ${failed.length?failed.map(({q})=>{const mine=isSelf(q)?(S.self[q.id]===false?'Marcada como fallada':'Sin autoevaluar'):((S.resp[q.id]||[]).join(', ')||'Sin responder');
+     return `<details><summary>Q${esc(q.numero)} · ${esc(q.enunciado.slice(0,120))}${q.enunciado.length>120?'…':''}</summary>
+      <div class="stem" style="font-size:15px;margin-top:8px">${esc(q.enunciado)}</div><div class="shots">${q.imagenes.map((p,k)=>img(q,p,'Exhibit '+(k+1))).join('')}</div>
+      <div class="opts">${q.opciones.map(o=>`<div class="opt ${q.correctas.includes(o.id)?'good':(S.resp[q.id]||[]).includes(o.id)?'wrong':''}" style="grid-template-columns:28px minmax(0,1fr)"><span class="k">${esc(o.id)}.</span><div><div class="t">${esc(o.texto)}</div>${o.imagen?img(q,o.imagen,'Opción '+o.id):''}</div></div>`).join('')}</div>
+      <p>Tu respuesta: <b class="err">${esc(mine)}</b>${isSelf(q)?'':` · Correcta: <b class="okc">${q.correctas.join(', ')}</b>`}</p>
+      <div class="shots">${q.imagenesRespuesta.map(p=>img(q,p,'Respuesta')).join('')}</div>${expl(q)}</details>`}).join(''):'<p class="okc">Sin errores.</p>'}
+  </div></section>
+  ${hist.length>1?`<section class="card"><h2>Intentos recientes</h2><div style="padding:6px"><table class="t"><tbody>${hist.map(h=>`<tr><td>${esc(h.fecha)}</td><td>${h.modo==='examen'?'Examen':'Estudio'}</td><td class="n">${h.n} preg.</td><td class="n">${h.pct}%</td></tr>`).join('')}</tbody></table></div></section>`:''}`;
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{
+  if(e.target.id==='file')return;const t=e.target.closest('button,[data-o],[data-go],[data-bank],img');if(!t)return;
+  if(t.tagName==='IMG'){if(t.closest('#qView,#resView')){$('#imgBig').src=t.src;$('#imgModal').classList.add('on')}return}
+  if(t.dataset.o){e.preventDefault();pick(t.dataset.o);return}
+  if(t.dataset.go){S.filter=null;go(+t.dataset.go);return}
+  if(t.dataset.bank){elegir(t.dataset.bank,true);return}
+  if('prov' in t.dataset){provF=t.dataset.prov;renderCat();return}
+  if(t.dataset.dl){descargar(banks.find(b=>b.key===t.dataset.dl));return}
+  if(t.dataset.delbank){const m=banks.find(b=>b.key===t.dataset.delbank);dialog('Borrar banco',`<p style="margin:0">Se borrará <b>${esc(m.codigo||m.titulo)}</b> (${m.n} preguntas) de este navegador. No se puede deshacer.</p><div class="row" style="justify-content:flex-end"><button class="b-ghost" data-close="1">Conservar</button><button class="b-navy" data-delok="${esc(m.key)}">Borrar</button></div>`);return}
+  if(t.dataset.delok){const k=t.dataset.delok;closeDlg();db.del(k).catch(()=>{}).then(()=>{banks=banks.filter(b=>b.key!==k);if(selKey===k){selKey=null;bank=null}renderHome()});return}
+  if(t.dataset.ir){location.hash='examen';return}
+  if(t.dataset.self){S.self[S.ids[S.i]]=t.dataset.self==='1';renderQ();return}
+  if(t.dataset.lang){setLang(t.dataset.lang);if(S&&!$('#v-exam').classList.contains('hide'))renderQ();return}
+  if(t.dataset.reveal){S.shown[S.ids[S.i]]=1;renderQ();return}
+  if(t.dataset.zoom){zoomPct=Math.max(80,Math.min(160,zoomPct+ +t.dataset.zoom));renderQ();return}
+  if(t.dataset.m){cfg.modo=t.dataset.m;document.querySelectorAll('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+  if(t.dataset.rev){$('#revPop').classList.add('hide');reviewDlg(t.dataset.rev);return}
+  if(t.dataset.jump){const f=t.dataset.filter;S.filter=f==='all'?null:S.ids.map((id,k)=>k).filter(k=>f==='m'?S.mk.includes(S.ids[k]):!answered(S.ids[k]));closeDlg();S.i=+t.dataset.jump;renderQ();return}
+  if(t.dataset.close){closeDlg();return}
+  if(t.dataset.resume){const s=(store.get('simx.sessions')||[]).find(x=>x.sid===t.dataset.resume),m=s&&banks.find(b=>b.key===s.bank);if(!m)return;t.disabled=true;
+    cargarBanco(m).then(b=>{const ids=s.ids.filter(id=>b.qs.some(q=>q.id===id));if(!ids.length)throw 0;selN++;bank=b;selKey=m.key;$('#btnStart').disabled=false;s.ids=ids;s.i=Math.min(s.i,ids.length-1);S=s;showAns=false;show('exam')}).catch(()=>{t.disabled=false;dialog('Reanudar','<p style="margin:0">No se pudo abrir esta sesión: el banco no se descargó o cambió por completo.</p>')});return}
+  if(t.dataset.delsess){store.set('simx.sessions',(store.get('simx.sessions')||[]).filter(x=>x.sid!==t.dataset.delsess));renderSessions();return}
+  switch(t.id){
+    case'btnStart':{const p=pool();if(!p.length)return;const n=Math.max(1,Math.min(p.length,+$('#nQ').value||p.length));
+      let sel=$('#optShuffle').checked?shuffle(p).slice(0,n):p.slice(0,n);if(bank.pesos.length&&$('#optPeso').checked)sel=porPeso(p,n,bank.pesos);start(sel.map(q=>q.id),{modo:cfg.modo,min:Math.max(0,+$('#nMin').value||0),aprob:+$('#nPass').value||80});break}
+    case'btnPrev':go(S.i-1);break;case'btnNext':next();break;
+    case'btnReview':$('#revPop').classList.toggle('hide');break;
+    case'btnShowAns':if(S.modo==='practica'||S.review){showAns=!showAns;renderQ()}break;
+    case'btnShowList':{const on=$('#side').classList.toggle('hide');$('#cbList').checked=!on;$('#body').classList.toggle('list',!on);if(!on)renderList();break}
+    case'btnSave':dialog('Guardar sesión',saveSession()?'<p style="margin:0">Sesión guardada en este navegador. Puedes cerrar y reanudarla desde “Sesiones guardadas”.</p><div style="display:flex;gap:10px;justify-content:flex-end"><button data-close="1" class="b-blue">Seguir</button><button class="b-ghost" id="btnSaveExit">Salir al inicio</button></div>':'<p class="err">Este navegador no permitió guardar la sesión.</p>');break;
+    case'btnSaveExit':closeDlg();show('home');break;
+    case'btnEnd':if(S.review)show('res');else endDlg();break;
+    case'btnConfirmEnd':finish();break;
+    case'btnHelp':dialog('Instrucciones',`<ul style="margin:0;padding-left:20px;display:grid;gap:6px"><li><b>Marcar</b> (tecla M) deja la pregunta señalada para revisarla luego.</li><li><b>Anterior / Siguiente</b> (flechas ← →) o escribe el número en “Pregunta N” y pulsa Enter.</li><li>Responde con las teclas <b>A–F</b> o con el ratón.</li><li><b>Revisar</b> abre la hoja de respuestas: todas, marcadas o sin responder.</li><li>En <b>modo estudio</b>, al pulsar <b>Siguiente</b> (o → / Enter) se corrige tu respuesta y aparece la explicación; vuelve a pulsar para pasar a la siguiente.</li><li><b>Mostrar respuesta</b> solo está disponible en modo estudio y en la revisión final.</li><li><b>Mostrar lista</b> abre el panel lateral con el estado de cada pregunta.</li><li><b>Guardar sesión</b> guarda tu avance en este navegador, incluido el tiempo restante.</li><li>Haz clic en una imagen para ampliarla. Los botones + y − cambian el tamaño del texto.</li></ul>`);break;
+    case'dlgX':closeDlg();break;
+    case'btnRetry':{const ids=summary().rows.filter(x=>x.g!==1).map(x=>x.q.id),k=ids.length/S.ids.length;start(ids,{modo:S.modo,min:S.min?Math.max(1,Math.ceil(S.min*k)):0,aprob:S.aprob});break}
+    case'btnRevAll':S.review=true;S.i=0;S.filter=null;show('exam');break;
+    case'btnHome':show('home');break;
+    case'btnPaste':{const v=$('#paste').value.trim();if(!v){aviso('<p class="err">Primero pega el JSON en el recuadro.</p>');break}try{revisar(JSON.parse(v),'Banco pegado',[])}catch(err){aviso(`<p class="err">El JSON no es válido: ${esc(err.message)}</p>`)}$('#loadReport').scrollIntoView({block:'center'});break}
+    case'btnSample':$('#paste').value=JSON.stringify(SAMPLE,null,1);break;
+    case'btnFile':$('#file').click();break;
+    case'btnCancel':cancelar=true;break;
+    case'btnGuardar':t.disabled=true;guardar();break;
+    case'btnDescartar':pend0=null;aviso('');break;
+  }
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.menu'))$('#revPop').classList.add('hide')},true);
+$('#chkMark').addEventListener('change',e=>{const id=S.ids[S.i];S.mk=e.target.checked?[...new Set([...S.mk,id])]:S.mk.filter(x=>x!==id);renderQ()});
+$('#qJump').addEventListener('change',e=>{S.filter=null;go((+e.target.value||1)-1)});
+$('#imgModal').addEventListener('click',()=>$('#imgModal').classList.remove('on'));
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
+['#topics','#optSelf','#rFrom','#rTo'].forEach(s=>$(s).addEventListener('change',pool));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){$('#imgModal').classList.remove('on');closeDlg();return}
+  if($('#v-exam').classList.contains('hide')||$('#dlg').classList.contains('on')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!=='checkbox'&&e.target.type!=='radio')return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='ArrowRight'||(e.key==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();next()}else if(e.key==='ArrowLeft'){e.preventDefault();go(S.i-1)}
+  else if(/^[a-fA-F]$/.test(e.key))pick(e.key.toUpperCase());
+  else if((e.key==='m'||e.key==='M')&&!S.review)$('#chkMark').click();
+});
+$('#file').addEventListener('change',e=>recibir(e.target.files[0]));
+$('#buscar').addEventListener('input',renderCat);
+const tieneArchivo=e=>[...(e.dataTransfer?.types||[])].includes('Files');
+addEventListener('dragover',e=>{if(!tieneArchivo(e))return;e.preventDefault();$('#drop').classList.add('over')});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)$('#drop').classList.remove('over')});
+addEventListener('drop',e=>{if(!tieneArchivo(e))return;e.preventDefault();$('#drop').classList.remove('over');if($('#v-home').classList.contains('hide'))return;location.hash='cargar';recibir(e.dataTransfer.files[0])});
+const SAMPLE={formato:'simulador-examenes/v1',examen:{codigo:'DEMO',titulo:'Banco de ejemplo',puntajeAprobacion:80,tiempoMinutos:10},preguntas:[
+  {id:'DEMO-1',tipo:'unica',enunciado:'Which protocol uses a 20-bit label?',opciones:[{id:'A',texto:'MPLS'},{id:'B',texto:'OSPF'},{id:'C',texto:'BGP'}],correctas:['A'],explicacion:'MPLS labels are 20 bits.',tema:'VPN'},
+  {id:'DEMO-2',tipo:'multiple',enunciado:'Which two are link-state protocols? (Choose two.)',opciones:[{id:'A',texto:'OSPF'},{id:'B',texto:'IS-IS'},{id:'C',texto:'RIP'},{id:'D',texto:'EIGRP'}],correctas:['A','B'],seleccionesRequeridas:2,tema:'Routing'}]};
+
+/* ---------- arranque ---------- */
+/* si se publica una versión nueva con la página abierta, se conserva lo pegado (el examen en curso ya se autoguarda) */
+window.claude?.hot?.snapshot?.(()=>({pegado:$('#paste').value}));
+{const ini=d=>{if(d?.pegado)$('#paste').value=d.pegado};window.claude?.hot?.ready?window.claude.hot.ready(ini):ini(window.claude?.hot?.data)}
+tab();
+(async()=>{
+  /* bancos/index.json = [{"id","ruta","titulo","preguntas"}]. Sin "preguntas" (un banco recién registrado) se lee el banco para contarlas. */
+  let list=null;try{const r=await fetch('bancos/index.json',{cache:'no-cache'});if(r.ok)list=await r.json()}catch(e){}
+  const served=(Array.isArray(list)?list:[]).map(it=>{if(it.paquetes)PACKED.add(it.ruta||'');return{key:it.id,codigo:it.codigo||it.id,titulo:it.titulo||'',n:it.preguntas,ruta:it.ruta||'',prov:it.proveedor||provDe(it.id)}});
+  let own=[];try{const viejos=store.get('simx.banks');if(viejos){for(const[key,raw]of Object.entries(viejos))await db.put({key,raw});store.del('simx.banks')}
+    own=(await db.all()).flatMap(({key,raw})=>{try{return[propio(key,raw)]}catch(e){return[]}})}catch(e){}
+  own.forEach(m=>{if(served.some(s=>s.key===m.key))m.key=m.full.key=m.key+' (mío)'});
+  banks=[...own,...served];
+  $('#loadmsg').textContent=served.length?'Modo examen con tiempo y resultado final, o modo estudio con la explicación de cada respuesta.':'No hay bancos en el servidor. Agrega el tuyo en “Cargar bancos”.';
+  renderHome();
+  const sin=served.filter(m=>m.n==null);if(sin.length){await Promise.all(sin.map(m=>cargarBanco(m).catch(()=>{})));renderCat()}
+})();
+}
+</script>
+</body>
+</html>

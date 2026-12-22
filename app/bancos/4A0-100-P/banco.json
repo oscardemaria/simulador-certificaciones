@@ -1,0 +1,2843 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "4A0-100-P",
+  "titulo": "IP Networks and Services Fundamentals 4A0-100 (banco propio según el temario)",
+  "fuente": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100",
+  "puntajeAprobacion": 80,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 40,
+  "nota": "Nokia publica 40 preguntas y 90 minutos; se usa 80 % como referencia de corte. Nokia anunció que actualiza este examen el 9 de marzo de 2027. No contiene preguntas de la práctica oficial.",
+  "temas": [
+   {
+    "tema": "1. Networking Fundamentals and Ethernet",
+    "peso": 20
+   },
+   {
+    "tema": "2. IP Addressing, ARP and ICMP",
+    "peso": 20
+   },
+   {
+    "tema": "3. IP Routing",
+    "peso": 20
+   },
+   {
+    "tema": "4. Transport Layer",
+    "peso": 10
+   },
+   {
+    "tema": "5. MPLS and Services",
+    "peso": 20
+   },
+   {
+    "tema": "6. Nokia SR OS Basics",
+    "peso": 10
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "4A0-100-P-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "At which OSI layer does an Ethernet switch make forwarding decisions?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Layer 3 (network)"
+    },
+    {
+     "id": "B",
+     "texto": "Layer 4 (transport)"
+    },
+    {
+     "id": "C",
+     "texto": "Layer 2 (data link)"
+    },
+    {
+     "id": "D",
+     "texto": "Layer 1 (physical)"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un switch reenvía tramas según la MAC destino, que es información de capa 2.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals and Ethernet",
+   "subtema": "OSI model",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿En qué capa OSI toma sus decisiones de reenvío un switch Ethernet?",
+    "opciones": {
+     "A": "Capa 3 (red)",
+     "B": "Capa 4 (transporte)",
+     "C": "Capa 2 (enlace de datos)",
+     "D": "Capa 1 (física)"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "What does a switch do with a unicast frame whose destination MAC address is not in its MAC table?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Floods it out all ports in the same VLAN except the receiving port"
+    },
+    {
+     "id": "B",
+     "texto": "Sends it back to the source"
+    },
+    {
+     "id": "C",
+     "texto": "Forwards it only to the default gateway"
+    },
+    {
+     "id": "D",
+     "texto": "Drops it"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una MAC desconocida provoca flooding dentro de la VLAN (menos el puerto de entrada). Al responder el destino, el switch aprende su MAC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals and Ethernet",
+   "subtema": "Ethernet switching",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué hace un switch con una trama unicast cuya MAC destino no está en su tabla?",
+    "opciones": {
+     "A": "La inunda por todos los puertos de la VLAN salvo el de entrada",
+     "B": "La devuelve al origen",
+     "C": "La envía solo al gateway",
+     "D": "La descarta"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "How does a switch populate its MAC address table?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By reading the source MAC address of received frames"
+    },
+    {
+     "id": "B",
+     "texto": "Only through static configuration"
+    },
+    {
+     "id": "C",
+     "texto": "Through ARP requests it sends"
+    },
+    {
+     "id": "D",
+     "texto": "By reading the destination MAC address of received frames"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El aprendizaje se hace con la MAC origen y el puerto por el que llegó la trama.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals and Ethernet",
+   "subtema": "Ethernet switching",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Cómo llena un switch su tabla de direcciones MAC?",
+    "opciones": {
+     "A": "Leyendo la MAC origen de las tramas recibidas",
+     "B": "Solo por configuración estática",
+     "C": "Con solicitudes ARP que envía",
+     "D": "Leyendo la MAC destino"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Which statement about collision and broadcast domains is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A hub separates collision domains"
+    },
+    {
+     "id": "B",
+     "texto": "Each switch port is a separate collision domain, while a router interface separates broadcast domains"
+    },
+    {
+     "id": "C",
+     "texto": "A switch separates broadcast domains by default"
+    },
+    {
+     "id": "D",
+     "texto": "A router extends a broadcast domain"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los switches dividen dominios de colisión (uno por puerto); los routers (y las VLAN) dividen dominios de broadcast. Un hub es un solo dominio de colisión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals and Ethernet",
+   "subtema": "Ethernet",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre dominios de colisión y de broadcast es correcta?",
+    "opciones": {
+     "A": "Un hub separa dominios de colisión",
+     "B": "Cada puerto de switch es un dominio de colisión y una interfaz de router separa dominios de broadcast",
+     "C": "Un switch separa dominios de broadcast por defecto",
+     "D": "Un router extiende un dominio de broadcast"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "How many bits long is an IEEE 802.1Q VLAN ID, and how many usable VLANs does it allow?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "12 bits, 4094 usable VLANs"
+    },
+    {
+     "id": "B",
+     "texto": "8 bits, 254 VLANs"
+    },
+    {
+     "id": "C",
+     "texto": "10 bits, 1022 VLANs"
+    },
+    {
+     "id": "D",
+     "texto": "16 bits, 65534 VLANs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El VID tiene 12 bits (0-4095); 0 y 4095 están reservados, quedan 4094 utilizables.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals and Ethernet",
+   "subtema": "VLANs",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Cuántos bits tiene el VLAN ID de IEEE 802.1Q y cuántas VLAN utilizables permite?",
+    "opciones": {
+     "A": "12 bits, 4094 VLAN utilizables",
+     "B": "8 bits, 254 VLAN",
+     "C": "10 bits, 1022 VLAN",
+     "D": "16 bits, 65534 VLAN"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "What is the main purpose of the Spanning Tree Protocol?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To assign IP addresses"
+    },
+    {
+     "id": "B",
+     "texto": "To route between VLANs"
+    },
+    {
+     "id": "C",
+     "texto": "To balance traffic across all links"
+    },
+    {
+     "id": "D",
+     "texto": "To prevent Layer 2 loops by blocking redundant paths"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "STP elige un root bridge y bloquea puertos redundantes para evitar bucles y tormentas de broadcast, manteniendo caminos de respaldo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals and Ethernet",
+   "subtema": "Spanning tree",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el propósito principal de Spanning Tree?",
+    "opciones": {
+     "A": "Asignar direcciones IP",
+     "B": "Enrutar entre VLAN",
+     "C": "Balancear tráfico por todos los enlaces",
+     "D": "Evitar bucles de capa 2 bloqueando caminos redundantes"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "How is the STP root bridge elected?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The first bridge powered on"
+    },
+    {
+     "id": "B",
+     "texto": "The bridge with the highest MAC address"
+    },
+    {
+     "id": "C",
+     "texto": "The bridge with the most ports"
+    },
+    {
+     "id": "D",
+     "texto": "The bridge with the lowest bridge ID (priority, then MAC address)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Gana el menor bridge ID: primero la prioridad y, si empata, la MAC más baja.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals and Ethernet",
+   "subtema": "Spanning tree",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Cómo se elige el root bridge de STP?",
+    "opciones": {
+     "A": "El primero que se enciende",
+     "B": "El de MAC más alta",
+     "C": "El que tiene más puertos",
+     "D": "El de menor bridge ID (prioridad y luego MAC)"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "What is the size of an Ethernet MAC address?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "32 bits"
+    },
+    {
+     "id": "B",
+     "texto": "64 bits"
+    },
+    {
+     "id": "C",
+     "texto": "128 bits"
+    },
+    {
+     "id": "D",
+     "texto": "48 bits"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La MAC tiene 48 bits: los primeros 24 son el OUI del fabricante.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals and Ethernet",
+   "subtema": "Ethernet",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué tamaño tiene una dirección MAC Ethernet?",
+    "opciones": {
+     "A": "32 bits",
+     "B": "64 bits",
+     "C": "128 bits",
+     "D": "48 bits"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "How many usable host addresses are in a /27 IPv4 subnet?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "14"
+    },
+    {
+     "id": "B",
+     "texto": "30"
+    },
+    {
+     "id": "C",
+     "texto": "62"
+    },
+    {
+     "id": "D",
+     "texto": "32"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un /27 deja 5 bits de host: 2^5 = 32 direcciones, menos red y broadcast = 30.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. IP Addressing, ARP and ICMP",
+   "subtema": "Subnetting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Cuántas direcciones de host utilizables tiene una subred IPv4 /27?",
+    "opciones": {
+     "A": "14",
+     "B": "30",
+     "C": "62",
+     "D": "32"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "What is the broadcast address of the subnet that contains host 172.16.45.70/26?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "172.16.45.255"
+    },
+    {
+     "id": "B",
+     "texto": "172.16.45.64"
+    },
+    {
+     "id": "C",
+     "texto": "172.16.45.127"
+    },
+    {
+     "id": "D",
+     "texto": "172.16.45.63"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los /26 van de 64 en 64: 172.16.45.64-127. La .70 está en ese bloque y su broadcast es .127.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. IP Addressing, ARP and ICMP",
+   "subtema": "Subnetting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la dirección de broadcast de la subred que contiene al host 172.16.45.70/26?",
+    "opciones": {
+     "A": "172.16.45.255",
+     "B": "172.16.45.64",
+     "C": "172.16.45.127",
+     "D": "172.16.45.63"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "Which prefix length is commonly used on point-to-point router links to save addresses?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/24"
+    },
+    {
+     "id": "B",
+     "texto": "/31 or /30"
+    },
+    {
+     "id": "C",
+     "texto": "/16"
+    },
+    {
+     "id": "D",
+     "texto": "/8"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un /30 da 2 hosts utilizables y el /31 (RFC 3021) usa ambas direcciones en enlaces punto a punto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. IP Addressing, ARP and ICMP",
+   "subtema": "Subnetting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué longitud de prefijo se usa en enlaces punto a punto entre routers para ahorrar direcciones?",
+    "opciones": {
+     "A": "/24",
+     "B": "/31 o /30",
+     "C": "/16",
+     "D": "/8"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "Which address range is private according to RFC 1918?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "172.16.0.0/12"
+    },
+    {
+     "id": "B",
+     "texto": "192.0.2.0/24"
+    },
+    {
+     "id": "C",
+     "texto": "169.254.0.0/16"
+    },
+    {
+     "id": "D",
+     "texto": "100.64.0.0/10"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RFC 1918: 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16. 169.254/16 es link-local, 100.64/10 es CGNAT y 192.0.2.0/24 es para documentación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. IP Addressing, ARP and ICMP",
+   "subtema": "IP addressing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué rango es privado según RFC 1918?",
+    "opciones": {
+     "A": "172.16.0.0/12",
+     "B": "192.0.2.0/24",
+     "C": "169.254.0.0/16",
+     "D": "100.64.0.0/10"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of ARP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To find the route to a remote network"
+    },
+    {
+     "id": "B",
+     "texto": "To assign IP addresses dynamically"
+    },
+    {
+     "id": "C",
+     "texto": "To resolve a name to an IP address"
+    },
+    {
+     "id": "D",
+     "texto": "To resolve an IPv4 address to a MAC address on the local network"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "ARP envía una solicitud en broadcast preguntando la MAC de una IP local; la respuesta llega en unicast y se guarda en la caché ARP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. IP Addressing, ARP and ICMP",
+   "subtema": "ARP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirve ARP?",
+    "opciones": {
+     "A": "Para encontrar la ruta a una red remota",
+     "B": "Para asignar IP dinámicamente",
+     "C": "Para resolver un nombre a una IP",
+     "D": "Para resolver una IPv4 a una dirección MAC en la red local"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "A host sends a packet to a destination in another subnet. Which MAC address does it put as the destination of the frame?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The broadcast MAC address"
+    },
+    {
+     "id": "B",
+     "texto": "The MAC address of the remote destination"
+    },
+    {
+     "id": "C",
+     "texto": "Its own MAC address"
+    },
+    {
+     "id": "D",
+     "texto": "The MAC address of its default gateway"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para destinos remotos el host resuelve por ARP la MAC del gateway. La IP destino sigue siendo la del host remoto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. IP Addressing, ARP and ICMP",
+   "subtema": "ARP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "Un host envía un paquete a un destino en otra subred. ¿Qué MAC pone como destino de la trama?",
+    "opciones": {
+     "A": "La MAC de broadcast",
+     "B": "La MAC del destino remoto",
+     "C": "Su propia MAC",
+     "D": "La MAC de su gateway por defecto"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Which ICMP message does a router send when a packet's TTL reaches zero?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Destination Unreachable"
+    },
+    {
+     "id": "B",
+     "texto": "Redirect"
+    },
+    {
+     "id": "C",
+     "texto": "Time Exceeded"
+    },
+    {
+     "id": "D",
+     "texto": "Echo Reply"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al llegar el TTL a 0 el router descarta el paquete y envía ICMP Time Exceeded. Traceroute se basa en esto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. IP Addressing, ARP and ICMP",
+   "subtema": "ICMP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué mensaje ICMP envía un router cuando el TTL de un paquete llega a cero?",
+    "opciones": {
+     "A": "Destination Unreachable",
+     "B": "Redirect",
+     "C": "Time Exceeded",
+     "D": "Echo Reply"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "Which field of the IPv4 header is decremented by each router to prevent packets from looping forever?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Header checksum"
+    },
+    {
+     "id": "B",
+     "texto": "Protocol"
+    },
+    {
+     "id": "C",
+     "texto": "Identification"
+    },
+    {
+     "id": "D",
+     "texto": "TTL"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada router resta 1 al TTL; en 0 se descarta. El checksum se recalcula porque el TTL cambia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. IP Addressing, ARP and ICMP",
+   "subtema": "IPv4 header",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué campo de la cabecera IPv4 resta cada router para que los paquetes no circulen para siempre?",
+    "opciones": {
+     "A": "Header checksum",
+     "B": "Protocol",
+     "C": "Identification",
+     "D": "TTL"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "How long is an IPv6 address?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "32 bits"
+    },
+    {
+     "id": "B",
+     "texto": "48 bits"
+    },
+    {
+     "id": "C",
+     "texto": "64 bits"
+    },
+    {
+     "id": "D",
+     "texto": "128 bits"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IPv6 usa 128 bits, escritos en 8 grupos hexadecimales de 16 bits.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. IP Addressing, ARP and ICMP",
+   "subtema": "IPv6",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué longitud tiene una dirección IPv6?",
+    "opciones": {
+     "A": "32 bits",
+     "B": "48 bits",
+     "C": "64 bits",
+     "D": "128 bits"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "A router has routes to 10.1.0.0/16, 10.1.1.0/24 and 0.0.0.0/0. Which route is used for a packet to 10.1.1.20?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "10.1.1.0/24"
+    },
+    {
+     "id": "B",
+     "texto": "0.0.0.0/0"
+    },
+    {
+     "id": "C",
+     "texto": "The one with the lowest metric"
+    },
+    {
+     "id": "D",
+     "texto": "10.1.0.0/16"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se usa la coincidencia más larga (longest prefix match): /24 es más específica que /16 y que la default.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. IP Routing",
+   "subtema": "Routing table",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "Un router tiene rutas a 10.1.0.0/16, 10.1.1.0/24 y 0.0.0.0/0. ¿Qué ruta usa para un paquete a 10.1.1.20?",
+    "opciones": {
+     "A": "10.1.1.0/24",
+     "B": "0.0.0.0/0",
+     "C": "La de menor métrica",
+     "D": "10.1.0.0/16"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "On Nokia SR OS, which route source has the lowest (most preferred) preference value by default among these?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "OSPF internal (10)"
+    },
+    {
+     "id": "B",
+     "texto": "Static route (5)"
+    },
+    {
+     "id": "C",
+     "texto": "BGP (170)"
+    },
+    {
+     "id": "D",
+     "texto": "IS-IS level 1 (15)"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En SR OS las directas tienen 0, las estáticas 5, OSPF interno 10, IS-IS L1 15, IS-IS L2 18, OSPF externo 150 y BGP 170. Menor valor = más preferida.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. IP Routing",
+   "subtema": "Route preference",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "En Nokia SR OS, ¿qué origen de ruta tiene por defecto el valor de preferencia más bajo (más preferido) entre estos?",
+    "opciones": {
+     "A": "OSPF interno (10)",
+     "B": "Ruta estática (5)",
+     "C": "BGP (170)",
+     "D": "IS-IS nivel 1 (15)"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "Which type of routing protocol is OSPF?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Hybrid protocol used between autonomous systems"
+    },
+    {
+     "id": "B",
+     "texto": "Distance-vector exterior gateway protocol"
+    },
+    {
+     "id": "C",
+     "texto": "Path-vector protocol"
+    },
+    {
+     "id": "D",
+     "texto": "Link-state interior gateway protocol"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OSPF (como IS-IS) es un IGP de estado de enlace: cada router arma la base topológica y calcula con SPF (Dijkstra).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. IP Routing",
+   "subtema": "IGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de protocolo de enrutamiento es OSPF?",
+    "opciones": {
+     "A": "Protocolo híbrido entre sistemas autónomos",
+     "B": "EGP de vector distancia",
+     "C": "Protocolo de vector de ruta",
+     "D": "IGP de estado de enlace"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Which protocol is used to exchange routes between different autonomous systems on the Internet?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IS-IS"
+    },
+    {
+     "id": "B",
+     "texto": "BGP"
+    },
+    {
+     "id": "C",
+     "texto": "OSPF"
+    },
+    {
+     "id": "D",
+     "texto": "RIP"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BGP es el protocolo de vector de ruta usado entre AS (eBGP) y también dentro del AS (iBGP). Usa TCP 179.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. IP Routing",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo se usa para intercambiar rutas entre sistemas autónomos en Internet?",
+    "opciones": {
+     "A": "IS-IS",
+     "B": "BGP",
+     "C": "OSPF",
+     "D": "RIP"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "Which algorithm do link-state protocols use to calculate the best paths?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Split horizon"
+    },
+    {
+     "id": "B",
+     "texto": "Bellman-Ford"
+    },
+    {
+     "id": "C",
+     "texto": "Diffusing update algorithm"
+    },
+    {
+     "id": "D",
+     "texto": "Dijkstra's shortest path first (SPF)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OSPF e IS-IS ejecutan SPF (Dijkstra) sobre la base de datos de estado de enlace. Bellman-Ford es de los protocolos de vector distancia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. IP Routing",
+   "subtema": "IGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué algoritmo usan los protocolos de estado de enlace para calcular los mejores caminos?",
+    "opciones": {
+     "A": "Split horizon",
+     "B": "Bellman-Ford",
+     "C": "DUAL",
+     "D": "SPF de Dijkstra"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "In OSPF, which area must all other areas connect to?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Any NSSA"
+    },
+    {
+     "id": "B",
+     "texto": "Area 1"
+    },
+    {
+     "id": "C",
+     "texto": "Area 0 (backbone)"
+    },
+    {
+     "id": "D",
+     "texto": "The stub area"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En OSPF multiárea todas las áreas deben unirse al backbone (área 0) mediante ABR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. IP Routing",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "En OSPF, ¿a qué área deben conectarse todas las demás?",
+    "opciones": {
+     "A": "Cualquier NSSA",
+     "B": "Área 1",
+     "C": "Área 0 (backbone)",
+     "D": "El área stub"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "Which TCP port does BGP use?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "179"
+    },
+    {
+     "id": "B",
+     "texto": "646"
+    },
+    {
+     "id": "C",
+     "texto": "89"
+    },
+    {
+     "id": "D",
+     "texto": "520"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BGP usa TCP 179. LDP usa 646, RIP UDP 520 y OSPF va sobre IP con protocolo 89.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. IP Routing",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué puerto TCP usa BGP?",
+    "opciones": {
+     "A": "179",
+     "B": "646",
+     "C": "89",
+     "D": "520"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Which statement about TCP is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It is connection-oriented and uses a three-way handshake, sequence numbers and acknowledgments"
+    },
+    {
+     "id": "B",
+     "texto": "It is connectionless and does not retransmit"
+    },
+    {
+     "id": "C",
+     "texto": "It always uses port 80"
+    },
+    {
+     "id": "D",
+     "texto": "It has no flow control"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "TCP establece la conexión con SYN, SYN-ACK, ACK y garantiza entrega ordenada con secuencia, ACK, retransmisión y ventana.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Transport Layer",
+   "subtema": "TCP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre TCP es correcta?",
+    "opciones": {
+     "A": "Es orientado a conexión y usa saludo de tres vías, números de secuencia y acuses",
+     "B": "No tiene conexión y no retransmite",
+     "C": "Siempre usa el puerto 80",
+     "D": "No tiene control de flujo"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "Why would an application such as VoIP use UDP instead of TCP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "UDP orders the packets"
+    },
+    {
+     "id": "B",
+     "texto": "UDP encrypts the traffic"
+    },
+    {
+     "id": "C",
+     "texto": "UDP guarantees delivery"
+    },
+    {
+     "id": "D",
+     "texto": "UDP has lower overhead and no retransmission delay, which suits real-time traffic"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En tiempo real una retransmisión llega tarde y no sirve; UDP es más liviano y deja la recuperación a la aplicación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Transport Layer",
+   "subtema": "UDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Por qué una aplicación como VoIP usaría UDP en lugar de TCP?",
+    "opciones": {
+     "A": "UDP ordena los paquetes",
+     "B": "UDP cifra el tráfico",
+     "C": "UDP garantiza la entrega",
+     "D": "UDP tiene menos overhead y no espera retransmisiones, lo que conviene al tráfico en tiempo real"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "What does the TCP window size control?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "How much data can be sent before an acknowledgment is required (flow control)"
+    },
+    {
+     "id": "B",
+     "texto": "The number of retransmissions"
+    },
+    {
+     "id": "C",
+     "texto": "The TTL of the packets"
+    },
+    {
+     "id": "D",
+     "texto": "The maximum segment size on the link"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La ventana indica cuántos bytes puede enviar el emisor sin recibir ACK; el receptor la ajusta para controlar el flujo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Transport Layer",
+   "subtema": "TCP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué controla el tamaño de ventana de TCP?",
+    "opciones": {
+     "A": "Cuántos datos se pueden enviar antes de requerir un acuse (control de flujo)",
+     "B": "La cantidad de retransmisiones",
+     "C": "El TTL de los paquetes",
+     "D": "El MSS del enlace"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "How does an MPLS label switch router forward a labeled packet?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It removes all labels at every hop"
+    },
+    {
+     "id": "B",
+     "texto": "It performs a full IP lookup at every hop"
+    },
+    {
+     "id": "C",
+     "texto": "It forwards based on the source MAC address"
+    },
+    {
+     "id": "D",
+     "texto": "It looks up the incoming label, swaps it for an outgoing label and sends it to the next hop"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los LSR intermedios conmutan por etiqueta (swap) sin mirar la cabecera IP. El LER de entrada hace push y el de salida (o el penúltimo) hace pop.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. MPLS and Services",
+   "subtema": "MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Cómo reenvía un LSR MPLS un paquete etiquetado?",
+    "opciones": {
+     "A": "Quita todas las etiquetas en cada salto",
+     "B": "Hace una búsqueda IP completa en cada salto",
+     "C": "Reenvía según la MAC origen",
+     "D": "Busca la etiqueta de entrada, la cambia por la de salida y lo envía al siguiente salto"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0029",
+   "numero": 29,
+   "tipo": "multiple",
+   "enunciado": "Which protocols can distribute MPLS transport labels? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ARP"
+    },
+    {
+     "id": "B",
+     "texto": "RSVP-TE"
+    },
+    {
+     "id": "C",
+     "texto": "LDP"
+    },
+    {
+     "id": "D",
+     "texto": "DHCP"
+    }
+   ],
+   "correctas": [
+    "B",
+    "C"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "LDP distribuye etiquetas siguiendo el IGP; RSVP-TE señaliza LSP con ingeniería de tráfico. (Segment routing las distribuye con el IGP.)",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. MPLS and Services",
+   "subtema": "MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolos pueden distribuir etiquetas de transporte MPLS? (Elige dos.)",
+    "opciones": {
+     "A": "ARP",
+     "B": "RSVP-TE",
+     "C": "LDP",
+     "D": "DHCP"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "What is penultimate hop popping (PHP)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The egress router adds a new label"
+    },
+    {
+     "id": "B",
+     "texto": "The ingress router removes the label"
+    },
+    {
+     "id": "C",
+     "texto": "Labels are popped at every hop"
+    },
+    {
+     "id": "D",
+     "texto": "The router before the egress LER removes the top label so the egress does a single lookup"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con PHP el penúltimo salto quita la etiqueta de transporte (el egress anuncia implicit null) y el egress evita una doble búsqueda.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. MPLS and Services",
+   "subtema": "MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué es penultimate hop popping (PHP)?",
+    "opciones": {
+     "A": "El router de salida agrega una etiqueta nueva",
+     "B": "El router de entrada quita la etiqueta",
+     "C": "Se quitan etiquetas en cada salto",
+     "D": "El router anterior al LER de salida quita la etiqueta superior para que el de salida haga una sola búsqueda"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Which Nokia service provides a point-to-point Layer 2 VPN (VPWS)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Epipe"
+    },
+    {
+     "id": "B",
+     "texto": "VPLS"
+    },
+    {
+     "id": "C",
+     "texto": "VPRN"
+    },
+    {
+     "id": "D",
+     "texto": "IES"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Epipe es el servicio punto a punto de capa 2. VPLS es multipunto de capa 2, VPRN es VPN de capa 3 e IES es servicio de Internet (capa 3 sin VPN).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. MPLS and Services",
+   "subtema": "Services",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio de Nokia ofrece una VPN de capa 2 punto a punto (VPWS)?",
+    "opciones": {
+     "A": "Epipe",
+     "B": "VPLS",
+     "C": "VPRN",
+     "D": "IES"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "Which Nokia service provides a Layer 3 VPN (BGP/MPLS IP VPN, RFC 4364)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Epipe"
+    },
+    {
+     "id": "B",
+     "texto": "VPLS"
+    },
+    {
+     "id": "C",
+     "texto": "Ipipe"
+    },
+    {
+     "id": "D",
+     "texto": "VPRN"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "VPRN es la VPN de capa 3 con tabla de rutas por cliente y MP-BGP con route distinguisher y route targets.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. MPLS and Services",
+   "subtema": "Services",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio de Nokia ofrece una VPN de capa 3 (BGP/MPLS IP VPN, RFC 4364)?",
+    "opciones": {
+     "A": "Epipe",
+     "B": "VPLS",
+     "C": "Ipipe",
+     "D": "VPRN"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "In the Nokia service model, what is a SAP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The tunnel that carries service traffic between PEs"
+    },
+    {
+     "id": "B",
+     "texto": "The service identifier"
+    },
+    {
+     "id": "C",
+     "texto": "The routing protocol of the service"
+    },
+    {
+     "id": "D",
+     "texto": "The service access point where customer traffic enters or leaves a service on a port or VLAN"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El SAP liga un puerto (y encapsulación, por ejemplo VLAN) a un servicio. El SDP es el túnel entre PE que transporta el tráfico del servicio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. MPLS and Services",
+   "subtema": "Services",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "En el modelo de servicios de Nokia, ¿qué es un SAP?",
+    "opciones": {
+     "A": "El túnel que lleva el tráfico entre PE",
+     "B": "El identificador del servicio",
+     "C": "El protocolo de enrutamiento del servicio",
+     "D": "El punto de acceso donde el tráfico del cliente entra o sale de un servicio en un puerto o VLAN"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "What does a service distribution point (SDP) represent in Nokia SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A QoS policy"
+    },
+    {
+     "id": "B",
+     "texto": "A logical tunnel between two PE routers used by services, bound to a transport such as an LDP or RSVP LSP or GRE"
+    },
+    {
+     "id": "C",
+     "texto": "A customer-facing port"
+    },
+    {
+     "id": "D",
+     "texto": "A VLAN on an access port"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El SDP es el túnel de servicio hacia otro PE; los servicios se ligan con spoke-sdp o mesh-sdp y la etiqueta de servicio (VC label) identifica el servicio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. MPLS and Services",
+   "subtema": "Services",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué representa un SDP (service distribution point) en Nokia SR OS?",
+    "opciones": {
+     "A": "Una política de QoS",
+     "B": "Un túnel lógico entre dos PE que usan los servicios, ligado a un transporte como LSP LDP, RSVP o GRE",
+     "C": "Un puerto hacia el cliente",
+     "D": "Una VLAN en un puerto de acceso"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "A VPLS service learns MAC addresses. Which statement is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It routes IP packets between sites"
+    },
+    {
+     "id": "B",
+     "texto": "It does not flood unknown unicast frames"
+    },
+    {
+     "id": "C",
+     "texto": "It only supports two sites"
+    },
+    {
+     "id": "D",
+     "texto": "It behaves like a distributed Ethernet switch across PEs, learning MACs on SAPs and SDPs"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "VPLS emula un switch multipunto: aprende MAC en SAP y SDP e inunda las desconocidas. Split horizon entre mesh-sdp evita bucles.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. MPLS and Services",
+   "subtema": "Services",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "Un servicio VPLS aprende direcciones MAC. ¿Qué afirmación es correcta?",
+    "opciones": {
+     "A": "Enruta paquetes IP entre sitios",
+     "B": "No inunda tramas unicast desconocidas",
+     "C": "Solo admite dos sitios",
+     "D": "Se comporta como un switch Ethernet distribuido entre PE, aprendiendo MAC en SAP y SDP"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "On Nokia SR OS, which command saves the running configuration in classic CLI?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "copy running-config startup-config"
+    },
+    {
+     "id": "B",
+     "texto": "admin save"
+    },
+    {
+     "id": "C",
+     "texto": "write memory"
+    },
+    {
+     "id": "D",
+     "texto": "commit"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En la CLI clásica de SR OS se guarda con admin save. En MD-CLI los cambios se aplican con commit y se guardan automáticamente en el archivo de configuración.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Nokia SR OS Basics",
+   "subtema": "SR OS CLI",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "En Nokia SR OS, ¿qué comando guarda la configuración en la CLI clásica?",
+    "opciones": {
+     "A": "copy running-config startup-config",
+     "B": "admin save",
+     "C": "write memory",
+     "D": "commit"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "What is the system interface on a Nokia SR OS router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The first physical port"
+    },
+    {
+     "id": "B",
+     "texto": "The management Ethernet port"
+    },
+    {
+     "id": "C",
+     "texto": "A loopback-type interface with a /32 address used as router ID and for protocols like LDP and BGP"
+    },
+    {
+     "id": "D",
+     "texto": "The console port"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La interfaz system es una loopback siempre activa; su /32 se usa como router ID y como dirección de transporte de LDP, BGP y SDP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Nokia SR OS Basics",
+   "subtema": "SR OS basics",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué es la interfaz system en un router Nokia SR OS?",
+    "opciones": {
+     "A": "El primer puerto físico",
+     "B": "El puerto Ethernet de gestión",
+     "C": "Una interfaz tipo loopback con /32 que se usa como router ID y para protocolos como LDP y BGP",
+     "D": "El puerto de consola"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "In Nokia SR OS, a port must be configured with which mode to be used by a customer SAP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Network mode"
+    },
+    {
+     "id": "B",
+     "texto": "Management mode"
+    },
+    {
+     "id": "C",
+     "texto": "Access mode"
+    },
+    {
+     "id": "D",
+     "texto": "Hybrid mode only"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los puertos de acceso alojan SAP de clientes; los de red llevan interfaces hacia el core (y SDP). El modo hybrid admite ambos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Nokia SR OS Basics",
+   "subtema": "SR OS basics",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "En Nokia SR OS, ¿en qué modo debe estar un puerto para usarse en un SAP de cliente?",
+    "opciones": {
+     "A": "Modo network",
+     "B": "Modo management",
+     "C": "Modo access",
+     "D": "Solo modo hybrid"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "In what order is data encapsulated as it moves down the TCP/IP stack?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Frame, packet, segment"
+    },
+    {
+     "id": "B",
+     "texto": "Segment, frame, packet"
+    },
+    {
+     "id": "C",
+     "texto": "Packet, segment, frame"
+    },
+    {
+     "id": "D",
+     "texto": "Segment, packet, frame"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Transporte arma el segmento, Internet lo mete en un paquete IP y la capa de enlace en una trama. El receptor hace el camino inverso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals and Ethernet",
+   "subtema": "TCP/IP model",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿En qué orden se encapsulan los datos al bajar por la pila TCP/IP?",
+    "opciones": {
+     "A": "Trama, paquete, segmento",
+     "B": "Segmento, trama, paquete",
+     "C": "Paquete, segmento, trama",
+     "D": "Segmento, paquete, trama"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "Which task belongs to the control plane of a router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Queuing packets on an egress port"
+    },
+    {
+     "id": "B",
+     "texto": "Exchanging OSPF updates and building the routing table"
+    },
+    {
+     "id": "C",
+     "texto": "Rewriting the Ethernet header of transit frames"
+    },
+    {
+     "id": "D",
+     "texto": "Looking up the FIB for each transit packet"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El plano de control aprende rutas y construye las tablas. El plano de datos usa esas tablas para reenviar cada paquete: consulta la FIB, reescribe la trama y encola.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals and Ethernet",
+   "subtema": "Control and data plane",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué tarea pertenece al plano de control de un router?",
+    "opciones": {
+     "A": "Encolar paquetes en un puerto de salida",
+     "B": "Intercambiar actualizaciones OSPF y construir la tabla de rutas",
+     "C": "Reescribir la cabecera Ethernet de las tramas",
+     "D": "Consultar la FIB por cada paquete en tránsito"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "A station receives an Ethernet frame with an incorrect FCS. What happens?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The frame is flooded to all ports"
+    },
+    {
+     "id": "B",
+     "texto": "An ICMP error is sent to the source"
+    },
+    {
+     "id": "C",
+     "texto": "The frame is corrected and accepted"
+    },
+    {
+     "id": "D",
+     "texto": "The frame is discarded"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El FCS solo detecta errores. La trama se descarta sin avisar; si hace falta reenviar, lo resuelve una capa superior como TCP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals and Ethernet",
+   "subtema": "Ethernet frame",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "Una estación recibe una trama Ethernet con FCS incorrecto. ¿Qué ocurre?",
+    "opciones": {
+     "A": "La trama se inunda por todos los puertos",
+     "B": "Se envía un error ICMP al origen",
+     "C": "La trama se corrige y se acepta",
+     "D": "La trama se descarta"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0042",
+   "numero": 42,
+   "tipo": "multiple",
+   "enunciado": "What are two benefits of a link aggregation group (LAG) between two switches? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A separate broadcast domain on each member"
+    },
+    {
+     "id": "B",
+     "texto": "Encryption of the traffic"
+    },
+    {
+     "id": "C",
+     "texto": "More bandwidth over one logical link"
+    },
+    {
+     "id": "D",
+     "texto": "Automatic IP addressing"
+    },
+    {
+     "id": "E",
+     "texto": "Continued operation if one member link fails"
+    }
+   ],
+   "correctas": [
+    "C",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "El LAG une varios enlaces físicos en uno lógico: suma capacidad y sigue activo si cae un miembro. STP lo ve como un solo enlace, así que no bloquea miembros.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals and Ethernet",
+   "subtema": "Ethernet redundancy",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué dos beneficios da un grupo de agregación de enlaces (LAG) entre dos switches? (Elige dos.)",
+    "opciones": {
+     "A": "Un dominio de broadcast por cada miembro",
+     "B": "Cifrado del tráfico",
+     "C": "Más ancho de banda en un enlace lógico",
+     "D": "Direccionamiento IP automático",
+     "E": "Sigue funcionando si cae un enlace miembro"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "Two hosts are in different VLANs on the same switch. What is needed for them to communicate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A Layer 3 device that routes between the VLANs"
+    },
+    {
+     "id": "B",
+     "texto": "A crossover cable"
+    },
+    {
+     "id": "C",
+     "texto": "A trunk port between the two hosts"
+    },
+    {
+     "id": "D",
+     "texto": "The same MAC address prefix"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada VLAN es un dominio de broadcast distinto y normalmente una subred distinta. Para pasar de una a otra hace falta enrutar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals and Ethernet",
+   "subtema": "VLANs",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "Dos equipos están en VLAN distintas del mismo switch. ¿Qué hace falta para que se comuniquen?",
+    "opciones": {
+     "A": "Un equipo de capa 3 que enrute entre las VLAN",
+     "B": "Un cable cruzado",
+     "C": "Un puerto trunk entre los dos equipos",
+     "D": "El mismo prefijo de dirección MAC"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "Which summary covers exactly 192.168.16.0/24 through 192.168.19.0/24?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "192.168.16.0/22"
+    },
+    {
+     "id": "B",
+     "texto": "192.168.16.0/23"
+    },
+    {
+     "id": "C",
+     "texto": "192.168.16.0/21"
+    },
+    {
+     "id": "D",
+     "texto": "192.168.0.0/16"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cuatro /24 consecutivas que empiezan en un múltiplo de 4 forman una /22. La /21 abarcaría hasta 192.168.23.0 y la /23 solo dos redes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. IP Addressing, ARP and ICMP",
+   "subtema": "Route summarization",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué resumen cubre exactamente de 192.168.16.0/24 a 192.168.19.0/24?"
+   }
+  },
+  {
+   "id": "4A0-100-P-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "An administrator needs subnets with at least 50 hosts each from 10.20.30.0/24. Which mask gives the most subnets?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/27"
+    },
+    {
+     "id": "B",
+     "texto": "/25"
+    },
+    {
+     "id": "C",
+     "texto": "/28"
+    },
+    {
+     "id": "D",
+     "texto": "/26"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una /26 tiene 62 direcciones utilizables y divide la /24 en 4 subredes. La /27 solo ofrece 30 hosts, así que no alcanza.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. IP Addressing, ARP and ICMP",
+   "subtema": "Subnetting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "Se necesitan subredes con al menos 50 equipos cada una a partir de 10.20.30.0/24. ¿Qué máscara da más subredes?"
+   }
+  },
+  {
+   "id": "4A0-100-P-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "When a router forwards an IPv4 packet between two Ethernet networks without NAT, which addresses change?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The source and destination MAC addresses only"
+    },
+    {
+     "id": "B",
+     "texto": "The source and destination IP addresses only"
+    },
+    {
+     "id": "C",
+     "texto": "Both the MAC and the IP addresses"
+    },
+    {
+     "id": "D",
+     "texto": "None of them"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El router quita la trama de entrada y crea una nueva, con su MAC como origen y la del siguiente salto como destino. Las IP no cambian de extremo a extremo. Sí cambian el TTL y el checksum.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. IP Addressing, ARP and ICMP",
+   "subtema": "IP forwarding",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "Cuando un router reenvía un paquete IPv4 entre dos redes Ethernet sin NAT, ¿qué direcciones cambian?",
+    "opciones": {
+     "A": "Solo las MAC de origen y destino",
+     "B": "Solo las IP de origen y destino",
+     "C": "Las MAC y las IP",
+     "D": "Ninguna"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "How does a home router let many private hosts share one public IPv4 address?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It assigns the public address to every host"
+    },
+    {
+     "id": "B",
+     "texto": "It bridges all hosts to the provider"
+    },
+    {
+     "id": "C",
+     "texto": "It encapsulates traffic in MPLS"
+    },
+    {
+     "id": "D",
+     "texto": "It translates addresses and tracks sessions by port number"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PAT (NAT con puertos) reemplaza la IP privada por la pública y usa el puerto para saber a qué equipo entregar la respuesta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. IP Addressing, ARP and ICMP",
+   "subtema": "NAT",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Cómo permite un router hogareño que muchos equipos privados compartan una IPv4 pública?",
+    "opciones": {
+     "A": "Asigna la dirección pública a cada equipo",
+     "B": "Conecta en bridge los equipos con el proveedor",
+     "C": "Encapsula el tráfico en MPLS",
+     "D": "Traduce direcciones y sigue cada sesión por número de puerto"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "Which event makes a static route with a directly connected next hop inactive on a router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The remote host is powered off"
+    },
+    {
+     "id": "B",
+     "texto": "The interface toward the next hop goes down"
+    },
+    {
+     "id": "C",
+     "texto": "The OSPF process restarts"
+    },
+    {
+     "id": "D",
+     "texto": "The ARP cache is cleared"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La ruta estática necesita que su next hop se pueda resolver. Si cae la interfaz, sale de la tabla. No detecta por sí sola fallas más lejanas, salvo que se agregue BFD u otra verificación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. IP Routing",
+   "subtema": "Static routes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué evento desactiva una ruta estática con next hop directamente conectado?",
+    "opciones": {
+     "A": "Se apaga el equipo remoto",
+     "B": "Cae la interfaz hacia el next hop",
+     "C": "Se reinicia el proceso OSPF",
+     "D": "Se borra la caché ARP"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "Which metric does OSPF use to choose between two intra-area paths?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The delay measured by hellos"
+    },
+    {
+     "id": "B",
+     "texto": "The number of autonomous systems"
+    },
+    {
+     "id": "C",
+     "texto": "The sum of the interface costs"
+    },
+    {
+     "id": "D",
+     "texto": "The number of routers"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OSPF suma los costos de las interfaces de salida hacia el destino. El costo suele depender del ancho de banda. Contar saltos es de RIP y los AS son de BGP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. IP Routing",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué métrica usa OSPF para elegir entre dos caminos intra-area?",
+    "opciones": {
+     "A": "El retardo medido por los hello",
+     "B": "La cantidad de sistemas autónomos",
+     "C": "La suma de los costos de las interfaces",
+     "D": "La cantidad de routers"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "What must be true of all routers in the same OSPF area once the network has converged?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They have the same router ID"
+    },
+    {
+     "id": "B",
+     "texto": "They are all neighbors of each other"
+    },
+    {
+     "id": "C",
+     "texto": "They have identical link-state databases for that area"
+    },
+    {
+     "id": "D",
+     "texto": "They have identical routing tables"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La base de datos del área es igual en todos. Cada router corre SPF desde su propia posición, así que las tablas de rutas son distintas. El router ID debe ser único.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. IP Routing",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué debe cumplirse en todos los routers de una misma área OSPF cuando la red convergió?",
+    "opciones": {
+     "A": "Tienen el mismo router ID",
+     "B": "Todos son vecinos entre sí",
+     "C": "Tienen la misma base de datos de estado de enlace del área",
+     "D": "Tienen la misma tabla de rutas"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "What distinguishes an eBGP session from an iBGP session?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "eBGP peers must run OSPF between them"
+    },
+    {
+     "id": "B",
+     "texto": "eBGP carries only IPv6 routes"
+    },
+    {
+     "id": "C",
+     "texto": "eBGP peers belong to different autonomous systems"
+    },
+    {
+     "id": "D",
+     "texto": "eBGP peers use UDP instead of TCP"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "eBGP conecta AS distintos e iBGP routers del mismo AS. Los dos usan TCP 179.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. IP Routing",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué distingue una sesión eBGP de una iBGP?",
+    "opciones": {
+     "A": "Los pares eBGP deben correr OSPF entre ellos",
+     "B": "eBGP solo lleva rutas IPv6",
+     "C": "Los pares eBGP pertenecen a sistemas autónomos distintos",
+     "D": "Los pares eBGP usan UDP en vez de TCP"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "In which order are the segments of a TCP connection setup exchanged?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SYN-ACK, SYN, ACK"
+    },
+    {
+     "id": "B",
+     "texto": "SYN, SYN-ACK, ACK"
+    },
+    {
+     "id": "C",
+     "texto": "SYN, ACK, SYN-ACK"
+    },
+    {
+     "id": "D",
+     "texto": "ACK, SYN, FIN"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El cliente pide con SYN, el servidor confirma y pide con SYN-ACK, y el cliente cierra el acuerdo con ACK.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Transport Layer",
+   "subtema": "TCP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿En qué orden se intercambian los segmentos al abrir una conexión TCP?"
+   }
+  },
+  {
+   "id": "4A0-100-P-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "What identifies the application process that must receive a segment on the destination host?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The TTL"
+    },
+    {
+     "id": "B",
+     "texto": "The destination port number"
+    },
+    {
+     "id": "C",
+     "texto": "The VLAN ID"
+    },
+    {
+     "id": "D",
+     "texto": "The destination MAC address"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La IP lleva al equipo y el puerto a la aplicación: 443 para HTTPS o 22 para SSH, por ejemplo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Transport Layer",
+   "subtema": "Ports",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué identifica al proceso de aplicación que debe recibir un segmento en el equipo de destino?",
+    "opciones": {
+     "A": "El TTL",
+     "B": "El número de puerto de destino",
+     "C": "El VLAN ID",
+     "D": "La dirección MAC de destino"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "In a VPLS, a PE receives a frame with an unknown destination over a mesh SDP. Where does it flood the frame?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only to other mesh SDPs"
+    },
+    {
+     "id": "B",
+     "texto": "Nowhere, because it drops the frame"
+    },
+    {
+     "id": "C",
+     "texto": "To its local SAPs, but not to other mesh SDPs"
+    },
+    {
+     "id": "D",
+     "texto": "To all SAPs and all mesh SDPs"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La malla completa usa split horizon: lo que llega por un mesh SDP no se reenvía a otro mesh SDP, porque el PE de origen ya lo envió a todos. Así se evitan bucles sin STP en el core.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. MPLS and Services",
+   "subtema": "VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "En una VPLS, un PE recibe por un mesh SDP una trama con destino desconocido. ¿Por dónde la inunda?",
+    "opciones": {
+     "A": "Solo por otros mesh SDP",
+     "B": "Por ninguno, porque la descarta",
+     "C": "Por sus SAP locales, pero no por otros mesh SDP",
+     "D": "Por todos los SAP y mesh SDP"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "A customer needs its sites to exchange IP routes through the provider, without managing a full mesh of its own. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A local VPLS on one router"
+    },
+    {
+     "id": "B",
+     "texto": "A LAG"
+    },
+    {
+     "id": "C",
+     "texto": "Epipe"
+    },
+    {
+     "id": "D",
+     "texto": "VPRN"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En una VPRN el proveedor participa del enrutamiento: el CE intercambia rutas con el PE. Epipe y VPLS son servicios de capa 2 y dejan el enrutamiento en manos del cliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. MPLS and Services",
+   "subtema": "VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "Un cliente necesita que sus sedes intercambien rutas IP a través del proveedor, sin administrar una malla propia. ¿Qué servicio corresponde?",
+    "opciones": {
+     "A": "Una VPLS local en un router",
+     "B": "Un LAG",
+     "C": "Epipe",
+     "D": "VPRN"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "Why does a service provider network use two labels for VPN traffic over MPLS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The outer label encrypts and the inner label authenticates"
+    },
+    {
+     "id": "B",
+     "texto": "Each label carries half of the destination address"
+    },
+    {
+     "id": "C",
+     "texto": "The second label is a backup of the first"
+    },
+    {
+     "id": "D",
+     "texto": "The outer label reaches the egress PE and the inner label identifies the service"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La etiqueta externa (transporte) lleva el paquete al PE de salida. La interna (servicio) le dice a ese PE a qué servicio pertenece. Los routers P solo miran la externa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. MPLS and Services",
+   "subtema": "MPLS services",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Por qué una red de proveedor usa dos etiquetas para el tráfico VPN sobre MPLS?",
+    "opciones": {
+     "A": "La externa cifra y la interna autentica",
+     "B": "Cada etiqueta lleva la mitad de la dirección de destino",
+     "C": "La segunda es un respaldo de la primera",
+     "D": "La externa lleva al PE de salida y la interna identifica el servicio"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "A SAP is configured as 1/1/3:200 on a Nokia SR OS router. What does 200 represent?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The interface MTU"
+    },
+    {
+     "id": "B",
+     "texto": "The VLAN tag that is accepted on the port"
+    },
+    {
+     "id": "C",
+     "texto": "The service ID"
+    },
+    {
+     "id": "D",
+     "texto": "The SDP ID"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El SAP se escribe puerto:etiqueta. Con encapsulación dot1q, el valor es la VLAN. El ID de servicio se define aparte y no tiene que coincidir.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. MPLS and Services",
+   "subtema": "SAP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "Un SAP está configurado como 1/1/3:200 en un router Nokia SR OS. ¿Qué representa 200?",
+    "opciones": {
+     "A": "El MTU de la interfaz",
+     "B": "La etiqueta VLAN que se acepta en el puerto",
+     "C": "El ID de servicio",
+     "D": "El ID del SDP"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "Which file tells a Nokia SR OS router where to find its software image and configuration at boot?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The system log"
+    },
+    {
+     "id": "B",
+     "texto": "The boot options file (BOF)"
+    },
+    {
+     "id": "C",
+     "texto": "The service template"
+    },
+    {
+     "id": "D",
+     "texto": "The MIB"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El BOF (bof.cfg) guarda la ubicación de la imagen y de la configuración, además de datos de gestión fuera de banda. Se lee al arrancar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Nokia SR OS Basics",
+   "subtema": "Boot process",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "¿Qué archivo le indica a un router Nokia SR OS dónde están su imagen de software y su configuración al arrancar?",
+    "opciones": {
+     "A": "El log del sistema",
+     "B": "El archivo de opciones de arranque (BOF)",
+     "C": "La plantilla de servicio",
+     "D": "La MIB"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "On a 7750 SR, which component runs the routing protocols and manages the chassis?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The MDA"
+    },
+    {
+     "id": "B",
+     "texto": "The CPM"
+    },
+    {
+     "id": "C",
+     "texto": "The SFP"
+    },
+    {
+     "id": "D",
+     "texto": "The power entry module"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El CPM (Control Processor Module) corre los protocolos y la gestión. Los IOM reenvían el tráfico y los MDA aportan los puertos físicos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Nokia SR OS Basics",
+   "subtema": "Hardware",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "En un 7750 SR, ¿qué componente ejecuta los protocolos de enrutamiento y administra el chasis?",
+    "opciones": {
+     "A": "El MDA",
+     "B": "El CPM",
+     "C": "El SFP",
+     "D": "El módulo de alimentación"
+    }
+   }
+  },
+  {
+   "id": "4A0-100-P-0060",
+   "numero": 60,
+   "tipo": "unica",
+   "enunciado": "Changes were entered in the MD-CLI candidate configuration of a Nokia SR OS router. What activates them?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "bof save"
+    },
+    {
+     "id": "B",
+     "texto": "clear router"
+    },
+    {
+     "id": "C",
+     "texto": "shutdown"
+    },
+    {
+     "id": "D",
+     "texto": "commit"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En la MD-CLI los cambios se preparan en una configuración candidata y se aplican juntos con commit. Antes se pueden revisar con compare o descartar con discard.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Nokia SR OS Basics",
+   "subtema": "CLI",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas públicos del curso y examen Nokia 4A0-100"
+   },
+   "es": {
+    "enunciado": "Se ingresaron cambios en la configuración candidata de la MD-CLI de un router Nokia SR OS. ¿Qué los activa?"
+   }
+  }
+ ]
+}

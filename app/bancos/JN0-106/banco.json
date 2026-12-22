@@ -1,0 +1,4461 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "JN0-106",
+  "titulo": "Juniper JNCIA-Junos JN0-106 (banco propio según los objetivos oficiales)",
+  "fuente": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper",
+  "puntajeAprobacion": 70,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 65,
+  "nota": "Juniper publica 65 preguntas y 90 minutos, pero no publica el puntaje de corte; se usa 70 % como referencia.",
+  "temas": [
+   {
+    "tema": "1. Networking Fundamentals",
+    "peso": 17
+   },
+   {
+    "tema": "2. Junos OS Fundamentals",
+    "peso": 9
+   },
+   {
+    "tema": "3. User Interfaces",
+    "peso": 16
+   },
+   {
+    "tema": "4. Configuration Basics",
+    "peso": 18
+   },
+   {
+    "tema": "5. Operational Monitoring and Maintenance",
+    "peso": 12
+   },
+   {
+    "tema": "6. Routing Fundamentals",
+    "peso": 14
+   },
+   {
+    "tema": "7. Routing Policy and Firewall Filters",
+    "peso": 14
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "JN0-106-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "A switch has 24 ports, all in the same VLAN and all operating in full duplex. How many collision domains and broadcast domains exist?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "24 collision domains and 1 broadcast domain"
+    },
+    {
+     "id": "B",
+     "texto": "1 collision domain and 24 broadcast domains"
+    },
+    {
+     "id": "C",
+     "texto": "24 collision domains and 24 broadcast domains"
+    },
+    {
+     "id": "D",
+     "texto": "1 collision domain and 1 broadcast domain"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada puerto de switch es su propio dominio de colisión (24). Como todos están en la misma VLAN, comparten un único dominio de broadcast. Los routers (o VLAN distintas) son los que separan broadcast.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "Collision and broadcast domains",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "Un switch tiene 24 puertos, todos en la misma VLAN y en full dúplex. ¿Cuántos dominios de colisión y de broadcast hay?",
+    "opciones": {
+     "A": "24 dominios de colisión y 1 de broadcast",
+     "B": "1 dominio de colisión y 24 de broadcast",
+     "C": "24 dominios de colisión y 24 de broadcast",
+     "D": "1 dominio de colisión y 1 de broadcast"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "Which device separates broadcast domains by default?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Hub"
+    },
+    {
+     "id": "B",
+     "texto": "Repeater"
+    },
+    {
+     "id": "C",
+     "texto": "Layer 2 switch"
+    },
+    {
+     "id": "D",
+     "texto": "Router"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un router no reenvía broadcasts de capa 2 entre interfaces, por eso cada interfaz es un dominio de broadcast distinto. Switch, hub y repetidor los propagan.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "Functions of routers and switches",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué equipo separa dominios de broadcast por defecto?",
+    "opciones": {
+     "A": "Hub",
+     "B": "Repetidor",
+     "C": "Switch de capa 2",
+     "D": "Router"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "How many bits make up an Ethernet MAC address, and which part identifies the manufacturer?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "32 bits; the first 16 bits"
+    },
+    {
+     "id": "B",
+     "texto": "48 bits; the first 24 bits (OUI)"
+    },
+    {
+     "id": "C",
+     "texto": "48 bits; the last 24 bits"
+    },
+    {
+     "id": "D",
+     "texto": "64 bits; the first 24 bits (OUI)"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La MAC tiene 48 bits. Los primeros 24 (OUI) los asigna el IEEE al fabricante y los 24 restantes los asigna el fabricante a cada equipo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "Layer 2 addressing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuántos bits tiene una dirección MAC Ethernet y qué parte identifica al fabricante?",
+    "opciones": {
+     "A": "32 bits; los primeros 16",
+     "B": "48 bits; los primeros 24 (OUI)",
+     "C": "48 bits; los últimos 24",
+     "D": "64 bits; los primeros 24 (OUI)"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Which protocol does an IPv4 host use to find the MAC address of a next hop on the same subnet?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ARP"
+    },
+    {
+     "id": "B",
+     "texto": "ICMP"
+    },
+    {
+     "id": "C",
+     "texto": "NDP"
+    },
+    {
+     "id": "D",
+     "texto": "DHCP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "ARP resuelve una IPv4 a su MAC dentro del segmento. En IPv6 esa función la cumple NDP (Neighbor Discovery).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "Address resolution",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo usa un host IPv4 para averiguar la MAC del siguiente salto en la misma subred?"
+   }
+  },
+  {
+   "id": "JN0-106-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "What is the decimal value of the binary octet 11001000?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "200"
+    },
+    {
+     "id": "B",
+     "texto": "168"
+    },
+    {
+     "id": "C",
+     "texto": "208"
+    },
+    {
+     "id": "D",
+     "texto": "192"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "11001000 = 128 + 64 + 8 = 200.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "Decimal-to-binary conversion",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el valor decimal del octeto binario 11001000?"
+   }
+  },
+  {
+   "id": "JN0-106-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "What is the binary representation of the decimal value 172?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "10110100"
+    },
+    {
+     "id": "B",
+     "texto": "10101010"
+    },
+    {
+     "id": "C",
+     "texto": "11001100"
+    },
+    {
+     "id": "D",
+     "texto": "10101100"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "172 = 128 + 32 + 8 + 4 → 1010 1100.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "Decimal-to-binary conversion",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la representación binaria del valor decimal 172?"
+   }
+  },
+  {
+   "id": "JN0-106-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "Which subnet mask corresponds to a /27 prefix?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "255.255.255.248"
+    },
+    {
+     "id": "B",
+     "texto": "255.255.255.224"
+    },
+    {
+     "id": "C",
+     "texto": "255.255.255.240"
+    },
+    {
+     "id": "D",
+     "texto": "255.255.255.192"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "/27 deja 27 bits en 1: el último octeto queda 11100000 = 224. /26 es .192 y /28 es .240.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "Subnet masks",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué máscara de subred corresponde a un prefijo /27?"
+   }
+  },
+  {
+   "id": "JN0-106-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "Which address is the broadcast address of 192.168.50.32/28?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "192.168.50.47"
+    },
+    {
+     "id": "B",
+     "texto": "192.168.50.48"
+    },
+    {
+     "id": "C",
+     "texto": "192.168.50.39"
+    },
+    {
+     "id": "D",
+     "texto": "192.168.50.63"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un /28 tiene bloques de 16: la subred va de .32 a .47, así que el broadcast es .47.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "Subnetting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la dirección de broadcast de 192.168.50.32/28?"
+   }
+  },
+  {
+   "id": "JN0-106-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "Which single summary route covers exactly 10.1.0.0/24, 10.1.1.0/24, 10.1.2.0/24 and 10.1.3.0/24?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "10.1.0.0/21"
+    },
+    {
+     "id": "B",
+     "texto": "10.1.0.0/23"
+    },
+    {
+     "id": "C",
+     "texto": "10.1.0.0/22"
+    },
+    {
+     "id": "D",
+     "texto": "10.1.0.0/16"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cuatro /24 consecutivos que empiezan en un múltiplo de 4 se resumen en un /22 (10.1.0.0–10.1.3.255). Un /23 cubriría solo dos y un /21 cubriría ocho.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "Supernetting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué ruta resumen única cubre exactamente 10.1.0.0/24, 10.1.1.0/24, 10.1.2.0/24 y 10.1.3.0/24?"
+   }
+  },
+  {
+   "id": "JN0-106-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "A router has routes to 172.16.0.0/16, 172.16.10.0/24 and 0.0.0.0/0. Which route is used for a packet to 172.16.10.25?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "0.0.0.0/0"
+    },
+    {
+     "id": "B",
+     "texto": "172.16.10.0/24"
+    },
+    {
+     "id": "C",
+     "texto": "172.16.0.0/16"
+    },
+    {
+     "id": "D",
+     "texto": "The route with the lowest preference value"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El reenvío usa la coincidencia más larga (longest match): /24 es más específica que /16 y que la ruta por defecto. La preferencia solo desempata entre rutas al mismo prefijo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "Longest match routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "Un router tiene rutas a 172.16.0.0/16, 172.16.10.0/24 y 0.0.0.0/0. ¿Qué ruta usa para un paquete hacia 172.16.10.25?",
+    "opciones": {
+     "A": "0.0.0.0/0",
+     "B": "172.16.10.0/24",
+     "C": "172.16.0.0/16",
+     "D": "La ruta con el menor valor de preferencia"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "How long is an IPv6 address, and how is it written?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "128 bits, as eight groups of four hexadecimal digits"
+    },
+    {
+     "id": "B",
+     "texto": "32 bits, as hexadecimal groups"
+    },
+    {
+     "id": "C",
+     "texto": "64 bits, as eight groups of hexadecimal digits"
+    },
+    {
+     "id": "D",
+     "texto": "128 bits, as four dotted decimal octets"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IPv6 usa 128 bits escritos en 8 grupos de 16 bits en hexadecimal, separados por ':'. Los ceros a la izquierda se omiten y una serie de grupos en cero se reemplaza una vez por '::'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "IPv4 and IPv6",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué longitud tiene una dirección IPv6 y cómo se escribe?",
+    "opciones": {
+     "A": "128 bits, en ocho grupos de cuatro dígitos hexadecimales",
+     "B": "32 bits, en grupos hexadecimales",
+     "C": "64 bits, en ocho grupos hexadecimales",
+     "D": "128 bits, en cuatro octetos decimales con puntos"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0012",
+   "numero": 12,
+   "tipo": "multiple",
+   "enunciado": "Which two statements describe TCP compared to UDP? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TCP is connection-oriented and uses a three-way handshake"
+    },
+    {
+     "id": "B",
+     "texto": "TCP has a smaller header than UDP"
+    },
+    {
+     "id": "C",
+     "texto": "TCP does not use port numbers"
+    },
+    {
+     "id": "D",
+     "texto": "TCP is preferred for real-time voice because it never delays packets"
+    },
+    {
+     "id": "E",
+     "texto": "TCP provides acknowledgments and retransmission"
+    }
+   ],
+   "correctas": [
+    "A",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "TCP es orientado a conexión (SYN, SYN-ACK, ACK) y fiable gracias a acuses y retransmisiones. UDP es sin conexión, con cabecera más chica, y se prefiere para voz en tiempo real. Ambos usan puertos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "Connection-oriented vs connectionless",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué dos afirmaciones describen a TCP frente a UDP? (Elige dos.)",
+    "opciones": {
+     "A": "TCP es orientado a conexión y usa un three-way handshake",
+     "B": "TCP tiene una cabecera más chica que UDP",
+     "C": "TCP no usa números de puerto",
+     "D": "TCP se prefiere para voz en tiempo real porque nunca retrasa paquetes",
+     "E": "TCP ofrece acuses de recibo y retransmisión"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of Class of Service (CoS) on a Junos device?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To encrypt traffic between devices"
+    },
+    {
+     "id": "B",
+     "texto": "To assign IP addresses to hosts"
+    },
+    {
+     "id": "C",
+     "texto": "To give different traffic types different treatment, such as queuing priority, during congestion"
+    },
+    {
+     "id": "D",
+     "texto": "To prevent routing loops"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "CoS clasifica el tráfico (por ejemplo, por DSCP) en clases de reenvío y colas para darle prioridad o ancho de banda distinto cuando hay congestión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "Class of Service",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la finalidad de Class of Service (CoS) en un equipo Junos?",
+    "opciones": {
+     "A": "Cifrar el tráfico entre equipos",
+     "B": "Asignar direcciones IP a los hosts",
+     "C": "Dar distinto tratamiento a cada tipo de tráfico, como la prioridad de colas, durante la congestión",
+     "D": "Evitar bucles de enrutamiento"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "Which Junos component maintains the routing tables and runs the routing protocols?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Routing Engine (RE)"
+    },
+    {
+     "id": "B",
+     "texto": "Switch fabric"
+    },
+    {
+     "id": "C",
+     "texto": "Physical Interface Card (PIC)"
+    },
+    {
+     "id": "D",
+     "texto": "Packet Forwarding Engine (PFE)"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El Routing Engine es el plano de control: ejecuta los protocolos, mantiene las tablas de enrutamiento y la CLI. El PFE es el plano de datos que reenvía con la tabla de reenvío.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Junos OS Fundamentals",
+   "subtema": "Routing Engine and PFE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué componente de Junos mantiene las tablas de enrutamiento y ejecuta los protocolos de enrutamiento?"
+   }
+  },
+  {
+   "id": "JN0-106-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Which statement describes the Packet Forwarding Engine (PFE)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It forwards transit traffic in hardware using a copy of the forwarding table pushed by the RE"
+    },
+    {
+     "id": "B",
+     "texto": "It only processes traffic addressed to the device itself"
+    },
+    {
+     "id": "C",
+     "texto": "It stores the configuration database"
+    },
+    {
+     "id": "D",
+     "texto": "It runs the CLI and the routing protocol daemons"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El RE calcula la tabla de reenvío y envía una copia al PFE, que reenvía el tráfico de tránsito por hardware a velocidad de línea sin pasar por el RE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Junos OS Fundamentals",
+   "subtema": "Control and forwarding planes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación describe el Packet Forwarding Engine (PFE)?",
+    "opciones": {
+     "A": "Reenvía el tráfico de tránsito por hardware con una copia de la tabla de reenvío que le envía el RE",
+     "B": "Solo procesa el tráfico dirigido al propio equipo",
+     "C": "Guarda la base de datos de configuración",
+     "D": "Ejecuta la CLI y los daemons de los protocolos de enrutamiento"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0016",
+   "numero": 16,
+   "tipo": "multiple",
+   "enunciado": "Which two packets are examples of exception traffic that the PFE sends to the Routing Engine? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An OSPF hello addressed to the router"
+    },
+    {
+     "id": "B",
+     "texto": "A transit frame switched within the same VLAN"
+    },
+    {
+     "id": "C",
+     "texto": "A transit HTTP packet passing through the router"
+    },
+    {
+     "id": "D",
+     "texto": "A transit packet matching a route in the forwarding table"
+    },
+    {
+     "id": "E",
+     "texto": "A packet with an expired TTL that requires an ICMP time-exceeded message"
+    }
+   ],
+   "correctas": [
+    "A",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "El tráfico de excepción es el que el PFE no puede resolver solo: paquetes destinados al propio equipo (protocolos, SSH, ping) o que requieren una respuesta, como ICMP por TTL vencido. El tráfico de tránsito normal lo resuelve el PFE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Junos OS Fundamentals",
+   "subtema": "Exception traffic",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué dos paquetes son ejemplos de tráfico de excepción que el PFE envía al Routing Engine? (Elige dos.)",
+    "opciones": {
+     "A": "Un hello OSPF dirigido al router",
+     "B": "Una trama en tránsito conmutada dentro de la misma VLAN",
+     "C": "Un paquete HTTP en tránsito a través del router",
+     "D": "Un paquete en tránsito que coincide con una ruta de la tabla de reenvío",
+     "E": "Un paquete con TTL vencido que requiere un ICMP time-exceeded"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "Why does Junos rate-limit exception traffic sent from the PFE to the Routing Engine?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To encrypt control traffic"
+    },
+    {
+     "id": "B",
+     "texto": "To load-balance traffic between interfaces"
+    },
+    {
+     "id": "C",
+     "texto": "To increase forwarding performance of transit traffic"
+    },
+    {
+     "id": "D",
+     "texto": "To protect the RE from being overwhelmed, for example during a denial-of-service attack"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El enlace interno PFE–RE se limita en tasa para que una avalancha de tráfico de excepción no sature el plano de control y los protocolos sigan funcionando.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Junos OS Fundamentals",
+   "subtema": "Exception traffic",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Por qué Junos limita la tasa del tráfico de excepción que el PFE envía al Routing Engine?",
+    "opciones": {
+     "A": "Para cifrar el tráfico de control",
+     "B": "Para balancear tráfico entre interfaces",
+     "C": "Para aumentar el rendimiento del tráfico de tránsito",
+     "D": "Para proteger al RE de saturarse, por ejemplo durante un ataque de denegación de servicio"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "On which operating system kernel is Junos OS (classic) based, and what is a benefit of its modular design?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Linux only; all functions run in a single process"
+    },
+    {
+     "id": "B",
+     "texto": "Solaris; it requires no daemons"
+    },
+    {
+     "id": "C",
+     "texto": "Windows; it supports a graphical shell"
+    },
+    {
+     "id": "D",
+     "texto": "FreeBSD; each daemon runs in its own protected memory space so one failing process does not crash the system"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Junos clásico se basa en FreeBSD (Junos Evolved usa Linux). Cada función corre como proceso independiente con su propia memoria, así una falla en un daemon no derriba todo el sistema.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Junos OS Fundamentals",
+   "subtema": "Software architecture",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿En qué kernel se basa Junos OS (clásico) y qué ventaja tiene su diseño modular?",
+    "opciones": {
+     "A": "Solo Linux; todas las funciones corren en un único proceso",
+     "B": "Solaris; no requiere daemons",
+     "C": "Windows; admite un shell gráfico",
+     "D": "FreeBSD; cada daemon corre en su propio espacio de memoria protegido, así un proceso que falla no tira el sistema"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "Which Junos daemon is responsible for the routing protocols?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "rpd"
+    },
+    {
+     "id": "B",
+     "texto": "chassisd"
+    },
+    {
+     "id": "C",
+     "texto": "mgd"
+    },
+    {
+     "id": "D",
+     "texto": "dcd"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "rpd (routing protocol daemon) ejecuta los protocolos de enrutamiento. mgd gestiona la CLI y la configuración, chassisd el chasis y dcd las interfaces.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Junos OS Fundamentals",
+   "subtema": "Software architecture",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué daemon de Junos se encarga de los protocolos de enrutamiento?"
+   }
+  },
+  {
+   "id": "JN0-106-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "A user logs in as root on a Junos device and lands at the % prompt. Which command starts the Junos CLI?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "start shell"
+    },
+    {
+     "id": "B",
+     "texto": "cli"
+    },
+    {
+     "id": "C",
+     "texto": "configure"
+    },
+    {
+     "id": "D",
+     "texto": "edit"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El usuario root entra al shell UNIX (prompt %). Con 'cli' pasa a la CLI de Junos en modo operativo (prompt >).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "CLI modes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "Un usuario entra como root en un equipo Junos y queda en el prompt %. ¿Qué comando inicia la CLI de Junos?"
+   }
+  },
+  {
+   "id": "JN0-106-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Which prompt character indicates configuration mode in the Junos CLI?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "%"
+    },
+    {
+     "id": "B",
+     "texto": ">"
+    },
+    {
+     "id": "C",
+     "texto": "#"
+    },
+    {
+     "id": "D",
+     "texto": "$"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Junos, '>' es modo operativo, '#' es modo configuración y '%' es el shell UNIX.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "CLI modes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué carácter de prompt indica el modo configuración en la CLI de Junos?"
+   }
+  },
+  {
+   "id": "JN0-106-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "Which command, issued from configuration mode, runs an operational-mode command such as show interfaces terse?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "run show interfaces terse"
+    },
+    {
+     "id": "B",
+     "texto": "exec show interfaces terse"
+    },
+    {
+     "id": "C",
+     "texto": "show interfaces terse operational"
+    },
+    {
+     "id": "D",
+     "texto": "do show interfaces terse"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Junos, desde el modo configuración se antepone 'run' para ejecutar un comando operativo. 'do' es la sintaxis de Cisco IOS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "CLI navigation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando, ejecutado desde el modo configuración, corre un comando operativo como show interfaces terse?"
+   }
+  },
+  {
+   "id": "JN0-106-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "Which output filter shows only lines that contain the word 'down' in show interfaces terse?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show interfaces terse | count down"
+    },
+    {
+     "id": "B",
+     "texto": "show interfaces terse | except down"
+    },
+    {
+     "id": "C",
+     "texto": "show interfaces terse | find down"
+    },
+    {
+     "id": "D",
+     "texto": "show interfaces terse | match down"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'| match' muestra solo las líneas que coinciden. 'find' muestra desde la primera coincidencia en adelante, 'except' excluye las coincidencias y 'count' cuenta las líneas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "Filtering output",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué filtro de salida muestra solo las líneas que contienen la palabra 'down' en show interfaces terse?"
+   }
+  },
+  {
+   "id": "JN0-106-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "What happens to configuration changes made in configuration mode before a commit?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They exist only in the candidate configuration and do not affect the running device"
+    },
+    {
+     "id": "B",
+     "texto": "They are discarded when the user enters 'show'"
+    },
+    {
+     "id": "C",
+     "texto": "They are saved to the rescue configuration"
+    },
+    {
+     "id": "D",
+     "texto": "They take effect immediately"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Junos edita una configuración candidata. Los cambios no se aplican hasta 'commit', que valida la candidata y la convierte en la activa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "Active vs candidate",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué pasa con los cambios hechos en modo configuración antes de un commit?",
+    "opciones": {
+     "A": "Solo existen en la configuración candidata y no afectan al equipo en funcionamiento",
+     "B": "Se descartan cuando el usuario ejecuta 'show'",
+     "C": "Se guardan en la configuración de rescate",
+     "D": "Se aplican de inmediato"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Which command activates a candidate configuration and automatically rolls back if it is not confirmed within 5 minutes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "commit check 5"
+    },
+    {
+     "id": "B",
+     "texto": "commit synchronize 5"
+    },
+    {
+     "id": "C",
+     "texto": "commit confirmed 5"
+    },
+    {
+     "id": "D",
+     "texto": "commit and-quit 5"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'commit confirmed <min>' aplica la configuración y, si no se hace otro commit dentro del plazo, vuelve automáticamente a la anterior. Es útil para no perder el acceso remoto. 'commit check' solo valida la sintaxis.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "Active vs candidate",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando activa la configuración candidata y vuelve atrás automáticamente si no se confirma en 5 minutos?"
+   }
+  },
+  {
+   "id": "JN0-106-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "Which command validates the candidate configuration syntax without activating it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "commit confirmed"
+    },
+    {
+     "id": "B",
+     "texto": "show | compare"
+    },
+    {
+     "id": "C",
+     "texto": "commit check"
+    },
+    {
+     "id": "D",
+     "texto": "rollback 0"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'commit check' revisa la candidata sin activarla. 'show | compare' muestra las diferencias con la activa y 'rollback 0' descarta los cambios no confirmados.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "Active vs candidate",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando valida la sintaxis de la configuración candidata sin activarla?"
+   }
+  },
+  {
+   "id": "JN0-106-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "How many previous committed configurations does Junos keep by default, including the active one?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "3"
+    },
+    {
+     "id": "B",
+     "texto": "100"
+    },
+    {
+     "id": "C",
+     "texto": "50 (rollback 0 to rollback 49)"
+    },
+    {
+     "id": "D",
+     "texto": "10"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Junos guarda hasta 50 configuraciones: rollback 0 es la activa y rollback 1 a 49 son las anteriores. Las primeras se guardan en /config y el resto en /var/db/config.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "Reverting configurations",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuántas configuraciones confirmadas anteriores guarda Junos por defecto, incluida la activa?",
+    "opciones": {
+     "A": "3",
+     "B": "100",
+     "C": "50 (de rollback 0 a rollback 49)",
+     "D": "10"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "An administrator wants to return to the configuration that was active before the last commit. Which sequence is correct?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "rollback 1 only"
+    },
+    {
+     "id": "B",
+     "texto": "rollback 1, then commit"
+    },
+    {
+     "id": "C",
+     "texto": "load factory-default, then commit"
+    },
+    {
+     "id": "D",
+     "texto": "rollback 0, then commit"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'rollback 1' carga en la candidata la configuración anterior a la activa, y hay que hacer 'commit' para aplicarla. Sin commit, no cambia nada en el equipo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "Reverting configurations",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "Un administrador quiere volver a la configuración que estaba activa antes del último commit. ¿Qué secuencia es correcta?",
+    "opciones": {
+     "A": "solo rollback 1",
+     "B": "rollback 1 y luego commit",
+     "C": "load factory-default y luego commit",
+     "D": "rollback 0 y luego commit"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "Which command displays the differences between the candidate and the active configuration?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show configuration diff"
+    },
+    {
+     "id": "B",
+     "texto": "show | display set"
+    },
+    {
+     "id": "C",
+     "texto": "compare rollback active"
+    },
+    {
+     "id": "D",
+     "texto": "show | compare"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'show | compare' (equivalente a compare rollback 0) muestra con + y − lo que cambiaría al hacer commit. '| display set' muestra la configuración en formato de comandos set.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "Comparing configurations",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra las diferencias entre la configuración candidata y la activa?"
+   }
+  },
+  {
+   "id": "JN0-106-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "Which configuration-mode command moves the user into the [edit interfaces ge-0/0/0] hierarchy?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "top interfaces ge-0/0/0"
+    },
+    {
+     "id": "B",
+     "texto": "set interfaces ge-0/0/0"
+    },
+    {
+     "id": "C",
+     "texto": "up interfaces ge-0/0/0"
+    },
+    {
+     "id": "D",
+     "texto": "edit interfaces ge-0/0/0"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'edit' se mueve a un nivel de la jerarquía (y lo crea si no existe). 'set' agrega una sentencia sin moverse, 'up' sube un nivel y 'top' vuelve a la raíz.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "CLI navigation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando de modo configuración lleva al usuario a la jerarquía [edit interfaces ge-0/0/0]?"
+   }
+  },
+  {
+   "id": "JN0-106-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Which command loads a configuration file and merges it with the candidate configuration?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "load override filename"
+    },
+    {
+     "id": "B",
+     "texto": "load merge filename"
+    },
+    {
+     "id": "C",
+     "texto": "load factory-default"
+    },
+    {
+     "id": "D",
+     "texto": "load replace filename"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'load merge' combina el archivo con la candidata. 'load override' reemplaza toda la candidata y 'load replace' solo reemplaza las secciones marcadas con 'replace:'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "Loading configuration files",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando carga un archivo de configuración y lo combina con la candidata?"
+   }
+  },
+  {
+   "id": "JN0-106-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "What is J-Web?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A Java API for Junos automation"
+    },
+    {
+     "id": "B",
+     "texto": "A Juniper cloud management portal for all devices"
+    },
+    {
+     "id": "C",
+     "texto": "A web-based GUI for configuring and monitoring Junos devices"
+    },
+    {
+     "id": "D",
+     "texto": "The Junos web filtering feature"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "J-Web es la interfaz gráfica web integrada en el equipo para configurarlo y monitorearlo por HTTP/HTTPS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "J-Web",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué es J-Web?",
+    "opciones": {
+     "A": "Una API Java para automatizar Junos",
+     "B": "Un portal de gestión en la nube de Juniper para todos los equipos",
+     "C": "Una interfaz gráfica web para configurar y monitorear equipos Junos",
+     "D": "La función de filtrado web de Junos"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "Which command, run in operational mode, saves the active configuration to a file named backup.conf in the user's home directory?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "request system configuration save backup.conf"
+    },
+    {
+     "id": "B",
+     "texto": "show configuration | save backup.conf"
+    },
+    {
+     "id": "C",
+     "texto": "save configuration backup.conf"
+    },
+    {
+     "id": "D",
+     "texto": "copy running-config backup.conf"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La salida de cualquier comando se puede guardar con '| save <archivo>'. En modo configuración también existe 'save <archivo>' para guardar la candidata.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "Saving configuration files",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando, en modo operativo, guarda la configuración activa en un archivo backup.conf en el directorio del usuario?"
+   }
+  },
+  {
+   "id": "JN0-106-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "Which configuration statement is mandatory before the first commit on a Junos device in factory-default state?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "set system host-name"
+    },
+    {
+     "id": "B",
+     "texto": "set system ntp server"
+    },
+    {
+     "id": "C",
+     "texto": "set system root-authentication"
+    },
+    {
+     "id": "D",
+     "texto": "set system services ssh"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Junos no permite el primer commit si el usuario root no tiene contraseña: hay que configurar root-authentication. El hostname, SSH y NTP son recomendables pero no obligatorios.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Initial configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué sentencia es obligatoria antes del primer commit en un equipo Junos con la configuración de fábrica?"
+   }
+  },
+  {
+   "id": "JN0-106-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "Which predefined login class allows a user to view the configuration and run show commands but not change the configuration?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "read-only"
+    },
+    {
+     "id": "B",
+     "texto": "unauthorized"
+    },
+    {
+     "id": "C",
+     "texto": "super-user"
+    },
+    {
+     "id": "D",
+     "texto": "operator"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "read-only permite ver la configuración y ejecutar comandos show. operator agrega comandos como clear y restart, sin configurar. super-user tiene todos los permisos y unauthorized ninguno.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Login classes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué clase de login predefinida permite ver la configuración y ejecutar comandos show, pero no cambiar la configuración?"
+   }
+  },
+  {
+   "id": "JN0-106-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "Which statement about user authentication order on Junos is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Local authentication is always tried first"
+    },
+    {
+     "id": "B",
+     "texto": "With authentication-order [radius password], the local password is tried only if the RADIUS servers do not respond or reject the user (depending on configuration)"
+    },
+    {
+     "id": "C",
+     "texto": "authentication-order applies only to the root user"
+    },
+    {
+     "id": "D",
+     "texto": "RADIUS and TACACS+ cannot be used together with local accounts"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "authentication-order define el orden de los métodos (radius, tacplus, password). Por defecto, la contraseña local se usa como respaldo si los servidores no responden. Si un servidor rechaza al usuario, se prueba la local solo cuando 'password' está en la lista.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Authentication methods",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre el orden de autenticación de usuarios en Junos es correcta?",
+    "opciones": {
+     "A": "Siempre se prueba primero la autenticación local",
+     "B": "Con authentication-order [radius password], la contraseña local se prueba solo si los servidores RADIUS no responden o rechazan al usuario (según la configuración)",
+     "C": "authentication-order solo se aplica al usuario root",
+     "D": "RADIUS y TACACS+ no pueden usarse junto con cuentas locales"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "In the interface name ge-1/2/3.100, what do the numbers represent?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Slot 1, port 2, subinterface 3, MTU 100"
+    },
+    {
+     "id": "B",
+     "texto": "FPC 1, port 2, PIC 3, logical unit 100"
+    },
+    {
+     "id": "C",
+     "texto": "PIC 1, FPC 2, port 3, VLAN 100"
+    },
+    {
+     "id": "D",
+     "texto": "FPC 1, PIC 2, port 3, logical unit 100"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El formato es tipo-FPC/PIC/puerto.unidad: ge (Gigabit Ethernet), FPC 1, PIC 2, puerto 3 y unidad lógica 100.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Interface naming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "En el nombre de interfaz ge-1/2/3.100, ¿qué representan los números?",
+    "opciones": {
+     "A": "Slot 1, puerto 2, subinterfaz 3, MTU 100",
+     "B": "FPC 1, puerto 2, PIC 3, unidad lógica 100",
+     "C": "PIC 1, FPC 2, puerto 3, VLAN 100",
+     "D": "FPC 1, PIC 2, puerto 3, unidad lógica 100"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0038",
+   "numero": 38,
+   "tipo": "multiple",
+   "enunciado": "Which two properties are configured at the logical unit level of a Junos interface? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IP address"
+    },
+    {
+     "id": "B",
+     "texto": "Link speed"
+    },
+    {
+     "id": "C",
+     "texto": "Protocol family such as family inet"
+    },
+    {
+     "id": "D",
+     "texto": "Duplex mode"
+    },
+    {
+     "id": "E",
+     "texto": "Physical MTU of the port"
+    }
+   ],
+   "correctas": [
+    "A",
+    "C"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "En la unidad lógica se configuran la familia de protocolo (inet, inet6, ethernet-switching) y sus direcciones. Velocidad, dúplex y MTU físico son propiedades de la interfaz física.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Interface properties",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué dos propiedades se configuran a nivel de unidad lógica de una interfaz Junos? (Elige dos.)",
+    "opciones": {
+     "A": "La dirección IP",
+     "B": "La velocidad del enlace",
+     "C": "La familia de protocolo, como family inet",
+     "D": "El modo dúplex",
+     "E": "El MTU físico del puerto"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "Which interface is the Junos loopback interface?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "fxp0"
+    },
+    {
+     "id": "B",
+     "texto": "em0"
+    },
+    {
+     "id": "C",
+     "texto": "lo0"
+    },
+    {
+     "id": "D",
+     "texto": "me0"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "lo0 es la loopback, usada para el router ID y para filtrar el tráfico hacia el RE. fxp0, em0 y me0 son interfaces de gestión fuera de banda según la plataforma.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Interface types",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la interfaz loopback de Junos?"
+   }
+  },
+  {
+   "id": "JN0-106-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "What is the main purpose of configuration groups in Junos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To create separate routing tables"
+    },
+    {
+     "id": "B",
+     "texto": "To group users into login classes"
+    },
+    {
+     "id": "C",
+     "texto": "To combine interfaces into a LAG"
+    },
+    {
+     "id": "D",
+     "texto": "To define common configuration once and apply it to multiple places with apply-groups"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los grupos de configuración ([edit groups]) definen bloques reutilizables (con comodines como <ge-*>) que se heredan con apply-groups. Reducen la repetición y los errores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Configuration groups",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la finalidad principal de los grupos de configuración en Junos?",
+    "opciones": {
+     "A": "Crear tablas de enrutamiento separadas",
+     "B": "Agrupar usuarios en clases de login",
+     "C": "Combinar interfaces en una LAG",
+     "D": "Definir configuración común una vez y aplicarla en varios lugares con apply-groups"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "Which command displays a configuration including the statements inherited from configuration groups?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show | compare groups"
+    },
+    {
+     "id": "B",
+     "texto": "show | display set"
+    },
+    {
+     "id": "C",
+     "texto": "show groups"
+    },
+    {
+     "id": "D",
+     "texto": "show | display inheritance"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Lo heredado de los grupos no aparece en el show normal. '| display inheritance' lo muestra junto con comentarios que indican de qué grupo proviene.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Configuration groups",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra la configuración incluyendo las sentencias heredadas de grupos de configuración?"
+   }
+  },
+  {
+   "id": "JN0-106-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "Which statement configures the device to synchronize its clock with an NTP server at 192.0.2.10?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "set system ntp server 192.0.2.10"
+    },
+    {
+     "id": "B",
+     "texto": "set system services ntp 192.0.2.10"
+    },
+    {
+     "id": "C",
+     "texto": "set system time-server 192.0.2.10"
+    },
+    {
+     "id": "D",
+     "texto": "set protocols ntp server 192.0.2.10"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NTP se configura en [edit system ntp]. Conviene tener la hora sincronizada para correlacionar logs, certificados y eventos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "NTP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué sentencia configura el equipo para sincronizar su reloj con un servidor NTP en 192.0.2.10?"
+   }
+  },
+  {
+   "id": "JN0-106-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "Which configuration sends syslog messages of all facilities with severity warning and above to a server?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "set system syslog host 192.0.2.50 any warning"
+    },
+    {
+     "id": "B",
+     "texto": "set snmp trap-group LOGS targets 192.0.2.50"
+    },
+    {
+     "id": "C",
+     "texto": "set system logging host 192.0.2.50 warning"
+    },
+    {
+     "id": "D",
+     "texto": "set system syslog file messages any any"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'syslog host <IP> <facility> <severidad>' envía los mensajes a un servidor remoto. 'syslog file' los guarda localmente en /var/log.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Syslog",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué configuración envía a un servidor los mensajes syslog de todas las facilities con severidad warning o mayor?"
+   }
+  },
+  {
+   "id": "JN0-106-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "Where are log files stored by default on a Junos device?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/var/tmp"
+    },
+    {
+     "id": "B",
+     "texto": "/var/log"
+    },
+    {
+     "id": "C",
+     "texto": "/etc/log"
+    },
+    {
+     "id": "D",
+     "texto": "/config"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los archivos de log (messages, archivos de traceoptions) están en /var/log y se ven con 'show log <archivo>'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Logging and tracing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Dónde se guardan por defecto los archivos de log en un equipo Junos?"
+   }
+  },
+  {
+   "id": "JN0-106-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of traceoptions in Junos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To trace the path of packets through the network like traceroute"
+    },
+    {
+     "id": "B",
+     "texto": "To mirror traffic to an analyzer port"
+    },
+    {
+     "id": "C",
+     "texto": "To record user commands for accounting"
+    },
+    {
+     "id": "D",
+     "texto": "To capture detailed debugging information for a protocol or process into a trace file"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "traceoptions activa el registro detallado (debug) de un protocolo o proceso en un archivo. Debe usarse con cuidado y desactivarse al terminar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Logging and tracing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la finalidad de traceoptions en Junos?",
+    "opciones": {
+     "A": "Seguir el camino de los paquetes en la red como traceroute",
+     "B": "Espejar tráfico hacia un puerto analizador",
+     "C": "Registrar los comandos de los usuarios para accounting",
+     "D": "Capturar información detallada de depuración de un protocolo o proceso en un archivo de traza"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "Which command saves the active configuration as the rescue configuration?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "request system configuration rescue save"
+    },
+    {
+     "id": "B",
+     "texto": "rollback rescue"
+    },
+    {
+     "id": "C",
+     "texto": "commit rescue"
+    },
+    {
+     "id": "D",
+     "texto": "save rescue"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'request system configuration rescue save' guarda la configuración activa como rescate. Luego se puede volver a ella con 'rollback rescue' y commit. Algunas plataformas la exigen para evitar una alarma de sistema.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Rescue configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando guarda la configuración activa como configuración de rescate?"
+   }
+  },
+  {
+   "id": "JN0-106-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "How can an administrator automatically archive the configuration to a remote server every time it is committed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "set system commit synchronize"
+    },
+    {
+     "id": "B",
+     "texto": "set system rescue auto-save"
+    },
+    {
+     "id": "C",
+     "texto": "set system archival configuration transfer-on-commit with an archive-sites URL"
+    },
+    {
+     "id": "D",
+     "texto": "set system syslog archive"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En [edit system archival configuration], 'transfer-on-commit' (o transfer-interval) junto con 'archive-sites' envía la configuración por FTP/SCP a un servidor externo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Configuration archival",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cómo puede un administrador archivar automáticamente la configuración en un servidor remoto cada vez que hace commit?",
+    "opciones": {
+     "A": "set system commit synchronize",
+     "B": "set system rescue auto-save",
+     "C": "set system archival configuration transfer-on-commit con una URL en archive-sites",
+     "D": "set system syslog archive"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "Which statement enables SNMP read-only access for the community 'monitor'?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "set protocols snmp community monitor ro"
+    },
+    {
+     "id": "B",
+     "texto": "set system services snmp community monitor"
+    },
+    {
+     "id": "C",
+     "texto": "set snmp read-only monitor"
+    },
+    {
+     "id": "D",
+     "texto": "set snmp community monitor authorization read-only"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "SNMP se configura en [edit snmp]: 'community <nombre> authorization read-only' permite consultas de solo lectura. Pueden limitarse los clientes con 'clients'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "SNMP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué sentencia habilita el acceso SNMP de solo lectura para la community 'monitor'?"
+   }
+  },
+  {
+   "id": "JN0-106-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "Which command gives a one-line summary of each interface with its admin and link state and configured addresses?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "monitor interface traffic"
+    },
+    {
+     "id": "B",
+     "texto": "show interfaces detail"
+    },
+    {
+     "id": "C",
+     "texto": "show interfaces extensive"
+    },
+    {
+     "id": "D",
+     "texto": "show interfaces terse"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'show interfaces terse' muestra una línea por interfaz física y lógica con Admin/Link, familia y dirección. 'extensive' muestra todos los contadores y errores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Operational Monitoring and Maintenance",
+   "subtema": "Show commands",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando da un resumen de una línea por interfaz con su estado administrativo y de enlace y las direcciones configuradas?"
+   }
+  },
+  {
+   "id": "JN0-106-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "Which command displays real-time traffic statistics for all interfaces, refreshing continuously?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "monitor traffic"
+    },
+    {
+     "id": "B",
+     "texto": "show interfaces terse refresh"
+    },
+    {
+     "id": "C",
+     "texto": "show interfaces statistics"
+    },
+    {
+     "id": "D",
+     "texto": "monitor interface traffic"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'monitor interface traffic' muestra en tiempo real las tasas de todas las interfaces. 'monitor traffic' captura los paquetes de una interfaz al estilo tcpdump.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Operational Monitoring and Maintenance",
+   "subtema": "Monitor commands",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra estadísticas de tráfico en tiempo real de todas las interfaces, actualizándose continuamente?"
+   }
+  },
+  {
+   "id": "JN0-106-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "Which command shows detailed error counters such as CRC/align errors and framing errors for ge-0/0/1?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show interfaces ge-0/0/1 extensive"
+    },
+    {
+     "id": "B",
+     "texto": "show interfaces ge-0/0/1 terse"
+    },
+    {
+     "id": "C",
+     "texto": "show interfaces ge-0/0/1 brief"
+    },
+    {
+     "id": "D",
+     "texto": "show chassis hardware"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El nivel 'extensive' incluye contadores de errores de entrada y salida, errores de MAC (CRC, alineación) y estadísticas detalladas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Operational Monitoring and Maintenance",
+   "subtema": "Interface statistics and errors",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra contadores de error detallados, como errores CRC/alineación y de trama, de ge-0/0/1?"
+   }
+  },
+  {
+   "id": "JN0-106-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "An administrator wants to ping 10.1.1.1 using the address of lo0 as the source and only 5 packets. Which command is correct?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ping 10.1.1.1 source 192.168.0.1 count 5"
+    },
+    {
+     "id": "B",
+     "texto": "ping source lo0 10.1.1.1 rapid"
+    },
+    {
+     "id": "C",
+     "texto": "ping 10.1.1.1 -s lo0 -n 5"
+    },
+    {
+     "id": "D",
+     "texto": "ping 10.1.1.1 from lo0 repeat 5"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Junos, ping acepta opciones como 'source <IP>', 'count <n>', 'rapid', 'size' y 'routing-instance'. La sintaxis 'repeat' es de Cisco.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Operational Monitoring and Maintenance",
+   "subtema": "Network tools",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "Un administrador quiere hacer ping a 10.1.1.1 usando como origen la dirección de lo0 y solo 5 paquetes. ¿Qué comando es correcto?"
+   }
+  },
+  {
+   "id": "JN0-106-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "Which command upgrades Junos OS from a package stored in /var/tmp?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "copy /var/tmp/package.tgz system"
+    },
+    {
+     "id": "B",
+     "texto": "install software /var/tmp/package.tgz"
+    },
+    {
+     "id": "C",
+     "texto": "request system upgrade /var/tmp/package.tgz"
+    },
+    {
+     "id": "D",
+     "texto": "request system software add /var/tmp/package.tgz"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'request system software add <paquete>' instala la nueva versión, que queda activa tras reiniciar (o con la opción reboot).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Operational Monitoring and Maintenance",
+   "subtema": "Software installation and upgrades",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando actualiza Junos OS desde un paquete guardado en /var/tmp?"
+   }
+  },
+  {
+   "id": "JN0-106-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "What is the correct way to power off a Junos device gracefully?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Remove the power cable directly"
+    },
+    {
+     "id": "B",
+     "texto": "request system power-off, then wait for the device to shut down before removing power"
+    },
+    {
+     "id": "C",
+     "texto": "request system reboot"
+    },
+    {
+     "id": "D",
+     "texto": "commit and-quit"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Hay que apagar el sistema operativo con 'request system power-off' (o halt) antes de cortar la energía. Apagar de golpe puede corromper el sistema de archivos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Operational Monitoring and Maintenance",
+   "subtema": "Powering on and shutting down",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la forma correcta de apagar un equipo Junos de manera ordenada?",
+    "opciones": {
+     "A": "Desconectar el cable de energía directamente",
+     "B": "request system power-off y esperar a que el equipo se apague antes de quitar la energía",
+     "C": "request system reboot",
+     "D": "commit and-quit"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "Which access is required to recover the root password on a Junos device?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Physical console access to boot into single-user (recovery) mode"
+    },
+    {
+     "id": "B",
+     "texto": "SSH access with a read-only account"
+    },
+    {
+     "id": "C",
+     "texto": "SNMP write access"
+    },
+    {
+     "id": "D",
+     "texto": "J-Web access over HTTPS"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La recuperación de la contraseña de root requiere estar en la consola, reiniciar y entrar al modo de usuario único (recovery) para configurar una nueva contraseña.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Operational Monitoring and Maintenance",
+   "subtema": "Root password recovery",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué acceso se necesita para recuperar la contraseña de root en un equipo Junos?",
+    "opciones": {
+     "A": "Acceso físico a la consola para arrancar en modo usuario único (recuperación)",
+     "B": "Acceso SSH con una cuenta de solo lectura",
+     "C": "Acceso SNMP de escritura",
+     "D": "Acceso a J-Web por HTTPS"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "Which command displays the installed hardware components and their serial numbers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show chassis alarms"
+    },
+    {
+     "id": "B",
+     "texto": "show chassis hardware"
+    },
+    {
+     "id": "C",
+     "texto": "show version"
+    },
+    {
+     "id": "D",
+     "texto": "show system storage"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'show chassis hardware' lista componentes (FPC, PIC, fuentes) con números de parte y serie. 'show version' muestra el modelo y la versión de software.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Operational Monitoring and Maintenance",
+   "subtema": "Monitoring",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra los componentes de hardware instalados y sus números de serie?"
+   }
+  },
+  {
+   "id": "JN0-106-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "The file system on a Junos device is almost full. Which command safely removes old log files and temporary files?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "request system software delete"
+    },
+    {
+     "id": "B",
+     "texto": "clear log all"
+    },
+    {
+     "id": "C",
+     "texto": "request system storage cleanup"
+    },
+    {
+     "id": "D",
+     "texto": "file delete /"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'request system storage cleanup' muestra y elimina archivos temporales, logs rotados y paquetes viejos de forma segura. Con 'dry-run' se ve primero qué borraría.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Operational Monitoring and Maintenance",
+   "subtema": "Maintenance procedures",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "El sistema de archivos de un equipo Junos está casi lleno. ¿Qué comando elimina de forma segura logs viejos y archivos temporales?"
+   }
+  },
+  {
+   "id": "JN0-106-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "What is the default route preference of OSPF internal routes in Junos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "150"
+    },
+    {
+     "id": "B",
+     "texto": "110"
+    },
+    {
+     "id": "C",
+     "texto": "5"
+    },
+    {
+     "id": "D",
+     "texto": "10"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Junos: directas 0, locales 0, estáticas 5, OSPF interno 10, IS-IS L1 interno 15, RIP 100, OSPF externo 150, BGP 170. Gana el valor más bajo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Routing Fundamentals",
+   "subtema": "Route preference",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la preferencia de ruta predeterminada de las rutas internas OSPF en Junos?"
+   }
+  },
+  {
+   "id": "JN0-106-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "What is the default route preference of a static route in Junos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "170"
+    },
+    {
+     "id": "B",
+     "texto": "1"
+    },
+    {
+     "id": "C",
+     "texto": "5"
+    },
+    {
+     "id": "D",
+     "texto": "10"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las rutas estáticas tienen preferencia 5 por defecto en Junos (en Cisco la distancia es 1).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Routing Fundamentals",
+   "subtema": "Route preference",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la preferencia predeterminada de una ruta estática en Junos?"
+   }
+  },
+  {
+   "id": "JN0-106-0060",
+   "numero": 60,
+   "tipo": "unica",
+   "enunciado": "Which routing table stores IPv4 unicast routes in the master routing instance?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "inet6.0"
+    },
+    {
+     "id": "B",
+     "texto": "inet.0"
+    },
+    {
+     "id": "C",
+     "texto": "mpls.0"
+    },
+    {
+     "id": "D",
+     "texto": "inet.3"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "inet.0 guarda IPv4 unicast, inet6.0 IPv6, inet.3 los destinos de LSP MPLS y mpls.0 las etiquetas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Routing Fundamentals",
+   "subtema": "Routing tables",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué tabla de enrutamiento guarda las rutas IPv4 unicast en la instancia de enrutamiento principal?"
+   }
+  },
+  {
+   "id": "JN0-106-0061",
+   "numero": 61,
+   "tipo": "unica",
+   "enunciado": "What is the difference between the routing table and the forwarding table in Junos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The forwarding table holds all routes, the routing table only active routes"
+    },
+    {
+     "id": "B",
+     "texto": "The routing table (on the RE) holds all learned routes; the forwarding table (on the PFE) holds only the active routes with their next hops"
+    },
+    {
+     "id": "C",
+     "texto": "They are identical copies"
+    },
+    {
+     "id": "D",
+     "texto": "The routing table is stored in the PFE"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La tabla de enrutamiento (RIB) en el RE tiene todas las rutas de todos los protocolos. Las activas (las mejores) se copian a la tabla de reenvío (FIB), que el PFE usa para reenviar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Routing Fundamentals",
+   "subtema": "Routing vs forwarding table",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la diferencia entre la tabla de enrutamiento y la tabla de reenvío en Junos?",
+    "opciones": {
+     "A": "La de reenvío tiene todas las rutas y la de enrutamiento solo las activas",
+     "B": "La de enrutamiento (en el RE) tiene todas las rutas aprendidas; la de reenvío (en el PFE) solo las activas con sus siguientes saltos",
+     "C": "Son copias idénticas",
+     "D": "La tabla de enrutamiento se guarda en el PFE"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0062",
+   "numero": 62,
+   "tipo": "unica",
+   "enunciado": "Which configuration creates a static default route to next hop 203.0.113.1?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "set system default-gateway 203.0.113.1"
+    },
+    {
+     "id": "B",
+     "texto": "set routing-options default-route 203.0.113.1"
+    },
+    {
+     "id": "C",
+     "texto": "set routing-options static route 0.0.0.0/0 next-hop 203.0.113.1"
+    },
+    {
+     "id": "D",
+     "texto": "set protocols static route 0.0.0.0/0 next-hop 203.0.113.1"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las estáticas se configuran en [edit routing-options static]. system default-gateway no existe en el modo de enrutamiento normal.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Routing Fundamentals",
+   "subtema": "Static routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué configuración crea una ruta estática por defecto hacia el siguiente salto 203.0.113.1?"
+   }
+  },
+  {
+   "id": "JN0-106-0063",
+   "numero": 63,
+   "tipo": "unica",
+   "enunciado": "A static route uses a next hop that is not on a directly connected subnet. What must be configured for the route to become active?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The qualified-next-hop option with a lower preference"
+    },
+    {
+     "id": "B",
+     "texto": "The no-readvertise option"
+    },
+    {
+     "id": "C",
+     "texto": "The resolve option, so the next hop is resolved through another route"
+    },
+    {
+     "id": "D",
+     "texto": "Nothing; Junos always resolves indirect next hops for static routes"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por defecto, el next-hop de una estática debe estar en una red directamente conectada. Para uno remoto se usa 'resolve', que lo resuelve recursivamente con otra ruta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Routing Fundamentals",
+   "subtema": "Static routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "Una ruta estática usa un siguiente salto que no está en una subred directamente conectada. ¿Qué hay que configurar para que la ruta quede activa?",
+    "opciones": {
+     "A": "La opción qualified-next-hop con menor preferencia",
+     "B": "La opción no-readvertise",
+     "C": "La opción resolve, para que el siguiente salto se resuelva con otra ruta",
+     "D": "Nada; Junos siempre resuelve siguientes saltos indirectos en las estáticas"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0064",
+   "numero": 64,
+   "tipo": "unica",
+   "enunciado": "How is a floating static route created in Junos so that it is used only when an OSPF route disappears?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Configure the static route with a preference higher than 10 (for example, preference 200)"
+    },
+    {
+     "id": "B",
+     "texto": "Use the 'floating' keyword"
+    },
+    {
+     "id": "C",
+     "texto": "Configure it under protocols ospf"
+    },
+    {
+     "id": "D",
+     "texto": "Configure the static route with preference 1"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una estática flotante es una estática con preferencia peor (más alta) que la ruta principal. Para respaldar OSPF interno (10) se le pone, por ejemplo, 200.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Routing Fundamentals",
+   "subtema": "Static routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cómo se crea en Junos una ruta estática flotante que solo se use si desaparece una ruta OSPF?",
+    "opciones": {
+     "A": "Configurando la estática con una preferencia mayor que 10 (por ejemplo, preference 200)",
+     "B": "Usando la palabra clave 'floating'",
+     "C": "Configurándola dentro de protocols ospf",
+     "D": "Configurando la estática con preference 1"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0065",
+   "numero": 65,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of a routing instance of type virtual-router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To group interfaces for firewall filtering"
+    },
+    {
+     "id": "B",
+     "texto": "To create a separate routing table and set of interfaces on the same device, without VPN signaling"
+    },
+    {
+     "id": "C",
+     "texto": "To run a second Routing Engine"
+    },
+    {
+     "id": "D",
+     "texto": "To create an MPLS Layer 3 VPN"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una routing-instance tipo virtual-router crea una tabla (por ejemplo, VR1.inet.0) e interfaces propias para separar tráfico en el mismo equipo, sin señalización VPN (a diferencia de vrf).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Routing Fundamentals",
+   "subtema": "Routing instances",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la finalidad de una routing-instance de tipo virtual-router?",
+    "opciones": {
+     "A": "Agrupar interfaces para el filtrado de firewall",
+     "B": "Crear una tabla de enrutamiento y un conjunto de interfaces separados en el mismo equipo, sin señalización VPN",
+     "C": "Ejecutar un segundo Routing Engine",
+     "D": "Crear una VPN MPLS de capa 3"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0066",
+   "numero": 66,
+   "tipo": "multiple",
+   "enunciado": "Which two are advantages of dynamic routing protocols over static routing? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They are always more secure than static routes"
+    },
+    {
+     "id": "B",
+     "texto": "They never create routing loops"
+    },
+    {
+     "id": "C",
+     "texto": "They scale better in large networks"
+    },
+    {
+     "id": "D",
+     "texto": "They adapt automatically to topology changes"
+    },
+    {
+     "id": "E",
+     "texto": "They require no CPU or memory resources"
+    }
+   ],
+   "correctas": [
+    "C",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Los protocolos dinámicos se adaptan solos a los cambios y escalan en redes grandes. A cambio consumen CPU, memoria y ancho de banda, y requieren cuidado para evitar bucles.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Routing Fundamentals",
+   "subtema": "Dynamic routing protocols",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuáles son dos ventajas de los protocolos de enrutamiento dinámico frente al enrutamiento estático? (Elige dos.)",
+    "opciones": {
+     "A": "Siempre son más seguros que las rutas estáticas",
+     "B": "Nunca generan bucles de enrutamiento",
+     "C": "Escalan mejor en redes grandes",
+     "D": "Se adaptan automáticamente a los cambios de topología",
+     "E": "No consumen CPU ni memoria"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0067",
+   "numero": 67,
+   "tipo": "unica",
+   "enunciado": "Which command displays only the routes learned through OSPF?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show ip route ospf"
+    },
+    {
+     "id": "B",
+     "texto": "show route protocol ospf"
+    },
+    {
+     "id": "C",
+     "texto": "show ospf route only"
+    },
+    {
+     "id": "D",
+     "texto": "show route table ospf"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Junos, 'show route protocol <proto>' filtra por protocolo. 'show ip route' es sintaxis de Cisco.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Routing Fundamentals",
+   "subtema": "Monitoring routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra solo las rutas aprendidas por OSPF?"
+   }
+  },
+  {
+   "id": "JN0-106-0068",
+   "numero": 68,
+   "tipo": "unica",
+   "enunciado": "What is the default export policy for OSPF in Junos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Export only OSPF routes learned from the link-state database; other protocols are not exported"
+    },
+    {
+     "id": "B",
+     "texto": "Export no routes at all"
+    },
+    {
+     "id": "C",
+     "texto": "Export static routes only"
+    },
+    {
+     "id": "D",
+     "texto": "Export all active routes"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por defecto OSPF anuncia lo que está en su base de estado de enlace (las interfaces donde corre OSPF). Para redistribuir estáticas u otras rutas hace falta una política de exportación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. Routing Policy and Firewall Filters",
+   "subtema": "Default policies",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la política de exportación por defecto de OSPF en Junos?",
+    "opciones": {
+     "A": "Exportar solo las rutas OSPF de la base de estado de enlace; no se exportan otros protocolos",
+     "B": "No exportar ninguna ruta",
+     "C": "Exportar solo rutas estáticas",
+     "D": "Exportar todas las rutas activas"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0069",
+   "numero": 69,
+   "tipo": "unica",
+   "enunciado": "What is the default BGP export policy in Junos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Advertise only directly connected routes"
+    },
+    {
+     "id": "B",
+     "texto": "Advertise nothing"
+    },
+    {
+     "id": "C",
+     "texto": "Advertise all active routes from all protocols"
+    },
+    {
+     "id": "D",
+     "texto": "Advertise all active BGP routes to BGP peers"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por defecto BGP anuncia a sus pares todas las rutas BGP activas. Para anunciar rutas de otros protocolos (directas, estáticas) hace falta una política de exportación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. Routing Policy and Firewall Filters",
+   "subtema": "Default policies",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la política de exportación por defecto de BGP en Junos?",
+    "opciones": {
+     "A": "Anunciar solo las rutas directamente conectadas",
+     "B": "No anunciar nada",
+     "C": "Anunciar todas las rutas activas de todos los protocolos",
+     "D": "Anunciar todas las rutas BGP activas a los pares BGP"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0070",
+   "numero": 70,
+   "tipo": "unica",
+   "enunciado": "A routing policy term has a 'from' condition that matches and an action of 'accept'. What happens next?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The default policy is evaluated"
+    },
+    {
+     "id": "B",
+     "texto": "The route is accepted and no further terms or policies are evaluated"
+    },
+    {
+     "id": "C",
+     "texto": "The route is rejected"
+    },
+    {
+     "id": "D",
+     "texto": "The next term is evaluated"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "accept y reject son acciones terminales: detienen la evaluación de la cadena. Si ningún término coincide, se pasa a la siguiente política y finalmente a la política por defecto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. Routing Policy and Firewall Filters",
+   "subtema": "Policy flow",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "Un término de una política tiene una condición 'from' que coincide y la acción 'accept'. ¿Qué pasa después?",
+    "opciones": {
+     "A": "Se evalúa la política por defecto",
+     "B": "La ruta se acepta y no se evalúan más términos ni políticas",
+     "C": "La ruta se rechaza",
+     "D": "Se evalúa el término siguiente"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0071",
+   "numero": 71,
+   "tipo": "unica",
+   "enunciado": "A policy chain is applied as export [P1 P2]. A route does not match any term in P1 or P2. What happens?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The first term of P1 is applied"
+    },
+    {
+     "id": "B",
+     "texto": "The protocol's default policy is applied"
+    },
+    {
+     "id": "C",
+     "texto": "The route is always accepted"
+    },
+    {
+     "id": "D",
+     "texto": "The route is always rejected"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si no coincide con ningún término de la cadena, se aplica la política por defecto del protocolo (por ejemplo, la de BGP anuncia rutas BGP activas).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. Routing Policy and Firewall Filters",
+   "subtema": "Policy flow",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "Una cadena de políticas se aplica como export [P1 P2]. Una ruta no coincide con ningún término de P1 ni de P2. ¿Qué pasa?",
+    "opciones": {
+     "A": "Se aplica el primer término de P1",
+     "B": "Se aplica la política por defecto del protocolo",
+     "C": "La ruta siempre se acepta",
+     "D": "La ruta siempre se rechaza"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0072",
+   "numero": 72,
+   "tipo": "unica",
+   "enunciado": "Which route filter match type matches 10.0.0.0/8 and all more-specific prefixes, but not 10.0.0.0/8 itself?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "upto /32"
+    },
+    {
+     "id": "B",
+     "texto": "orlonger"
+    },
+    {
+     "id": "C",
+     "texto": "exact"
+    },
+    {
+     "id": "D",
+     "texto": "longer"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'exact' coincide solo con el prefijo dado, 'orlonger' con él y todos los más específicos, y 'longer' solo con los más específicos (excluye el propio). 'upto' fija una longitud máxima.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. Routing Policy and Firewall Filters",
+   "subtema": "Match types",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de coincidencia de route-filter coincide con todos los prefijos más específicos de 10.0.0.0/8, pero no con 10.0.0.0/8?"
+   }
+  },
+  {
+   "id": "JN0-106-0073",
+   "numero": 73,
+   "tipo": "unica",
+   "enunciado": "Where are routing policies applied to control which routes are placed into the routing table?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "As import policies on the protocol"
+    },
+    {
+     "id": "B",
+     "texto": "As firewall filters on lo0"
+    },
+    {
+     "id": "C",
+     "texto": "As input filters on the interfaces"
+    },
+    {
+     "id": "D",
+     "texto": "As export policies on the protocol"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las políticas de importación filtran lo que el protocolo instala en la tabla de enrutamiento. Las de exportación controlan lo que se anuncia desde la tabla hacia los vecinos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. Routing Policy and Firewall Filters",
+   "subtema": "Import and export policies",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cómo se aplican las políticas de enrutamiento para controlar qué rutas entran en la tabla de enrutamiento?",
+    "opciones": {
+     "A": "Como políticas de importación en el protocolo",
+     "B": "Como filtros de firewall en lo0",
+     "C": "Como filtros de entrada en las interfaces",
+     "D": "Como políticas de exportación en el protocolo"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0074",
+   "numero": 74,
+   "tipo": "unica",
+   "enunciado": "What is the default action of a firewall filter for packets that do not match any term?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Accept"
+    },
+    {
+     "id": "B",
+     "texto": "Discard (implicit deny)"
+    },
+    {
+     "id": "C",
+     "texto": "Log and accept"
+    },
+    {
+     "id": "D",
+     "texto": "Send to the Routing Engine"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Todo filtro de firewall termina con un descarte implícito. Para permitir el resto hace falta un término final 'then accept'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. Routing Policy and Firewall Filters",
+   "subtema": "Firewall filters",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la acción por defecto de un filtro de firewall para los paquetes que no coinciden con ningún término?",
+    "opciones": {
+     "A": "Aceptar",
+     "B": "Descartar (denegación implícita)",
+     "C": "Registrar y aceptar",
+     "D": "Enviar al Routing Engine"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0075",
+   "numero": 75,
+   "tipo": "unica",
+   "enunciado": "Which is the difference between the discard and reject actions in a firewall filter?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "discard drops silently; reject drops and sends an ICMP unreachable message"
+    },
+    {
+     "id": "B",
+     "texto": "discard sends an ICMP message; reject drops silently"
+    },
+    {
+     "id": "C",
+     "texto": "Both send TCP resets"
+    },
+    {
+     "id": "D",
+     "texto": "There is no difference"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'discard' descarta en silencio. 'reject' descarta y devuelve un ICMP de destino inalcanzable (o un TCP reset), lo que informa al origen.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. Routing Policy and Firewall Filters",
+   "subtema": "Firewall filter actions",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la diferencia entre las acciones discard y reject de un filtro de firewall?",
+    "opciones": {
+     "A": "discard descarta en silencio; reject descarta y envía un ICMP de inalcanzable",
+     "B": "discard envía un ICMP; reject descarta en silencio",
+     "C": "Ambas envían TCP reset",
+     "D": "No hay diferencia"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0076",
+   "numero": 76,
+   "tipo": "unica",
+   "enunciado": "To protect the Routing Engine from unwanted traffic addressed to the device, where should an input firewall filter be applied?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Under routing-options"
+    },
+    {
+     "id": "B",
+     "texto": "On the management interface only"
+    },
+    {
+     "id": "C",
+     "texto": "On the loopback interface lo0"
+    },
+    {
+     "id": "D",
+     "texto": "On every transit interface in the output direction"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un filtro de entrada en lo0 se aplica a todo el tráfico dirigido al RE, venga de la interfaz que venga, y protege el plano de control.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. Routing Policy and Firewall Filters",
+   "subtema": "Firewall filter application",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "Para proteger al Routing Engine del tráfico no deseado dirigido al equipo, ¿dónde debe aplicarse un filtro de firewall de entrada?",
+    "opciones": {
+     "A": "En routing-options",
+     "B": "Solo en la interfaz de gestión",
+     "C": "En la interfaz loopback lo0",
+     "D": "En cada interfaz de tránsito en sentido de salida"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0077",
+   "numero": 77,
+   "tipo": "multiple",
+   "enunciado": "Which two match conditions can be used in a family inet firewall filter term? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "community"
+    },
+    {
+     "id": "B",
+     "texto": "destination-port"
+    },
+    {
+     "id": "C",
+     "texto": "as-path"
+    },
+    {
+     "id": "D",
+     "texto": "source-address"
+    },
+    {
+     "id": "E",
+     "texto": "route-filter"
+    }
+   ],
+   "correctas": [
+    "B",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Los filtros de firewall comparan campos de los paquetes (direcciones, protocolo, puertos, flags TCP). as-path, community y route-filter son condiciones de políticas de enrutamiento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. Routing Policy and Firewall Filters",
+   "subtema": "Match criteria",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué dos condiciones de coincidencia pueden usarse en un término de un filtro de firewall de family inet? (Elige dos.)"
+   }
+  },
+  {
+   "id": "JN0-106-0078",
+   "numero": 78,
+   "tipo": "unica",
+   "enunciado": "What does unicast reverse-path forwarding (uRPF) check in strict mode?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "That the destination address exists in the routing table"
+    },
+    {
+     "id": "B",
+     "texto": "That the packet's TTL is greater than one"
+    },
+    {
+     "id": "C",
+     "texto": "That the packet's source address is reachable through the interface on which the packet arrived"
+    },
+    {
+     "id": "D",
+     "texto": "That the source MAC address is in the ARP table"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "uRPF estricto verifica que la mejor ruta hacia la IP de origen salga por la misma interfaz por la que llegó el paquete. Si no, lo descarta, lo que ayuda contra la suplantación de direcciones. El modo loose solo exige que exista alguna ruta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. Routing Policy and Firewall Filters",
+   "subtema": "Unicast RPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comprueba unicast reverse-path forwarding (uRPF) en modo estricto?",
+    "opciones": {
+     "A": "Que la dirección de destino exista en la tabla de enrutamiento",
+     "B": "Que el TTL del paquete sea mayor que uno",
+     "C": "Que la dirección de origen del paquete sea alcanzable por la interfaz por la que llegó",
+     "D": "Que la MAC de origen esté en la tabla ARP"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0079",
+   "numero": 79,
+   "tipo": "unica",
+   "enunciado": "Which command shows the packet counters of the firewall filter named PROTECT-RE?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show firewall log"
+    },
+    {
+     "id": "B",
+     "texto": "show interfaces filters"
+    },
+    {
+     "id": "C",
+     "texto": "show policy PROTECT-RE"
+    },
+    {
+     "id": "D",
+     "texto": "show firewall filter PROTECT-RE"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'show firewall filter <nombre>' muestra los contadores (count) y policers del filtro. 'show firewall log' muestra los paquetes registrados con la acción log.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. Routing Policy and Firewall Filters",
+   "subtema": "Monitoring filters",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra los contadores de paquetes del filtro de firewall PROTECT-RE?"
+   }
+  },
+  {
+   "id": "JN0-106-0080",
+   "numero": 80,
+   "tipo": "unica",
+   "enunciado": "Which command tests how a routing policy would treat the routes in the routing table without applying it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show route policy POLICY-NAME active"
+    },
+    {
+     "id": "B",
+     "texto": "test policy POLICY-NAME 0.0.0.0/0"
+    },
+    {
+     "id": "C",
+     "texto": "commit check policy"
+    },
+    {
+     "id": "D",
+     "texto": "show policy damping"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'test policy <nombre> <prefijo>' muestra qué rutas de la tabla acepta la política, sin aplicarla a ningún protocolo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. Routing Policy and Firewall Filters",
+   "subtema": "Monitoring policies",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando prueba cómo trataría una política de enrutamiento a las rutas de la tabla sin aplicarla?"
+   }
+  },
+  {
+   "id": "JN0-106-0081",
+   "numero": 81,
+   "tipo": "unica",
+   "enunciado": "Which layer of the OSI model is responsible for end-to-end delivery, segmentation and port numbers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Transport layer"
+    },
+    {
+     "id": "B",
+     "texto": "Data link layer"
+    },
+    {
+     "id": "C",
+     "texto": "Session layer"
+    },
+    {
+     "id": "D",
+     "texto": "Network layer"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La capa de transporte (TCP/UDP) segmenta, usa puertos y da entrega extremo a extremo. La de red se ocupa del direccionamiento IP y el enrutamiento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "OSI model",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué capa del modelo OSI se encarga de la entrega extremo a extremo, la segmentación y los números de puerto?",
+    "opciones": {
+     "A": "Capa de transporte",
+     "B": "Capa de enlace de datos",
+     "C": "Capa de sesión",
+     "D": "Capa de red"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0082",
+   "numero": 82,
+   "tipo": "unica",
+   "enunciado": "How many usable host addresses does a /29 IPv4 subnet provide?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "14"
+    },
+    {
+     "id": "B",
+     "texto": "8"
+    },
+    {
+     "id": "C",
+     "texto": "6"
+    },
+    {
+     "id": "D",
+     "texto": "30"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "/29 deja 3 bits de host: 2^3 = 8 direcciones, menos red y broadcast = 6 utilizables.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "Subnetting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Cuántas direcciones de host utilizables tiene una subred IPv4 /29?",
+    "opciones": {
+     "A": "14",
+     "B": "8",
+     "C": "6",
+     "D": "30"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0083",
+   "numero": 83,
+   "tipo": "unica",
+   "enunciado": "Which IPv6 address type begins with FE80::/10?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Link-local"
+    },
+    {
+     "id": "B",
+     "texto": "Unique local"
+    },
+    {
+     "id": "C",
+     "texto": "Multicast"
+    },
+    {
+     "id": "D",
+     "texto": "Global unicast"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "FE80::/10 es link-local, válido solo en el enlace. Global unicast es 2000::/3, unique local FC00::/7 y multicast FF00::/8.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "IPv6 addressing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de dirección IPv6 empieza con FE80::/10?",
+    "opciones": {
+     "A": "Link-local",
+     "B": "Local única",
+     "C": "Multicast",
+     "D": "Unicast global"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0084",
+   "numero": 84,
+   "tipo": "unica",
+   "enunciado": "Which IPv4 range is reserved for private use according to RFC 1918?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "169.254.0.0/16"
+    },
+    {
+     "id": "B",
+     "texto": "192.0.2.0/24"
+    },
+    {
+     "id": "C",
+     "texto": "100.64.0.0/10"
+    },
+    {
+     "id": "D",
+     "texto": "172.16.0.0/12"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los rangos privados RFC 1918 son 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16. 169.254/16 es link-local, 100.64/10 es CGNAT y 192.0.2.0/24 es para documentación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Networking Fundamentals",
+   "subtema": "Private addressing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué rango IPv4 está reservado para uso privado según la RFC 1918?",
+    "opciones": {
+     "A": "169.254.0.0/16",
+     "B": "192.0.2.0/24",
+     "C": "100.64.0.0/10",
+     "D": "172.16.0.0/12"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0085",
+   "numero": 85,
+   "tipo": "unica",
+   "enunciado": "Which plane of a Junos device handles transit traffic forwarding?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Services plane on the CLI"
+    },
+    {
+     "id": "B",
+     "texto": "Management plane"
+    },
+    {
+     "id": "C",
+     "texto": "Forwarding (data) plane on the PFE"
+    },
+    {
+     "id": "D",
+     "texto": "Control plane on the Routing Engine"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El tráfico de tránsito lo reenvía el PFE (plano de datos) en hardware; el Routing Engine (plano de control) calcula las rutas y gestiona el equipo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Junos OS Fundamentals",
+   "subtema": "Control and forwarding planes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué plano de un equipo Junos reenvía el tráfico de tránsito?",
+    "opciones": {
+     "A": "El plano de servicios en la CLI",
+     "B": "El plano de gestión",
+     "C": "El plano de reenvío (datos) en el PFE",
+     "D": "El plano de control en el Routing Engine"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0086",
+   "numero": 86,
+   "tipo": "unica",
+   "enunciado": "What is the benefit of separating the control plane and the forwarding plane in Junos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Configuration changes do not need a commit"
+    },
+    {
+     "id": "B",
+     "texto": "The device needs no routing table"
+    },
+    {
+     "id": "C",
+     "texto": "It removes the need for a management interface"
+    },
+    {
+     "id": "D",
+     "texto": "Forwarding continues at line rate even when the Routing Engine is busy"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Como el PFE reenvía con su propia tabla de reenvío, una carga alta en el RE no afecta el reenvío de tránsito. Esto da estabilidad.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Junos OS Fundamentals",
+   "subtema": "Architecture",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué beneficio tiene separar el plano de control y el de reenvío en Junos?",
+    "opciones": {
+     "A": "Los cambios de configuración no necesitan commit",
+     "B": "El equipo no necesita tabla de rutas",
+     "C": "Elimina la necesidad de una interfaz de gestión",
+     "D": "El reenvío sigue a velocidad de línea aunque el Routing Engine esté ocupado"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0087",
+   "numero": 87,
+   "tipo": "unica",
+   "enunciado": "Which key combination completes a partially typed command in the Junos CLI?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Ctrl+Z"
+    },
+    {
+     "id": "B",
+     "texto": "Esc then Q"
+    },
+    {
+     "id": "C",
+     "texto": "Ctrl+C"
+    },
+    {
+     "id": "D",
+     "texto": "Space or Tab"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La barra espaciadora completa comandos y Tab completa también nombres definidos por el usuario. Ctrl+C cancela.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "CLI navigation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué tecla completa un comando escrito a medias en la CLI de Junos?",
+    "opciones": {
+     "A": "Ctrl+Z",
+     "B": "Esc y luego Q",
+     "C": "Ctrl+C",
+     "D": "Espacio o Tab"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0088",
+   "numero": 88,
+   "tipo": "unica",
+   "enunciado": "An administrator types 'show configuration | display set'. What is displayed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The active configuration as a list of set commands"
+    },
+    {
+     "id": "B",
+     "texto": "Only the uncommitted changes"
+    },
+    {
+     "id": "C",
+     "texto": "The candidate configuration in hierarchy format"
+    },
+    {
+     "id": "D",
+     "texto": "The rescue configuration"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "display set muestra la configuración activa como comandos set, útil para copiar y pegar. show | compare muestra los cambios sin confirmar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "Output formats",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "Un administrador escribe 'show configuration | display set'. ¿Qué se muestra?",
+    "opciones": {
+     "A": "La configuración activa como lista de comandos set",
+     "B": "Solo los cambios sin confirmar",
+     "C": "La configuración candidata en formato jerárquico",
+     "D": "La configuración de rescate"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0089",
+   "numero": 89,
+   "tipo": "unica",
+   "enunciado": "Which configuration-mode command moves up one level in the hierarchy?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "up"
+    },
+    {
+     "id": "B",
+     "texto": "top"
+    },
+    {
+     "id": "C",
+     "texto": "quit"
+    },
+    {
+     "id": "D",
+     "texto": "exit configuration-mode"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "up sube un nivel, top va a la raíz [edit] y exit en la raíz sale del modo configuración.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "Hierarchy navigation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando del modo configuración sube un nivel en la jerarquía?"
+   }
+  },
+  {
+   "id": "JN0-106-0090",
+   "numero": 90,
+   "tipo": "unica",
+   "enunciado": "Two administrators must edit the configuration without seeing each other's uncommitted changes. Which command should each use?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "configure exclusive"
+    },
+    {
+     "id": "B",
+     "texto": "configure batch"
+    },
+    {
+     "id": "C",
+     "texto": "configure private"
+    },
+    {
+     "id": "D",
+     "texto": "edit shared"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "configure private da a cada usuario su propia copia candidata; solo se confirman sus cambios. configure exclusive bloquea a los demás.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. User Interfaces",
+   "subtema": "Configuration modes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "Dos administradores deben editar la configuración sin ver los cambios no confirmados del otro. ¿Qué comando debe usar cada uno?"
+   }
+  },
+  {
+   "id": "JN0-106-0091",
+   "numero": 91,
+   "tipo": "unica",
+   "enunciado": "Which command deactivates a configuration statement without deleting it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "delete"
+    },
+    {
+     "id": "B",
+     "texto": "rollback"
+    },
+    {
+     "id": "C",
+     "texto": "deactivate"
+    },
+    {
+     "id": "D",
+     "texto": "disable"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "deactivate marca la sentencia como inactive: queda en la configuración pero se ignora al hacer commit. activate la vuelve a habilitar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Configuration editing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando desactiva una sentencia de configuración sin borrarla?"
+   }
+  },
+  {
+   "id": "JN0-106-0092",
+   "numero": 92,
+   "tipo": "unica",
+   "enunciado": "Which statement assigns the IPv4 address 10.0.0.1/30 to ge-0/0/1?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "set interfaces ge-0/0/1 family inet address 10.0.0.1/30"
+    },
+    {
+     "id": "B",
+     "texto": "set ip interface ge-0/0/1 10.0.0.1/30"
+    },
+    {
+     "id": "C",
+     "texto": "set interfaces ge-0/0/1 ip address 10.0.0.1 255.255.255.252"
+    },
+    {
+     "id": "D",
+     "texto": "set interfaces ge-0/0/1 unit 0 family inet address 10.0.0.1/30"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Junos la dirección se configura en la unidad lógica y la familia: unit 0 family inet address. Sin unit no es válido.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Interface configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué sentencia asigna la dirección IPv4 10.0.0.1/30 a ge-0/0/1?"
+   }
+  },
+  {
+   "id": "JN0-106-0093",
+   "numero": 93,
+   "tipo": "unica",
+   "enunciado": "Which statement correctly describes the 'interface-range' feature?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It limits which interfaces can be monitored"
+    },
+    {
+     "id": "B",
+     "texto": "It applies common configuration to a group of interfaces"
+    },
+    {
+     "id": "C",
+     "texto": "It creates aggregated Ethernet bundles"
+    },
+    {
+     "id": "D",
+     "texto": "It defines the speed range of an interface"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "interface-range agrupa interfaces (por lista o rango) para aplicar configuración común una sola vez.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Interface ranges",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación describe correctamente la función 'interface-range'?",
+    "opciones": {
+     "A": "Limita qué interfaces se pueden monitorear",
+     "B": "Aplica configuración común a un grupo de interfaces",
+     "C": "Crea bundles de Ethernet agregado",
+     "D": "Define el rango de velocidad de una interfaz"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0094",
+   "numero": 94,
+   "tipo": "unica",
+   "enunciado": "Which command shows the system log messages stored in the default log file?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "file show syslog"
+    },
+    {
+     "id": "B",
+     "texto": "show syslog"
+    },
+    {
+     "id": "C",
+     "texto": "show log messages"
+    },
+    {
+     "id": "D",
+     "texto": "show logging"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El archivo por defecto es /var/log/messages y se ve con show log messages.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Operational Monitoring and Maintenance",
+   "subtema": "Logs",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra los mensajes de log guardados en el archivo de log por defecto?"
+   }
+  },
+  {
+   "id": "JN0-106-0095",
+   "numero": 95,
+   "tipo": "unica",
+   "enunciado": "Which command displays the system alarms currently active on a Junos device?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show chassis environment"
+    },
+    {
+     "id": "B",
+     "texto": "show alarms system-all"
+    },
+    {
+     "id": "C",
+     "texto": "show system errors"
+    },
+    {
+     "id": "D",
+     "texto": "show system alarms"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "show system alarms muestra alarmas del sistema (p. ej., falta configuración de rescate); show chassis alarms muestra las de hardware.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Operational Monitoring and Maintenance",
+   "subtema": "Alarms",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra las alarmas del sistema activas en un equipo Junos?"
+   }
+  },
+  {
+   "id": "JN0-106-0096",
+   "numero": 96,
+   "tipo": "unica",
+   "enunciado": "Which command traces the hop-by-hop path to 192.0.2.10?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "monitor traffic 192.0.2.10"
+    },
+    {
+     "id": "B",
+     "texto": "traceroute 192.0.2.10"
+    },
+    {
+     "id": "C",
+     "texto": "ping record-route 192.0.2.10 count 1"
+    },
+    {
+     "id": "D",
+     "texto": "show route 192.0.2.10 path"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "traceroute muestra cada salto usando TTL crecientes. show route solo muestra la entrada local.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Operational Monitoring and Maintenance",
+   "subtema": "Troubleshooting tools",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué comando rastrea el camino salto a salto hasta 192.0.2.10?"
+   }
+  },
+  {
+   "id": "JN0-106-0097",
+   "numero": 97,
+   "tipo": "unica",
+   "enunciado": "A destination matches routes from OSPF (preference 10) and a static route (preference 5). Which one is active?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The static route"
+    },
+    {
+     "id": "B",
+     "texto": "The OSPF route"
+    },
+    {
+     "id": "C",
+     "texto": "Both, with load balancing"
+    },
+    {
+     "id": "D",
+     "texto": "The route with the lowest metric"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Entre protocolos gana la preferencia más baja: estática 5 frente a OSPF 10. La métrica solo compara rutas del mismo protocolo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Routing Fundamentals",
+   "subtema": "Route selection",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "Un destino tiene una ruta OSPF (preferencia 10) y una estática (preferencia 5). ¿Cuál queda activa?",
+    "opciones": {
+     "A": "La ruta estática",
+     "B": "La ruta OSPF",
+     "C": "Ambas, con balanceo",
+     "D": "La de menor métrica"
+    }
+   }
+  },
+  {
+   "id": "JN0-106-0098",
+   "numero": 98,
+   "tipo": "unica",
+   "enunciado": "Which routing table holds IPv6 unicast routes in Junos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "inet6.0"
+    },
+    {
+     "id": "B",
+     "texto": "inet.6"
+    },
+    {
+     "id": "C",
+     "texto": "inet.0"
+    },
+    {
+     "id": "D",
+     "texto": "inet6.3"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "inet.0 guarda IPv4 unicast e inet6.0 IPv6 unicast. inet.3 e inet6.3 se usan para next hops MPLS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Routing Fundamentals",
+   "subtema": "Routing tables",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué tabla de rutas guarda las rutas IPv6 unicast en Junos?"
+   }
+  },
+  {
+   "id": "JN0-106-0099",
+   "numero": 99,
+   "tipo": "unica",
+   "enunciado": "Which term action in a firewall filter both counts and accepts packets?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "then log accept"
+    },
+    {
+     "id": "B",
+     "texto": "then count-accept C1"
+    },
+    {
+     "id": "C",
+     "texto": "then policer C1"
+    },
+    {
+     "id": "D",
+     "texto": "then { count C1; accept; }"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "count es una acción no terminante que se combina con una terminante como accept. No existe count-accept.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. Routing Policy and Firewall Filters",
+   "subtema": "Firewall filter actions",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿Qué acción de un término de filtro de firewall cuenta y acepta paquetes a la vez?"
+   }
+  },
+  {
+   "id": "JN0-106-0100",
+   "numero": 100,
+   "tipo": "unica",
+   "enunciado": "In which direction is a firewall filter applied to lo0 to protect the Routing Engine?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Input"
+    },
+    {
+     "id": "B",
+     "texto": "Output"
+    },
+    {
+     "id": "C",
+     "texto": "Both directions by default"
+    },
+    {
+     "id": "D",
+     "texto": "Transit"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para proteger el RE se aplica el filtro como input en lo0.0, así controla el tráfico destinado al propio equipo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. Routing Policy and Firewall Filters",
+   "subtema": "Protecting the RE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-106 de Juniper"
+   },
+   "es": {
+    "enunciado": "¿En qué dirección se aplica un filtro de firewall en lo0 para proteger el Routing Engine?",
+    "opciones": {
+     "A": "Entrada (input)",
+     "B": "Salida (output)",
+     "C": "Ambas direcciones por defecto",
+     "D": "Tránsito"
+    }
+   }
+  }
+ ]
+}

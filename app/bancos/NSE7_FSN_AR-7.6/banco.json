@@ -1,0 +1,4204 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "NSE7_FSN_AR-7.6",
+  "titulo": "NSE 7 - Secure Networking 7.6 Architect (banco propio según el temario)",
+  "fuente": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS",
+  "puntajeAprobacion": 70,
+  "tiempoMinutos": 70,
+  "preguntasExamen": 45,
+  "nota": "Reemplaza al FCSS Enterprise Firewall 7.6 (retirado el 15 jul 2026). Fortinet indica 40-50 preguntas y 60-70 minutos, sin corte publicado (se usa 70 %). Pesos: punto medio de los rangos publicados.",
+  "temas": [
+   {
+    "tema": "1. System Configuration and SD-WAN",
+    "peso": 25
+   },
+   {
+    "tema": "2. Central Management",
+    "peso": 20
+   },
+   {
+    "tema": "3. Security Profiles",
+    "peso": 10
+   },
+   {
+    "tema": "4. Rules and Routing",
+    "peso": 30
+   },
+   {
+    "tema": "5. Advanced IPsec",
+    "peso": 30
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "NSE7_FSN_AR-7.6-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "In an FGCP cluster with override disabled, which criteria are compared to elect the primary, in order?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "HA uptime only"
+    },
+    {
+     "id": "B",
+     "texto": "Serial number, priority, HA uptime"
+    },
+    {
+     "id": "C",
+     "texto": "Priority, monitored interfaces, HA uptime, serial number"
+    },
+    {
+     "id": "D",
+     "texto": "Monitored interfaces, HA uptime, priority, serial number"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin override el orden es: más interfaces monitoreadas activas, mayor uptime de HA (si la diferencia supera 5 min), mayor prioridad y mayor número de serie. Con override, la prioridad pasa antes que el uptime.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "High availability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "En un clúster FGCP con override desactivado, ¿qué criterios se comparan, en orden, para elegir al primario?",
+    "opciones": {
+     "A": "Solo el uptime de HA",
+     "B": "Número de serie, prioridad, uptime de HA",
+     "C": "Prioridad, interfaces monitoreadas, uptime de HA, número de serie",
+     "D": "Interfaces monitoreadas, uptime de HA, prioridad, número de serie"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "What does HA virtual clustering provide on a FortiGate pair with multiple VDOMs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "All VDOMs must always be primary on the same unit"
+    },
+    {
+     "id": "B",
+     "texto": "Different VDOMs can be primary on different cluster members to share the load"
+    },
+    {
+     "id": "C",
+     "texto": "It disables session synchronization"
+    },
+    {
+     "id": "D",
+     "texto": "It merges all VDOMs into one"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con virtual clustering se definen dos clústeres virtuales; cada uno puede tener como primario a un miembro distinto, así ambos equipos procesan tráfico de distintos VDOM.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "High availability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué ofrece el virtual clustering de HA en un par de FortiGates con varios VDOM?",
+    "opciones": {
+     "A": "Todos los VDOM deben ser siempre primarios en el mismo equipo",
+     "B": "Distintos VDOM pueden ser primarios en distintos miembros para repartir la carga",
+     "C": "Desactiva la sincronización de sesiones",
+     "D": "Une todos los VDOM en uno"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "Which command forces a manual failover in an FGCP cluster for testing?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "diagnose sys ha reset-uptime on the primary"
+    },
+    {
+     "id": "B",
+     "texto": "diagnose sys ha checksum recalculate"
+    },
+    {
+     "id": "C",
+     "texto": "get system ha status"
+    },
+    {
+     "id": "D",
+     "texto": "execute ha synchronize start"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin override, resetear el uptime del primario hace que el otro miembro tenga más uptime y tome el rol. Con override se cambia la prioridad.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "High availability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué comando fuerza un failover manual en un clúster FGCP para pruebas?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Cluster members show different configuration checksums. Which command helps identify the out-of-sync part?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "get system performance status"
+    },
+    {
+     "id": "B",
+     "texto": "execute factoryreset"
+    },
+    {
+     "id": "C",
+     "texto": "diagnose sys ha checksum cluster"
+    },
+    {
+     "id": "D",
+     "texto": "diagnose debug flow"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'diagnose sys ha checksum cluster' muestra el checksum global y por tabla de cada miembro; 'show' permite comparar la sección que difiere y 'recalculate' recalcula.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "High availability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "Los miembros del clúster muestran checksums de configuración distintos. ¿Qué comando ayuda a identificar la parte desincronizada?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "Which HA setting lets the secondary unit be managed independently through its own dedicated interface and IP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Heartbeat interface priority"
+    },
+    {
+     "id": "B",
+     "texto": "HA override"
+    },
+    {
+     "id": "C",
+     "texto": "Session pickup"
+    },
+    {
+     "id": "D",
+     "texto": "HA reserved management interface"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La interfaz de gestión reservada conserva configuración propia en cada miembro (IP, gateway), así se accede a cada equipo y se monitorea por SNMP por separado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "High availability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué configuración de HA permite gestionar el equipo secundario de forma independiente por su propia interfaz e IP dedicadas?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "What is a key requirement of FGSP compared with FGCP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only one peer can process traffic"
+    },
+    {
+     "id": "B",
+     "texto": "FGSP synchronizes firmware automatically"
+    },
+    {
+     "id": "C",
+     "texto": "Each peer keeps its own configuration, so policies must be kept consistent by the administrator or FortiManager"
+    },
+    {
+     "id": "D",
+     "texto": "Peers must be connected by a dedicated heartbeat only"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En FGSP solo se sincronizan sesiones; la configuración de cada equipo es independiente y hay que mantenerla igual (a mano o con FortiManager).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "High availability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué requisito clave tiene FGSP comparado con FGCP?",
+    "opciones": {
+     "A": "Solo un peer puede procesar tráfico",
+     "B": "FGSP sincroniza el firmware automáticamente",
+     "C": "Cada peer conserva su propia configuración, así que las políticas deben mantenerse coherentes a mano o con FortiManager",
+     "D": "Los peers deben conectarse solo por un heartbeat dedicado"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "Which Security Fabric connector lets a FortiGate use dynamic address objects populated from a public cloud or SDN platform?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SDN/cloud fabric connector"
+    },
+    {
+     "id": "B",
+     "texto": "Syslog connector"
+    },
+    {
+     "id": "C",
+     "texto": "SNMP trap"
+    },
+    {
+     "id": "D",
+     "texto": "LDAP connector only"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los conectores SDN (AWS, Azure, GCP, VMware, Kubernetes...) traen direcciones dinámicas según etiquetas o grupos, que se usan en las políticas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "Security Fabric",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué conector del Security Fabric permite que una FortiGate use objetos de dirección dinámicos tomados de una nube pública o plataforma SDN?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "Which automation stitch trigger reacts when FortiAnalyzer reports a compromised host?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Compromised Host (IoC detected)"
+    },
+    {
+     "id": "B",
+     "texto": "FortiOS Event Log with HA failover"
+    },
+    {
+     "id": "C",
+     "texto": "Schedule"
+    },
+    {
+     "id": "D",
+     "texto": "Incoming webhook"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El disparador Compromised Host se activa con los IoC que detecta FortiAnalyzer; una acción típica es poner la IP o la MAC en cuarentena (FortiSwitch/FortiAP/FortiClient).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "Security Fabric",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué disparador de automation stitch reacciona cuando FortiAnalyzer informa un host comprometido?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "Which SAML role does the root FortiGate play when Security Fabric single sign-on is configured for administrators?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Identity provider (IdP)"
+    },
+    {
+     "id": "B",
+     "texto": "Service provider only on the root"
+    },
+    {
+     "id": "C",
+     "texto": "LDAP server"
+    },
+    {
+     "id": "D",
+     "texto": "RADIUS proxy"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con Fabric SSO la FortiGate raíz actúa como IdP y los demás equipos del fabric (FortiGates, FortiAnalyzer) como SP, así el administrador se autentica una vez.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "Security Fabric",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué rol SAML cumple la FortiGate raíz cuando se configura el inicio de sesión único del Security Fabric para administradores?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "Which SD-WAN member setting is required for a BGP neighbor or SLA to use the member's own address as the source of probes and sessions?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Member weight"
+    },
+    {
+     "id": "B",
+     "texto": "Source IP on the member, or the health check source setting"
+    },
+    {
+     "id": "C",
+     "texto": "Member cost"
+    },
+    {
+     "id": "D",
+     "texto": "Member priority"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para que las sondas y las sesiones originadas salgan con una IP concreta (por ejemplo una loopback) se fija el source del miembro o del health check.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "SD-WAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué configuración del miembro SD-WAN hace falta para que un vecino BGP o un SLA use la dirección propia del miembro como origen de las sondas y sesiones?",
+    "opciones": {
+     "A": "El peso del miembro",
+     "B": "La IP de origen en el miembro, o el source del health check",
+     "C": "El costo del miembro",
+     "D": "La prioridad del miembro"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "In SD-WAN, what does setting 'sla-fail-log-period' or watching the SLA log help with?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Changing the member order"
+    },
+    {
+     "id": "B",
+     "texto": "Encrypting probes"
+    },
+    {
+     "id": "C",
+     "texto": "Increasing probe frequency"
+    },
+    {
+     "id": "D",
+     "texto": "Tracking when members fail SLA targets over time"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los logs de SLA registran cuándo un miembro deja de cumplir el objetivo (o vuelve a cumplirlo), útil para correlacionar quejas de usuarios con el estado de los enlaces.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "SD-WAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "En SD-WAN, ¿para qué sirve configurar 'sla-fail-log-period' o revisar el log de SLA?",
+    "opciones": {
+     "A": "Para cambiar el orden de los miembros",
+     "B": "Para cifrar las sondas",
+     "C": "Para aumentar la frecuencia de las sondas",
+     "D": "Para seguir en el tiempo cuándo los miembros dejan de cumplir los objetivos de SLA"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "Which SD-WAN rule option lets a hub honor the path decision made by the spoke for return traffic?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Source IP hash load balancing"
+    },
+    {
+     "id": "B",
+     "texto": "Hub-side steering with the spoke-assigned SLA information (for example BGP communities or priority set by route-map)"
+    },
+    {
+     "id": "C",
+     "texto": "Disabling SD-WAN on the hub"
+    },
+    {
+     "id": "D",
+     "texto": "Manual strategy on the hub only"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En redes hub-and-spoke, el spoke comunica el estado SLA (comunidades BGP, route-map de prioridad o DSCP) para que el hub devuelva el tráfico por el overlay sano y evitar asimetría.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "SD-WAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué opción de SD-WAN permite que el hub respete la decisión de camino del spoke para el tráfico de vuelta?",
+    "opciones": {
+     "A": "Balanceo por hash de IP de origen",
+     "B": "Dirección desde el hub según la información de SLA que asigna el spoke (por ejemplo comunidades BGP o prioridad fijada por route-map)",
+     "C": "Desactivar SD-WAN en el hub",
+     "D": "Solo estrategia manual en el hub"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "When an SD-WAN member fails its health check and 'update-static-route' is enabled, what happens?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The SLA target is relaxed"
+    },
+    {
+     "id": "B",
+     "texto": "The member is shut down physically"
+    },
+    {
+     "id": "C",
+     "texto": "Static routes using that member are removed from the routing table"
+    },
+    {
+     "id": "D",
+     "texto": "The member's cost is doubled"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con update-static-route, al caer el health check las rutas estáticas por ese miembro se retiran, para que el tráfico use otro camino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "SD-WAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "Cuando un miembro SD-WAN falla su health check y 'update-static-route' está habilitado, ¿qué pasa?",
+    "opciones": {
+     "A": "Se relaja el objetivo de SLA",
+     "B": "El miembro se apaga físicamente",
+     "C": "Las rutas estáticas que usan ese miembro se retiran de la tabla de rutas",
+     "D": "Se duplica el costo del miembro"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "Which SD-WAN troubleshooting command shows which member each SD-WAN rule is currently selecting?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "diagnose sys sdwan health-check"
+    },
+    {
+     "id": "B",
+     "texto": "get router info bgp neighbors"
+    },
+    {
+     "id": "C",
+     "texto": "diagnose netlink interface list"
+    },
+    {
+     "id": "D",
+     "texto": "diagnose sys sdwan service"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'diagnose sys sdwan service' (service4 en algunas versiones) muestra cada regla y el orden de miembros elegido según la estrategia y el SLA.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "SD-WAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué comando de diagnóstico de SD-WAN muestra qué miembro está eligiendo en este momento cada regla?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Which feature lets SD-WAN apply application-based rules for the first packets of a session before the application is identified?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IP pools"
+    },
+    {
+     "id": "B",
+     "texto": "Application detection cache (ISDB/application-based routing with cache)"
+    },
+    {
+     "id": "C",
+     "texto": "Proxy mode only"
+    },
+    {
+     "id": "D",
+     "texto": "Static route priority"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las primeras sesiones de una app pueden ir por la regla implícita; la FortiGate guarda en caché la aplicación por IP y puerto para enrutar las siguientes sesiones según la regla correcta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "SD-WAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué función permite que SD-WAN aplique reglas por aplicación a los primeros paquetes de una sesión antes de identificar la aplicación?",
+    "opciones": {
+     "A": "Los IP pools",
+     "B": "El caché de detección de aplicaciones (ruteo por aplicación con caché)",
+     "C": "Solo el modo proxy",
+     "D": "La prioridad de la ruta estática"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "In FortiManager, what is an ADOM?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An administrative domain that groups devices and their policies, objects and administrators"
+    },
+    {
+     "id": "B",
+     "texto": "A VDOM on the FortiGate"
+    },
+    {
+     "id": "C",
+     "texto": "A FortiAnalyzer log type"
+    },
+    {
+     "id": "D",
+     "texto": "A routing protocol"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los ADOM separan dispositivos, paquetes de políticas, objetos y administradores, por cliente, región o versión de firmware.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "En FortiManager, ¿qué es un ADOM?",
+    "opciones": {
+     "A": "Un dominio administrativo que agrupa dispositivos con sus políticas, objetos y administradores",
+     "B": "Un VDOM en la FortiGate",
+     "C": "Un tipo de log de FortiAnalyzer",
+     "D": "Un protocolo de enrutamiento"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "Which FortiManager database holds the device-level settings such as interfaces, routing and system configuration?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Policy package"
+    },
+    {
+     "id": "B",
+     "texto": "Revision history only"
+    },
+    {
+     "id": "C",
+     "texto": "Device manager (device database)"
+    },
+    {
+     "id": "D",
+     "texto": "Global ADOM"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Device Manager guarda la configuración específica del equipo (interfaces, rutas, sistema). Las políticas y objetos van en Policy & Objects (paquetes y base de objetos del ADOM).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué base de FortiManager contiene la configuración de nivel de equipo, como interfaces, rutas y sistema?",
+    "opciones": {
+     "A": "El paquete de políticas",
+     "B": "Solo el historial de revisiones",
+     "C": "El Device Manager (base de dispositivos)",
+     "D": "El ADOM global"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "What does the FortiManager install preview show before pushing changes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The CLI commands that will be sent to the managed FortiGate"
+    },
+    {
+     "id": "B",
+     "texto": "The FortiGate firmware image"
+    },
+    {
+     "id": "C",
+     "texto": "Only the policy package name"
+    },
+    {
+     "id": "D",
+     "texto": "The list of log devices"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La vista previa de instalación muestra los comandos CLI exactos que se enviarán, para revisar el impacto antes de aplicar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué muestra la vista previa de instalación de FortiManager antes de enviar los cambios?",
+    "opciones": {
+     "A": "Los comandos CLI que se enviarán a la FortiGate gestionada",
+     "B": "La imagen de firmware de la FortiGate",
+     "C": "Solo el nombre del paquete de políticas",
+     "D": "La lista de equipos de log"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "An administrator changes a policy directly on a managed FortiGate. What is the FortiManager device status afterward?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Deleted from FortiManager"
+    },
+    {
+     "id": "B",
+     "texto": "Locked permanently"
+    },
+    {
+     "id": "C",
+     "texto": "Modified (out of sync), requiring a retrieve or reinstall decision"
+    },
+    {
+     "id": "D",
+     "texto": "Synchronized automatically with no warning"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un cambio local deja el estado de sincronización como modificado. Si auto-update está activo se importa; si no, hay que decidir entre recuperar la configuración o reinstalar desde FortiManager.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "Un administrador cambia una política directamente en una FortiGate gestionada. ¿En qué estado queda el equipo en FortiManager?",
+    "opciones": {
+     "A": "Eliminado de FortiManager",
+     "B": "Bloqueado de forma permanente",
+     "C": "Modificado (desincronizado), y hay que decidir entre recuperar o reinstalar",
+     "D": "Sincronizado automáticamente sin aviso"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of metadata variables in FortiManager?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To schedule firmware upgrades"
+    },
+    {
+     "id": "B",
+     "texto": "To store logs"
+    },
+    {
+     "id": "C",
+     "texto": "To use one template or object with per-device values such as IP addresses"
+    },
+    {
+     "id": "D",
+     "texto": "To encrypt the configuration"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las variables de metadatos ($(variable)) permiten que una plantilla, objeto o script use valores distintos por equipo, como la IP de la loopback o el ID de sitio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirven las variables de metadatos en FortiManager?",
+    "opciones": {
+     "A": "Para programar actualizaciones de firmware",
+     "B": "Para guardar logs",
+     "C": "Para usar una misma plantilla u objeto con valores por equipo, como direcciones IP",
+     "D": "Para cifrar la configuración"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Which FortiManager feature can deploy SD-WAN overlay tunnels, BGP and SD-WAN rules to many branches in a consistent way?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Policy lookup"
+    },
+    {
+     "id": "B",
+     "texto": "SD-WAN overlay template / SD-WAN templates with provisioning templates"
+    },
+    {
+     "id": "C",
+     "texto": "Event handler"
+    },
+    {
+     "id": "D",
+     "texto": "Log fetcher"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "FortiManager tiene plantillas de overlay SD-WAN (hub-and-spoke con ADVPN y BGP) y plantillas de SD-WAN, IPsec, BGP y CLI que se asignan a grupos de equipos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué función de FortiManager despliega túneles overlay de SD-WAN, BGP y reglas SD-WAN a muchas sucursales de forma coherente?",
+    "opciones": {
+     "A": "Policy lookup",
+     "B": "La plantilla de overlay SD-WAN / plantillas SD-WAN con plantillas de aprovisionamiento",
+     "C": "El event handler",
+     "D": "El log fetcher"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "Which method lets a new FortiGate at a branch be provisioned by FortiManager without local configuration by a technician?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Downgrading the firmware"
+    },
+    {
+     "id": "B",
+     "texto": "Manual console configuration"
+    },
+    {
+     "id": "C",
+     "texto": "Zero-touch provisioning through FortiCloud/FortiDeploy with a model device"
+    },
+    {
+     "id": "D",
+     "texto": "Importing a policy package from FortiAnalyzer"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con ZTP se registra el equipo en FortiCloud con FortiDeploy apuntando al FortiManager. Al conectarse a Internet, el equipo se une y recibe la configuración del model device.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué método permite que una FortiGate nueva en una sucursal sea aprovisionada por FortiManager sin configuración local de un técnico?",
+    "opciones": {
+     "A": "Bajar de versión el firmware",
+     "B": "Configuración manual por consola",
+     "C": "El aprovisionamiento sin contacto (ZTP) por FortiCloud/FortiDeploy con un model device",
+     "D": "Importar un paquete de políticas desde FortiAnalyzer"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "Which FortiManager script type can be written with variables, loops and conditions?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Jinja CLI templates (or TCL scripts)"
+    },
+    {
+     "id": "B",
+     "texto": "Policy package comments"
+    },
+    {
+     "id": "C",
+     "texto": "Log reports"
+    },
+    {
+     "id": "D",
+     "texto": "Only plain CLI scripts"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las plantillas CLI pueden usar Jinja (variables, if, for) además de scripts CLI simples. Antes se usaban scripts TCL para lógica más compleja.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de script de FortiManager se puede escribir con variables, bucles y condiciones?",
+    "opciones": {
+     "A": "Las plantillas CLI con Jinja (o scripts TCL)",
+     "B": "Los comentarios del paquete de políticas",
+     "C": "Los reportes de logs",
+     "D": "Solo scripts CLI simples"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "What does workspace mode in FortiManager provide?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Faster installation"
+    },
+    {
+     "id": "B",
+     "texto": "Automatic firmware upgrades"
+    },
+    {
+     "id": "C",
+     "texto": "ADOM or object locking so that concurrent administrators cannot overwrite each other's changes"
+    },
+    {
+     "id": "D",
+     "texto": "Log storage"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En workspace mode el administrador debe bloquear el ADOM (o el paquete) antes de editar y guardar, evitando conflictos entre administradores. Workflow agrega aprobaciones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué ofrece el workspace mode de FortiManager?",
+    "opciones": {
+     "A": "Instalación más rápida",
+     "B": "Actualizaciones automáticas de firmware",
+     "C": "Bloqueo del ADOM u objetos para que administradores simultáneos no pisen los cambios del otro",
+     "D": "Almacenamiento de logs"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Which object type lets one FortiManager address object resolve to different values on different devices?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Per-device mapping (dynamic object mapping)"
+    },
+    {
+     "id": "B",
+     "texto": "Global object without mapping"
+    },
+    {
+     "id": "C",
+     "texto": "FQDN only"
+    },
+    {
+     "id": "D",
+     "texto": "Virtual wire pair"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con el mapeo por dispositivo un mismo objeto (dirección, interfaz normalizada) toma un valor distinto en cada FortiGate cuando se instala el paquete.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de objeto permite que una misma dirección de FortiManager tome valores distintos en distintos equipos?",
+    "opciones": {
+     "A": "El mapeo por dispositivo (mapeo dinámico de objetos)",
+     "B": "Un objeto global sin mapeo",
+     "C": "Solo FQDN",
+     "D": "Un virtual wire pair"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "What is a normalized interface in FortiManager?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A physical port renamed on the FortiGate"
+    },
+    {
+     "id": "B",
+     "texto": "A VLAN created by FortiManager"
+    },
+    {
+     "id": "C",
+     "texto": "An SD-WAN member weight"
+    },
+    {
+     "id": "D",
+     "texto": "A logical interface name used in policies that maps to the real interface on each device"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las interfaces normalizadas permiten usar un solo paquete de políticas en equipos con nombres de puertos distintos; cada una se mapea a la interfaz real de cada dispositivo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué es una interfaz normalizada en FortiManager?",
+    "opciones": {
+     "A": "Un puerto físico renombrado en la FortiGate",
+     "B": "Una VLAN creada por FortiManager",
+     "C": "El peso de un miembro SD-WAN",
+     "D": "Un nombre lógico de interfaz usado en las políticas que se asigna a la interfaz real de cada equipo"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "How can FortiManager reduce the load on the Internet link of each FortiGate for FortiGuard updates?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By disabling FortiGuard"
+    },
+    {
+     "id": "B",
+     "texto": "By installing policies more often"
+    },
+    {
+     "id": "C",
+     "texto": "By using FortiAnalyzer as a proxy"
+    },
+    {
+     "id": "D",
+     "texto": "By acting as a local FortiGuard distribution server for managed devices"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "FortiManager puede descargar y redistribuir paquetes de FortiGuard (AV, IPS, web filter) a los equipos gestionados, útil en redes cerradas o para controlar versiones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Cómo puede FortiManager reducir la carga del enlace de Internet de cada FortiGate para las actualizaciones de FortiGuard?",
+    "opciones": {
+     "A": "Desactivando FortiGuard",
+     "B": "Instalando políticas más a menudo",
+     "C": "Usando FortiAnalyzer como proxy",
+     "D": "Actuando como servidor local de distribución de FortiGuard para los equipos gestionados"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "Which FortiAnalyzer feature correlates logs and raises alerts for defined conditions?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Policy packages"
+    },
+    {
+     "id": "B",
+     "texto": "Event handlers"
+    },
+    {
+     "id": "C",
+     "texto": "Device manager"
+    },
+    {
+     "id": "D",
+     "texto": "Log forwarding only"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los event handlers analizan los logs entrantes y generan eventos o incidentes según condiciones (por ejemplo, IoC, fallas de VPN). Pueden disparar automation en la FortiGate.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiAnalyzer",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué función de FortiAnalyzer correlaciona logs y genera alertas según condiciones definidas?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "Which FortiAnalyzer component scans logs against the FortiGuard threat intelligence to detect compromised hosts?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "FortiView"
+    },
+    {
+     "id": "B",
+     "texto": "SQL report engine only"
+    },
+    {
+     "id": "C",
+     "texto": "Log archive"
+    },
+    {
+     "id": "D",
+     "texto": "Indicators of Compromise (IoC) service"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El servicio IoC compara los logs (web, DNS) con la base de amenazas de FortiGuard y marca hosts comprometidos; la FortiGate puede usar ese dato en automation stitches.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiAnalyzer",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué componente de FortiAnalyzer revisa los logs contra la inteligencia de amenazas de FortiGuard para detectar hosts comprometidos?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "Which FortiManager action imports the current policies of a newly added FortiGate into a policy package?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Import policy (during or after adding the device)"
+    },
+    {
+     "id": "B",
+     "texto": "Reinstall policy"
+    },
+    {
+     "id": "C",
+     "texto": "Retrieve log"
+    },
+    {
+     "id": "D",
+     "texto": "Install wizard only"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al agregar un equipo existente se ejecuta Import Policy, que crea el paquete de políticas y los objetos en la base del ADOM a partir de la configuración actual.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué acción de FortiManager importa a un paquete las políticas actuales de una FortiGate recién agregada?",
+    "opciones": {
+     "A": "Import policy (al agregar el equipo o después)",
+     "B": "Reinstall policy",
+     "C": "Retrieve log",
+     "D": "Solo el install wizard"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Which FortiManager feature tracks each configuration version installed on a device and lets an administrator compare or revert?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Event handler"
+    },
+    {
+     "id": "B",
+     "texto": "Revision history"
+    },
+    {
+     "id": "C",
+     "texto": "Metadata variable"
+    },
+    {
+     "id": "D",
+     "texto": "ADOM lock"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El historial de revisiones guarda las configuraciones instaladas o recuperadas, permite compararlas y volver a una anterior.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué función de FortiManager registra cada versión de configuración instalada en un equipo y permite comparar o volver atrás?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "Why should SSL deep inspection exemptions be based on FortiGuard categories such as finance and health?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To respect privacy and avoid breaking applications that use certificate pinning"
+    },
+    {
+     "id": "B",
+     "texto": "To increase IPS coverage"
+    },
+    {
+     "id": "C",
+     "texto": "Because they require proxy mode"
+    },
+    {
+     "id": "D",
+     "texto": "Because those categories cannot be decrypted"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se exentan categorías sensibles por privacidad y legalidad, y aplicaciones con certificate pinning que fallarían al ver el certificado de la FortiGate.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Security Profiles",
+   "subtema": "Security profiles",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Por qué conviene basar las exenciones de inspección SSL profunda en categorías de FortiGuard como finanzas y salud?",
+    "opciones": {
+     "A": "Para respetar la privacidad y no romper aplicaciones que usan certificate pinning",
+     "B": "Para aumentar la cobertura de IPS",
+     "C": "Porque requieren modo proxy",
+     "D": "Porque esas categorías no se pueden descifrar"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "Which IPS configuration reduces CPU impact in an enterprise firewall while keeping protection for exposed servers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Use proxy mode everywhere"
+    },
+    {
+     "id": "B",
+     "texto": "Disable hardware acceleration"
+    },
+    {
+     "id": "C",
+     "texto": "Enable all signatures on all policies"
+    },
+    {
+     "id": "D",
+     "texto": "Apply targeted IPS sensors with only relevant signatures per policy"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sensores por política con firmas relevantes (por SO, aplicación y dirección) reducen la carga y los falsos positivos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Security Profiles",
+   "subtema": "Security profiles",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué configuración de IPS reduce el impacto en CPU de un firewall empresarial sin perder protección de los servidores expuestos?",
+    "opciones": {
+     "A": "Usar modo proxy en todas partes",
+     "B": "Desactivar la aceleración por hardware",
+     "C": "Habilitar todas las firmas en todas las políticas",
+     "D": "Aplicar sensores IPS específicos con solo las firmas relevantes por política"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "Which command shows IPS engine status and helps diagnose high CPU caused by IPS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "diagnose sys sdwan service"
+    },
+    {
+     "id": "B",
+     "texto": "get router info ospf neighbor"
+    },
+    {
+     "id": "C",
+     "texto": "diagnose test application ipsmonitor"
+    },
+    {
+     "id": "D",
+     "texto": "diagnose vpn tunnel list"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'diagnose test application ipsmonitor' tiene opciones para ver el estado del motor IPS, reiniciarlo o activar bypass, útil cuando IPS consume mucha CPU.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Security Profiles",
+   "subtema": "Security profiles",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra el estado del motor IPS y ayuda a diagnosticar alta CPU causada por IPS?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "Which feature lets a FortiGate offload flow-based IPS and SSL processing to hardware on supported models?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "NP/CP (and SP) hardware acceleration"
+    },
+    {
+     "id": "B",
+     "texto": "Policy routes"
+    },
+    {
+     "id": "C",
+     "texto": "Proxy mode"
+    },
+    {
+     "id": "D",
+     "texto": "FSSO"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los NP aceleran sesiones e IPsec, los CP aceleran cifrado SSL y patrones IPS. El modo proxy no se acelera igual.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Security Profiles",
+   "subtema": "Security profiles",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué función permite que una FortiGate descargue en hardware el procesamiento IPS en modo flow y SSL en los modelos compatibles?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "Which BGP feature on a FortiGate hub lets it accept BGP sessions from many spokes without configuring each neighbor individually?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Static neighbor per spoke"
+    },
+    {
+     "id": "B",
+     "texto": "Neighbor range with a neighbor group"
+    },
+    {
+     "id": "C",
+     "texto": "Route reflector client only"
+    },
+    {
+     "id": "D",
+     "texto": "BGP confederation"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con 'neighbor-range' y 'neighbor-group' el hub acepta sesiones de cualquier IP dentro de un rango (por ejemplo, las IP de túnel de los spokes) con la misma configuración.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué función de BGP en una FortiGate hub le permite aceptar sesiones BGP de muchos spokes sin configurar cada vecino por separado?",
+    "opciones": {
+     "A": "Un vecino estático por spoke",
+     "B": "Un neighbor range con un neighbor group",
+     "C": "Solo cliente de route reflector",
+     "D": "Confederación BGP"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "In an ADVPN hub-and-spoke design with iBGP, why is the hub configured as a route reflector?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To reduce the number of IPsec tunnels to one"
+    },
+    {
+     "id": "B",
+     "texto": "So spokes learn each other's prefixes through the hub and can build shortcuts"
+    },
+    {
+     "id": "C",
+     "texto": "To disable ECMP"
+    },
+    {
+     "id": "D",
+     "texto": "To change the AS number of each spoke"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En iBGP los spokes no reenviarían rutas entre sí. Como route reflector, el hub refleja los prefijos de cada spoke a los demás (con el next hop original, útil para ADVPN).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "En un diseño ADVPN hub-and-spoke con iBGP, ¿por qué el hub se configura como route reflector?",
+    "opciones": {
+     "A": "Para reducir los túneles IPsec a uno",
+     "B": "Para que los spokes aprendan los prefijos de los otros a través del hub y puedan armar atajos",
+     "C": "Para desactivar ECMP",
+     "D": "Para cambiar el número de AS de cada spoke"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Which FortiGate BGP setting allows multiple equal BGP paths, for example over two overlays, to be installed for load balancing?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ebgp-multipath / ibgp-multipath with additional-path settings as needed"
+    },
+    {
+     "id": "B",
+     "texto": "bestpath-med-confed"
+    },
+    {
+     "id": "C",
+     "texto": "distance-external 200"
+    },
+    {
+     "id": "D",
+     "texto": "graceful-restart"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con multipath (ibgp-multipath o ebgp-multipath) se instalan varias rutas BGP iguales; con additional-path el hub puede anunciar más de un camino por prefijo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué configuración BGP de FortiGate permite instalar varias rutas BGP iguales, por ejemplo sobre dos overlays, para repartir carga?",
+    "opciones": {
+     "A": "ebgp-multipath / ibgp-multipath y additional-path según haga falta",
+     "B": "bestpath-med-confed",
+     "C": "distance-external 200",
+     "D": "graceful-restart"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "Which command shows the routes received from a specific BGP neighbor on a FortiGate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "get router info bgp neighbors <IP> received-routes (soft-reconfiguration enabled)"
+    },
+    {
+     "id": "B",
+     "texto": "get router info routing-table database"
+    },
+    {
+     "id": "C",
+     "texto": "diagnose ip arp list"
+    },
+    {
+     "id": "D",
+     "texto": "diagnose sys sdwan service"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para ver lo recibido antes de las políticas de entrada se necesita soft-reconfiguration en el vecino; 'advertised-routes' muestra lo enviado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra las rutas recibidas de un vecino BGP específico en una FortiGate?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "What does setting BGP 'recursive-next-hop' or a loopback-based design solve in SD-WAN overlays?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It increases the BGP keepalive"
+    },
+    {
+     "id": "B",
+     "texto": "It disables BGP route reflection"
+    },
+    {
+     "id": "C",
+     "texto": "It removes the need for IPsec"
+    },
+    {
+     "id": "D",
+     "texto": "It lets BGP routes resolve their next hop through the overlay tunnels instead of requiring directly connected peers"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En diseños con BGP sobre loopbacks, el next hop (la loopback del hub) se resuelve por las rutas de los túneles, lo que permite que SD-WAN elija el overlay.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué resuelve la opción BGP 'recursive-next-hop' o un diseño basado en loopbacks en los overlays SD-WAN?",
+    "opciones": {
+     "A": "Aumenta el keepalive de BGP",
+     "B": "Desactiva la reflexión de rutas BGP",
+     "C": "Elimina la necesidad de IPsec",
+     "D": "Que las rutas BGP resuelvan su next hop por los túneles overlay en lugar de requerir vecinos conectados directamente"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "Which route-map action on a spoke can signal to the hub that an overlay is out of SLA, so the hub prefers another overlay for return traffic?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Disable the health check"
+    },
+    {
+     "id": "B",
+     "texto": "Set the static route distance to 255"
+    },
+    {
+     "id": "C",
+     "texto": "Change the IKE version"
+    },
+    {
+     "id": "D",
+     "texto": "Set a BGP community or attribute based on the SD-WAN SLA status (route-map-out-preferable)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con route-map-out (y route-map-out-preferable) el spoke anuncia sus prefijos con distinta comunidad o atributo según el SLA; el hub usa eso para elegir el overlay sano.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "Rules and routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué acción de route-map en un spoke puede avisar al hub que un overlay está fuera de SLA, para que prefiera otro overlay en el tráfico de vuelta?",
+    "opciones": {
+     "A": "Desactivar el health check",
+     "B": "Poner la distancia de la ruta estática en 255",
+     "C": "Cambiar la versión de IKE",
+     "D": "Fijar una comunidad o atributo BGP según el estado SLA de SD-WAN (route-map-out-preferable)"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "Which OSPF configuration is required on a FortiGate for OSPF to run over an IPsec tunnel interface?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "OSPF cannot run over IPsec"
+    },
+    {
+     "id": "B",
+     "texto": "Disable NAT traversal"
+    },
+    {
+     "id": "C",
+     "texto": "Use only policy-based VPN"
+    },
+    {
+     "id": "D",
+     "texto": "Assign IP addresses to the tunnel interfaces and include them in OSPF, adjusting the network type if needed"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con VPN por interfaz se asignan IP al túnel, se agrega la interfaz a OSPF y, en dial-up, se ajusta el tipo de red (point-to-multipoint).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "Rules and routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué configuración OSPF se necesita en una FortiGate para correr OSPF sobre una interfaz de túnel IPsec?",
+    "opciones": {
+     "A": "OSPF no puede correr sobre IPsec",
+     "B": "Desactivar NAT traversal",
+     "C": "Usar solo VPN basada en políticas",
+     "D": "Asignar IP a las interfaces de túnel e incluirlas en OSPF, ajustando el tipo de red si hace falta"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "Which statement about the FortiGate route lookup order is correct?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SD-WAN rules are checked after BGP best path only for IPv6"
+    },
+    {
+     "id": "B",
+     "texto": "Policy routes and SD-WAN rules are checked before the routing table"
+    },
+    {
+     "id": "C",
+     "texto": "The routing table is always checked first"
+    },
+    {
+     "id": "D",
+     "texto": "Static routes override policy routes"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El orden es: rutas de política (incluidas reglas SD-WAN, que son una forma de policy route) y luego la FIB. Las rutas ISDB también se evalúan como policy routes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "Rules and routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre el orden de búsqueda de rutas en una FortiGate es correcta?",
+    "opciones": {
+     "A": "Las reglas SD-WAN se revisan después del mejor camino BGP solo en IPv6",
+     "B": "Las rutas de política y las reglas SD-WAN se revisan antes que la tabla de rutas",
+     "C": "Siempre se revisa primero la tabla de rutas",
+     "D": "Las rutas estáticas pisan a las rutas de política"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "Which firewall policy design is recommended in an enterprise with many segments?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Use one policy per host"
+    },
+    {
+     "id": "B",
+     "texto": "Use zones and address groups, place specific policies above general ones, and review hit counts"
+    },
+    {
+     "id": "C",
+     "texto": "Use one 'all to all' accept policy"
+    },
+    {
+     "id": "D",
+     "texto": "Put deny policies at the bottom only"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se agrupan interfaces en zonas, se usan grupos de direcciones y servicios, se ordena de lo específico a lo general y se revisan contadores para limpiar reglas sin uso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "Rules and routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué diseño de políticas de firewall se recomienda en una empresa con muchos segmentos?",
+    "opciones": {
+     "A": "Usar una política por host",
+     "B": "Usar zonas y grupos de direcciones, poner las políticas específicas sobre las generales y revisar los contadores de uso",
+     "C": "Usar una sola política 'all to all' de aceptación",
+     "D": "Poner las políticas deny solo al final"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "Which FortiOS feature allows internal segmentation by placing a FortiGate between departments inside the LAN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SSL VPN web mode"
+    },
+    {
+     "id": "B",
+     "texto": "Hardware switch"
+    },
+    {
+     "id": "C",
+     "texto": "Internal segmentation firewall (ISFW), often with VLANs or virtual wire pairs"
+    },
+    {
+     "id": "D",
+     "texto": "FortiGuard DNS"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un ISFW controla el tráfico este-oeste entre segmentos internos con políticas e inspección. Se implementa con VLAN, zonas o virtual wire pair sin cambiar el direccionamiento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "Rules and routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué función de FortiOS permite segmentar internamente poniendo una FortiGate entre departamentos dentro de la LAN?",
+    "opciones": {
+     "A": "SSL VPN modo web",
+     "B": "Hardware switch",
+     "C": "Internal segmentation firewall (ISFW), a menudo con VLAN o virtual wire pairs",
+     "D": "FortiGuard DNS"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "What is a virtual wire pair on a FortiGate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An HA heartbeat pair"
+    },
+    {
+     "id": "B",
+     "texto": "A pair of VDOM links"
+    },
+    {
+     "id": "C",
+     "texto": "Two interfaces bridged together so traffic passes between them only, with policies applied, without IP addresses"
+    },
+    {
+     "id": "D",
+     "texto": "An aggregate interface"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El virtual wire pair une dos puertos como un cable: el tráfico entra por uno y sale por el otro, con políticas e inspección, sin IP ni cambios en la red.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "Rules and routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué es un virtual wire pair en una FortiGate?",
+    "opciones": {
+     "A": "Un par de heartbeat de HA",
+     "B": "Un par de enlaces de VDOM",
+     "C": "Dos interfaces unidas para que el tráfico pase solo entre ellas, con políticas aplicadas y sin direcciones IP",
+     "D": "Una interfaz agregada"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "In a multi-VDOM enterprise design, which VDOM type can carry traffic for other VDOMs when using inter-VDOM routing through a shared Internet VDOM?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An admin VDOM without interfaces"
+    },
+    {
+     "id": "B",
+     "texto": "A traffic VDOM acting as the Internet VDOM, linked with inter-VDOM links"
+    },
+    {
+     "id": "C",
+     "texto": "The management VDOM only"
+    },
+    {
+     "id": "D",
+     "texto": "A transparent VDOM without links"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un diseño típico usa un VDOM de Internet conectado por enlaces inter-VDOM con los VDOM internos, centralizando la salida y la inspección.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "Rules and routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "En un diseño empresarial con varios VDOM, ¿qué VDOM puede llevar el tráfico de los demás cuando se usa ruteo inter-VDOM con un VDOM de Internet compartido?",
+    "opciones": {
+     "A": "Un VDOM de administración sin interfaces",
+     "B": "Un VDOM de tráfico que actúa como VDOM de Internet, unido con enlaces inter-VDOM",
+     "C": "Solo el VDOM de gestión",
+     "D": "Un VDOM transparente sin enlaces"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "Which command shows how the FortiGate processes a specific session, including the route and policy chosen?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "get system fortiguard"
+    },
+    {
+     "id": "B",
+     "texto": "diagnose sys ha status"
+    },
+    {
+     "id": "C",
+     "texto": "diagnose debug flow (with filter and trace)"
+    },
+    {
+     "id": "D",
+     "texto": "execute log display"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "debug flow muestra el recorrido del paquete: búsqueda de ruta, política coincidente, NAT y si se descarta y por qué.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "Rules and routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra cómo procesa la FortiGate una sesión concreta, incluida la ruta y la política elegidas?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "Which phase 1 setting on the ADVPN hub enables it to send shortcut offers to spokes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "add-route disable"
+    },
+    {
+     "id": "B",
+     "texto": "auto-discovery-receiver enable"
+    },
+    {
+     "id": "C",
+     "texto": "auto-discovery-sender enable"
+    },
+    {
+     "id": "D",
+     "texto": "mode aggressive"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En el hub se habilita auto-discovery-sender y en los spokes auto-discovery-receiver. En diseños con varios hubs, auto-discovery-forwarder reenvía entre regiones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "ADVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué opción de fase 1 en el hub ADVPN le permite enviar shortcut offers a los spokes?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "What does the IPsec phase 1 'net-device enable' setting do on a dial-up hub?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Disables tunnel interfaces"
+    },
+    {
+     "id": "B",
+     "texto": "Creates a separate dynamic interface for each connected dial-up peer"
+    },
+    {
+     "id": "C",
+     "texto": "Enables IKEv1 aggressive mode"
+    },
+    {
+     "id": "D",
+     "texto": "Forces policy-based VPN"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con net-device enable cada spoke dial-up obtiene su propia interfaz dinámica en el hub. En diseños grandes con BGP se suele dejar en disable y usar rutas por la interfaz común con tunnel-search por next hop.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "IPsec",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué hace la opción 'net-device enable' de fase 1 en un hub dial-up?",
+    "opciones": {
+     "A": "Desactiva las interfaces de túnel",
+     "B": "Crea una interfaz dinámica separada para cada peer dial-up conectado",
+     "C": "Habilita el modo agresivo de IKEv1",
+     "D": "Fuerza VPN basada en políticas"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "Why is 'add-route disable' commonly used on dial-up hubs that run BGP over the tunnels?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It disables DPD"
+    },
+    {
+     "id": "B",
+     "texto": "It is required for IKEv1"
+    },
+    {
+     "id": "C",
+     "texto": "Routing is learned through BGP, so the hub does not need automatic static routes for the spoke subnets"
+    },
+    {
+     "id": "D",
+     "texto": "It speeds up IKE"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "add-route instala rutas estáticas a las redes de los selectores de fase 2 del spoke. Con BGP esas rutas sobran y pueden interferir.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "IPsec",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Por qué se suele usar 'add-route disable' en hubs dial-up que corren BGP sobre los túneles?",
+    "opciones": {
+     "A": "Porque desactiva DPD",
+     "B": "Porque es obligatorio en IKEv1",
+     "C": "Porque el enrutamiento se aprende por BGP y el hub no necesita rutas estáticas automáticas a las subredes del spoke",
+     "D": "Porque acelera IKE"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "Which IKE feature can assign tunnel IP addresses to spokes from the hub?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "XAuth only"
+    },
+    {
+     "id": "B",
+     "texto": "NAT-T"
+    },
+    {
+     "id": "C",
+     "texto": "DPD"
+    },
+    {
+     "id": "D",
+     "texto": "IKE mode-config (with an IP pool)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con mode-config el hub entrega a cada spoke (o cliente) una IP de túnel de un rango, útil para BGP con neighbor range.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "IPsec",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué función de IKE puede asignar desde el hub las IP de túnel a los spokes?",
+    "opciones": {
+     "A": "Solo XAuth",
+     "B": "NAT-T",
+     "C": "DPD",
+     "D": "IKE mode-config (con un pool de IP)"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "What does the 'network-overlay' or network ID setting provide when a hub has several phase 1 tunnels to the same spoke?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It replaces BGP"
+    },
+    {
+     "id": "B",
+     "texto": "It sets the MTU"
+    },
+    {
+     "id": "C",
+     "texto": "It identifies which overlay a tunnel belongs to, so the correct tunnel is matched and shortcuts are built per overlay"
+    },
+    {
+     "id": "D",
+     "texto": "It selects the encryption algorithm"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "network-id (network-overlay) etiqueta cada overlay para que hub y spokes asocien correctamente los túneles cuando hay varios overlays (por ejemplo ISP1 e ISP2).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "ADVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué aporta la opción 'network-overlay' o network ID cuando un hub tiene varios túneles de fase 1 hacia el mismo spoke?",
+    "opciones": {
+     "A": "Reemplaza a BGP",
+     "B": "Fija la MTU",
+     "C": "Identifica a qué overlay pertenece cada túnel, así se asocia el túnel correcto y los atajos se arman por overlay",
+     "D": "Elige el algoritmo de cifrado"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "Which ADVPN 2.0 improvement is available in FortiOS 7.4 and 7.6?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Spokes can choose the best underlay path for shortcuts based on SLA information exchanged between spokes"
+    },
+    {
+     "id": "B",
+     "texto": "Hubs no longer need BGP or routing"
+    },
+    {
+     "id": "C",
+     "texto": "Shortcuts are disabled"
+    },
+    {
+     "id": "D",
+     "texto": "Only one overlay can exist"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "ADVPN 2.0 permite que los spokes intercambien información de sus underlays y SLA, y armen atajos por el mejor camino, recuperándose si un underlay falla.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "ADVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué mejora de ADVPN 2.0 está disponible en FortiOS 7.4 y 7.6?",
+    "opciones": {
+     "A": "Los spokes pueden elegir el mejor underlay para los atajos según información de SLA intercambiada entre ellos",
+     "B": "Los hubs ya no necesitan BGP ni enrutamiento",
+     "C": "Se desactivan los atajos",
+     "D": "Solo puede existir un overlay"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "Which command lists the IPsec tunnels, including dynamic shortcut tunnels, with their selectors and counters?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "get vpn ssl monitor"
+    },
+    {
+     "id": "B",
+     "texto": "diagnose vpn tunnel list"
+    },
+    {
+     "id": "C",
+     "texto": "get router info bgp summary"
+    },
+    {
+     "id": "D",
+     "texto": "diagnose sys session list"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'diagnose vpn tunnel list' muestra cada túnel (incluidos los atajos ADVPN), su estado, selectores, SPI y contadores. 'get vpn ipsec tunnel summary' da un resumen.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "IPsec troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué comando lista los túneles IPsec, incluidos los atajos dinámicos, con sus selectores y contadores?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "Phase 1 comes up but phase 2 fails with 'no matching proposal' or selector errors. What is the most likely cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The admin profile is read-only"
+    },
+    {
+     "id": "B",
+     "texto": "DPD is disabled"
+    },
+    {
+     "id": "C",
+     "texto": "The PSK is wrong"
+    },
+    {
+     "id": "D",
+     "texto": "The phase 2 selectors or proposals do not match between peers"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si la fase 1 sube, la clave y la fase 1 están bien. La fase 2 falla por selectores (subredes) o propuestas (cifrado, PFS) distintas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "IPsec troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "La fase 1 sube pero la fase 2 falla con 'no matching proposal' o errores de selectores. ¿Cuál es la causa más probable?",
+    "opciones": {
+     "A": "El perfil de administrador es de solo lectura",
+     "B": "DPD está desactivado",
+     "C": "La PSK es incorrecta",
+     "D": "Los selectores o las propuestas de fase 2 no coinciden entre los peers"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "Which IKE debug filter restricts output to one remote gateway?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "diagnose debug flow filter addr <IP>"
+    },
+    {
+     "id": "B",
+     "texto": "diagnose sniffer packet any"
+    },
+    {
+     "id": "C",
+     "texto": "diagnose sys sdwan health-check"
+    },
+    {
+     "id": "D",
+     "texto": "diagnose vpn ike log filter rem-addr4 <IP>"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con 'diagnose vpn ike log filter rem-addr4 <IP>' (o name) se filtra la salida de 'diagnose debug application ike -1' a un peer.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "IPsec troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué filtro de debug IKE limita la salida a un único gateway remoto?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "Why is the IPsec tunnel MTU important in SD-WAN overlays?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Encapsulation overhead reduces the usable MTU, so TCP MSS clamping or MTU tuning avoids fragmentation"
+    },
+    {
+     "id": "B",
+     "texto": "MTU affects only IPv6"
+    },
+    {
+     "id": "C",
+     "texto": "IPsec increases the MTU"
+    },
+    {
+     "id": "D",
+     "texto": "The MTU must be 9000 on all tunnels"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "ESP, IP externo y NAT-T agregan decenas de bytes. Sin ajustar la MTU o el MSS, los paquetes grandes se fragmentan o se pierden si hay bloqueos de ICMP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "IPsec",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Por qué es importante la MTU del túnel IPsec en los overlays SD-WAN?",
+    "opciones": {
+     "A": "El overhead de encapsulación reduce la MTU utilizable, así que ajustar el TCP MSS o la MTU evita la fragmentación",
+     "B": "La MTU solo afecta a IPv6",
+     "C": "IPsec aumenta la MTU",
+     "D": "La MTU debe ser 9000 en todos los túneles"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "Which phase 1 setting lets a spoke exchange its tunnel interface IP with the hub so that BGP next hops are reachable?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "keylife 86400"
+    },
+    {
+     "id": "B",
+     "texto": "auto-negotiate disable"
+    },
+    {
+     "id": "C",
+     "texto": "dpd on-idle"
+    },
+    {
+     "id": "D",
+     "texto": "exchange-interface-ip enable"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "exchange-interface-ip comparte la IP de la interfaz de túnel con el peer, lo que facilita las rutas hacia los next hops BGP en diseños dial-up y ADVPN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "IPsec",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué opción de fase 1 permite que un spoke intercambie con el hub la IP de su interfaz de túnel para que los next hops BGP sean alcanzables?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0060",
+   "numero": 60,
+   "tipo": "unica",
+   "enunciado": "Which authentication method is more scalable than PSK for hundreds of IPsec spokes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Certificate-based authentication with a PKI"
+    },
+    {
+     "id": "B",
+     "texto": "XAuth only"
+    },
+    {
+     "id": "C",
+     "texto": "A different PSK typed on each spoke"
+    },
+    {
+     "id": "D",
+     "texto": "Aggressive mode PSK"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con certificados cada equipo tiene su identidad, se revoca individualmente y no hay una clave compartida que exponga a toda la red.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "IPsec",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué método de autenticación escala mejor que PSK para cientos de spokes IPsec?",
+    "opciones": {
+     "A": "Autenticación con certificados y una PKI",
+     "B": "Solo XAuth",
+     "C": "Una PSK distinta escrita en cada spoke",
+     "D": "PSK en modo agresivo"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0061",
+   "numero": 61,
+   "tipo": "unica",
+   "enunciado": "Which DPD mode sends probes only when there is outbound traffic but no inbound traffic?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "always-on"
+    },
+    {
+     "id": "B",
+     "texto": "on-demand"
+    },
+    {
+     "id": "C",
+     "texto": "disable"
+    },
+    {
+     "id": "D",
+     "texto": "on-idle"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En FortiOS: on-idle envía sondas cuando no hay tráfico; on-demand cuando hay tráfico saliente pero no entrante (detecta fallas sin sondear siempre).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "IPsec",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué modo de DPD envía sondas solo cuando hay tráfico saliente pero no entrante?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0062",
+   "numero": 62,
+   "tipo": "unica",
+   "enunciado": "In a dual-hub ADVPN design, how do spokes typically prefer the primary hub?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By disabling the secondary hub's tunnels"
+    },
+    {
+     "id": "B",
+     "texto": "Using BGP attributes or SD-WAN rule priority/SLA so the primary hub overlays are preferred"
+    },
+    {
+     "id": "C",
+     "texto": "By changing DPD to disabled"
+    },
+    {
+     "id": "D",
+     "texto": "By using a lower IKE version"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se usan atributos BGP (local preference, AS path) o prioridad y SLA en las reglas SD-WAN para preferir el hub primario y pasar al secundario solo si hace falta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "ADVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "En un diseño ADVPN con dos hubs, ¿cómo prefieren normalmente los spokes al hub primario?",
+    "opciones": {
+     "A": "Desactivando los túneles del hub secundario",
+     "B": "Con atributos BGP o con prioridad y SLA en las reglas SD-WAN, para preferir los overlays del hub primario",
+     "C": "Poniendo DPD en disable",
+     "D": "Usando una versión de IKE menor"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0063",
+   "numero": 63,
+   "tipo": "unica",
+   "enunciado": "Which troubleshooting tool should be used first to check if traffic is accelerated by the NP processor?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Disable all security profiles"
+    },
+    {
+     "id": "B",
+     "texto": "Check the session with 'diagnose sys session list' for npu info and offload flags"
+    },
+    {
+     "id": "C",
+     "texto": "Use FortiManager install preview"
+    },
+    {
+     "id": "D",
+     "texto": "Reboot the unit"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La sesión muestra 'npu info' con los flags de offload; si no está acelerada, la salida indica la razón (por ejemplo perfiles proxy o tráfico local).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "Troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta de diagnóstico se usa primero para comprobar si el tráfico está acelerado por el procesador NP?",
+    "opciones": {
+     "A": "Desactivar todos los perfiles de seguridad",
+     "B": "Revisar la sesión con 'diagnose sys session list' buscando npu info y los flags de offload",
+     "C": "Usar la vista previa de instalación de FortiManager",
+     "D": "Reiniciar el equipo"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0064",
+   "numero": 64,
+   "tipo": "unica",
+   "enunciado": "High CPU is reported on a FortiGate. Which command identifies the processes consuming CPU?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "diagnose sys ha status"
+    },
+    {
+     "id": "B",
+     "texto": "diagnose sys top"
+    },
+    {
+     "id": "C",
+     "texto": "get system status"
+    },
+    {
+     "id": "D",
+     "texto": "execute traceroute"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'diagnose sys top' lista los procesos por uso de CPU y memoria (por ejemplo ipsengine, wad, miglogd), y orienta el diagnóstico.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "Troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "Se informa alta CPU en una FortiGate. ¿Qué comando identifica los procesos que consumen CPU?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0065",
+   "numero": 65,
+   "tipo": "unica",
+   "enunciado": "Which process handles proxy-based inspection such as explicit proxy and proxy-mode security profiles?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "miglogd"
+    },
+    {
+     "id": "B",
+     "texto": "httpsd"
+    },
+    {
+     "id": "C",
+     "texto": "IPS engine"
+    },
+    {
+     "id": "D",
+     "texto": "WAD"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "WAD es el proceso del proxy (web proxy, inspección en modo proxy). ipsengine hace IPS y flow AV, miglogd los logs y httpsd la GUI.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "Troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué proceso maneja la inspección basada en proxy, como el proxy explícito y los perfiles de seguridad en modo proxy?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0066",
+   "numero": 66,
+   "tipo": "unica",
+   "enunciado": "Which FortiAnalyzer feature reduces log volume while keeping visibility for SD-WAN performance?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Using SNMPv1"
+    },
+    {
+     "id": "B",
+     "texto": "Storing logs only on the FortiGate flash"
+    },
+    {
+     "id": "C",
+     "texto": "Disabling all logs"
+    },
+    {
+     "id": "D",
+     "texto": "SD-WAN monitoring dashboards fed by SLA logs, with log filtering on the FortiGate"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "FortiAnalyzer muestra paneles de SD-WAN a partir de los logs de SLA; en la FortiGate se filtra qué se registra para no saturar el almacenamiento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiAnalyzer",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué función de FortiAnalyzer reduce el volumen de logs manteniendo visibilidad del rendimiento de SD-WAN?",
+    "opciones": {
+     "A": "Usar SNMPv1",
+     "B": "Guardar los logs solo en la flash de la FortiGate",
+     "C": "Desactivar todos los logs",
+     "D": "Paneles de monitoreo SD-WAN alimentados por logs de SLA, con filtrado de logs en la FortiGate"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0067",
+   "numero": 67,
+   "tipo": "unica",
+   "enunciado": "Which SD-WAN health check setting decides how many consecutive failed probes mark a member as dead?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "interval"
+    },
+    {
+     "id": "B",
+     "texto": "recoverytime"
+    },
+    {
+     "id": "C",
+     "texto": "probe-timeout"
+    },
+    {
+     "id": "D",
+     "texto": "failtime"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "failtime es la cantidad de sondas fallidas seguidas para declarar muerto al miembro; recoverytime las exitosas para volver a declararlo vivo; interval es la frecuencia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "SD-WAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué opción del health check de SD-WAN decide cuántas sondas fallidas seguidas marcan a un miembro como caído?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0068",
+   "numero": 68,
+   "tipo": "unica",
+   "enunciado": "Which SD-WAN rule strategy distributes sessions across all members that meet the SLA, weighted by available bandwidth?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Best quality"
+    },
+    {
+     "id": "B",
+     "texto": "Manual"
+    },
+    {
+     "id": "C",
+     "texto": "Maximize bandwidth (SLA)"
+    },
+    {
+     "id": "D",
+     "texto": "Lowest cost only with one member"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Maximize bandwidth reparte sesiones entre todos los miembros que cumplen el SLA (load balancing), en lugar de usar solo el mejor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "SD-WAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué estrategia de regla SD-WAN reparte las sesiones entre todos los miembros que cumplen el SLA, ponderando por el ancho de banda disponible?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0069",
+   "numero": 69,
+   "tipo": "unica",
+   "enunciado": "In 'lowest cost (SLA)' strategy, which member is chosen when several meet the SLA?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The member with the highest latency"
+    },
+    {
+     "id": "B",
+     "texto": "The member with the most sessions"
+    },
+    {
+     "id": "C",
+     "texto": "The member with the lowest cost, then the order in the rule"
+    },
+    {
+     "id": "D",
+     "texto": "A random member"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Entre los que cumplen el SLA se elige el de menor costo; si empatan, el orden configurado en la regla.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "SD-WAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "Con la estrategia 'lowest cost (SLA)', ¿qué miembro se elige cuando varios cumplen el SLA?",
+    "opciones": {
+     "A": "El de mayor latencia",
+     "B": "El que tiene más sesiones",
+     "C": "El de menor costo y, si empatan, el orden de la regla",
+     "D": "Uno al azar"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0070",
+   "numero": 70,
+   "tipo": "unica",
+   "enunciado": "When SD-WAN changes the preferred member for a rule, what happens to existing sessions by default?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They are always dropped immediately"
+    },
+    {
+     "id": "B",
+     "texto": "They are duplicated on both members"
+    },
+    {
+     "id": "C",
+     "texto": "They usually stay on the original member unless session re-evaluation (snat-route-change or preferred source) is configured"
+    },
+    {
+     "id": "D",
+     "texto": "They are moved to FortiAnalyzer"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las sesiones existentes siguen por el camino original. Con opciones como snat-route-change o la reevaluación de sesiones se pueden mover tras un cambio de ruta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "SD-WAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "Cuando SD-WAN cambia el miembro preferido de una regla, ¿qué pasa por defecto con las sesiones existentes?",
+    "opciones": {
+     "A": "Siempre se cortan de inmediato",
+     "B": "Se duplican en ambos miembros",
+     "C": "Normalmente siguen por el miembro original, salvo que se configure la reevaluación de sesiones (snat-route-change o similar)",
+     "D": "Se mueven a FortiAnalyzer"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0071",
+   "numero": 71,
+   "tipo": "unica",
+   "enunciado": "Which SD-WAN feature duplicates critical packets over multiple members to protect against loss?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Shaping profiles"
+    },
+    {
+     "id": "B",
+     "texto": "ECMP source hash"
+    },
+    {
+     "id": "C",
+     "texto": "Session pickup"
+    },
+    {
+     "id": "D",
+     "texto": "Packet duplication (FEC can also be used on overlays)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La duplicación de paquetes envía copias por varios miembros y el otro extremo descarta duplicados. FEC agrega paquetes de corrección en overlays IPsec.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "SD-WAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué función de SD-WAN duplica paquetes críticos por varios miembros para proteger contra pérdidas?",
+    "opciones": {
+     "A": "Perfiles de shaping",
+     "B": "ECMP por hash de origen",
+     "C": "Session pickup",
+     "D": "La duplicación de paquetes (también se puede usar FEC en los overlays)"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0072",
+   "numero": 72,
+   "tipo": "unica",
+   "enunciado": "Which FortiOS feature lets the hub embed SLA information in IKE or ADVPN messages so spokes and hubs share link health?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Embedded SD-WAN SLA information in ICMP/IKE probes (SLA-based routing with probe responses)"
+    },
+    {
+     "id": "B",
+     "texto": "SNMP traps"
+    },
+    {
+     "id": "C",
+     "texto": "DHCP options"
+    },
+    {
+     "id": "D",
+     "texto": "Syslog"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las sondas SD-WAN pueden llevar información de SLA embebida, así el hub conoce la calidad que ve cada spoke sin depender solo de BGP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "SD-WAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué función de FortiOS permite que el hub incorpore información de SLA en sondas o mensajes, para que spokes y hubs compartan el estado de los enlaces?",
+    "opciones": {
+     "A": "Información de SLA embebida en las sondas SD-WAN (enrutamiento por SLA con respuestas de sonda)",
+     "B": "Traps SNMP",
+     "C": "Opciones DHCP",
+     "D": "Syslog"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0073",
+   "numero": 73,
+   "tipo": "unica",
+   "enunciado": "Which FortiManager feature lets one policy be shared by several policy packages, such as a global header policy?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Revision diff"
+    },
+    {
+     "id": "B",
+     "texto": "Per-device mapping"
+    },
+    {
+     "id": "C",
+     "texto": "Global ADOM policy package (header and footer policies)"
+    },
+    {
+     "id": "D",
+     "texto": "Workflow approval"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El ADOM global define políticas de cabecera y pie que se insertan en los paquetes de los ADOM asignados, útil para reglas corporativas obligatorias.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué función de FortiManager permite que una política se comparta entre varios paquetes, como una política global de cabecera?",
+    "opciones": {
+     "A": "La comparación de revisiones",
+     "B": "El mapeo por dispositivo",
+     "C": "El paquete de políticas del ADOM global (políticas de cabecera y pie)",
+     "D": "La aprobación por workflow"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0074",
+   "numero": 74,
+   "tipo": "unica",
+   "enunciado": "Which FortiManager mode requires a second administrator to approve changes before they can be installed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Workflow mode"
+    },
+    {
+     "id": "B",
+     "texto": "Backup mode"
+    },
+    {
+     "id": "C",
+     "texto": "Normal mode"
+    },
+    {
+     "id": "D",
+     "texto": "Restricted admin profile only"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En workflow mode los cambios se envían a aprobación y solo después pueden instalarse. Workspace solo bloquea para evitar edición simultánea.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué modo de FortiManager exige que un segundo administrador apruebe los cambios antes de poder instalarlos?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0075",
+   "numero": 75,
+   "tipo": "unica",
+   "enunciado": "Which FortiManager tool upgrades the firmware of many managed FortiGates on a schedule?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Firmware templates / scheduled firmware upgrade"
+    },
+    {
+     "id": "B",
+     "texto": "CLI template without variables"
+    },
+    {
+     "id": "C",
+     "texto": "Event handlers"
+    },
+    {
+     "id": "D",
+     "texto": "Policy package install"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con plantillas de firmware se define la versión objetivo por grupo y se programa la actualización, respetando la ruta de actualización.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta de FortiManager actualiza el firmware de muchas FortiGates gestionadas de forma programada?",
+    "opciones": {
+     "A": "Plantillas de firmware / actualización de firmware programada",
+     "B": "Plantilla CLI sin variables",
+     "C": "Event handlers",
+     "D": "Instalación de paquete de políticas"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0076",
+   "numero": 76,
+   "tipo": "unica",
+   "enunciado": "What does the FortiManager 'install on' (installation targets) setting of a policy package control?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The firmware version"
+    },
+    {
+     "id": "B",
+     "texto": "Which devices or VDOMs receive the package"
+    },
+    {
+     "id": "C",
+     "texto": "Which administrators can edit it"
+    },
+    {
+     "id": "D",
+     "texto": "The log level"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los destinos de instalación indican qué equipos o VDOM reciben ese paquete. También se puede limitar una política a ciertos equipos con 'install on' por regla.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué controla la opción de destinos de instalación ('install on') de un paquete de políticas de FortiManager?",
+    "opciones": {
+     "A": "La versión de firmware",
+     "B": "Qué equipos o VDOM reciben el paquete",
+     "C": "Qué administradores pueden editarlo",
+     "D": "El nivel de log"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0077",
+   "numero": 77,
+   "tipo": "unica",
+   "enunciado": "An object used in a FortiManager policy package conflicts with an object of the same name on the device during import. What can the administrator do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Disable policy packages"
+    },
+    {
+     "id": "B",
+     "texto": "Choose how to resolve the conflict, for example use the FortiManager value or keep the device value"
+    },
+    {
+     "id": "C",
+     "texto": "Nothing, the import always fails"
+    },
+    {
+     "id": "D",
+     "texto": "Delete the ADOM"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Durante la importación FortiManager muestra los conflictos de objetos y permite elegir qué valor conservar; luego el paquete queda alineado con la base del ADOM.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiManager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "Un objeto de un paquete de FortiManager entra en conflicto con otro del mismo nombre en el equipo al importar. ¿Qué puede hacer el administrador?",
+    "opciones": {
+     "A": "Desactivar los paquetes de políticas",
+     "B": "Elegir cómo resolver el conflicto, por ejemplo usar el valor de FortiManager o conservar el del equipo",
+     "C": "Nada, la importación siempre falla",
+     "D": "Borrar el ADOM"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0078",
+   "numero": 78,
+   "tipo": "unica",
+   "enunciado": "Which FortiAnalyzer feature lets several units share log collection and provide redundancy?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Device templates"
+    },
+    {
+     "id": "B",
+     "texto": "Policy packages"
+    },
+    {
+     "id": "C",
+     "texto": "FortiAnalyzer HA (or collector/analyzer mode)"
+    },
+    {
+     "id": "D",
+     "texto": "ADOM locking"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "FortiAnalyzer soporta HA para redundancia y el modo collector/analyzer, donde un equipo recibe y reenvía logs y otro los analiza.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Central Management",
+   "subtema": "FortiAnalyzer",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué función de FortiAnalyzer permite que varias unidades compartan la recolección de logs y den redundancia?",
+    "opciones": {
+     "A": "Plantillas de dispositivo",
+     "B": "Paquetes de políticas",
+     "C": "FortiAnalyzer HA (o modo collector/analyzer)",
+     "D": "Bloqueo de ADOM"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0079",
+   "numero": 79,
+   "tipo": "unica",
+   "enunciado": "Which FortiGuard service provides IP reputation and lets policies match known malicious sources as a destination or source?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "DNS translation"
+    },
+    {
+     "id": "B",
+     "texto": "SNMP"
+    },
+    {
+     "id": "C",
+     "texto": "Local certificate"
+    },
+    {
+     "id": "D",
+     "texto": "Internet Service Database with malicious IP categories (or threat feeds)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La ISDB incluye categorías de IP maliciosas o de reputación, y también se pueden usar threat feeds externos como objetos en las políticas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Security Profiles",
+   "subtema": "Security profiles",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio de FortiGuard da reputación de IP y permite que las políticas detecten orígenes o destinos maliciosos conocidos?",
+    "opciones": {
+     "A": "La traducción DNS",
+     "B": "SNMP",
+     "C": "Un certificado local",
+     "D": "La Internet Service Database con categorías de IP maliciosas (o threat feeds)"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0080",
+   "numero": 80,
+   "tipo": "unica",
+   "enunciado": "Which external connector lets a FortiGate import a list of domains or IPs from a web server and use it in policies or DNS filters?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "RADIUS accounting"
+    },
+    {
+     "id": "B",
+     "texto": "LDAP"
+    },
+    {
+     "id": "C",
+     "texto": "Threat feed (external block list)"
+    },
+    {
+     "id": "D",
+     "texto": "FSSO polling"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los threat feeds descargan periódicamente listas de IP, dominios, URL o hashes desde un servidor HTTP(S) y se usan en políticas, web filter o DNS filter.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Security Profiles",
+   "subtema": "Security profiles",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué conector externo permite que una FortiGate importe una lista de dominios o IP desde un servidor web y la use en políticas o filtros DNS?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0081",
+   "numero": 81,
+   "tipo": "unica",
+   "enunciado": "Why can flow-based and proxy-based policies in the same FortiGate behave differently for the same web filter profile?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Proxy mode cannot use FortiGuard"
+    },
+    {
+     "id": "B",
+     "texto": "They use different FortiGuard databases"
+    },
+    {
+     "id": "C",
+     "texto": "Some features exist only in proxy mode and proxy mode buffers the content before deciding"
+    },
+    {
+     "id": "D",
+     "texto": "Flow mode cannot block URLs"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El modo proxy bufferiza y tiene funciones extra (por ejemplo ciertas opciones de cabeceras y contenido). El modo flow decide paquete a paquete y es más rápido.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Security Profiles",
+   "subtema": "Security profiles",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Por qué una política en modo flow y otra en modo proxy pueden comportarse distinto con el mismo perfil de filtro web?",
+    "opciones": {
+     "A": "Porque el modo proxy no puede usar FortiGuard",
+     "B": "Porque usan bases de FortiGuard distintas",
+     "C": "Porque algunas funciones existen solo en modo proxy y el proxy bufferiza el contenido antes de decidir",
+     "D": "Porque el modo flow no puede bloquear URL"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0082",
+   "numero": 82,
+   "tipo": "unica",
+   "enunciado": "Which application control setting is commonly used to allow business applications while blocking risky categories like P2P and proxy?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Category actions with application overrides for allowed apps"
+    },
+    {
+     "id": "B",
+     "texto": "Allow all with log disabled"
+    },
+    {
+     "id": "C",
+     "texto": "Using only static routes"
+    },
+    {
+     "id": "D",
+     "texto": "Disabling application control"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se bloquean categorías de riesgo (P2P, proxy, botnet) y se agregan overrides para permitir apps concretas que necesita el negocio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Security Profiles",
+   "subtema": "Security profiles",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué configuración de control de aplicaciones se usa para permitir aplicaciones de negocio y bloquear categorías riesgosas como P2P y proxy?",
+    "opciones": {
+     "A": "Acciones por categoría con overrides para las aplicaciones permitidas",
+     "B": "Permitir todo con el log desactivado",
+     "C": "Usar solo rutas estáticas",
+     "D": "Desactivar el control de aplicaciones"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0083",
+   "numero": 83,
+   "tipo": "unica",
+   "enunciado": "What is the effect of 'set allowas-in' on a FortiGate BGP neighbor?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It accepts routes that contain the local AS in the AS path, useful when the same AS is used at several sites over a provider"
+    },
+    {
+     "id": "B",
+     "texto": "It increases the hold time"
+    },
+    {
+     "id": "C",
+     "texto": "It disables loop prevention for iBGP"
+    },
+    {
+     "id": "D",
+     "texto": "It removes private AS numbers"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "allowas-in permite aceptar rutas con el propio AS en el camino, por ejemplo sitios con el mismo AS conectados por un MPLS L3VPN del proveedor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué efecto tiene 'set allowas-in' en un vecino BGP de una FortiGate?",
+    "opciones": {
+     "A": "Acepta rutas que contienen el propio AS en el AS path, útil cuando varios sitios usan el mismo AS a través de un proveedor",
+     "B": "Aumenta el hold time",
+     "C": "Desactiva la prevención de bucles en iBGP",
+     "D": "Quita los AS privados"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0084",
+   "numero": 84,
+   "tipo": "unica",
+   "enunciado": "Which BGP feature on FortiGate speeds up failure detection for BGP over IPsec overlays?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Route dampening"
+    },
+    {
+     "id": "B",
+     "texto": "Graceful restart only"
+    },
+    {
+     "id": "C",
+     "texto": "Confederation"
+    },
+    {
+     "id": "D",
+     "texto": "BFD on the BGP neighbor"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BFD detecta caídas en milisegundos y avisa a BGP; en overlays también se apoya en DPD y health checks de SD-WAN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué función BGP en FortiGate acelera la detección de fallas en BGP sobre overlays IPsec?",
+    "opciones": {
+     "A": "Dampening de rutas",
+     "B": "Solo graceful restart",
+     "C": "Confederación",
+     "D": "BFD en el vecino BGP"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0085",
+   "numero": 85,
+   "tipo": "unica",
+   "enunciado": "Which statement about OSPF on a FortiGate in a dual-hub design is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Costs on tunnel interfaces can be tuned so the primary hub path is preferred"
+    },
+    {
+     "id": "B",
+     "texto": "OSPF areas must be configured on FortiManager only"
+    },
+    {
+     "id": "C",
+     "texto": "OSPF cannot be used with more than one hub"
+    },
+    {
+     "id": "D",
+     "texto": "OSPF requires central NAT"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Ajustando el costo de cada interfaz de túnel se prefiere el camino del hub primario y el secundario queda como respaldo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "Rules and routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre OSPF en una FortiGate con diseño de dos hubs es verdadera?",
+    "opciones": {
+     "A": "Se pueden ajustar los costos de las interfaces de túnel para preferir el camino del hub primario",
+     "B": "Las áreas OSPF solo se configuran en FortiManager",
+     "C": "OSPF no se puede usar con más de un hub",
+     "D": "OSPF requiere NAT central"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0086",
+   "numero": 86,
+   "tipo": "unica",
+   "enunciado": "Which ISDB-based route type sends traffic for a specific cloud service out of a particular interface?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Blackhole route"
+    },
+    {
+     "id": "B",
+     "texto": "Default route with lower distance"
+    },
+    {
+     "id": "C",
+     "texto": "ISDB static route (Internet service route) or SD-WAN rule with Internet service"
+    },
+    {
+     "id": "D",
+     "texto": "Connected route"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se pueden crear rutas estáticas o reglas SD-WAN que usan servicios de la ISDB como destino, para sacar por un enlace concreto, por ejemplo Microsoft 365 por el ISP local.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "Rules and routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de ruta basada en ISDB envía el tráfico de un servicio de nube específico por una interfaz concreta?",
+    "opciones": {
+     "A": "Una ruta blackhole",
+     "B": "Una ruta por defecto con menor distancia",
+     "C": "Una ruta estática ISDB (ruta por servicio de Internet) o una regla SD-WAN con servicio de Internet",
+     "D": "Una ruta conectada"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0087",
+   "numero": 87,
+   "tipo": "unica",
+   "enunciado": "Which phase 1 option lets ADVPN shortcuts use the spoke's best underlay path instead of the path used to reach the hub?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "auto-discovery-crossover / shortcut path selection based on SLA (ADVPN 2.0)"
+    },
+    {
+     "id": "B",
+     "texto": "auto-negotiate disable"
+    },
+    {
+     "id": "C",
+     "texto": "peertype any"
+    },
+    {
+     "id": "D",
+     "texto": "mode aggressive"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En ADVPN 2.0 los atajos pueden cruzar underlays (por ejemplo ISP1 en un spoke e ISP2 en otro) eligiendo el par de enlaces más sano.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "ADVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué opción de fase 1 permite que los atajos ADVPN usen el mejor underlay del spoke en lugar del camino usado para llegar al hub?",
+    "opciones": {
+     "A": "auto-discovery-crossover / selección del camino del atajo según SLA (ADVPN 2.0)",
+     "B": "auto-negotiate disable",
+     "C": "peertype any",
+     "D": "mode aggressive"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0088",
+   "numero": 88,
+   "tipo": "unica",
+   "enunciado": "Why are idle ADVPN shortcuts removed after some time?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Because DPD is mandatory"
+    },
+    {
+     "id": "B",
+     "texto": "Because shortcuts are not allowed to carry traffic"
+    },
+    {
+     "id": "C",
+     "texto": "Because the hub stops BGP"
+    },
+    {
+     "id": "D",
+     "texto": "To free resources; they are rebuilt automatically when traffic between spokes resumes"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los atajos inactivos se cierran (por ejemplo por idle timeout) para no mantener túneles sin uso; se vuelven a crear cuando aparece tráfico.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "ADVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Por qué se eliminan los atajos ADVPN que quedan inactivos un tiempo?",
+    "opciones": {
+     "A": "Porque DPD es obligatorio",
+     "B": "Porque los atajos no pueden llevar tráfico",
+     "C": "Porque el hub detiene BGP",
+     "D": "Para liberar recursos; se vuelven a crear solos cuando se reanuda el tráfico entre spokes"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0089",
+   "numero": 89,
+   "tipo": "unica",
+   "enunciado": "A spoke behind NAT must reach a hub. Which IPsec setting must be enabled?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Transport mode"
+    },
+    {
+     "id": "B",
+     "texto": "Aggressive mode"
+    },
+    {
+     "id": "C",
+     "texto": "NAT traversal"
+    },
+    {
+     "id": "D",
+     "texto": "Disabling DPD"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NAT-T encapsula ESP en UDP 4500 para atravesar NAT. Suele estar habilitado por defecto; se puede forzar si el NAT no se detecta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "IPsec",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "Un spoke detrás de NAT debe llegar al hub. ¿Qué opción de IPsec debe estar habilitada?"
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0090",
+   "numero": 90,
+   "tipo": "unica",
+   "enunciado": "Which IPsec phase 2 setting is commonly used in dial-up hubs to accept any subnet from spokes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Transport mode"
+    },
+    {
+     "id": "B",
+     "texto": "Quick mode selectors 0.0.0.0/0 on both sides"
+    },
+    {
+     "id": "C",
+     "texto": "Specific /32 selectors only"
+    },
+    {
+     "id": "D",
+     "texto": "Disabling PFS"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En diseños con enrutamiento dinámico se usan selectores 0.0.0.0/0 y el enrutamiento (BGP) decide qué va por el túnel.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "IPsec",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué opción de fase 2 se usa normalmente en hubs dial-up para aceptar cualquier subred de los spokes?",
+    "opciones": {
+     "A": "Modo transporte",
+     "B": "Selectores de quick mode 0.0.0.0/0 en ambos lados",
+     "C": "Solo selectores /32 específicos",
+     "D": "Desactivar PFS"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0091",
+   "numero": 91,
+   "tipo": "unica",
+   "enunciado": "Which FortiGate feature allows a configuration change to be rolled back automatically if the administrator loses access?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Session pickup"
+    },
+    {
+     "id": "B",
+     "texto": "Workspace mode / config transaction with revert timer (set cfg-save revert with a timeout)"
+    },
+    {
+     "id": "C",
+     "texto": "Automation stitch only"
+    },
+    {
+     "id": "D",
+     "texto": "FortiGuard override"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con 'cfg-save revert' y 'cfg-revert-timeout' (o el modo workspace de la CLI), si no se confirma el cambio en el tiempo dado la FortiGate vuelve a la configuración anterior.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "System configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué función de la FortiGate permite revertir automáticamente un cambio de configuración si el administrador pierde el acceso?",
+    "opciones": {
+     "A": "Session pickup",
+     "B": "Modo workspace / transacción de configuración con temporizador de reversión (set cfg-save revert con timeout)",
+     "C": "Solo automation stitch",
+     "D": "Override de FortiGuard"
+    }
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-0092",
+   "numero": 92,
+   "tipo": "unica",
+   "enunciado": "Which logging setting ensures logs are not lost when FortiAnalyzer is temporarily unreachable?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "UDP syslog only"
+    },
+    {
+     "id": "B",
+     "texto": "Sending logs to SNMP"
+    },
+    {
+     "id": "C",
+     "texto": "Disabling disk logging"
+    },
+    {
+     "id": "D",
+     "texto": "Reliable logging over TCP (OFTP) with log buffering/caching on the FortiGate"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OFTP (TCP 514, cifrado) con almacenamiento temporal en la FortiGate reenvía los logs cuando vuelve la conexión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "System configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas publicados del examen Fortinet NSE 7 Secure Networking 7.6 Architect (FortiGate, FortiManager y FortiAnalyzer 7.6) y la documentación pública de FortiOS"
+   },
+   "es": {
+    "enunciado": "¿Qué configuración de logs evita perderlos cuando FortiAnalyzer queda inalcanzable por un tiempo?",
+    "opciones": {
+     "A": "Solo syslog UDP",
+     "B": "Enviar los logs por SNMP",
+     "C": "Desactivar los logs en disco",
+     "D": "Envío confiable por TCP (OFTP) con buffer/caché de logs en la FortiGate"
+    }
+   }
+  }
+ ]
+}

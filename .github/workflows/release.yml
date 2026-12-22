@@ -1,0 +1,31 @@
+name: Portable
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Armar zip portable
+        run: |
+          mkdir -p dist/simulador-examenes
+          git archive HEAD | tar -x -C dist/simulador-examenes
+          chmod +x dist/simulador-examenes/iniciar.sh dist/simulador-examenes/iniciar.command
+          cd dist && zip -qr simulador-examenes-portable.zip simulador-examenes
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        with:
+          name: simulador-examenes-portable
+          path: dist/simulador-examenes-portable.zip
+      - name: Publicar release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes "Versión portable. Descomprime y ejecuta iniciar.bat (Windows), iniciar.command (macOS) o iniciar.sh (Linux)."
+          gh release upload "$GITHUB_REF_NAME" dist/simulador-examenes-portable.zip --repo "$GITHUB_REPOSITORY" --clobber

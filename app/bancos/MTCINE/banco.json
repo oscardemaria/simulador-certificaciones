@@ -1,0 +1,2717 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "MTCINE",
+  "titulo": "MikroTik MTCINE - Inter-Networking Engineer (banco propio según el temario oficial)",
+  "fuente": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)",
+  "puntajeAprobacion": 60,
+  "tiempoMinutos": 60,
+  "preguntasExamen": 25,
+  "nota": "Nivel experto de MikroTik (lo más cercano a CCIE en su programa). Requiere MTCNA y MTCRE. Formato oficial: 25 preguntas, 60 minutos, aprobación con 60 %. MikroTik no publica pruebas de práctica; estas preguntas son propias.",
+  "temas": [
+   {
+    "tema": "1. BGP",
+    "peso": 45
+   },
+   {
+    "tema": "2. MPLS, VPLS and L3VPN",
+    "peso": 40
+   },
+   {
+    "tema": "3. Traffic Engineering",
+    "peso": 15
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "MTCINE-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "What is an autonomous system (AS) in BGP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A single router running BGP"
+    },
+    {
+     "id": "B",
+     "texto": "A routing table entry"
+    },
+    {
+     "id": "C",
+     "texto": "A VLAN group"
+    },
+    {
+     "id": "D",
+     "texto": "A set of networks under one administrative and routing policy, identified by an AS number"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un AS es un conjunto de redes con una misma política de enrutamiento bajo una administración, identificado por un número (16 o 32 bits).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "BGP basics",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué es un sistema autónomo (AS) en BGP?",
+    "opciones": {
+     "A": "Un solo router que corre BGP",
+     "B": "Una entrada de la tabla de rutas",
+     "C": "Un grupo de VLAN",
+     "D": "Un conjunto de redes bajo una misma administración y política de enrutamiento, identificado por un número de AS"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "Why is BGP called a path-vector protocol?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It calculates SPF over a link-state database"
+    },
+    {
+     "id": "B",
+     "texto": "It floods LSAs"
+    },
+    {
+     "id": "C",
+     "texto": "Each route carries the list of AS numbers it has traversed, used for loop prevention and path selection"
+    },
+    {
+     "id": "D",
+     "texto": "It uses hop count only"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BGP transmite el AS_PATH con cada prefijo. Un router descarta rutas que contienen su propio AS, evitando bucles entre AS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "BGP basics",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué se dice que BGP es un protocolo de vector ruta (path-vector)?",
+    "opciones": {
+     "A": "Porque calcula SPF sobre una base de estado de enlace",
+     "B": "Porque inunda LSA",
+     "C": "Porque cada ruta lleva la lista de AS que atravesó, usada para evitar bucles y elegir camino",
+     "D": "Porque solo usa la cantidad de saltos"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "Which transport and port does BGP use?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "UDP 179"
+    },
+    {
+     "id": "B",
+     "texto": "TCP 646"
+    },
+    {
+     "id": "C",
+     "texto": "TCP 179"
+    },
+    {
+     "id": "D",
+     "texto": "UDP 520"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BGP usa TCP 179, lo que le da entrega confiable; por eso solo envía actualizaciones incrementales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "BGP basics",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué transporte y puerto usa BGP?"
+   }
+  },
+  {
+   "id": "MTCINE-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Which BGP message type carries new prefixes and withdrawals?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "UPDATE"
+    },
+    {
+     "id": "B",
+     "texto": "NOTIFICATION"
+    },
+    {
+     "id": "C",
+     "texto": "KEEPALIVE"
+    },
+    {
+     "id": "D",
+     "texto": "OPEN"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OPEN negocia la sesión, KEEPALIVE la mantiene, UPDATE anuncia o retira prefijos y NOTIFICATION informa un error y cierra la sesión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "BGP messages",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de mensaje BGP transporta prefijos nuevos y retiros?"
+   }
+  },
+  {
+   "id": "MTCINE-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "What is the main difference between iBGP and eBGP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "iBGP changes the AS path on every hop"
+    },
+    {
+     "id": "B",
+     "texto": "eBGP cannot carry IPv6"
+    },
+    {
+     "id": "C",
+     "texto": "iBGP runs between routers in the same AS; eBGP runs between different AS"
+    },
+    {
+     "id": "D",
+     "texto": "iBGP uses UDP and eBGP uses TCP"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "eBGP conecta AS distintos y antepone el AS propio al AS_PATH. iBGP distribuye las rutas dentro del AS sin cambiar el AS_PATH y no reenvía rutas iBGP a otros iBGP (salvo route reflector).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "iBGP and eBGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la diferencia principal entre iBGP y eBGP?",
+    "opciones": {
+     "A": "iBGP cambia el AS path en cada salto",
+     "B": "eBGP no puede transportar IPv6",
+     "C": "iBGP corre entre routers del mismo AS; eBGP entre AS distintos",
+     "D": "iBGP usa UDP y eBGP usa TCP"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "Why do iBGP routers need a full mesh or route reflectors?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Because iBGP does not readvertise routes learned from one iBGP peer to another iBGP peer"
+    },
+    {
+     "id": "B",
+     "texto": "Because eBGP requires it"
+    },
+    {
+     "id": "C",
+     "texto": "Because iBGP uses broadcast"
+    },
+    {
+     "id": "D",
+     "texto": "Because the AS path is empty"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La regla de split horizon de iBGP impide reenviar rutas iBGP a otros iBGP. Se necesita malla completa, route reflectors o confederaciones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "iBGP and eBGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué los routers iBGP necesitan una malla completa o route reflectors?",
+    "opciones": {
+     "A": "Porque iBGP no vuelve a anunciar a otro vecino iBGP las rutas aprendidas de un vecino iBGP",
+     "B": "Porque eBGP lo exige",
+     "C": "Porque iBGP usa broadcast",
+     "D": "Porque el AS path está vacío"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "In RouterOS v7, which menu creates a BGP peering session?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/routing bgp instance"
+    },
+    {
+     "id": "B",
+     "texto": "/routing bgp peer"
+    },
+    {
+     "id": "C",
+     "texto": "/routing bgp connection"
+    },
+    {
+     "id": "D",
+     "texto": "/ip bgp neighbor"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En v7 se usa '/routing bgp connection' (con local.role, remote.address, as y templates). En v6 era '/routing bgp peer' con '/routing bgp instance'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "BGP in RouterOS v7",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En RouterOS v7, ¿qué menú crea una sesión BGP?"
+   }
+  },
+  {
+   "id": "MTCINE-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "In RouterOS v7, how is a prefix announced into BGP without redistributing a whole protocol?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Add it to /ip pool"
+    },
+    {
+     "id": "B",
+     "texto": "Use /routing bgp network only in v7"
+    },
+    {
+     "id": "C",
+     "texto": "Create a firewall NAT rule"
+    },
+    {
+     "id": "D",
+     "texto": "Add the prefix to an address list and reference it with output.network on the connection (the route must exist in the routing table)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En v7 se agregan los prefijos a una address list y se indica output.network=lista. El prefijo debe existir en la tabla (por ejemplo, una ruta blackhole).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "BGP in RouterOS v7",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En RouterOS v7, ¿cómo se anuncia un prefijo en BGP sin redistribuir un protocolo entero?",
+    "opciones": {
+     "A": "Agregándolo a /ip pool",
+     "B": "Usando solo /routing bgp network en v7",
+     "C": "Creando una regla NAT",
+     "D": "Agregando el prefijo a una address list y referenciándola con output.network en la conexión (la ruta debe existir en la tabla)"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "Why is a blackhole route often added for a prefix announced in BGP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "So that the prefix exists in the routing table and is advertised even if its subnets are not all connected"
+    },
+    {
+     "id": "B",
+     "texto": "To change the AS number"
+    },
+    {
+     "id": "C",
+     "texto": "To prevent BGP from starting"
+    },
+    {
+     "id": "D",
+     "texto": "To encrypt traffic"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para anunciar un agregado (por ejemplo un /22) debe existir en la RIB; la ruta blackhole lo garantiza y descarta tráfico a partes no usadas del bloque.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "Route distribution",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué se suele agregar una ruta blackhole para un prefijo anunciado en BGP?",
+    "opciones": {
+     "A": "Para que el prefijo exista en la tabla de rutas y se anuncie aunque no estén conectadas todas sus subredes",
+     "B": "Para cambiar el número de AS",
+     "C": "Para impedir que BGP arranque",
+     "D": "Para cifrar el tráfico"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "A customer with a private AS connects to one ISP only. What is this scenario called and what is usually done?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A route reflector; the AS is replaced by the cluster ID"
+    },
+    {
+     "id": "B",
+     "texto": "A transit AS; the customer must get a public AS"
+    },
+    {
+     "id": "C",
+     "texto": "A confederation; no action is needed"
+    },
+    {
+     "id": "D",
+     "texto": "A stub network; the ISP removes the private AS when advertising the customer's prefix upstream"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con un solo proveedor el cliente es stub. Puede usar un AS privado (64512-65534) y el ISP lo quita (remove-private-as) al anunciar hacia Internet. Incluso bastaría con una ruta por defecto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "Stub networks",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "Un cliente con AS privado se conecta a un único ISP. ¿Cómo se llama este escenario y qué se hace normalmente?",
+    "opciones": {
+     "A": "Route reflector; el AS se reemplaza por el cluster ID",
+     "B": "AS de tránsito; el cliente debe obtener un AS público",
+     "C": "Confederación; no hace falta nada",
+     "D": "Red stub; el ISP quita el AS privado al anunciar el prefijo del cliente hacia arriba"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "A multihomed customer connected to two ISPs must not become a transit path between them. What should be configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Accept and advertise all routes"
+    },
+    {
+     "id": "B",
+     "texto": "Use the same AS as one ISP"
+    },
+    {
+     "id": "C",
+     "texto": "Disable BGP on one link"
+    },
+    {
+     "id": "D",
+     "texto": "Output filters that advertise only the customer's own prefixes to each ISP"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para no ser tránsito, el cliente solo anuncia sus propios prefijos (filtros de salida, por ejemplo AS_PATH vacío). Si reanuncia lo de un ISP al otro, pasaría tráfico ajeno.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "Non-stub networks",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "Un cliente con dos ISP no debe convertirse en camino de tránsito entre ellos. ¿Qué hay que configurar?",
+    "opciones": {
+     "A": "Aceptar y anunciar todas las rutas",
+     "B": "Usar el mismo AS que uno de los ISP",
+     "C": "Desactivar BGP en un enlace",
+     "D": "Filtros de salida que anuncien a cada ISP solo los prefijos propios del cliente"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "Two iBGP routers peer using their loopback addresses. What is required for the session to establish?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The loopbacks must be in the same /24"
+    },
+    {
+     "id": "B",
+     "texto": "Nothing, iBGP uses broadcast"
+    },
+    {
+     "id": "C",
+     "texto": "Each loopback must be reachable through the IGP, and the session must use the loopback as local address"
+    },
+    {
+     "id": "D",
+     "texto": "eBGP multihop must be set to 1"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se configura local.address con la loopback y el IGP (OSPF) debe tener rutas a las loopbacks. Así la sesión sobrevive a la caída de un enlace físico.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "Multihop and loopbacks",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "Dos routers iBGP establecen sesión usando sus loopbacks. ¿Qué se necesita para que la sesión suba?",
+    "opciones": {
+     "A": "Que las loopbacks estén en la misma /24",
+     "B": "Nada, iBGP usa broadcast",
+     "C": "Que cada loopback sea alcanzable por el IGP y que la sesión use la loopback como dirección local",
+     "D": "Que eBGP multihop sea 1"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "Why does an eBGP session between loopbacks require the multihop setting?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Because eBGP packets have TTL 1 by default and the loopback is more than one hop away"
+    },
+    {
+     "id": "B",
+     "texto": "Because eBGP uses UDP"
+    },
+    {
+     "id": "C",
+     "texto": "Because iBGP requires it"
+    },
+    {
+     "id": "D",
+     "texto": "Because loopbacks cannot run TCP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "eBGP usa TTL 1 por defecto; si los vecinos no están directamente conectados (loopbacks), hay que habilitar multihop (y tener rutas a la loopback del vecino).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "Multihop and loopbacks",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué una sesión eBGP entre loopbacks requiere la opción multihop?",
+    "opciones": {
+     "A": "Porque los paquetes eBGP tienen TTL 1 por defecto y la loopback está a más de un salto",
+     "B": "Porque eBGP usa UDP",
+     "C": "Porque iBGP lo requiere",
+     "D": "Porque las loopbacks no pueden correr TCP"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "An iBGP router learns a route whose next hop is the eBGP neighbor address of the border router. Internal routers cannot reach it. What is the fix?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Increase LOCAL_PREF"
+    },
+    {
+     "id": "B",
+     "texto": "Set nexthop to self on the border router (for example nexthop-choose=force-self) or advertise the link in the IGP"
+    },
+    {
+     "id": "C",
+     "texto": "Use a confederation"
+    },
+    {
+     "id": "D",
+     "texto": "Enable route dampening"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "iBGP no cambia el next hop. Con force-self (next-hop-self) el borde se pone como next hop, o se anuncia el enlace externo en el IGP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "iBGP and eBGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "Un router iBGP aprende una ruta cuyo next hop es la dirección del vecino eBGP del router de borde, y los routers internos no llegan a ella. ¿Cuál es la solución?",
+    "opciones": {
+     "A": "Subir LOCAL_PREF",
+     "B": "Poner next hop propio en el router de borde (por ejemplo nexthop-choose=force-self) o anunciar el enlace en el IGP",
+     "C": "Usar una confederación",
+     "D": "Habilitar dampening de rutas"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Which BGP attribute is preferred highest first in RouterOS best path selection (after the RouterOS-specific weight)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Shortest AS_PATH"
+    },
+    {
+     "id": "B",
+     "texto": "Lowest router ID"
+    },
+    {
+     "id": "C",
+     "texto": "Lowest MED"
+    },
+    {
+     "id": "D",
+     "texto": "LOCAL_PREF (higher is better)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RouterOS compara: weight (local), local preference (mayor), AS_PATH más corto, origin, MED (menor), eBGP sobre iBGP, menor costo al next hop, router ID, etc.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "Best path selection",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué atributo BGP se prefiere primero en la selección de RouterOS (después del weight propio de RouterOS)?",
+    "opciones": {
+     "A": "El AS_PATH más corto",
+     "B": "El menor router ID",
+     "C": "El menor MED",
+     "D": "LOCAL_PREF (gana el mayor)"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "Which BGP attribute is sent to a neighboring AS to suggest which entry point it should prefer, with lower values preferred?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "MED (multi-exit discriminator)"
+    },
+    {
+     "id": "B",
+     "texto": "LOCAL_PREF"
+    },
+    {
+     "id": "C",
+     "texto": "Weight"
+    },
+    {
+     "id": "D",
+     "texto": "ORIGINATOR_ID"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "MED se envía al AS vecino para influir en el tráfico entrante cuando hay varios enlaces con él; se prefiere el menor y normalmente se compara solo entre rutas del mismo AS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "BGP attributes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué atributo BGP se envía a un AS vecino para sugerir por qué punto de entrada debe preferir llegar, prefiriendo el menor valor?"
+   }
+  },
+  {
+   "id": "MTCINE-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "Which technique influences inbound traffic from other autonomous systems by making a path look longer?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Lowering weight"
+    },
+    {
+     "id": "B",
+     "texto": "Setting a blackhole route"
+    },
+    {
+     "id": "C",
+     "texto": "AS path prepending"
+    },
+    {
+     "id": "D",
+     "texto": "Increasing LOCAL_PREF"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al anteponer varias veces el propio AS en el anuncio por un enlace, los demás AS ven ese camino más largo y prefieren el otro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "BGP attributes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué técnica influye en el tráfico entrante desde otros AS haciendo que un camino parezca más largo?"
+   }
+  },
+  {
+   "id": "MTCINE-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of BGP communities?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To elect the DR"
+    },
+    {
+     "id": "B",
+     "texto": "To replace the AS number"
+    },
+    {
+     "id": "C",
+     "texto": "To tag routes with values that neighbors or the local AS use to apply policies"
+    },
+    {
+     "id": "D",
+     "texto": "To encrypt BGP sessions"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las comunidades son etiquetas (ASN:valor) que se usan en filtros para aplicar políticas: local preference, no-export, blackhole, etc. También existen large communities (RFC 8092).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "BGP attributes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirven las comunidades BGP?",
+    "opciones": {
+     "A": "Para elegir el DR",
+     "B": "Para reemplazar el número de AS",
+     "C": "Para etiquetar rutas con valores que los vecinos o el propio AS usan para aplicar políticas",
+     "D": "Para cifrar las sesiones BGP"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "In RouterOS v7 routing filters, which statement sets local preference 200 for routes from a customer?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "action=set-local-pref 200 in firewall"
+    },
+    {
+     "id": "B",
+     "texto": "if (dst in 10.0.0.0/8) { set bgp-local-pref 200; accept }"
+    },
+    {
+     "id": "C",
+     "texto": "set local-pref=200 in /ip route"
+    },
+    {
+     "id": "D",
+     "texto": "/routing bgp set local-pref 200 all"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En v7 las reglas de /routing filter rule usan sintaxis tipo script: if (condición) { set bgp-local-pref 200; accept }.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "Routing filters",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En los filtros de enrutamiento de RouterOS v7, ¿qué sentencia fija local preference 200 a las rutas de un cliente?"
+   }
+  },
+  {
+   "id": "MTCINE-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "What happens to a route in a RouterOS v7 BGP input filter chain that reaches the end without accept or reject?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It is rejected by default"
+    },
+    {
+     "id": "B",
+     "texto": "It is converted to a static route"
+    },
+    {
+     "id": "C",
+     "texto": "It is sent to the RR"
+    },
+    {
+     "id": "D",
+     "texto": "It is accepted by default"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si la cadena termina sin acción, la ruta se rechaza. Por eso suele terminarse con una regla 'accept' o 'reject' explícita.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "Routing filters",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En RouterOS v7, ¿qué pasa con una ruta que llega al final de una cadena de filtro de entrada BGP sin accept ni reject?",
+    "opciones": {
+     "A": "Se rechaza por defecto",
+     "B": "Se convierte en ruta estática",
+     "C": "Se envía al RR",
+     "D": "Se acepta por defecto"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "How is a RouterOS v7 router configured as a BGP route reflector for a client?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Set cluster-id only on the client"
+    },
+    {
+     "id": "B",
+     "texto": "Enable confederation"
+    },
+    {
+     "id": "C",
+     "texto": "Set local.role=ibgp-rr on the connection to the client (clients use ibgp-rr-client)"
+    },
+    {
+     "id": "D",
+     "texto": "Set multihop=yes"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En v7 el rol del vecino define el comportamiento: ibgp-rr en el reflector hacia sus clientes e ibgp-rr-client en los clientes; también se puede fijar cluster-id.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "Route reflectors",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cómo se configura un router RouterOS v7 como route reflector para un cliente?",
+    "opciones": {
+     "A": "Fijando solo cluster-id en el cliente",
+     "B": "Habilitando confederación",
+     "C": "Poniendo local.role=ibgp-rr en la conexión hacia el cliente (los clientes usan ibgp-rr-client)",
+     "D": "Poniendo multihop=yes"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "Which attribute does a route reflector add so that a reflected route is not accepted back by its originator?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "MED"
+    },
+    {
+     "id": "B",
+     "texto": "ATOMIC_AGGREGATE"
+    },
+    {
+     "id": "C",
+     "texto": "LOCAL_PREF"
+    },
+    {
+     "id": "D",
+     "texto": "ORIGINATOR_ID"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El RR agrega ORIGINATOR_ID (router ID del originador) y CLUSTER_LIST. Si un router recibe una ruta con su propio ID, la descarta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "Route reflectors",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué atributo agrega un route reflector para que el originador no vuelva a aceptar la ruta reflejada?"
+   }
+  },
+  {
+   "id": "MTCINE-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "What is a BGP confederation?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An MPLS VPN"
+    },
+    {
+     "id": "B",
+     "texto": "A group of route reflectors"
+    },
+    {
+     "id": "C",
+     "texto": "An AS divided into sub-ASs that use eBGP between them but appear as one AS to the outside"
+    },
+    {
+     "id": "D",
+     "texto": "A BGP peer group"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La confederación divide un AS grande en sub-AS para reducir la malla iBGP; afuera se ve un único AS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "Confederations",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué es una confederación BGP?",
+    "opciones": {
+     "A": "Una VPN MPLS",
+     "B": "Un grupo de route reflectors",
+     "C": "Un AS dividido en sub-AS que usan eBGP entre sí pero afuera se ven como un único AS",
+     "D": "Un grupo de vecinos BGP"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "Which BGP ORIGIN value is preferred in the best path selection?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Incomplete (?)"
+    },
+    {
+     "id": "B",
+     "texto": "IGP (i)"
+    },
+    {
+     "id": "C",
+     "texto": "EGP (e)"
+    },
+    {
+     "id": "D",
+     "texto": "All are equal"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se prefiere IGP sobre EGP y EGP sobre incomplete. Las rutas redistribuidas suelen ser incomplete y las anunciadas por network/output.network son IGP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "Best path selection",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué valor de ORIGIN de BGP se prefiere en la selección del mejor camino?"
+   }
+  },
+  {
+   "id": "MTCINE-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Which command in RouterOS v7 shows the established BGP sessions?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/ip bgp summary"
+    },
+    {
+     "id": "B",
+     "texto": "/routing bgp peer print status"
+    },
+    {
+     "id": "C",
+     "texto": "/routing bgp session print"
+    },
+    {
+     "id": "D",
+     "texto": "/routing bgp advertisements print only"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'/routing bgp session print' muestra las sesiones con su estado, prefijos y uptime. Las rutas aprendidas se ven en '/routing route print where bgp'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "BGP in RouterOS v7",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando de RouterOS v7 muestra las sesiones BGP establecidas?"
+   }
+  },
+  {
+   "id": "MTCINE-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "Which BGP state indicates that the TCP session is being attempted but not yet established?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Idle with routes"
+    },
+    {
+     "id": "B",
+     "texto": "Active or Connect"
+    },
+    {
+     "id": "C",
+     "texto": "Established"
+    },
+    {
+     "id": "D",
+     "texto": "OpenConfirm"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Connect/Active indican intentos de TCP. OpenSent/OpenConfirm negocian la sesión y Established es el estado operativo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "BGP states",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué estado de BGP indica que se está intentando la sesión TCP pero todavía no se estableció?"
+   }
+  },
+  {
+   "id": "MTCINE-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "Which feature should an ISP apply to prevent a customer from accidentally announcing the full Internet table back to it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Set LOCAL_PREF to 0"
+    },
+    {
+     "id": "B",
+     "texto": "Use eBGP multihop"
+    },
+    {
+     "id": "C",
+     "texto": "Disable keepalives"
+    },
+    {
+     "id": "D",
+     "texto": "Prefix filters accepting only the customer's assigned prefixes (and a maximum prefix limit)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El ISP debe filtrar por prefijos asignados (y por IRR/RPKI) y poner un límite de prefijos, para evitar fugas de rutas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "Route filtering",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué debe aplicar un ISP para evitar que un cliente le anuncie por error toda la tabla de Internet?",
+    "opciones": {
+     "A": "Poner LOCAL_PREF en 0",
+     "B": "Usar eBGP multihop",
+     "C": "Desactivar los keepalives",
+     "D": "Filtros de prefijos que acepten solo los prefijos asignados al cliente (y un límite máximo de prefijos)"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "Which mechanism lets a router validate that an AS is authorized to originate a prefix?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "BGP communities"
+    },
+    {
+     "id": "B",
+     "texto": "Route reflection"
+    },
+    {
+     "id": "C",
+     "texto": "RPKI route origin validation"
+    },
+    {
+     "id": "D",
+     "texto": "MED"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RPKI publica ROA firmados que indican qué AS puede originar cada prefijo. RouterOS v7 soporta RPKI y permite rechazar rutas inválidas en los filtros.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "Route filtering",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo permite validar que un AS está autorizado a originar un prefijo?",
+    "opciones": {
+     "A": "Las comunidades BGP",
+     "B": "La reflexión de rutas",
+     "C": "La validación de origen con RPKI",
+     "D": "MED"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "Which iBGP design reduces sessions for 20 routers in one AS from 190 to about 20?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Using static routes"
+    },
+    {
+     "id": "B",
+     "texto": "Using eBGP between all routers"
+    },
+    {
+     "id": "C",
+     "texto": "Using one or two route reflectors with the other routers as clients"
+    },
+    {
+     "id": "D",
+     "texto": "Increasing the hold timer"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La malla completa necesita n(n-1)/2 sesiones (190 para 20 routers). Con route reflectors cada cliente solo habla con los RR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "Route reflectors",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué diseño iBGP reduce las sesiones de 20 routers de un AS de 190 a unas 20?",
+    "opciones": {
+     "A": "Usar rutas estáticas",
+     "B": "Usar eBGP entre todos los routers",
+     "C": "Usar uno o dos route reflectors con los demás routers como clientes",
+     "D": "Aumentar el hold timer"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "Why is BGP usually not used to carry the internal infrastructure routes of an AS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "OSPF cannot run with BGP"
+    },
+    {
+     "id": "B",
+     "texto": "BGP is only for IPv6"
+    },
+    {
+     "id": "C",
+     "texto": "BGP cannot carry /32 routes"
+    },
+    {
+     "id": "D",
+     "texto": "The IGP (OSPF) carries loopbacks and links and converges faster; BGP carries customer and external prefixes"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El IGP lleva la infraestructura (loopbacks, enlaces) y converge rápido; BGP lleva prefijos externos y de clientes, que pueden ser muchos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP",
+   "subtema": "BGP design",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué normalmente no se usa BGP para transportar las rutas de infraestructura interna de un AS?",
+    "opciones": {
+     "A": "Porque OSPF no puede convivir con BGP",
+     "B": "Porque BGP solo sirve para IPv6",
+     "C": "Porque BGP no puede transportar rutas /32",
+     "D": "Porque el IGP (OSPF) lleva loopbacks y enlaces y converge más rápido; BGP lleva prefijos de clientes y externos"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "What is the main idea of MPLS forwarding?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Packets are forwarded based on short labels instead of full IP lookups at every hop"
+    },
+    {
+     "id": "B",
+     "texto": "Routing protocols are no longer needed"
+    },
+    {
+     "id": "C",
+     "texto": "Labels replace MAC addresses on Ethernet"
+    },
+    {
+     "id": "D",
+     "texto": "Packets are encrypted with labels"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada router (LSR) mira la etiqueta, la intercambia y reenvía. El IGP sigue siendo necesario para que LDP sepa qué etiquetas asignar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "MPLS basics",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la idea principal del reenvío MPLS?",
+    "opciones": {
+     "A": "Los paquetes se reenvían según etiquetas cortas en lugar de una búsqueda IP completa en cada salto",
+     "B": "Ya no se necesitan protocolos de enrutamiento",
+     "C": "Las etiquetas reemplazan a las MAC en Ethernet",
+     "D": "Los paquetes se cifran con etiquetas"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "Where is the MPLS label placed in an Ethernet frame?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "After the TCP header"
+    },
+    {
+     "id": "B",
+     "texto": "In the VLAN tag"
+    },
+    {
+     "id": "C",
+     "texto": "Inside the IP header options"
+    },
+    {
+     "id": "D",
+     "texto": "Between the Layer 2 header and the IP header"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La etiqueta MPLS (4 bytes) va entre la cabecera Ethernet y la IP, por eso se dice que es de capa 2,5. Puede haber una pila de etiquetas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "MPLS basics",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Dónde se ubica la etiqueta MPLS en una trama Ethernet?",
+    "opciones": {
+     "A": "Después de la cabecera TCP",
+     "B": "En la etiqueta VLAN",
+     "C": "Dentro de las opciones de la cabecera IP",
+     "D": "Entre la cabecera de capa 2 y la cabecera IP"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "What is a static label mapping in RouterOS MPLS used for?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Manually binding labels to prefixes without LDP, mainly for labs or special cases"
+    },
+    {
+     "id": "B",
+     "texto": "Replacing OSPF"
+    },
+    {
+     "id": "C",
+     "texto": "Creating VLANs"
+    },
+    {
+     "id": "D",
+     "texto": "Encrypting labels"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se pueden definir etiquetas a mano (/mpls local-bindings, remote-bindings) para pruebas o casos especiales; en producción se usa LDP o RSVP-TE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "Static labels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa el mapeo estático de etiquetas en MPLS de RouterOS?",
+    "opciones": {
+     "A": "Para asociar etiquetas a prefijos a mano, sin LDP, sobre todo en laboratorios o casos especiales",
+     "B": "Para reemplazar OSPF",
+     "C": "Para crear VLAN",
+     "D": "Para cifrar etiquetas"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "Which protocol is commonly used in RouterOS to distribute labels for IGP routes automatically?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "RSVP only"
+    },
+    {
+     "id": "B",
+     "texto": "LDP"
+    },
+    {
+     "id": "C",
+     "texto": "PIM"
+    },
+    {
+     "id": "D",
+     "texto": "BGP-LS"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "LDP asigna y distribuye etiquetas para las rutas del IGP. En RouterOS v7 se configura en /mpls ldp con sus interfaces.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "LDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo se usa normalmente en RouterOS para distribuir automáticamente etiquetas para las rutas del IGP?"
+   }
+  },
+  {
+   "id": "MTCINE-0035",
+   "numero": 35,
+   "tipo": "multiple",
+   "enunciado": "In RouterOS v7, which two items are typically configured to enable LDP? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/interface vlan for each LSP"
+    },
+    {
+     "id": "B",
+     "texto": "/mpls ldp with lsr-id and transport-addresses (usually the loopback)"
+    },
+    {
+     "id": "C",
+     "texto": "/routing bgp template"
+    },
+    {
+     "id": "D",
+     "texto": "/ip pool for labels"
+    },
+    {
+     "id": "E",
+     "texto": "/mpls ldp interface entries for core-facing interfaces"
+    }
+   ],
+   "correctas": [
+    "B",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Se crea la instancia LDP con lsr-id y transport-addresses (la loopback) y se agregan las interfaces hacia el núcleo en /mpls ldp interface.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "LDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En RouterOS v7, ¿qué dos elementos se configuran normalmente para habilitar LDP? (Elige dos.)",
+    "opciones": {
+     "A": "/interface vlan por cada LSP",
+     "B": "/mpls ldp con lsr-id y transport-addresses (normalmente la loopback)",
+     "C": "/routing bgp template",
+     "D": "/ip pool para las etiquetas",
+     "E": "Entradas en /mpls ldp interface para las interfaces del núcleo"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "Why should the LDP transport address be a loopback reachable by the IGP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "So the LDP TCP session remains stable and neighbors can reach it regardless of which physical link is up"
+    },
+    {
+     "id": "B",
+     "texto": "Because LDP uses UDP only"
+    },
+    {
+     "id": "C",
+     "texto": "Because LDP requires broadcast"
+    },
+    {
+     "id": "D",
+     "texto": "Because loopbacks have larger MTU"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La sesión LDP se establece por TCP 646 hacia la transport address; si es la loopback anunciada por OSPF, la sesión no depende de un solo enlace.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "LDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué la transport address de LDP debe ser una loopback alcanzable por el IGP?",
+    "opciones": {
+     "A": "Para que la sesión TCP de LDP sea estable y los vecinos la alcancen sin importar qué enlace físico esté arriba",
+     "B": "Porque LDP solo usa UDP",
+     "C": "Porque LDP requiere broadcast",
+     "D": "Porque las loopbacks tienen mayor MTU"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "What is penultimate hop popping (PHP)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The ingress router removes all labels"
+    },
+    {
+     "id": "B",
+     "texto": "Labels are swapped twice"
+    },
+    {
+     "id": "C",
+     "texto": "The egress router adds an extra label"
+    },
+    {
+     "id": "D",
+     "texto": "The router before the egress removes the label so the egress router only performs an IP lookup"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con PHP el egress anuncia implicit-null; el penúltimo salto quita la etiqueta y el egress hace una sola búsqueda IP, ahorrando trabajo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "PHP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué es el penultimate hop popping (PHP)?",
+    "opciones": {
+     "A": "El router de entrada quita todas las etiquetas",
+     "B": "Las etiquetas se intercambian dos veces",
+     "C": "El router de salida agrega una etiqueta extra",
+     "D": "El router anterior al de salida quita la etiqueta para que el de salida solo haga una búsqueda IP"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Why can an MPLS traceroute show different behavior from a plain IP traceroute through the core?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Core routers may forward ICMP time-exceeded messages along the LSP to the egress before returning them, and TTL propagation may be disabled"
+    },
+    {
+     "id": "B",
+     "texto": "Traceroute uses UDP only in IP networks"
+    },
+    {
+     "id": "C",
+     "texto": "MPLS routers have no IP addresses"
+    },
+    {
+     "id": "D",
+     "texto": "MPLS blocks ICMP completely"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cuando vence el TTL dentro de una LSP, el router genera el ICMP pero lo envía siguiendo la LSP hasta el egress, que lo devuelve. Además, si no se propaga el TTL, el núcleo queda oculto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "MPLS traceroute",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué un traceroute por un núcleo MPLS puede comportarse distinto que un traceroute IP normal?",
+    "opciones": {
+     "A": "Porque los routers del núcleo pueden enviar los ICMP time-exceeded por la LSP hasta el egress antes de devolverlos, y la propagación del TTL puede estar desactivada",
+     "B": "Porque traceroute solo usa UDP en redes IP",
+     "C": "Porque los routers MPLS no tienen IP",
+     "D": "Porque MPLS bloquea ICMP por completo"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "What is VPLS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A Layer 3 VPN with VRFs"
+    },
+    {
+     "id": "B",
+     "texto": "A VLAN trunking protocol"
+    },
+    {
+     "id": "C",
+     "texto": "An encryption protocol"
+    },
+    {
+     "id": "D",
+     "texto": "A Layer 2 VPN service that emulates a multipoint Ethernet LAN over an MPLS network"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "VPLS conecta varios sitios como si estuvieran en el mismo switch Ethernet, usando pseudowires sobre MPLS. En RouterOS la interfaz VPLS se agrega a un bridge.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué es VPLS?",
+    "opciones": {
+     "A": "Una VPN de capa 3 con VRF",
+     "B": "Un protocolo de trunking de VLAN",
+     "C": "Un protocolo de cifrado",
+     "D": "Un servicio VPN de capa 2 que emula una LAN Ethernet multipunto sobre una red MPLS"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "In LDP-signaled VPLS, how do PE routers exchange pseudowire labels?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Through OSPF LSAs"
+    },
+    {
+     "id": "B",
+     "texto": "Through targeted LDP sessions between the PE loopbacks"
+    },
+    {
+     "id": "C",
+     "texto": "Through ARP"
+    },
+    {
+     "id": "D",
+     "texto": "Through DHCP"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En VPLS señalizado por LDP cada par de PE abre una sesión LDP dirigida y anuncia la etiqueta del pseudowire para el VPLS ID configurado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En VPLS señalizado por LDP, ¿cómo intercambian los PE las etiquetas de los pseudowires?",
+    "opciones": {
+     "A": "Mediante LSA de OSPF",
+     "B": "Mediante sesiones LDP dirigidas entre las loopbacks de los PE",
+     "C": "Mediante ARP",
+     "D": "Mediante DHCP"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "Why is bridge split horizon used when VPLS interfaces are added to a bridge in a full-mesh VPLS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To encrypt frames"
+    },
+    {
+     "id": "B",
+     "texto": "To prevent frames received from one VPLS pseudowire from being sent out another pseudowire, avoiding loops"
+    },
+    {
+     "id": "C",
+     "texto": "To increase MTU"
+    },
+    {
+     "id": "D",
+     "texto": "To enable STP"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con malla completa todos los PE ya se ven entre sí; poniendo el mismo horizon a las interfaces VPLS el bridge no reenvía entre ellas y se evitan bucles sin STP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "Bridge split horizon",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué se usa el split horizon del bridge cuando se agregan interfaces VPLS a un bridge en un VPLS de malla completa?",
+    "opciones": {
+     "A": "Para cifrar las tramas",
+     "B": "Para que las tramas recibidas por un pseudowire VPLS no salgan por otro, evitando bucles",
+     "C": "Para aumentar la MTU",
+     "D": "Para habilitar STP"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "What does the VPLS control word (CW) help with?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It replaces LDP"
+    },
+    {
+     "id": "B",
+     "texto": "It encrypts the pseudowire"
+    },
+    {
+     "id": "C",
+     "texto": "It helps keep frame order and avoids misinterpretation of payload by ECMP hashing in the core"
+    },
+    {
+     "id": "D",
+     "texto": "It sets the VLAN ID"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La control word (4 bytes) evita que routers del núcleo confundan el contenido con un paquete IP al balancear y permite secuenciación y fragmentación del pseudowire.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "Control word",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿En qué ayuda la control word (CW) de VPLS?",
+    "opciones": {
+     "A": "Reemplaza a LDP",
+     "B": "Cifra el pseudowire",
+     "C": "Ayuda a mantener el orden de las tramas y evita que el hash de ECMP del núcleo malinterprete el contenido",
+     "D": "Fija el VLAN ID"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "Why is L2MTU important in MPLS and VPLS networks?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Labels and VPLS headers add bytes, so interfaces need a larger L2MTU to carry full-size frames without fragmentation"
+    },
+    {
+     "id": "B",
+     "texto": "L2MTU only affects wireless"
+    },
+    {
+     "id": "C",
+     "texto": "L2MTU must be smaller than 1500"
+    },
+    {
+     "id": "D",
+     "texto": "MPLS removes headers so MTU is irrelevant"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada etiqueta suma 4 bytes y VPLS agrega cabecera Ethernet interna y control word. Si la L2MTU no alcanza, se fragmenta o se descarta. RouterOS permite ajustar mpls-mtu.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "L2MTU",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué es importante la L2MTU en redes MPLS y VPLS?",
+    "opciones": {
+     "A": "Porque las etiquetas y las cabeceras de VPLS agregan bytes, así que las interfaces necesitan una L2MTU mayor para transportar tramas completas sin fragmentar",
+     "B": "Porque la L2MTU solo afecta a las redes inalámbricas",
+     "C": "Porque la L2MTU debe ser menor que 1500",
+     "D": "Porque MPLS quita cabeceras y la MTU no importa"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "What does BGP-based VPLS provide compared to LDP-signaled VPLS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Automatic discovery of PE members using BGP, which scales better than configuring every pseudowire"
+    },
+    {
+     "id": "B",
+     "texto": "Support only for point-to-point links"
+    },
+    {
+     "id": "C",
+     "texto": "Removal of MPLS from the core"
+    },
+    {
+     "id": "D",
+     "texto": "Encryption of VPLS traffic"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En BGP-VPLS los PE anuncian su pertenencia por BGP (route target) y se descubren solos; no hay que configurar cada vecino del VPLS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "BGP-based VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué aporta VPLS basado en BGP frente a VPLS señalizado por LDP?",
+    "opciones": {
+     "A": "Descubrimiento automático de los PE miembros por BGP, que escala mejor que configurar cada pseudowire",
+     "B": "Soporte solo para enlaces punto a punto",
+     "C": "Eliminar MPLS del núcleo",
+     "D": "Cifrado del tráfico VPLS"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "What is a VRF used for in a provider network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To create VLANs"
+    },
+    {
+     "id": "B",
+     "texto": "To increase BGP speed"
+    },
+    {
+     "id": "C",
+     "texto": "To keep separate routing tables for different customers on the same PE router"
+    },
+    {
+     "id": "D",
+     "texto": "To encrypt routes"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada VRF tiene su propia tabla de rutas; así clientes con direcciones superpuestas comparten el mismo PE sin mezclarse.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "VRF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa un VRF en la red de un proveedor?",
+    "opciones": {
+     "A": "Para crear VLAN",
+     "B": "Para acelerar BGP",
+     "C": "Para mantener tablas de rutas separadas para distintos clientes en el mismo router PE",
+     "D": "Para cifrar rutas"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "In an MPLS L3VPN, what is the role of the route distinguisher (RD)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It encrypts the VPN"
+    },
+    {
+     "id": "B",
+     "texto": "It identifies the LDP session"
+    },
+    {
+     "id": "C",
+     "texto": "It makes customer prefixes unique in MP-BGP so overlapping addresses can coexist"
+    },
+    {
+     "id": "D",
+     "texto": "It decides which VRFs import a route"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El RD se antepone al prefijo (VPNv4) para hacerlo único. Los route targets deciden en qué VRF se importa o desde cuál se exporta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "L3VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En una L3VPN MPLS, ¿qué función cumple el route distinguisher (RD)?",
+    "opciones": {
+     "A": "Cifra la VPN",
+     "B": "Identifica la sesión LDP",
+     "C": "Hace únicos los prefijos de los clientes en MP-BGP para que puedan convivir direcciones superpuestas",
+     "D": "Decide qué VRF importan una ruta"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "Which BGP extended community controls which VRFs import a VPN route?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Cluster ID"
+    },
+    {
+     "id": "B",
+     "texto": "Route distinguisher"
+    },
+    {
+     "id": "C",
+     "texto": "Route target (RT)"
+    },
+    {
+     "id": "D",
+     "texto": "LOCAL_PREF"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los RT de exportación se agregan al anunciar y los de importación indican qué rutas acepta cada VRF. Con RT se arman topologías full mesh, hub-and-spoke o extranets.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "L3VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué comunidad extendida de BGP controla qué VRF importan una ruta VPN?"
+   }
+  },
+  {
+   "id": "MTCINE-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "How can two customers' VRFs share access to a common services VRF?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Merging both VRFs into one"
+    },
+    {
+     "id": "B",
+     "texto": "Route leaking by importing and exporting route targets between the VRFs"
+    },
+    {
+     "id": "C",
+     "texto": "Using NAT only"
+    },
+    {
+     "id": "D",
+     "texto": "It is not possible"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El route leaking entre VRF (importando el RT del VRF de servicios y viceversa) permite acceso compartido sin unir las tablas completas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "VRF route leaking",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cómo pueden los VRF de dos clientes compartir el acceso a un VRF de servicios comunes?",
+    "opciones": {
+     "A": "Uniendo ambos VRF en uno",
+     "B": "Haciendo route leaking, importando y exportando route targets entre los VRF",
+     "C": "Solo con NAT",
+     "D": "No es posible"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "In an L3VPN, how many labels does a packet usually carry across the MPLS core?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Two: a transport label (LDP/TE) and a VPN label"
+    },
+    {
+     "id": "B",
+     "texto": "None"
+    },
+    {
+     "id": "C",
+     "texto": "Three, always"
+    },
+    {
+     "id": "D",
+     "texto": "One: only the VPN label"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La etiqueta externa lleva el paquete hasta el PE de salida y la interna (anunciada por MP-BGP) indica a qué VRF pertenece.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "L3VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En una L3VPN, ¿cuántas etiquetas lleva normalmente un paquete a través del núcleo MPLS?",
+    "opciones": {
+     "A": "Dos: una de transporte (LDP/TE) y una de VPN",
+     "B": "Ninguna",
+     "C": "Tres, siempre",
+     "D": "Una: solo la de VPN"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "When OSPF is used as the PE-CE protocol in an L3VPN, what must be done on the PE?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Disable BGP"
+    },
+    {
+     "id": "B",
+     "texto": "Run OSPF in the global table only"
+    },
+    {
+     "id": "C",
+     "texto": "Use the same OSPF area for all customers"
+    },
+    {
+     "id": "D",
+     "texto": "Run OSPF inside the customer VRF and redistribute between it and MP-BGP"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El PE corre una instancia OSPF por VRF hacia el CE y redistribuye mutuamente entre OSPF y BGP VPN, así las rutas del cliente cruzan el núcleo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "PE-CE routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "Cuando se usa OSPF como protocolo PE-CE en una L3VPN, ¿qué hay que hacer en el PE?",
+    "opciones": {
+     "A": "Desactivar BGP",
+     "B": "Correr OSPF solo en la tabla global",
+     "C": "Usar la misma área OSPF para todos los clientes",
+     "D": "Correr OSPF dentro del VRF del cliente y redistribuir entre ese OSPF y MP-BGP"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "Which address family must be enabled on BGP sessions between PE routers to carry L3VPN routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only IPv4 unicast"
+    },
+    {
+     "id": "B",
+     "texto": "Multicast only"
+    },
+    {
+     "id": "C",
+     "texto": "L2VPN only"
+    },
+    {
+     "id": "D",
+     "texto": "VPNv4 (and VPNv6 if needed)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los PE intercambian rutas VPN con la familia vpnv4 (RD + prefijo + etiqueta + RT). En RouterOS v7 se habilita en la conexión BGP (address-families=vpnv4).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "L3VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué address family hay que habilitar en las sesiones BGP entre PE para transportar las rutas L3VPN?"
+   }
+  },
+  {
+   "id": "MTCINE-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "Which type of BGP-based Layer 3 tunnel lets a customer site reach other sites through the provider with routing separated per customer?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "MPLS L3VPN (BGP/MPLS IP VPN, RFC 4364)"
+    },
+    {
+     "id": "B",
+     "texto": "IPIP without MPLS"
+    },
+    {
+     "id": "C",
+     "texto": "PPTP"
+    },
+    {
+     "id": "D",
+     "texto": "EoIP over GRE"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La L3VPN BGP/MPLS da a cada cliente su propia topología enrutada a través del núcleo del proveedor, con separación por VRF.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS, VPLS and L3VPN",
+   "subtema": "L3VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de túnel de capa 3 basado en BGP permite que un sitio de cliente llegue a otros sitios a través del proveedor, con enrutamiento separado por cliente?"
+   }
+  },
+  {
+   "id": "MTCINE-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "What is the goal of MPLS traffic engineering?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To encrypt traffic"
+    },
+    {
+     "id": "B",
+     "texto": "To steer traffic along paths other than the IGP shortest path to use network capacity better"
+    },
+    {
+     "id": "C",
+     "texto": "To replace BGP"
+    },
+    {
+     "id": "D",
+     "texto": "To reduce the number of routers"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "TE permite llevar tráfico por caminos explícitos o con restricciones (ancho de banda), aliviando enlaces saturados que el IGP elegiría siempre.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "Traffic engineering",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el objetivo de la ingeniería de tráfico MPLS?",
+    "opciones": {
+     "A": "Cifrar el tráfico",
+     "B": "Llevar tráfico por caminos distintos del camino más corto del IGP para aprovechar mejor la capacidad",
+     "C": "Reemplazar a BGP",
+     "D": "Reducir la cantidad de routers"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "Which protocol signals traffic engineering tunnels and reserves bandwidth hop by hop?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "OSPF"
+    },
+    {
+     "id": "B",
+     "texto": "VRRP"
+    },
+    {
+     "id": "C",
+     "texto": "RSVP-TE"
+    },
+    {
+     "id": "D",
+     "texto": "LDP"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RSVP-TE envía mensajes PATH hacia el destino y RESV de vuelta, reservando ancho de banda y asignando etiquetas en cada salto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "Traffic engineering",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo señaliza los túneles de ingeniería de tráfico y reserva ancho de banda salto a salto?"
+   }
+  },
+  {
+   "id": "MTCINE-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "What is the difference between a static (explicit) path and a dynamic path in MPLS TE?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A dynamic path is configured hop by hop"
+    },
+    {
+     "id": "B",
+     "texto": "There is no difference"
+    },
+    {
+     "id": "C",
+     "texto": "An explicit path lists the hops to use; a dynamic path is computed by CSPF using constraints and the TE database"
+    },
+    {
+     "id": "D",
+     "texto": "An explicit path ignores the IGP completely and never fails"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La ruta explícita fija saltos (estricta o laxa). La dinámica la calcula CSPF con la topología TE del IGP y restricciones como ancho de banda. Se pueden combinar como primaria y respaldo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "Traffic engineering",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué diferencia hay entre un camino estático (explícito) y uno dinámico en MPLS TE?",
+    "opciones": {
+     "A": "El dinámico se configura salto a salto",
+     "B": "No hay diferencia",
+     "C": "El explícito enumera los saltos a usar; el dinámico lo calcula CSPF con restricciones y la base de datos TE",
+     "D": "El explícito ignora el IGP por completo y nunca falla"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "Which IGP information is required for CSPF to compute TE paths?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only the routing table"
+    },
+    {
+     "id": "B",
+     "texto": "Only BGP attributes"
+    },
+    {
+     "id": "C",
+     "texto": "TE extensions (such as available bandwidth) flooded by OSPF opaque LSAs or IS-IS"
+    },
+    {
+     "id": "D",
+     "texto": "ARP tables"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "CSPF necesita una base TE con ancho de banda reservable y atributos de cada enlace, que el IGP inunda con extensiones TE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "Traffic engineering",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Qué información del IGP necesita CSPF para calcular caminos TE?",
+    "opciones": {
+     "A": "Solo la tabla de rutas",
+     "B": "Solo atributos BGP",
+     "C": "Las extensiones TE (como el ancho de banda disponible) inundadas por LSA opacos de OSPF o por IS-IS",
+     "D": "Las tablas ARP"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "In MPLS TE, what is the difference between bandwidth allocation and bandwidth limitation?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They are the same"
+    },
+    {
+     "id": "B",
+     "texto": "Allocation reserves bandwidth in the control plane for path computation; limitation actually polices or shapes the traffic"
+    },
+    {
+     "id": "C",
+     "texto": "Allocation is used only for VPLS"
+    },
+    {
+     "id": "D",
+     "texto": "Limitation reserves bandwidth and allocation polices"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Reservar ancho de banda en RSVP es contable: sirve para que CSPF no sature enlaces. No limita el tráfico real; para eso hay que aplicar colas o policers.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "Traffic engineering",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "En MPLS TE, ¿qué diferencia hay entre la asignación y la limitación de ancho de banda?",
+    "opciones": {
+     "A": "Son lo mismo",
+     "B": "La asignación reserva ancho de banda en el plano de control para el cálculo de caminos; la limitación aplica policing o shaping real al tráfico",
+     "C": "La asignación solo se usa en VPLS",
+     "D": "La limitación reserva y la asignación aplica policing"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "Why might a TE tunnel fail to come up even though the destination is reachable by the IGP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The router has a loopback"
+    },
+    {
+     "id": "B",
+     "texto": "The IGP is running"
+    },
+    {
+     "id": "C",
+     "texto": "No path satisfies the constraints, such as the requested bandwidth"
+    },
+    {
+     "id": "D",
+     "texto": "LDP is enabled"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si ningún camino tiene ancho de banda suficiente o cumple las restricciones, CSPF no encuentra ruta y el túnel no se señaliza.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "Traffic engineering",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Por qué un túnel TE podría no levantar aunque el destino sea alcanzable por el IGP?",
+    "opciones": {
+     "A": "Porque el router tiene una loopback",
+     "B": "Porque el IGP está funcionando",
+     "C": "Porque ningún camino cumple las restricciones, como el ancho de banda pedido",
+     "D": "Porque LDP está habilitado"
+    }
+   }
+  },
+  {
+   "id": "MTCINE-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "How can a TE tunnel be protected against failure of its primary path?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Disable RSVP"
+    },
+    {
+     "id": "B",
+     "texto": "Configure a secondary (backup) path, which can be explicit or dynamic"
+    },
+    {
+     "id": "C",
+     "texto": "Remove the IGP"
+    },
+    {
+     "id": "D",
+     "texto": "Use only static labels"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se configuran caminos primario y secundario; si el primario falla, el túnel pasa al secundario. También existen mecanismos de fast reroute.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "Traffic engineering",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial MTCINE de MikroTik (BGP, MPLS, VPLS, L3VPN y Traffic Engineering, RouterOS v7)"
+   },
+   "es": {
+    "enunciado": "¿Cómo se puede proteger un túnel TE contra la falla de su camino primario?",
+    "opciones": {
+     "A": "Desactivando RSVP",
+     "B": "Configurando un camino secundario (de respaldo), que puede ser explícito o dinámico",
+     "C": "Quitando el IGP",
+     "D": "Usando solo etiquetas estáticas"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,4153 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "JN0-352",
+  "titulo": "Juniper JNCIS-ENT JN0-352 (banco propio según los objetivos oficiales)",
+  "fuente": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)",
+  "puntajeAprobacion": 70,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 65,
+  "nota": "Juniper publica 65 preguntas y 90 minutos (examen vigente desde el 8 de junio de 2026, reemplaza a JN0-351), pero no publica el puntaje de corte; se usa 70 % como referencia.",
+  "temas": [
+   {
+    "tema": "1. Layer 2 Switching and VLANs",
+    "peso": 13
+   },
+   {
+    "tema": "2. Spanning Tree",
+    "peso": 10
+   },
+   {
+    "tema": "3. Layer 2 Security",
+    "peso": 11
+   },
+   {
+    "tema": "4. Protocol-Independent Routing",
+    "peso": 13
+   },
+   {
+    "tema": "5. OSPF",
+    "peso": 12
+   },
+   {
+    "tema": "6. IS-IS",
+    "peso": 10
+   },
+   {
+    "tema": "7. BGP",
+    "peso": 13
+   },
+   {
+    "tema": "8. Tunnels",
+    "peso": 5
+   },
+   {
+    "tema": "9. High Availability",
+    "peso": 13
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "JN0-352-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "Which five functions describe how an Ethernet switch processes frames?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Encapsulation, tunneling, flooding, routing and aging"
+    },
+    {
+     "id": "B",
+     "texto": "Learning, forwarding, flooding, filtering and aging"
+    },
+    {
+     "id": "C",
+     "texto": "Routing, NAT, filtering, queuing and policing"
+    },
+    {
+     "id": "D",
+     "texto": "Learning, routing, tagging, policing and shaping"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un switch aprende las MAC de origen, reenvía a puertos conocidos, inunda destinos desconocidos o broadcast, filtra (no devuelve tramas por el puerto de origen) y envejece las entradas sin uso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Layer 2 Switching and VLANs",
+   "subtema": "Frame processing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué cinco funciones describen cómo procesa tramas un switch Ethernet?",
+    "opciones": {
+     "A": "Encapsulado, túnel, inundación, enrutamiento y envejecimiento",
+     "B": "Aprendizaje, reenvío, inundación, filtrado y envejecimiento",
+     "C": "Enrutamiento, NAT, filtrado, encolado y policing",
+     "D": "Aprendizaje, enrutamiento, etiquetado, policing y shaping"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "What does a Junos EX switch do with a unicast frame whose destination MAC is not in the bridging table?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Floods it out all ports of the same VLAN except the ingress port"
+    },
+    {
+     "id": "B",
+     "texto": "Sends it to the Routing Engine for ARP resolution"
+    },
+    {
+     "id": "C",
+     "texto": "Drops it"
+    },
+    {
+     "id": "D",
+     "texto": "Forwards it only on trunk ports"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un destino desconocido se inunda dentro de la VLAN, salvo por el puerto de entrada. Cuando el destino responde, el switch aprende su MAC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Layer 2 Switching and VLANs",
+   "subtema": "Frame processing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace un switch EX de Junos con una trama unicast cuya MAC de destino no está en la tabla de bridging?",
+    "opciones": {
+     "A": "La inunda por todos los puertos de la misma VLAN salvo el de entrada",
+     "B": "La envía al Routing Engine para resolver ARP",
+     "C": "La descarta",
+     "D": "La reenvía solo por los puertos trunk"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "Which command shows the MAC addresses learned by an EX switch running the Enhanced Layer 2 Software (ELS)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show mac address-table"
+    },
+    {
+     "id": "B",
+     "texto": "show ethernet-switching table"
+    },
+    {
+     "id": "C",
+     "texto": "show bridge mac-table"
+    },
+    {
+     "id": "D",
+     "texto": "show arp"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En EX con ELS la tabla se ve con 'show ethernet-switching table'. 'show bridge mac-table' es de MX en bridge-domains y 'show mac address-table' es de Cisco.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Layer 2 Switching and VLANs",
+   "subtema": "Frame processing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra las MAC aprendidas por un switch EX con Enhanced Layer 2 Software (ELS)?"
+   }
+  },
+  {
+   "id": "JN0-352-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Which configuration places ge-0/0/5 as an access port in VLAN v10 on an ELS switch?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "set interfaces ge-0/0/5 unit 0 family ethernet-switching interface-mode access vlan members v10"
+    },
+    {
+     "id": "B",
+     "texto": "set interfaces ge-0/0/5 unit 10 vlan-id 10"
+    },
+    {
+     "id": "C",
+     "texto": "set interfaces ge-0/0/5 switchport access vlan 10"
+    },
+    {
+     "id": "D",
+     "texto": "set vlans v10 interface ge-0/0/5 access"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En ELS el puerto se configura en la unidad 0 con family ethernet-switching, interface-mode access y vlan members.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Layer 2 Switching and VLANs",
+   "subtema": "VLAN configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué configuración deja ge-0/0/5 como puerto de acceso en la VLAN v10 en un switch ELS?"
+   }
+  },
+  {
+   "id": "JN0-352-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "On a Junos trunk port, how are frames handled for the VLAN configured with native-vlan-id?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They are double-tagged"
+    },
+    {
+     "id": "B",
+     "texto": "They are dropped"
+    },
+    {
+     "id": "C",
+     "texto": "They are tagged with VLAN 1"
+    },
+    {
+     "id": "D",
+     "texto": "They are sent and received untagged"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La VLAN nativa de un trunk viaja sin etiqueta. En Junos se define con native-vlan-id en la interfaz física.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Layer 2 Switching and VLANs",
+   "subtema": "Native VLAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "En un puerto trunk de Junos, ¿cómo se tratan las tramas de la VLAN configurada con native-vlan-id?",
+    "opciones": {
+     "A": "Se envían con doble etiqueta",
+     "B": "Se descartan",
+     "C": "Se etiquetan con la VLAN 1",
+     "D": "Se envían y reciben sin etiqueta"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "An IP phone and a PC share one switch port. Which Junos feature places phone traffic in a separate voice VLAN and advertises it to the phone?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Q-in-Q tunneling"
+    },
+    {
+     "id": "B",
+     "texto": "Private VLANs"
+    },
+    {
+     "id": "C",
+     "texto": "Redundant trunk groups"
+    },
+    {
+     "id": "D",
+     "texto": "Voice VLAN (switch-options voip) with LLDP-MED"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La función VoIP de Junos asigna una VLAN de voz etiquetada en un puerto de acceso y la anuncia al teléfono con LLDP-MED, mientras la PC queda en la VLAN de datos sin etiqueta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Layer 2 Switching and VLANs",
+   "subtema": "Voice VLAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "Un teléfono IP y una PC comparten un puerto del switch. ¿Qué función de Junos pone el tráfico del teléfono en una VLAN de voz separada y se la anuncia al teléfono?",
+    "opciones": {
+     "A": "Túneles Q-in-Q",
+     "B": "VLAN privadas",
+     "C": "Redundant trunk groups",
+     "D": "VLAN de voz (switch-options voip) con LLDP-MED"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "Which interface provides Layer 3 routing for a VLAN on an EX or QFX switch?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A gr-0/0/0 tunnel interface"
+    },
+    {
+     "id": "B",
+     "texto": "A vlan.0 subinterface on the trunk"
+    },
+    {
+     "id": "C",
+     "texto": "A loopback interface"
+    },
+    {
+     "id": "D",
+     "texto": "An IRB interface referenced with l3-interface in the VLAN"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En ELS, el gateway de una VLAN es una interfaz irb.<unidad> asociada con 'set vlans <vlan> l3-interface irb.<unidad>'.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Layer 2 Switching and VLANs",
+   "subtema": "Inter-VLAN routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué interfaz brinda enrutamiento de capa 3 para una VLAN en un switch EX o QFX?",
+    "opciones": {
+     "A": "Una interfaz de túnel gr-0/0/0",
+     "B": "Una subinterfaz vlan.0 en el trunk",
+     "C": "Una interfaz loopback",
+     "D": "Una interfaz IRB referenciada con l3-interface en la VLAN"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "What is the default MAC table aging time on Junos switches?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "60 seconds"
+    },
+    {
+     "id": "B",
+     "texto": "30 seconds"
+    },
+    {
+     "id": "C",
+     "texto": "3600 seconds"
+    },
+    {
+     "id": "D",
+     "texto": "300 seconds"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por defecto una MAC sin tráfico se borra a los 300 segundos. Se puede ajustar por VLAN o globalmente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Layer 2 Switching and VLANs",
+   "subtema": "Frame processing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el tiempo de envejecimiento predeterminado de la tabla MAC en los switches Junos?",
+    "opciones": {
+     "A": "60 segundos",
+     "B": "30 segundos",
+     "C": "3600 segundos",
+     "D": "300 segundos"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "Which spanning tree protocol is enabled by default on most Junos EX switches?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "VSTP"
+    },
+    {
+     "id": "B",
+     "texto": "MSTP"
+    },
+    {
+     "id": "C",
+     "texto": "RSTP"
+    },
+    {
+     "id": "D",
+     "texto": "STP (802.1D)"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En la configuración de fábrica de los EX se ejecuta RSTP (802.1w) en todas las interfaces.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Spanning Tree",
+   "subtema": "STP and RSTP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo de spanning tree está habilitado por defecto en la mayoría de los switches EX de Junos?"
+   }
+  },
+  {
+   "id": "JN0-352-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "How is the root bridge elected in STP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The switch with the lowest bridge ID (priority, then MAC address) wins"
+    },
+    {
+     "id": "B",
+     "texto": "The switch with the highest priority value wins"
+    },
+    {
+     "id": "C",
+     "texto": "The switch with the most ports wins"
+    },
+    {
+     "id": "D",
+     "texto": "The switch with the lowest IP address wins"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El bridge ID combina prioridad (por defecto 32768) y MAC. Gana el más bajo. Para forzar el root se baja la prioridad, por ejemplo a 4096.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Spanning Tree",
+   "subtema": "STP and RSTP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Cómo se elige el root bridge en STP?",
+    "opciones": {
+     "A": "Gana el switch con el bridge ID más bajo (prioridad y luego MAC)",
+     "B": "Gana el switch con el valor de prioridad más alto",
+     "C": "Gana el switch con más puertos",
+     "D": "Gana el switch con la IP más baja"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "Which RSTP port role provides a backup path to the root bridge and becomes the root port immediately if the current root port fails?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Designated"
+    },
+    {
+     "id": "B",
+     "texto": "Backup"
+    },
+    {
+     "id": "C",
+     "texto": "Edge"
+    },
+    {
+     "id": "D",
+     "texto": "Alternate"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El puerto alternate tiene un camino alternativo al root y toma el rol de root port enseguida. El backup respalda a un designado en el mismo segmento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Spanning Tree",
+   "subtema": "Port roles",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué rol de puerto RSTP ofrece un camino de respaldo al root bridge y pasa a root port de inmediato si falla el actual?",
+    "opciones": {
+     "A": "Designated",
+     "B": "Backup",
+     "C": "Edge",
+     "D": "Alternate"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0012",
+   "numero": 12,
+   "tipo": "multiple",
+   "enunciado": "Which three port states exist in RSTP? (Choose three.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Blocking"
+    },
+    {
+     "id": "B",
+     "texto": "Forwarding"
+    },
+    {
+     "id": "C",
+     "texto": "Discarding"
+    },
+    {
+     "id": "D",
+     "texto": "Learning"
+    },
+    {
+     "id": "E",
+     "texto": "Listening"
+    }
+   ],
+   "correctas": [
+    "B",
+    "C",
+    "D"
+   ],
+   "seleccionesRequeridas": 3,
+   "explicacion": "RSTP simplifica los estados a discarding, learning y forwarding. Blocking y listening de STP clásico se agrupan en discarding.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Spanning Tree",
+   "subtema": "Port states",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué tres estados de puerto existen en RSTP? (Elige tres.)"
+   }
+  },
+  {
+   "id": "JN0-352-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "Why does RSTP converge faster than STP on point-to-point links?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It uses a proposal/agreement handshake instead of waiting for timers"
+    },
+    {
+     "id": "B",
+     "texto": "It uses OSPF to calculate the topology"
+    },
+    {
+     "id": "C",
+     "texto": "It increases the max-age timer"
+    },
+    {
+     "id": "D",
+     "texto": "It disables BPDUs on all ports"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RSTP negocia con proposal/agreement en enlaces punto a punto y pasa a forwarding en segundos sin esperar forward-delay.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Spanning Tree",
+   "subtema": "Convergence",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Por qué RSTP converge más rápido que STP en enlaces punto a punto?",
+    "opciones": {
+     "A": "Usa un intercambio proposal/agreement en lugar de esperar temporizadores",
+     "B": "Usa OSPF para calcular la topología",
+     "C": "Aumenta el temporizador max-age",
+     "D": "Desactiva los BPDU en todos los puertos"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "Which ports should be configured as edge ports in RSTP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Uplinks between core switches"
+    },
+    {
+     "id": "B",
+     "texto": "All trunk ports"
+    },
+    {
+     "id": "C",
+     "texto": "Ports connected to end hosts that will never connect to another switch"
+    },
+    {
+     "id": "D",
+     "texto": "Ports facing the root bridge"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los puertos edge pasan a forwarding de inmediato y no generan cambios de topología. Se usan hacia hosts, normalmente con BPDU protection.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Spanning Tree",
+   "subtema": "Convergence",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué puertos deben configurarse como edge en RSTP?",
+    "opciones": {
+     "A": "Los enlaces entre switches de núcleo",
+     "B": "Todos los puertos trunk",
+     "C": "Los conectados a hosts finales que nunca se conectarán a otro switch",
+     "D": "Los puertos hacia el root bridge"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Which BPDU field identifies how the sending switch reaches the root bridge?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Port priority only"
+    },
+    {
+     "id": "B",
+     "texto": "Hello time"
+    },
+    {
+     "id": "C",
+     "texto": "Root path cost"
+    },
+    {
+     "id": "D",
+     "texto": "Message age"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El BPDU incluye el root ID, el costo de camino al root, el bridge ID del emisor y el ID de puerto. El costo acumulado decide el mejor camino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Spanning Tree",
+   "subtema": "BPDUs",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué campo del BPDU indica cómo llega el switch emisor al root bridge?",
+    "opciones": {
+     "A": "Solo la prioridad del puerto",
+     "B": "Hello time",
+     "C": "Root path cost (costo al root)",
+     "D": "Message age"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "An edge port with BPDU protection receives a BPDU. What happens?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Nothing; the BPDU is ignored"
+    },
+    {
+     "id": "B",
+     "texto": "The port becomes the root port"
+    },
+    {
+     "id": "C",
+     "texto": "The port is disabled (blocked) until it is cleared manually or the auto-recovery timer expires"
+    },
+    {
+     "id": "D",
+     "texto": "The BPDU is forwarded to all ports"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BPDU protection desactiva el puerto edge que recibe un BPDU, porque indica que conectaron un switch. Se recupera con 'clear error bpdu interface' o disable-timeout.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 2 Security",
+   "subtema": "BPDU protection",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "Un puerto edge con BPDU protection recibe un BPDU. ¿Qué ocurre?",
+    "opciones": {
+     "A": "Nada; el BPDU se ignora",
+     "B": "El puerto pasa a root port",
+     "C": "El puerto se desactiva (bloquea) hasta que se limpie manualmente o venza el temporizador de recuperación",
+     "D": "El BPDU se reenvía a todos los puertos"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "What does loop protection do on a non-designated port that stops receiving BPDUs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It forwards traffic immediately"
+    },
+    {
+     "id": "B",
+     "texto": "It sends a TCN to the root"
+    },
+    {
+     "id": "C",
+     "texto": "It disables spanning tree"
+    },
+    {
+     "id": "D",
+     "texto": "It keeps the port in a blocking (loop-inconsistent) state instead of moving it to designated/forwarding"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin BPDU (por ejemplo, por un enlace unidireccional), un puerto bloqueado pasaría a designado y podría crear un bucle. Loop protection lo mantiene bloqueado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 2 Security",
+   "subtema": "Loop protection",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace loop protection en un puerto no designado que deja de recibir BPDU?",
+    "opciones": {
+     "A": "Reenvía tráfico de inmediato",
+     "B": "Envía un TCN al root",
+     "C": "Desactiva spanning tree",
+     "D": "Mantiene el puerto bloqueado (loop-inconsistent) en lugar de pasarlo a designado/forwarding"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Which feature prevents a switch connected to an access-layer port from becoming the root bridge?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "BPDU protection on the root"
+    },
+    {
+     "id": "B",
+     "texto": "Storm control"
+    },
+    {
+     "id": "C",
+     "texto": "MAC limiting"
+    },
+    {
+     "id": "D",
+     "texto": "Root protection"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Root protection pone en root-prevented (bloqueo) un puerto que recibe un BPDU superior, así ningún equipo detrás de él se convierte en root.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 2 Security",
+   "subtema": "Root protection",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué función impide que un switch conectado a un puerto de la capa de acceso se convierta en root bridge?",
+    "opciones": {
+     "A": "BPDU protection en el root",
+     "B": "Storm control",
+     "C": "MAC limiting",
+     "D": "Root protection"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "Which feature limits the number of MAC addresses that can be learned on an access interface?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "MAC limiting (port security)"
+    },
+    {
+     "id": "B",
+     "texto": "Loop protection"
+    },
+    {
+     "id": "C",
+     "texto": "LLDP"
+    },
+    {
+     "id": "D",
+     "texto": "Storm control"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "MAC limiting fija la cantidad máxima de MAC por interfaz y una acción (drop, log, shutdown) al superarla. Mitiga la inundación de la tabla MAC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 2 Security",
+   "subtema": "Port security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué función limita la cantidad de MAC que se pueden aprender en una interfaz de acceso?"
+   }
+  },
+  {
+   "id": "JN0-352-0020",
+   "numero": 20,
+   "tipo": "multiple",
+   "enunciado": "Which two features depend on the DHCP snooping database? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Dynamic ARP inspection"
+    },
+    {
+     "id": "B",
+     "texto": "Root protection"
+    },
+    {
+     "id": "C",
+     "texto": "MACsec"
+    },
+    {
+     "id": "D",
+     "texto": "Storm control"
+    },
+    {
+     "id": "E",
+     "texto": "IP source guard"
+    }
+   ],
+   "correctas": [
+    "A",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "DHCP snooping arma la tabla IP-MAC-puerto. DAI la usa para validar ARP e IP source guard para validar las IP de origen.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 2 Security",
+   "subtema": "Port security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué dos funciones dependen de la base de DHCP snooping? (Elige dos.)"
+   }
+  },
+  {
+   "id": "JN0-352-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "What does MACsec (IEEE 802.1AE) provide on a Junos switch link?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Spanning tree protection"
+    },
+    {
+     "id": "B",
+     "texto": "Rate limiting of broadcast traffic"
+    },
+    {
+     "id": "C",
+     "texto": "Encryption and integrity of Ethernet frames on a point-to-point link"
+    },
+    {
+     "id": "D",
+     "texto": "Port-based authentication of users"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "MACsec cifra y protege la integridad de las tramas entre dos equipos directamente conectados (salto a salto), con claves de una connectivity association.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 2 Security",
+   "subtema": "MACsec",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué brinda MACsec (IEEE 802.1AE) en un enlace de un switch Junos?",
+    "opciones": {
+     "A": "Protección de spanning tree",
+     "B": "Limitación de tasa del tráfico broadcast",
+     "C": "Cifrado e integridad de las tramas Ethernet en un enlace punto a punto",
+     "D": "Autenticación de usuarios por puerto"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of storm control?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To prevent IP spoofing"
+    },
+    {
+     "id": "B",
+     "texto": "To limit broadcast, unknown unicast and multicast traffic on an interface to prevent a storm from saturating the network"
+    },
+    {
+     "id": "C",
+     "texto": "To block BPDUs"
+    },
+    {
+     "id": "D",
+     "texto": "To encrypt traffic"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Storm control mide el tráfico BUM y lo descarta (o apaga el puerto) cuando supera un umbral, por ejemplo durante un bucle.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 2 Security",
+   "subtema": "Storm control",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la finalidad de storm control?",
+    "opciones": {
+     "A": "Evitar la suplantación de IP",
+     "B": "Limitar el tráfico broadcast, unicast desconocido y multicast de una interfaz para que una tormenta no sature la red",
+     "C": "Bloquear BPDU",
+     "D": "Cifrar tráfico"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "Which family of firewall filter is applied to filter Layer 2 traffic on a switched access port of an ELS switch?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "family bridge"
+    },
+    {
+     "id": "B",
+     "texto": "family mpls"
+    },
+    {
+     "id": "C",
+     "texto": "family inet"
+    },
+    {
+     "id": "D",
+     "texto": "family ethernet-switching"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para filtrar tráfico conmutado en un puerto de acceso o VLAN se usa un filtro de family ethernet-switching (puede comparar MAC, VLAN y también campos IP).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 2 Security",
+   "subtema": "Firewall filters",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué familia de filtro de firewall se aplica para filtrar tráfico de capa 2 en un puerto de acceso conmutado de un switch ELS?"
+   }
+  },
+  {
+   "id": "JN0-352-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "What is the default next hop of an aggregate route in Junos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "discard"
+    },
+    {
+     "id": "B",
+     "texto": "The next hop of the most specific contributing route"
+    },
+    {
+     "id": "C",
+     "texto": "reject"
+    },
+    {
+     "id": "D",
+     "texto": "The next hop of the primary contributing route"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un aggregate route usa por defecto next-hop reject (descarta y envía ICMP unreachable). Un generated route, en cambio, toma el next-hop de la ruta contribuyente primaria.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Protocol-Independent Routing",
+   "subtema": "Aggregate routes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el siguiente salto predeterminado de un aggregate route en Junos?",
+    "opciones": {
+     "A": "discard",
+     "B": "El siguiente salto de la ruta contribuyente más específica",
+     "C": "reject",
+     "D": "El siguiente salto de la ruta contribuyente primaria"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "What is the key difference between a generated route and an aggregate route?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "There is no difference"
+    },
+    {
+     "id": "B",
+     "texto": "A generated route needs no contributing routes"
+    },
+    {
+     "id": "C",
+     "texto": "A generated route forwards using the next hop of its primary contributing route; an aggregate route uses reject or discard"
+    },
+    {
+     "id": "D",
+     "texto": "An aggregate route is advertised automatically to all protocols"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Ambos se activan con al menos una ruta contribuyente. El generated route reenvía como su contribuyente primaria (útil para una ruta por defecto condicional) y el aggregate route resume y descarta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Protocol-Independent Routing",
+   "subtema": "Generated routes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la diferencia clave entre un generated route y un aggregate route?",
+    "opciones": {
+     "A": "No hay diferencia",
+     "B": "El generated route no necesita rutas contribuyentes",
+     "C": "El generated route reenvía con el siguiente salto de su ruta contribuyente primaria; el aggregate route usa reject o discard",
+     "D": "El aggregate route se anuncia automáticamente a todos los protocolos"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "What are martian addresses in Junos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Address ranges that are invalid for routing, such as 127.0.0.0/8, and are ignored"
+    },
+    {
+     "id": "B",
+     "texto": "Multicast addresses only"
+    },
+    {
+     "id": "C",
+     "texto": "Addresses learned from external BGP peers"
+    },
+    {
+     "id": "D",
+     "texto": "Addresses assigned to the management interface"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las direcciones martian (por ejemplo, 0.0.0.0/8, 127.0.0.0/8, 240.0.0.0/4) no se aceptan en la tabla. Se pueden agregar o quitar rangos en routing-options martians.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Protocol-Independent Routing",
+   "subtema": "Martian addresses",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué son las direcciones martian en Junos?",
+    "opciones": {
+     "A": "Rangos inválidos para el enrutamiento, como 127.0.0.0/8, que se ignoran",
+     "B": "Solo direcciones multicast",
+     "C": "Direcciones aprendidas de pares BGP externos",
+     "D": "Direcciones asignadas a la interfaz de gestión"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of RIB groups in Junos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To group interfaces into a VLAN"
+    },
+    {
+     "id": "B",
+     "texto": "To place routes learned by a protocol into more than one routing table"
+    },
+    {
+     "id": "C",
+     "texto": "To balance traffic across links"
+    },
+    {
+     "id": "D",
+     "texto": "To combine routers into a virtual chassis"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un rib-group indica en qué tablas instalar las rutas (por ejemplo, inet.0 y una instancia). Se usa para compartir rutas entre instancias o con inet.2.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Protocol-Independent Routing",
+   "subtema": "RIB groups",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la finalidad de los RIB groups en Junos?",
+    "opciones": {
+     "A": "Agrupar interfaces en una VLAN",
+     "B": "Instalar las rutas que aprende un protocolo en más de una tabla de enrutamiento",
+     "C": "Balancear tráfico entre enlaces",
+     "D": "Combinar routers en un virtual chassis"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "By default Junos installs only one next hop in the forwarding table for ECMP routes. What enables load balancing across all equal-cost next hops?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "set protocols ospf multipath"
+    },
+    {
+     "id": "B",
+     "texto": "A policy with 'then load-balance per-packet' applied as export under routing-options forwarding-table"
+    },
+    {
+     "id": "C",
+     "texto": "set routing-options ecmp enable"
+    },
+    {
+     "id": "D",
+     "texto": "Nothing; Junos always balances"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Junos elige un solo siguiente salto para la FIB salvo que se aplique una política con load-balance per-packet (que en la práctica balancea por flujo) en forwarding-table export.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Protocol-Independent Routing",
+   "subtema": "Load balancing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "Por defecto Junos instala un solo siguiente salto en la tabla de reenvío para rutas ECMP. ¿Qué habilita el balanceo entre todos los siguientes saltos de igual costo?",
+    "opciones": {
+     "A": "set protocols ospf multipath",
+     "B": "Una política con 'then load-balance per-packet' aplicada como export en routing-options forwarding-table",
+     "C": "set routing-options ecmp enable",
+     "D": "Nada; Junos siempre balancea"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "Which routing instance type is used with filter-based forwarding to send matching traffic through a different next hop?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "vrf"
+    },
+    {
+     "id": "B",
+     "texto": "forwarding"
+    },
+    {
+     "id": "C",
+     "texto": "virtual-switch"
+    },
+    {
+     "id": "D",
+     "texto": "l2vpn"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En filter-based forwarding, un filtro de firewall envía el tráfico que coincide a una routing-instance de tipo forwarding, que tiene su propia ruta (por ejemplo, otra salida a Internet).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Protocol-Independent Routing",
+   "subtema": "Filter-based forwarding",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de routing instance se usa con filter-based forwarding para enviar el tráfico que coincide por otro siguiente salto?"
+   }
+  },
+  {
+   "id": "JN0-352-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "What is a qualified next hop on a Junos static route?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An additional next hop with its own preference, used as a backup for the same route"
+    },
+    {
+     "id": "B",
+     "texto": "A next hop learned from BGP"
+    },
+    {
+     "id": "C",
+     "texto": "A next hop that must be reachable by BFD"
+    },
+    {
+     "id": "D",
+     "texto": "A next hop on the management interface"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "qualified-next-hop permite varias salidas para la misma estática con distinta preference. Se usa la mejor y las demás quedan de respaldo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Protocol-Independent Routing",
+   "subtema": "Static routes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué es un qualified next hop en una ruta estática de Junos?",
+    "opciones": {
+     "A": "Un siguiente salto adicional con su propia preferencia, usado como respaldo para la misma ruta",
+     "B": "Un siguiente salto aprendido por BGP",
+     "C": "Un siguiente salto que debe ser alcanzable por BFD",
+     "D": "Un siguiente salto en la interfaz de gestión"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "What does the 'no-readvertise' option do on a Junos static route?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Hides the route from show route"
+    },
+    {
+     "id": "B",
+     "texto": "Removes the route from the forwarding table"
+    },
+    {
+     "id": "C",
+     "texto": "Makes the route active only if the next hop responds"
+    },
+    {
+     "id": "D",
+     "texto": "Prevents the route from being exported into routing protocols by policy"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "no-readvertise marca la estática para que no se exporte a protocolos aunque una política lo intente. Es útil para rutas de gestión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Protocol-Independent Routing",
+   "subtema": "Static routes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace la opción 'no-readvertise' en una ruta estática de Junos?",
+    "opciones": {
+     "A": "Oculta la ruta en show route",
+     "B": "Quita la ruta de la tabla de reenvío",
+     "C": "Activa la ruta solo si el siguiente salto responde",
+     "D": "Impide que la ruta se exporte a protocolos de enrutamiento por política"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "Which OSPF LSA type is generated by every router to describe its own links in an area?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type 2 (network LSA)"
+    },
+    {
+     "id": "B",
+     "texto": "Type 5 (external LSA)"
+    },
+    {
+     "id": "C",
+     "texto": "Type 3 (summary LSA)"
+    },
+    {
+     "id": "D",
+     "texto": "Type 1 (router LSA)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada router genera una LSA tipo 1 con sus enlaces dentro del área. La tipo 2 la genera el DR por cada segmento broadcast, la 3 los ABR y la 5 los ASBR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. OSPF",
+   "subtema": "LSA types",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de LSA de OSPF genera cada router para describir sus propios enlaces en un área?",
+    "opciones": {
+     "A": "Tipo 2 (network LSA)",
+     "B": "Tipo 5 (external LSA)",
+     "C": "Tipo 3 (summary LSA)",
+     "D": "Tipo 1 (router LSA)"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "Which LSA type is generated by an ABR to tell routers in another area how to reach an ASBR?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type 3"
+    },
+    {
+     "id": "B",
+     "texto": "Type 5"
+    },
+    {
+     "id": "C",
+     "texto": "Type 7"
+    },
+    {
+     "id": "D",
+     "texto": "Type 4"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La tipo 4 (ASBR summary) indica cómo llegar al ASBR desde otra área, para poder usar sus LSA tipo 5.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. OSPF",
+   "subtema": "LSA types",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de LSA genera un ABR para indicar a los routers de otra área cómo llegar a un ASBR?",
+    "opciones": {
+     "A": "Tipo 3",
+     "B": "Tipo 5",
+     "C": "Tipo 7",
+     "D": "Tipo 4"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "What is the default OSPF DR priority on Junos interfaces?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "0"
+    },
+    {
+     "id": "B",
+     "texto": "255"
+    },
+    {
+     "id": "C",
+     "texto": "128"
+    },
+    {
+     "id": "D",
+     "texto": "1"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Junos la prioridad OSPF por defecto es 128 (en Cisco es 1). Con 0 el router nunca será DR ni BDR. Gana la prioridad más alta y, si empatan, el router ID más alto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. OSPF",
+   "subtema": "DR/BDR",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la prioridad de DR de OSPF predeterminada en las interfaces de Junos?"
+   }
+  },
+  {
+   "id": "JN0-352-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "Two OSPF neighbors stay in ExStart. What is the most likely cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "MTU mismatch on the link"
+    },
+    {
+     "id": "B",
+     "texto": "Different OSPF process numbers"
+    },
+    {
+     "id": "C",
+     "texto": "Different interface descriptions"
+    },
+    {
+     "id": "D",
+     "texto": "Different router IDs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En ExStart/Exchange se intercambian paquetes DD que incluyen el MTU. Si no coincide, la adyacencia se traba ahí.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. OSPF",
+   "subtema": "Adjacencies",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "Dos vecinos OSPF quedan en ExStart. ¿Cuál es la causa más probable?",
+    "opciones": {
+     "A": "Desajuste de MTU en el enlace",
+     "B": "Números de proceso OSPF distintos",
+     "C": "Descripciones de interfaz distintas",
+     "D": "Router ID distintos"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "How does Junos select the OSPF router ID if none is configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It uses the highest physical interface address only"
+    },
+    {
+     "id": "B",
+     "texto": "It generates a random value"
+    },
+    {
+     "id": "C",
+     "texto": "It uses the MAC of fxp0"
+    },
+    {
+     "id": "D",
+     "texto": "It uses the address of lo0 if configured, otherwise the first interface address found"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin router-id explícito, Junos toma la IP de lo0 (la primera no 127.x) y, si no hay, la de la primera interfaz. Se recomienda configurar routing-options router-id.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. OSPF",
+   "subtema": "Router ID",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Cómo selecciona Junos el router ID de OSPF si no se configura?",
+    "opciones": {
+     "A": "Usa solo la dirección más alta de una interfaz física",
+     "B": "Genera un valor aleatorio",
+     "C": "Usa la MAC de fxp0",
+     "D": "Usa la dirección de lo0 si está configurada; si no, la primera dirección de interfaz que encuentra"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "Which OSPF area type blocks Type 5 LSAs and Type 3 summaries, injecting only a default route?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Stub area"
+    },
+    {
+     "id": "B",
+     "texto": "NSSA"
+    },
+    {
+     "id": "C",
+     "texto": "Backbone area"
+    },
+    {
+     "id": "D",
+     "texto": "Totally stubby area"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un área stub bloquea las LSA tipo 5. Una totally stubby (stub con no-summaries) bloquea también las tipo 3 y solo recibe una ruta por defecto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. OSPF",
+   "subtema": "Areas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de área OSPF bloquea las LSA tipo 5 y los resúmenes tipo 3, e inyecta solo una ruta por defecto?"
+   }
+  },
+  {
+   "id": "JN0-352-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Which OSPF packet type is used to request a specific LSA that is missing from the link-state database?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Link-state request"
+    },
+    {
+     "id": "B",
+     "texto": "Hello"
+    },
+    {
+     "id": "C",
+     "texto": "Database description"
+    },
+    {
+     "id": "D",
+     "texto": "Link-state acknowledgment"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Tras comparar los DD, el router pide las LSA que le faltan con link-state request, las recibe en link-state update y confirma con acknowledgment.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. OSPF",
+   "subtema": "Packet types",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de paquete OSPF se usa para pedir una LSA concreta que falta en la base de estado de enlace?"
+   }
+  },
+  {
+   "id": "JN0-352-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "Which command displays the OSPF neighbor states on a Junos router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show route protocol ospf neighbor"
+    },
+    {
+     "id": "B",
+     "texto": "show ospf database neighbor"
+    },
+    {
+     "id": "C",
+     "texto": "show ip ospf neighbor"
+    },
+    {
+     "id": "D",
+     "texto": "show ospf neighbor"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'show ospf neighbor' lista vecinos con su estado (Full, 2Way…), prioridad y tiempo muerto. 'show ospf database' muestra la LSDB.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. OSPF",
+   "subtema": "Monitoring",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra el estado de los vecinos OSPF en un router Junos?"
+   }
+  },
+  {
+   "id": "JN0-352-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "Which IS-IS level is used for routing between areas?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Level 2"
+    },
+    {
+     "id": "B",
+     "texto": "Level 1"
+    },
+    {
+     "id": "C",
+     "texto": "Level 0"
+    },
+    {
+     "id": "D",
+     "texto": "Level 3"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Level 1 enruta dentro del área y Level 2 entre áreas (el backbone). Los routers L1/L2 conectan ambos niveles.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. IS-IS",
+   "subtema": "Levels and areas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué nivel de IS-IS se usa para enrutar entre áreas?"
+   }
+  },
+  {
+   "id": "JN0-352-0041",
+   "numero": 41,
+   "tipo": "multiple",
+   "enunciado": "Which two configuration elements are required to enable IS-IS on a Junos interface? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A BGP group"
+    },
+    {
+     "id": "B",
+     "texto": "An ISO NET address on lo0"
+    },
+    {
+     "id": "C",
+     "texto": "An OSPF area"
+    },
+    {
+     "id": "D",
+     "texto": "family mpls on the interface"
+    },
+    {
+     "id": "E",
+     "texto": "family iso on the interface"
+    }
+   ],
+   "correctas": [
+    "B",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "IS-IS en Junos necesita una dirección NET (family iso address) en lo0 y family iso en cada interfaz donde corre IS-IS, además de agregarlas en protocols isis.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. IS-IS",
+   "subtema": "Configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué dos elementos de configuración se requieren para habilitar IS-IS en una interfaz Junos? (Elige dos.)",
+    "opciones": {
+     "A": "Un grupo BGP",
+     "B": "Una dirección NET ISO en lo0",
+     "C": "Un área OSPF",
+     "D": "family mpls en la interfaz",
+     "E": "family iso en la interfaz"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "In the NET address 49.0001.1921.6800.1001.00, which part is the system ID?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "49.0001"
+    },
+    {
+     "id": "B",
+     "texto": "49"
+    },
+    {
+     "id": "C",
+     "texto": "00"
+    },
+    {
+     "id": "D",
+     "texto": "1921.6800.1001"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El NET se forma con el área (49.0001), el system ID de 6 bytes (1921.6800.1001) y el NSEL 00.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. IS-IS",
+   "subtema": "Addressing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "En la dirección NET 49.0001.1921.6800.1001.00, ¿qué parte es el system ID?"
+   }
+  },
+  {
+   "id": "JN0-352-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "What is the IS-IS DIS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The backup router for the DR"
+    },
+    {
+     "id": "B",
+     "texto": "An IS-IS route reflector"
+    },
+    {
+     "id": "C",
+     "texto": "The router with the lowest system ID"
+    },
+    {
+     "id": "D",
+     "texto": "The designated intermediate system that represents a broadcast segment and sends CSNPs"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En segmentos broadcast se elige un DIS (prioridad más alta, luego MAC más alta), que crea el pseudonodo y envía CSNP periódicos. No hay DIS de respaldo y la elección es preventiva.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. IS-IS",
+   "subtema": "DIS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué es el DIS de IS-IS?",
+    "opciones": {
+     "A": "El router de respaldo del DR",
+     "B": "Un route reflector de IS-IS",
+     "C": "El router con el system ID más bajo",
+     "D": "El sistema intermedio designado que representa un segmento broadcast y envía CSNP"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "What is the default IS-IS metric of an interface in Junos (other than lo0)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "64"
+    },
+    {
+     "id": "B",
+     "texto": "Based on bandwidth"
+    },
+    {
+     "id": "C",
+     "texto": "1"
+    },
+    {
+     "id": "D",
+     "texto": "10"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Junos cada interfaz IS-IS tiene métrica 10 por defecto (lo0 tiene 0), sin importar el ancho de banda, salvo que se configure reference-bandwidth.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. IS-IS",
+   "subtema": "Metrics",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la métrica IS-IS predeterminada de una interfaz en Junos (que no sea lo0)?"
+   }
+  },
+  {
+   "id": "JN0-352-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "Which IS-IS PDU carries the summary of all LSPs in the database to help neighbors synchronize?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "LSP"
+    },
+    {
+     "id": "B",
+     "texto": "CSNP"
+    },
+    {
+     "id": "C",
+     "texto": "PSNP"
+    },
+    {
+     "id": "D",
+     "texto": "IIH"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El CSNP resume todos los LSP de la base. El PSNP pide o confirma LSP concretos, el IIH es el hello y el LSP lleva la información de estado de enlace.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. IS-IS",
+   "subtema": "PDUs",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué PDU de IS-IS lleva el resumen de todos los LSP de la base para ayudar a los vecinos a sincronizarse?"
+   }
+  },
+  {
+   "id": "JN0-352-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "What does a TLV represent in IS-IS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A type of LSP purge"
+    },
+    {
+     "id": "B",
+     "texto": "A Type-Length-Value field that carries information such as IP reachability, making the protocol extensible"
+    },
+    {
+     "id": "C",
+     "texto": "A timer value"
+    },
+    {
+     "id": "D",
+     "texto": "A level-to-level redistribution policy"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los TLV permiten agregar información nueva (IPv4, IPv6, TE) sin cambiar el protocolo, lo que hace a IS-IS muy extensible.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. IS-IS",
+   "subtema": "TLVs",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué representa un TLV en IS-IS?",
+    "opciones": {
+     "A": "Un tipo de purga de LSP",
+     "B": "Un campo Type-Length-Value que lleva información como el alcance IP y hace al protocolo extensible",
+     "C": "Un valor de temporizador",
+     "D": "Una política de redistribución entre niveles"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "Which BGP message type carries new routes and withdrawn routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Open"
+    },
+    {
+     "id": "B",
+     "texto": "Update"
+    },
+    {
+     "id": "C",
+     "texto": "Notification"
+    },
+    {
+     "id": "D",
+     "texto": "Keepalive"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Update anuncia y retira rutas. Open establece la sesión, Keepalive la mantiene y Notification informa un error y la cierra.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. BGP",
+   "subtema": "Message types",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de mensaje BGP lleva rutas nuevas y rutas retiradas?"
+   }
+  },
+  {
+   "id": "JN0-352-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "A BGP session toggles between Connect and Active states. What does this indicate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The peers disagree on hold time"
+    },
+    {
+     "id": "B",
+     "texto": "The TCP session on port 179 cannot be established, for example due to reachability or a wrong peer address"
+    },
+    {
+     "id": "C",
+     "texto": "The session is established and exchanging routes"
+    },
+    {
+     "id": "D",
+     "texto": "The routes are being dampened"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Connect/Active indican que BGP intenta abrir TCP 179 sin éxito: problemas de alcance, dirección de vecino o local-address, o un filtro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. BGP",
+   "subtema": "Basic operation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "Una sesión BGP alterna entre los estados Connect y Active. ¿Qué indica?",
+    "opciones": {
+     "A": "Que los pares no coinciden en el hold time",
+     "B": "Que no se logra establecer la sesión TCP en el puerto 179, por ejemplo por alcance o una dirección de par incorrecta",
+     "C": "Que la sesión está establecida e intercambiando rutas",
+     "D": "Que las rutas están siendo amortiguadas"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "What is the default route preference of BGP routes in Junos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "110"
+    },
+    {
+     "id": "B",
+     "texto": "20"
+    },
+    {
+     "id": "C",
+     "texto": "200"
+    },
+    {
+     "id": "D",
+     "texto": "170"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Junos las rutas BGP (internas y externas) tienen preferencia 170. La distinción eBGP 20 / iBGP 200 es de Cisco.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. BGP",
+   "subtema": "Attributes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la preferencia de ruta predeterminada de las rutas BGP en Junos?"
+   }
+  },
+  {
+   "id": "JN0-352-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "Which attribute is compared first in Junos BGP path selection (after verifying the next hop is resolvable)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Lowest MED"
+    },
+    {
+     "id": "B",
+     "texto": "Lowest router ID"
+    },
+    {
+     "id": "C",
+     "texto": "Highest local preference"
+    },
+    {
+     "id": "D",
+     "texto": "Shortest AS path"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Junos compara primero la preferencia de ruta y luego, ya en BGP, la local preference más alta. Después siguen AS path más corto, origen más bajo, MED más bajo, eBGP sobre iBGP, menor costo IGP al next-hop y desempates.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. BGP",
+   "subtema": "Path selection",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué atributo se compara primero en la selección de camino BGP de Junos (tras verificar que el siguiente salto se resuelve)?",
+    "opciones": {
+     "A": "El MED más bajo",
+     "B": "El router ID más bajo",
+     "C": "La local preference más alta",
+     "D": "El AS path más corto"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "Why are iBGP peers usually configured in a full mesh or with route reflectors?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Because iBGP uses TTL 1"
+    },
+    {
+     "id": "B",
+     "texto": "Because iBGP does not support next hops"
+    },
+    {
+     "id": "C",
+     "texto": "Because routes learned from one iBGP peer are not advertised to other iBGP peers"
+    },
+    {
+     "id": "D",
+     "texto": "Because iBGP cannot use loopback addresses"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La regla de split horizon de iBGP impide reenviar a un iBGP lo aprendido de otro iBGP para evitar bucles. Por eso se necesita malla completa, route reflectors o confederaciones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. BGP",
+   "subtema": "IBGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Por qué los pares iBGP suelen configurarse en malla completa o con route reflectors?",
+    "opciones": {
+     "A": "Porque iBGP usa TTL 1",
+     "B": "Porque iBGP no admite siguientes saltos",
+     "C": "Porque las rutas aprendidas de un par iBGP no se anuncian a otros pares iBGP",
+     "D": "Porque iBGP no puede usar direcciones loopback"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "An iBGP router receives routes from an eBGP peer and advertises them to iBGP peers that cannot reach the external next hop. What is a common fix in Junos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Enable multihop"
+    },
+    {
+     "id": "B",
+     "texto": "Apply an export policy with 'then next-hop self' toward the iBGP peers"
+    },
+    {
+     "id": "C",
+     "texto": "Configure the peers as eBGP"
+    },
+    {
+     "id": "D",
+     "texto": "Lower the local preference"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "iBGP conserva el next-hop externo. Si los pares internos no lo conocen, se aplica una política de exportación con next-hop self (o se anuncia el enlace externo en el IGP).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. BGP",
+   "subtema": "IBGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "Un router iBGP recibe rutas de un par eBGP y las anuncia a pares iBGP que no pueden alcanzar el siguiente salto externo. ¿Qué solución es común en Junos?",
+    "opciones": {
+     "A": "Habilitar multihop",
+     "B": "Aplicar una política de exportación con 'then next-hop self' hacia los pares iBGP",
+     "C": "Configurar los pares como eBGP",
+     "D": "Bajar la local preference"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "Which address is recommended as the local address for iBGP sessions?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The physical interface address facing the peer"
+    },
+    {
+     "id": "B",
+     "texto": "The management (fxp0) address"
+    },
+    {
+     "id": "C",
+     "texto": "The loopback (lo0) address, reachable through the IGP"
+    },
+    {
+     "id": "D",
+     "texto": "A link-local address"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Usar lo0 como local-address hace que la sesión iBGP no dependa de un enlace físico: mientras haya un camino IGP, la sesión sigue arriba.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. BGP",
+   "subtema": "IBGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué dirección se recomienda como dirección local de las sesiones iBGP?",
+    "opciones": {
+     "A": "La dirección de la interfaz física hacia el par",
+     "B": "La dirección de gestión (fxp0)",
+     "C": "La loopback (lo0), alcanzable por el IGP",
+     "D": "Una dirección link-local"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "Which command lists the BGP peers with their state and the number of active/received/accepted prefixes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show bgp neighbor detail all"
+    },
+    {
+     "id": "B",
+     "texto": "show route protocol bgp summary"
+    },
+    {
+     "id": "C",
+     "texto": "show ip bgp"
+    },
+    {
+     "id": "D",
+     "texto": "show bgp summary"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "'show bgp summary' muestra cada par con su estado (o los prefijos activos/recibidos/aceptados si está Established).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. BGP",
+   "subtema": "Monitoring",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando lista los pares BGP con su estado y la cantidad de prefijos activos, recibidos y aceptados?"
+   }
+  },
+  {
+   "id": "JN0-352-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "Which Junos interface type is used for a GRE tunnel?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ip-"
+    },
+    {
+     "id": "B",
+     "texto": "gr-"
+    },
+    {
+     "id": "C",
+     "texto": "st0"
+    },
+    {
+     "id": "D",
+     "texto": "lt-"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "gr- es GRE, ip- es IP-IP, lt- es el túnel lógico entre instancias y st0 es el túnel seguro IPsec en SRX.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "8. Tunnels",
+   "subtema": "Tunnels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de interfaz de Junos se usa para un túnel GRE?"
+   }
+  },
+  {
+   "id": "JN0-352-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "Which statement about GRE compared with IP-IP tunnels is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IP-IP supports multicast routing protocols and GRE does not"
+    },
+    {
+     "id": "B",
+     "texto": "GRE has no header overhead"
+    },
+    {
+     "id": "C",
+     "texto": "GRE can carry many protocols including multicast and non-IP, while IP-IP carries only IPv4 inside IPv4"
+    },
+    {
+     "id": "D",
+     "texto": "IP-IP encrypts traffic and GRE does not"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "GRE agrega una cabecera genérica que transporta varios protocolos. IP-IP solo encapsula IPv4 en IPv4 con menos sobrecarga. Ninguno cifra.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "8. Tunnels",
+   "subtema": "Tunnels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre GRE frente a los túneles IP-IP es correcta?",
+    "opciones": {
+     "A": "IP-IP admite protocolos de enrutamiento multicast y GRE no",
+     "B": "GRE no tiene sobrecarga de cabecera",
+     "C": "GRE puede transportar muchos protocolos, incluidos multicast y no IP, mientras IP-IP solo lleva IPv4 dentro de IPv4",
+     "D": "IP-IP cifra el tráfico y GRE no"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "A GRE tunnel keeps flapping because the route to the tunnel destination is learned through the tunnel itself. How is this problem called?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Asymmetric routing"
+    },
+    {
+     "id": "B",
+     "texto": "Split horizon"
+    },
+    {
+     "id": "C",
+     "texto": "Recursive routing"
+    },
+    {
+     "id": "D",
+     "texto": "Route dampening"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si el destino del túnel se aprende a través del túnel, la ruta se vuelve recursiva y el túnel oscila. Hay que asegurar que el destino se alcance por la red física.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "8. Tunnels",
+   "subtema": "Tunnels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "Un túnel GRE oscila porque la ruta al destino del túnel se aprende a través del propio túnel. ¿Cómo se llama este problema?",
+    "opciones": {
+     "A": "Enrutamiento asimétrico",
+     "B": "Split horizon",
+     "C": "Enrutamiento recursivo",
+     "D": "Amortiguación de rutas"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "Which protocol is used to dynamically negotiate the members of a Junos aggregated Ethernet (ae) bundle?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "LACP"
+    },
+    {
+     "id": "B",
+     "texto": "BFD"
+    },
+    {
+     "id": "C",
+     "texto": "LLDP"
+    },
+    {
+     "id": "D",
+     "texto": "VRRP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "LACP (802.3ad) negocia los miembros de una interfaz ae y detecta fallas o errores de cableado. Sin LACP la agregación es estática.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "9. High Availability",
+   "subtema": "LAG",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo se usa para negociar dinámicamente los miembros de un agregado Ethernet (ae) de Junos?"
+   }
+  },
+  {
+   "id": "JN0-352-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "What is a redundant trunk group (RTG) on a Junos switch?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A pair of uplinks where one is active and the other standby, providing fast failover without spanning tree on those links"
+    },
+    {
+     "id": "B",
+     "texto": "A LAG with two active members"
+    },
+    {
+     "id": "C",
+     "texto": "A virtual chassis member role"
+    },
+    {
+     "id": "D",
+     "texto": "A VRRP group for VLANs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RTG define un enlace activo y uno de respaldo que entra en segundos si falla el primero. No ejecuta STP en esos puertos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "9. High Availability",
+   "subtema": "RTG",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué es un redundant trunk group (RTG) en un switch Junos?",
+    "opciones": {
+     "A": "Un par de enlaces de subida, uno activo y otro de respaldo, que da failover rápido sin spanning tree en esos enlaces",
+     "B": "Una LAG con dos miembros activos",
+     "C": "Un rol de miembro de virtual chassis",
+     "D": "Un grupo VRRP para VLAN"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0060",
+   "numero": 60,
+   "tipo": "multiple",
+   "enunciado": "Which three roles can a member have in an EX virtual chassis? (Choose three.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Linecard"
+    },
+    {
+     "id": "B",
+     "texto": "Designated router"
+    },
+    {
+     "id": "C",
+     "texto": "Backup Routing Engine"
+    },
+    {
+     "id": "D",
+     "texto": "Route reflector"
+    },
+    {
+     "id": "E",
+     "texto": "Primary (master) Routing Engine"
+    }
+   ],
+   "correctas": [
+    "A",
+    "C",
+    "E"
+   ],
+   "seleccionesRequeridas": 3,
+   "explicacion": "En un virtual chassis, un miembro es RE primario, otro es RE de respaldo y los demás actúan como linecard. Se gestionan como un único equipo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "9. High Availability",
+   "subtema": "Virtual chassis",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué tres roles puede tener un miembro de un virtual chassis EX? (Elige tres.)",
+    "opciones": {
+     "A": "Linecard",
+     "B": "Designated router",
+     "C": "Routing Engine de respaldo",
+     "D": "Route reflector",
+     "E": "Routing Engine primario (master)"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0061",
+   "numero": 61,
+   "tipo": "unica",
+   "enunciado": "What does graceful Routing Engine switchover (GRES) preserve when the primary RE fails?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The candidate configuration of logged-in users"
+    },
+    {
+     "id": "B",
+     "texto": "All routing protocol sessions without help from neighbors"
+    },
+    {
+     "id": "C",
+     "texto": "Interface and kernel state, so the PFE keeps forwarding during the switchover"
+    },
+    {
+     "id": "D",
+     "texto": "Nothing; GRES only reboots the backup"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "GRES mantiene sincronizado el estado del kernel y las interfaces, y el PFE sigue reenviando. Para no perder los protocolos se combina con graceful restart (ayuda de vecinos) o NSR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "9. High Availability",
+   "subtema": "GRES",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué conserva graceful Routing Engine switchover (GRES) cuando falla el RE primario?",
+    "opciones": {
+     "A": "La configuración candidata de los usuarios conectados",
+     "B": "Todas las sesiones de protocolos sin ayuda de los vecinos",
+     "C": "El estado de interfaces y del kernel, de modo que el PFE sigue reenviando durante el cambio",
+     "D": "Nada; GRES solo reinicia el respaldo"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0062",
+   "numero": 62,
+   "tipo": "unica",
+   "enunciado": "What is the main difference between graceful restart and nonstop active routing (NSR)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Graceful restart is only for Layer 2"
+    },
+    {
+     "id": "B",
+     "texto": "There is no difference"
+    },
+    {
+     "id": "C",
+     "texto": "Graceful restart requires helper neighbors; NSR keeps protocol state on the backup RE so neighbors do not notice"
+    },
+    {
+     "id": "D",
+     "texto": "NSR requires helper neighbors; graceful restart does not"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Graceful restart necesita que los vecinos colaboren (helpers) para no borrar rutas. NSR replica el estado de los protocolos al RE de respaldo y el cambio es transparente. Ambos requieren GRES.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "9. High Availability",
+   "subtema": "NSR",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la principal diferencia entre graceful restart y nonstop active routing (NSR)?",
+    "opciones": {
+     "A": "Graceful restart es solo para capa 2",
+     "B": "No hay diferencia",
+     "C": "Graceful restart requiere vecinos que ayuden; NSR mantiene el estado de los protocolos en el RE de respaldo y los vecinos no lo notan",
+     "D": "NSR requiere vecinos que ayuden; graceful restart no"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0063",
+   "numero": 63,
+   "tipo": "unica",
+   "enunciado": "What is the main purpose of BFD?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Encryption of routing updates"
+    },
+    {
+     "id": "B",
+     "texto": "Synchronizing configurations between REs"
+    },
+    {
+     "id": "C",
+     "texto": "Load balancing across links"
+    },
+    {
+     "id": "D",
+     "texto": "Fast detection of forwarding path failures between neighbors, which notifies protocols such as OSPF or BGP"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BFD envía paquetes muy frecuentes (milisegundos) y avisa a los protocolos cuando el camino falla, mucho antes que sus propios hello.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "9. High Availability",
+   "subtema": "BFD",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la finalidad principal de BFD?",
+    "opciones": {
+     "A": "Cifrar las actualizaciones de enrutamiento",
+     "B": "Sincronizar configuraciones entre RE",
+     "C": "Balancear tráfico entre enlaces",
+     "D": "Detectar rápido fallas en el camino de reenvío entre vecinos y avisar a protocolos como OSPF o BGP"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0064",
+   "numero": 64,
+   "tipo": "multiple",
+   "enunciado": "Which two statements about VRRP on Junos are true? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Preemption is enabled by default"
+    },
+    {
+     "id": "B",
+     "texto": "VRRP is Cisco proprietary"
+    },
+    {
+     "id": "C",
+     "texto": "The highest priority router becomes backup"
+    },
+    {
+     "id": "D",
+     "texto": "The default advertisement interval is 10 seconds"
+    },
+    {
+     "id": "E",
+     "texto": "The default priority is 100"
+    }
+   ],
+   "correctas": [
+    "A",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "En VRRP la prioridad por defecto es 100, el de mayor prioridad es el master y la preferencia está habilitada por defecto. El anuncio es cada 1 s y es un estándar del IETF.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "9. High Availability",
+   "subtema": "VRRP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué dos afirmaciones sobre VRRP en Junos son correctas? (Elige dos.)",
+    "opciones": {
+     "A": "La preferencia (preemption) está habilitada por defecto",
+     "B": "VRRP es propietario de Cisco",
+     "C": "El router de mayor prioridad queda como backup",
+     "D": "El intervalo de anuncio predeterminado es de 10 segundos",
+     "E": "La prioridad predeterminada es 100"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0065",
+   "numero": 65,
+   "tipo": "unica",
+   "enunciado": "Which features must be enabled before performing a unified ISSU on a dual-RE Junos device?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only LACP"
+    },
+    {
+     "id": "B",
+     "texto": "Virtual chassis and RTG"
+    },
+    {
+     "id": "C",
+     "texto": "Only VRRP"
+    },
+    {
+     "id": "D",
+     "texto": "GRES and NSR"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La actualización sin interrupción (ISSU) necesita GRES y NSR para cambiar de RE sin cortar el reenvío ni las sesiones de los protocolos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "9. High Availability",
+   "subtema": "ISSU",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué funciones deben estar habilitadas antes de hacer un unified ISSU en un equipo Junos con dos RE?",
+    "opciones": {
+     "A": "Solo LACP",
+     "B": "Virtual chassis y RTG",
+     "C": "Solo VRRP",
+     "D": "GRES y NSR"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0066",
+   "numero": 66,
+   "tipo": "unica",
+   "enunciado": "Which Junos ELS configuration converts ge-0/0/10 into a trunk port that carries VLANs v10 and v20?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "set vlans v10 interface ge-0/0/10.0 trunk"
+    },
+    {
+     "id": "B",
+     "texto": "set interfaces ge-0/0/10 unit 0 family ethernet-switching interface-mode trunk vlan members [v10 v20]"
+    },
+    {
+     "id": "C",
+     "texto": "set interfaces ge-0/0/10 switchport mode trunk allowed vlan 10,20"
+    },
+    {
+     "id": "D",
+     "texto": "set ethernet-switching-options trunk ge-0/0/10 vlan [v10 v20]"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En ELS el modo del puerto y las VLAN se definen bajo family ethernet-switching de la unidad 0: interface-mode trunk y vlan members. Las otras sintaxis son de Cisco o de la CLI anterior a ELS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Layer 2 Switching and VLANs",
+   "subtema": "Trunk configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué configuración ELS de Junos convierte ge-0/0/10 en un puerto trunk que transporta las VLAN v10 y v20?"
+   }
+  },
+  {
+   "id": "JN0-352-0067",
+   "numero": 67,
+   "tipo": "unica",
+   "enunciado": "What happens to a frame that arrives tagged with VLAN 30 on a Junos trunk port where VLAN 30 is not a member?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It is retagged with the native VLAN ID"
+    },
+    {
+     "id": "B",
+     "texto": "It is forwarded in the native VLAN"
+    },
+    {
+     "id": "C",
+     "texto": "It is dropped"
+    },
+    {
+     "id": "D",
+     "texto": "It is flooded to all ports"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un puerto trunk solo acepta las VLAN configuradas como miembros. Una trama con una etiqueta no permitida se descarta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Layer 2 Switching and VLANs",
+   "subtema": "Trunk behavior",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué ocurre con una trama etiquetada con la VLAN 30 que llega a un puerto trunk de Junos donde la VLAN 30 no es miembro?",
+    "opciones": {
+     "A": "Se reetiqueta con el ID de la VLAN nativa",
+     "B": "Se reenvía en la VLAN nativa",
+     "C": "Se descarta",
+     "D": "Se inunda a todos los puertos"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0068",
+   "numero": 68,
+   "tipo": "unica",
+   "enunciado": "Which statement about the IRB interface on an ELS switch is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It works only with the default VLAN"
+    },
+    {
+     "id": "B",
+     "texto": "It must be configured as a trunk port"
+    },
+    {
+     "id": "C",
+     "texto": "It replaces the need for a VLAN ID"
+    },
+    {
+     "id": "D",
+     "texto": "It is bound to a VLAN with the l3-interface statement under [edit vlans]"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La IRB (irb.<unidad>) se asocia a la VLAN con set vlans <nombre> l3-interface irb.<unidad>. Así la VLAN tiene gateway de capa 3 en el switch.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Layer 2 Switching and VLANs",
+   "subtema": "IRB",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre la interfaz IRB en un switch ELS es correcta?",
+    "opciones": {
+     "A": "Solo funciona con la VLAN default",
+     "B": "Debe configurarse como puerto trunk",
+     "C": "Elimina la necesidad de un ID de VLAN",
+     "D": "Se asocia a una VLAN con la sentencia l3-interface en [edit vlans]"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0069",
+   "numero": 69,
+   "tipo": "unica",
+   "enunciado": "Which command clears the dynamically learned MAC addresses on an ELS switch?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "clear ethernet-switching table"
+    },
+    {
+     "id": "B",
+     "texto": "clear mac address-table dynamic"
+    },
+    {
+     "id": "C",
+     "texto": "clear bridge mac-table"
+    },
+    {
+     "id": "D",
+     "texto": "request ethernet-switching flush"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En ELS la tabla de conmutación se limpia con clear ethernet-switching table (opcionalmente por interfaz o VLAN). La otra forma es de Cisco.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Layer 2 Switching and VLANs",
+   "subtema": "MAC table",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando borra las direcciones MAC aprendidas dinámicamente en un switch ELS?"
+   }
+  },
+  {
+   "id": "JN0-352-0070",
+   "numero": 70,
+   "tipo": "unica",
+   "enunciado": "In MSTP, what is an MST region?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "All switches that share a single root bridge"
+    },
+    {
+     "id": "B",
+     "texto": "A set of VLANs running RSTP independently"
+    },
+    {
+     "id": "C",
+     "texto": "Switches connected through aggregated Ethernet"
+    },
+    {
+     "id": "D",
+     "texto": "A group of switches with the same region name, revision level and VLAN-to-instance mapping"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para estar en la misma región MST, los switches deben coincidir en nombre de configuración, nivel de revisión y mapeo VLAN→instancia. Si algo difiere, se ven como regiones distintas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Spanning Tree",
+   "subtema": "MSTP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "En MSTP, ¿qué es una región MST?",
+    "opciones": {
+     "A": "Todos los switches que comparten un único root bridge",
+     "B": "Un conjunto de VLAN que ejecutan RSTP de forma independiente",
+     "C": "Switches conectados mediante Ethernet agregado",
+     "D": "Un grupo de switches con el mismo nombre de región, nivel de revisión y mapeo VLAN-instancia"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0071",
+   "numero": 71,
+   "tipo": "unica",
+   "enunciado": "What is the main advantage of MSTP over RSTP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It does not use BPDUs"
+    },
+    {
+     "id": "B",
+     "texto": "It converges faster than RSTP"
+    },
+    {
+     "id": "C",
+     "texto": "It removes the need for a root bridge"
+    },
+    {
+     "id": "D",
+     "texto": "Different groups of VLANs can use different spanning tree topologies to balance load"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "MSTP permite varias instancias (MSTI), cada una con su root y topología, así se reparte la carga entre enlaces. La convergencia es la misma que RSTP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Spanning Tree",
+   "subtema": "MSTP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la principal ventaja de MSTP frente a RSTP?",
+    "opciones": {
+     "A": "No usa BPDU",
+     "B": "Converge más rápido que RSTP",
+     "C": "Elimina la necesidad de un root bridge",
+     "D": "Distintos grupos de VLAN pueden usar topologías de spanning tree diferentes para repartir la carga"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0072",
+   "numero": 72,
+   "tipo": "unica",
+   "enunciado": "Which parameter can you lower to make a Junos switch more likely to become the RSTP root bridge?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "hello-time"
+    },
+    {
+     "id": "B",
+     "texto": "max-age"
+    },
+    {
+     "id": "C",
+     "texto": "interface cost"
+    },
+    {
+     "id": "D",
+     "texto": "bridge-priority"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La elección del root usa el bridge ID (prioridad + MAC); la prioridad más baja gana. Se configura con bridge-priority en [edit protocols rstp].",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Spanning Tree",
+   "subtema": "Root bridge",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué parámetro se puede bajar para que un switch Junos tenga más probabilidad de ser el root bridge de RSTP?",
+    "opciones": {
+     "C": "costo de interfaz"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0073",
+   "numero": 73,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of IP source guard on an EX switch?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It encrypts traffic between hosts"
+    },
+    {
+     "id": "B",
+     "texto": "It drops IP packets on untrusted access ports whose source IP/MAC do not match the DHCP snooping database"
+    },
+    {
+     "id": "C",
+     "texto": "It blocks rogue DHCP servers"
+    },
+    {
+     "id": "D",
+     "texto": "It limits broadcast traffic"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IP source guard compara IP y MAC de origen con la base de DHCP snooping y descarta los paquetes falsificados. El bloqueo de servidores DHCP falsos lo hace DHCP snooping.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 2 Security",
+   "subtema": "IP source guard",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la función de IP source guard en un switch EX?",
+    "opciones": {
+     "A": "Cifra el tráfico entre hosts",
+     "B": "Descarta paquetes IP en puertos de acceso no confiables cuyo IP/MAC de origen no coinciden con la base de DHCP snooping",
+     "C": "Bloquea servidores DHCP falsos",
+     "D": "Limita el tráfico broadcast"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0074",
+   "numero": 74,
+   "tipo": "unica",
+   "enunciado": "What does dynamic ARP inspection (DAI) protect against?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "STP root takeover"
+    },
+    {
+     "id": "B",
+     "texto": "ARP spoofing and man-in-the-middle attacks"
+    },
+    {
+     "id": "C",
+     "texto": "MAC flooding"
+    },
+    {
+     "id": "D",
+     "texto": "VLAN hopping by double tagging"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "DAI valida los paquetes ARP contra la base de DHCP snooping y descarta los que tienen asociaciones IP-MAC falsas, lo que evita el envenenamiento ARP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 2 Security",
+   "subtema": "DAI",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Contra qué protege la inspección dinámica de ARP (DAI)?",
+    "opciones": {
+     "A": "Toma del root de STP",
+     "B": "Suplantación de ARP y ataques de intermediario",
+     "C": "Inundación de MAC",
+     "D": "Salto de VLAN por doble etiqueta"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0075",
+   "numero": 75,
+   "tipo": "unica",
+   "enunciado": "On which ports should DHCP snooping be configured as trusted?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Ports connected to IP phones only"
+    },
+    {
+     "id": "B",
+     "texto": "All access ports"
+    },
+    {
+     "id": "C",
+     "texto": "No ports; all are trusted by default"
+    },
+    {
+     "id": "D",
+     "texto": "Ports that lead toward legitimate DHCP servers, such as uplinks"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Solo los puertos hacia servidores DHCP legítimos (normalmente uplinks/trunks) deben ser confiables. En ELS los trunks son confiables y los de acceso no confiables por defecto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 2 Security",
+   "subtema": "DHCP snooping",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué puertos deben configurarse como confiables en DHCP snooping?",
+    "opciones": {
+     "A": "Solo los conectados a teléfonos IP",
+     "B": "Todos los puertos de acceso",
+     "C": "Ninguno; todos son confiables por defecto",
+     "D": "Los que van hacia servidores DHCP legítimos, como los uplinks"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0076",
+   "numero": 76,
+   "tipo": "unica",
+   "enunciado": "Which 802.1X role does a RADIUS server play?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Supplicant"
+    },
+    {
+     "id": "B",
+     "texto": "Authentication server"
+    },
+    {
+     "id": "C",
+     "texto": "Authenticator"
+    },
+    {
+     "id": "D",
+     "texto": "Proxy client"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En 802.1X: el suplicante es el cliente, el autenticador es el switch y el servidor de autenticación es el RADIUS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 2 Security",
+   "subtema": "802.1X",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué rol de 802.1X cumple un servidor RADIUS?",
+    "opciones": {
+     "A": "Suplicante",
+     "B": "Servidor de autenticación",
+     "C": "Autenticador",
+     "D": "Cliente proxy"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0077",
+   "numero": 77,
+   "tipo": "unica",
+   "enunciado": "Which statement about route preference in Junos is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A higher preference value is preferred"
+    },
+    {
+     "id": "B",
+     "texto": "Static routes always win regardless of preference"
+    },
+    {
+     "id": "C",
+     "texto": "A lower preference value is preferred"
+    },
+    {
+     "id": "D",
+     "texto": "Preference is compared only within the same protocol"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Junos gana la preferencia más baja (directa 0, estática 5, OSPF interna 10, IS-IS L1 15, L2 18, OSPF externa 150, BGP 170).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Protocol-Independent Routing",
+   "subtema": "Route preference",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre la preferencia de ruta en Junos es correcta?",
+    "opciones": {
+     "A": "Se prefiere el valor de preferencia más alto",
+     "B": "Las rutas estáticas siempre ganan sin importar la preferencia",
+     "C": "Se prefiere el valor de preferencia más bajo",
+     "D": "La preferencia solo se compara dentro del mismo protocolo"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0078",
+   "numero": 78,
+   "tipo": "unica",
+   "enunciado": "Which policy action is needed to enable per-flow ECMP load balancing in the Junos forwarding table?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "load-balance per-packet applied as export under routing-options forwarding-table"
+    },
+    {
+     "id": "B",
+     "texto": "multipath under protocols ospf"
+    },
+    {
+     "id": "C",
+     "texto": "maximum-paths 4"
+    },
+    {
+     "id": "D",
+     "texto": "ecmp enable under chassis"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se crea una política con then load-balance per-packet y se aplica como export en routing-options forwarding-table. Pese al nombre, en los equipos actuales hace balanceo por flujo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Protocol-Independent Routing",
+   "subtema": "ECMP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué acción de política se necesita para habilitar el balanceo ECMP por flujo en la tabla de reenvío de Junos?",
+    "opciones": {
+     "A": "load-balance per-packet aplicado como export en routing-options forwarding-table",
+     "B": "multipath en protocols ospf",
+     "C": "maximum-paths 4",
+     "D": "ecmp enable en chassis"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0079",
+   "numero": 79,
+   "tipo": "unica",
+   "enunciado": "What is the default OSPF reference bandwidth in Junos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "100 Mbps"
+    },
+    {
+     "id": "B",
+     "texto": "1 Gbps"
+    },
+    {
+     "id": "C",
+     "texto": "10 Gbps"
+    },
+    {
+     "id": "D",
+     "texto": "10 Mbps"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Junos usa 100 Mbps de ancho de banda de referencia, así todo enlace de 100 Mbps o más tiene costo 1. Conviene subirla con reference-bandwidth en redes modernas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. OSPF",
+   "subtema": "OSPF metric",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el ancho de banda de referencia OSPF por defecto en Junos?",
+    "opciones": {
+     "A": "100 Mbps",
+     "B": "1 Gbps",
+     "C": "10 Gbps",
+     "D": "10 Mbps"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0080",
+   "numero": 80,
+   "tipo": "unica",
+   "enunciado": "Which statement makes an OSPF interface send no hellos while still advertising its subnet?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "interface-type p2p"
+    },
+    {
+     "id": "B",
+     "texto": "disable"
+    },
+    {
+     "id": "C",
+     "texto": "passive"
+    },
+    {
+     "id": "D",
+     "texto": "no-neighbor-down-notification"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una interfaz passive se anuncia en el LSA pero no envía ni recibe hellos, así no forma adyacencias. disable saca la interfaz de OSPF por completo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. OSPF",
+   "subtema": "Passive interfaces",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué sentencia hace que una interfaz OSPF no envíe hellos pero siga anunciando su subred?"
+   }
+  },
+  {
+   "id": "JN0-352-0081",
+   "numero": 81,
+   "tipo": "unica",
+   "enunciado": "Which configuration exports static routes into OSPF on Junos?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A routing policy with from protocol static then accept, applied with export under protocols ospf"
+    },
+    {
+     "id": "B",
+     "texto": "import static under protocols ospf area 0"
+    },
+    {
+     "id": "C",
+     "texto": "set protocols ospf static-routes enable"
+    },
+    {
+     "id": "D",
+     "texto": "redistribute static under protocols ospf"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Junos no usa redistribute: se escribe una política (from protocol static, then accept) y se aplica como export en OSPF. El router se vuelve ASBR y genera LSA tipo 5.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. OSPF",
+   "subtema": "OSPF export policy",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué configuración exporta rutas estáticas a OSPF en Junos?",
+    "opciones": {
+     "A": "Una política con from protocol static then accept, aplicada con export en protocols ospf",
+     "B": "import static en protocols ospf area 0",
+     "C": "set protocols ospf static-routes enable",
+     "D": "redistribute static en protocols ospf"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0082",
+   "numero": 82,
+   "tipo": "unica",
+   "enunciado": "Which IS-IS adjacency type forms between two Level 1/Level 2 routers in the same area?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Both Level 1 and Level 2 adjacencies"
+    },
+    {
+     "id": "B",
+     "texto": "Only Level 1"
+    },
+    {
+     "id": "C",
+     "texto": "Only Level 2"
+    },
+    {
+     "id": "D",
+     "texto": "No adjacency; they must be in different areas"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Dos routers L1/L2 de la misma área forman adyacencias L1 y L2. Si están en áreas distintas, solo L2.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. IS-IS",
+   "subtema": "IS-IS levels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de adyacencia IS-IS se forma entre dos routers Level 1/Level 2 de la misma área?",
+    "opciones": {
+     "A": "Adyacencias Level 1 y Level 2",
+     "B": "Solo Level 1",
+     "C": "Solo Level 2",
+     "D": "Ninguna; deben estar en áreas distintas"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0083",
+   "numero": 83,
+   "tipo": "unica",
+   "enunciado": "What does an IS-IS Level 1 router use to reach destinations outside its area?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type 5 LSAs"
+    },
+    {
+     "id": "B",
+     "texto": "Static routes only"
+    },
+    {
+     "id": "C",
+     "texto": "BGP"
+    },
+    {
+     "id": "D",
+     "texto": "A default route toward the nearest L1/L2 router that sets the attached (ATT) bit"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los L1/L2 conectados al backbone ponen el bit ATT en su LSP L1, y los routers L1 instalan una ruta por defecto hacia el más cercano.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. IS-IS",
+   "subtema": "IS-IS levels",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué usa un router IS-IS Level 1 para llegar a destinos fuera de su área?",
+    "opciones": {
+     "A": "LSA tipo 5",
+     "B": "Solo rutas estáticas",
+     "C": "BGP",
+     "D": "Una ruta por defecto hacia el router L1/L2 más cercano que marca el bit attached (ATT)"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0084",
+   "numero": 84,
+   "tipo": "unica",
+   "enunciado": "Which family must be configured on a Junos interface for IS-IS PDUs to be sent and received?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "family mpls"
+    },
+    {
+     "id": "B",
+     "texto": "family inet6"
+    },
+    {
+     "id": "C",
+     "texto": "family iso"
+    },
+    {
+     "id": "D",
+     "texto": "family ethernet-switching"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IS-IS corre directamente sobre capa 2 con PDU de OSI; sin family iso en la interfaz (y una NET en lo0) no se forman adyacencias.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. IS-IS",
+   "subtema": "IS-IS configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué familia debe configurarse en una interfaz Junos para enviar y recibir PDU de IS-IS?"
+   }
+  },
+  {
+   "id": "JN0-352-0085",
+   "numero": 85,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of the next-hop self policy on an iBGP border router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It sets the BGP next hop to the router's own address so iBGP peers can resolve eBGP routes"
+    },
+    {
+     "id": "B",
+     "texto": "It enables BGP multipath"
+    },
+    {
+     "id": "C",
+     "texto": "It changes the AS path"
+    },
+    {
+     "id": "D",
+     "texto": "It prevents routing loops between eBGP peers"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por defecto iBGP no cambia el next hop recibido de eBGP; si los peers internos no conocen esa red, la ruta queda oculta. Una política export con then next-hop self lo resuelve.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. BGP",
+   "subtema": "Next hop",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirve la política next-hop self en un router de borde iBGP?",
+    "opciones": {
+     "A": "Pone como next hop BGP la dirección del propio router para que los peers iBGP puedan resolver las rutas eBGP",
+     "B": "Habilita BGP multipath",
+     "C": "Cambia el AS path",
+     "D": "Evita bucles entre peers eBGP"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0086",
+   "numero": 86,
+   "tipo": "unica",
+   "enunciado": "Which BGP attribute is used to influence how a neighboring AS sends traffic into your AS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Weight"
+    },
+    {
+     "id": "B",
+     "texto": "MED"
+    },
+    {
+     "id": "C",
+     "texto": "Origin"
+    },
+    {
+     "id": "D",
+     "texto": "Local preference"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La MED se anuncia al AS vecino para sugerirle por qué enlace entrar; la local preference solo influye dentro del propio AS en el tráfico saliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. BGP",
+   "subtema": "BGP attributes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué atributo BGP se usa para influir en cómo un AS vecino envía tráfico hacia tu AS?",
+    "opciones": {
+     "A": "Weight",
+     "B": "MED",
+     "C": "Origin",
+     "D": "Local preference"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0087",
+   "numero": 87,
+   "tipo": "unica",
+   "enunciado": "Two eBGP peers are not directly connected and peer between loopbacks. Which statement is required?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "passive"
+    },
+    {
+     "id": "B",
+     "texto": "multihop"
+    },
+    {
+     "id": "C",
+     "texto": "advertise-inactive"
+    },
+    {
+     "id": "D",
+     "texto": "cluster"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "eBGP espera vecinos a un salto (TTL 1). Con loopbacks hay que configurar multihop (y rutas hacia las loopbacks).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. BGP",
+   "subtema": "eBGP multihop",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "Dos peers eBGP no están conectados directamente y se emparejan entre loopbacks. ¿Qué sentencia se requiere?"
+   }
+  },
+  {
+   "id": "JN0-352-0088",
+   "numero": 88,
+   "tipo": "unica",
+   "enunciado": "Why do you sometimes need to lower the MTU or adjust MSS on a GRE tunnel?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "GRE does not support packets larger than 576 bytes"
+    },
+    {
+     "id": "B",
+     "texto": "GRE requires jumbo frames on all links"
+    },
+    {
+     "id": "C",
+     "texto": "GRE encrypts packets and increases their size tenfold"
+    },
+    {
+     "id": "D",
+     "texto": "The GRE and outer IP headers add overhead, so large packets may need fragmentation"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "GRE agrega 24 bytes (IP externo + GRE). Si el camino tiene MTU 1500, los paquetes grandes se fragmentan o se pierden si tienen DF; por eso se ajusta MTU/MSS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "8. Tunnels",
+   "subtema": "GRE MTU",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Por qué a veces hay que bajar la MTU o ajustar el MSS en un túnel GRE?",
+    "opciones": {
+     "A": "GRE no admite paquetes mayores de 576 bytes",
+     "B": "GRE requiere jumbo frames en todos los enlaces",
+     "C": "GRE cifra los paquetes y multiplica por diez su tamaño",
+     "D": "Los encabezados GRE e IP externo agregan sobrecarga y los paquetes grandes pueden necesitar fragmentación"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0089",
+   "numero": 89,
+   "tipo": "unica",
+   "enunciado": "Which statement about VRRP master election is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The router with the lowest IP always becomes master"
+    },
+    {
+     "id": "B",
+     "texto": "Master is chosen randomly"
+    },
+    {
+     "id": "C",
+     "texto": "The router with the lowest priority becomes master"
+    },
+    {
+     "id": "D",
+     "texto": "The router with the highest priority becomes master; the IP address owner uses priority 255"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En VRRP gana la prioridad más alta (por defecto 100); el dueño de la IP virtual usa 255. Con empate gana la IP de interfaz más alta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "9. High Availability",
+   "subtema": "VRRP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre la elección del master VRRP es correcta?",
+    "opciones": {
+     "A": "Siempre gana el router con la IP más baja",
+     "B": "El master se elige al azar",
+     "C": "El router con menor prioridad es el master",
+     "D": "El router con mayor prioridad es el master; el dueño de la IP usa prioridad 255"
+    }
+   }
+  },
+  {
+   "id": "JN0-352-0090",
+   "numero": 90,
+   "tipo": "unica",
+   "enunciado": "Which statement about BFD timers is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "BFD cannot detect failures faster than one second"
+    },
+    {
+     "id": "B",
+     "texto": "BFD timers are fixed at 300 ms"
+    },
+    {
+     "id": "C",
+     "texto": "Detection time equals the negotiated interval multiplied by the multiplier"
+    },
+    {
+     "id": "D",
+     "texto": "BFD uses the same timers as OSPF hellos"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El tiempo de detección es el intervalo negociado por el multiplicador (ej. 300 ms x 3 = 900 ms). Así se detectan fallos en menos de un segundo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "9. High Availability",
+   "subtema": "BFD",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos oficiales del examen JN0-352 de Juniper (Junos 23.1)"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre los temporizadores de BFD es correcta?",
+    "opciones": {
+     "A": "BFD no detecta fallos en menos de un segundo",
+     "B": "Los temporizadores BFD están fijos en 300 ms",
+     "C": "El tiempo de detección es el intervalo negociado por el multiplicador",
+     "D": "BFD usa los mismos temporizadores que los hellos de OSPF"
+    }
+   }
+  }
+ ]
+}

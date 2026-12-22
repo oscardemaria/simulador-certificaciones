@@ -1,0 +1,11 @@
+# Nunca subir los documentos fuente: PDF y VCE originales quedan solo en tu equipo.
+pdfs/
+*.pdf
+!guias/*.pdf
+*.vce
+*.vcex
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db

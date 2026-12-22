@@ -1,0 +1,3551 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "350-501-v1.1",
+  "titulo": "Cisco 350-501 SPCOR (banco propio según el temario oficial)",
+  "fuente": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)",
+  "puntajeAprobacion": 82,
+  "tiempoMinutos": 120,
+  "preguntasExamen": 100,
+  "nota": "Examen core de CCNP Service Provider. Cisco publica 120 minutos pero no la cantidad de preguntas ni el corte; se usan 100 preguntas y 82 % como referencia. Pesos por dominio del temario oficial.",
+  "temas": [
+   {
+    "tema": "1.0 Architecture",
+    "peso": 15
+   },
+   {
+    "tema": "2.0 Networking",
+    "peso": 30
+   },
+   {
+    "tema": "3.0 MPLS and Segment Routing",
+    "peso": 20
+   },
+   {
+    "tema": "4.0 Services",
+    "peso": 20
+   },
+   {
+    "tema": "5.0 Automation and Assurance",
+    "peso": 15
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "350-501-v1.1-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "Which Cisco operating system is based on a 64-bit Linux kernel and runs on NCS 5500, NCS 540 and ASR 9000 platforms?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "NX-OS"
+    },
+    {
+     "id": "B",
+     "texto": "IOS XR"
+    },
+    {
+     "id": "C",
+     "texto": "Classic IOS"
+    },
+    {
+     "id": "D",
+     "texto": "IOS XE"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IOS XR (64 bits, basado en Linux) es el sistema de los routers de proveedor (ASR 9000, NCS 5500/540, 8000). IOS XE corre en ASR 1000/920 e ISR; NX-OS en Nexus.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "Cisco network software architecture",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué sistema operativo de Cisco se basa en un kernel Linux de 64 bits y corre en NCS 5500, NCS 540 y ASR 9000?",
+    "opciones": {
+     "A": "NX-OS",
+     "B": "IOS XR",
+     "C": "IOS clásico",
+     "D": "IOS XE"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "In IOS XR, what happens to configuration changes entered in configuration mode until the commit command is issued?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They are stored in the target configuration and are not applied"
+    },
+    {
+     "id": "B",
+     "texto": "They are saved to the startup configuration"
+    },
+    {
+     "id": "C",
+     "texto": "They are applied immediately to the running configuration"
+    },
+    {
+     "id": "D",
+     "texto": "They are discarded after 60 seconds"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IOS XR usa un modelo de dos etapas: los cambios van a la configuración objetivo (target) y solo se aplican con commit. Con abort o end sin commit se descartan.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "IOS XR configuration model",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "En IOS XR, ¿qué pasa con los cambios hechos en modo configuración hasta que se ejecuta commit?",
+    "opciones": {
+     "A": "Se guardan en la configuración objetivo y no se aplican",
+     "B": "Se guardan en la configuración de arranque",
+     "C": "Se aplican al instante a la configuración en ejecución",
+     "D": "Se descartan a los 60 segundos"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "Which IOS XR command returns the router to the configuration that was active before the last commit?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "undo commit"
+    },
+    {
+     "id": "B",
+     "texto": "rollback configuration last 1"
+    },
+    {
+     "id": "C",
+     "texto": "configure replace startup"
+    },
+    {
+     "id": "D",
+     "texto": "clear configuration commits"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IOS XR guarda puntos de commit; rollback configuration last 1 deshace el último. show configuration commit list muestra el historial.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "IOS XR configuration model",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando de IOS XR devuelve el router a la configuración activa antes del último commit?"
+   }
+  },
+  {
+   "id": "350-501-v1.1-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Which architecture component separates the control plane from the data plane in a Cisco IOS XR router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The route processor runs routing protocols while line cards forward packets using the FIB"
+    },
+    {
+     "id": "B",
+     "texto": "Line cards run BGP and the route processor forwards packets"
+    },
+    {
+     "id": "C",
+     "texto": "Both planes run on the same CPU core"
+    },
+    {
+     "id": "D",
+     "texto": "The management plane forwards transit traffic"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El RP calcula rutas (RIB) y las descarga como FIB a las tarjetas de línea, que reenvían en hardware. Así el reenvío continúa aunque el control esté cargado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "Control and data plane",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué componente de la arquitectura separa el plano de control del de datos en un router IOS XR?",
+    "opciones": {
+     "A": "El procesador de rutas corre los protocolos y las tarjetas de línea reenvían con la FIB",
+     "B": "Las tarjetas de línea corren BGP y el procesador de rutas reenvía",
+     "C": "Ambos planos corren en el mismo núcleo de CPU",
+     "D": "El plano de gestión reenvía el tráfico de tránsito"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "What is the main purpose of the Cisco NSO (Network Services Orchestrator) in a service provider network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To run as a hypervisor for VNFs"
+    },
+    {
+     "id": "B",
+     "texto": "To act as a BGP route reflector"
+    },
+    {
+     "id": "C",
+     "texto": "To automate multi-vendor service provisioning using YANG models and network element drivers"
+    },
+    {
+     "id": "D",
+     "texto": "To forward packets in the core"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NSO orquesta servicios en equipos de varios fabricantes con modelos YANG y NED (drivers), con transacciones y rollback.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "Service provider architecture",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el propósito principal de Cisco NSO (Network Services Orchestrator) en una red de proveedor?",
+    "opciones": {
+     "A": "Actuar como hipervisor de VNF",
+     "B": "Funcionar como route reflector BGP",
+     "C": "Automatizar la provisión de servicios multivendor con modelos YANG y drivers de equipo",
+     "D": "Reenviar paquetes en el núcleo"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "Which statement describes NFV (network functions virtualization)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "All forwarding is moved to a central controller"
+    },
+    {
+     "id": "B",
+     "texto": "Network functions such as routers or firewalls run as software on standard servers"
+    },
+    {
+     "id": "C",
+     "texto": "Physical routers are connected with virtual cables only"
+    },
+    {
+     "id": "D",
+     "texto": "It requires MPLS-TE"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NFV ejecuta funciones de red (vRouter, vFirewall, vBNG) como software en servidores estándar, gestionadas por MANO. Separar control y datos con un controlador es SDN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "Virtualization",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación describe NFV (virtualización de funciones de red)?",
+    "opciones": {
+     "A": "Todo el reenvío pasa a un controlador central",
+     "B": "Funciones de red como routers o firewalls corren como software en servidores estándar",
+     "C": "Los routers físicos se conectan solo con cables virtuales",
+     "D": "Requiere MPLS-TE"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "Which QoS model reserves resources end to end per flow using signaling?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IntServ with RSVP"
+    },
+    {
+     "id": "B",
+     "texto": "Best effort"
+    },
+    {
+     "id": "C",
+     "texto": "Policing only"
+    },
+    {
+     "id": "D",
+     "texto": "DiffServ"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IntServ reserva recursos por flujo con RSVP; escala mal en grandes redes. DiffServ marca clases (DSCP) y trata cada salto (PHB), por eso es el modelo usado en SP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "QoS architecture",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué modelo de QoS reserva recursos extremo a extremo por flujo mediante señalización?",
+    "opciones": {
+     "A": "IntServ con RSVP",
+     "B": "Best effort",
+     "C": "Solo policing",
+     "D": "DiffServ"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "Which field is used to mark QoS in the MPLS label stack?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TTL"
+    },
+    {
+     "id": "B",
+     "texto": "DSCP, 6 bits"
+    },
+    {
+     "id": "C",
+     "texto": "TC (Traffic Class, formerly EXP), 3 bits"
+    },
+    {
+     "id": "D",
+     "texto": "IP Precedence, 3 bits in the label"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La etiqueta MPLS tiene 20 bits de etiqueta, 3 de TC (antes EXP), 1 de bottom of stack y 8 de TTL. El TC lleva la clase de QoS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "MPLS QoS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué campo se usa para marcar QoS en la pila de etiquetas MPLS?",
+    "opciones": {
+     "A": "TTL",
+     "B": "DSCP, 6 bits",
+     "C": "TC (Traffic Class, antes EXP), 3 bits",
+     "D": "IP Precedence, 3 bits en la etiqueta"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "In MPLS DiffServ tunneling, which mode keeps the customer's original DSCP unchanged while the provider uses its own marking in the label?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Explicit null only"
+    },
+    {
+     "id": "B",
+     "texto": "Uniform mode"
+    },
+    {
+     "id": "C",
+     "texto": "Pipe or short pipe mode"
+    },
+    {
+     "id": "D",
+     "texto": "Transparent policing"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En pipe/short pipe el proveedor marca el TC en sus etiquetas y no toca el DSCP del cliente. En uniform un cambio en el núcleo se propaga al paquete IP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "MPLS QoS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "En el túnel DiffServ de MPLS, ¿qué modo mantiene intacto el DSCP del cliente mientras el proveedor usa su propia marca en la etiqueta?",
+    "opciones": {
+     "A": "Solo explicit null",
+     "B": "Modo uniform",
+     "C": "Modo pipe o short pipe",
+     "D": "Policing transparente"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "Which queuing mechanism is recommended for voice traffic in a service provider core?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Low latency queuing (a strict priority queue)"
+    },
+    {
+     "id": "B",
+     "texto": "First in, first out"
+    },
+    {
+     "id": "C",
+     "texto": "Round robin without priority"
+    },
+    {
+     "id": "D",
+     "texto": "Weighted random early detection"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La voz necesita baja latencia y jitter, por eso va a una cola de prioridad estricta (LLQ), con policing para no ahogar a las demás. WRED es para evitar congestión TCP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "QoS mechanisms",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo de colas se recomienda para el tráfico de voz en el núcleo de un proveedor?",
+    "opciones": {
+     "A": "Low latency queuing (cola de prioridad estricta)",
+     "B": "FIFO",
+     "C": "Round robin sin prioridad",
+     "D": "WRED"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "What is the difference between policing and shaping?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Policing drops or remarks excess traffic, while shaping buffers it to smooth the rate"
+    },
+    {
+     "id": "B",
+     "texto": "Shaping drops traffic and policing buffers it"
+    },
+    {
+     "id": "C",
+     "texto": "Both only remark traffic"
+    },
+    {
+     "id": "D",
+     "texto": "Policing applies only to IPv6"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El policer corta o remarca lo que excede; el shaper encola y suaviza a la tasa contratada, agregando algo de retardo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "QoS mechanisms",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué diferencia hay entre policing y shaping?",
+    "opciones": {
+     "A": "El policing descarta o remarca el exceso y el shaping lo almacena para suavizar la tasa",
+     "B": "El shaping descarta y el policing almacena",
+     "C": "Ambos solo remarcan",
+     "D": "El policing solo aplica a IPv6"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "Which transport technology enables 5G fronthaul and backhaul to carry precise time synchronization over packet networks?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "PTP (IEEE 1588) with SyncE"
+    },
+    {
+     "id": "B",
+     "texto": "DHCP option 42"
+    },
+    {
+     "id": "C",
+     "texto": "NTP only"
+    },
+    {
+     "id": "D",
+     "texto": "SNMP traps"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las redes móviles necesitan fase y frecuencia precisas: PTP (1588v2, perfiles G.8275.x) para fase y SyncE para frecuencia. NTP no da esa precisión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "Mobile transport",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué tecnología permite al fronthaul y backhaul de 5G transportar sincronización precisa sobre redes de paquetes?",
+    "opciones": {
+     "A": "PTP (IEEE 1588) con SyncE",
+     "B": "Opción 42 de DHCP",
+     "C": "Solo NTP",
+     "D": "Traps SNMP"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "Which IS-IS feature lets a router signal that it should not be used for transit traffic while it converges?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Disabling the DIS"
+    },
+    {
+     "id": "B",
+     "texto": "Increasing the hello interval"
+    },
+    {
+     "id": "C",
+     "texto": "Setting the overload bit"
+    },
+    {
+     "id": "D",
+     "texto": "Setting the attached bit"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con el overload bit (set-overload-bit) los demás routers no lo usan como tránsito, útil al arrancar hasta que BGP converge. El attached bit indica salida a L2.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué función de IS-IS permite a un router indicar que no lo usen para tránsito mientras converge?",
+    "opciones": {
+     "A": "Desactivar el DIS",
+     "B": "Aumentar el intervalo de hello",
+     "C": "Activar el overload bit",
+     "D": "Activar el attached bit"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "Which OSPF feature on IOS XR provides the same function as the IS-IS overload bit?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "max-metric router-lsa"
+    },
+    {
+     "id": "B",
+     "texto": "area stub"
+    },
+    {
+     "id": "C",
+     "texto": "passive interface"
+    },
+    {
+     "id": "D",
+     "texto": "default-information originate"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "max-metric router-lsa anuncia métrica máxima en los enlaces de tránsito, así el router solo se usa como último recurso; se suele usar on-startup.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué función de OSPF en IOS XR cumple el mismo papel que el overload bit de IS-IS?"
+   }
+  },
+  {
+   "id": "350-501-v1.1-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Why is IS-IS wide metric style recommended in service provider networks?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It allows metrics larger than 63 and is required for MPLS-TE and segment routing extensions"
+    },
+    {
+     "id": "B",
+     "texto": "It reduces the number of LSPs"
+    },
+    {
+     "id": "C",
+     "texto": "It is required for IPv4 only"
+    },
+    {
+     "id": "D",
+     "texto": "It disables Level 1 routing"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Narrow solo permite métricas hasta 63 por enlace; wide (24 bits) se necesita para TE, SR y anchos de banda altos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Por qué se recomienda la métrica wide de IS-IS en redes de proveedor?",
+    "opciones": {
+     "A": "Permite métricas mayores de 63 y es necesaria para MPLS-TE y segment routing",
+     "B": "Reduce la cantidad de LSP",
+     "C": "Solo es necesaria para IPv4",
+     "D": "Desactiva el ruteo Level 1"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0016",
+   "numero": 16,
+   "tipo": "multiple",
+   "enunciado": "Which two OSPF LSA types are flooded in an NSSA to carry and then translate external routes? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type 5"
+    },
+    {
+     "id": "B",
+     "texto": "Type 3"
+    },
+    {
+     "id": "C",
+     "texto": "Type 2"
+    },
+    {
+     "id": "D",
+     "texto": "Type 7"
+    }
+   ],
+   "correctas": [
+    "A",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "En una NSSA el ASBR genera LSA tipo 7; el ABR los traduce a tipo 5 hacia el backbone.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué dos tipos de LSA de OSPF se usan en una NSSA para llevar y luego traducir rutas externas? (Elige dos.)",
+    "opciones": {
+     "A": "Tipo 5",
+     "B": "Tipo 3",
+     "C": "Tipo 2",
+     "D": "Tipo 7"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "Which BGP attribute is well-known mandatory?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AS_PATH"
+    },
+    {
+     "id": "B",
+     "texto": "Community"
+    },
+    {
+     "id": "C",
+     "texto": "MED"
+    },
+    {
+     "id": "D",
+     "texto": "Local preference"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los atributos bien conocidos obligatorios son ORIGIN, AS_PATH y NEXT_HOP. MED es opcional no transitivo, community opcional transitivo y local preference bien conocido discrecional.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué atributo BGP es bien conocido obligatorio?",
+    "opciones": {
+     "A": "AS_PATH",
+     "B": "Community",
+     "C": "MED",
+     "D": "Local preference"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Which BGP path attribute is compared first by Cisco routers when selecting the best path (ignoring weight)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Highest local preference"
+    },
+    {
+     "id": "B",
+     "texto": "Shortest AS path"
+    },
+    {
+     "id": "C",
+     "texto": "Lowest origin type"
+    },
+    {
+     "id": "D",
+     "texto": "Lowest MED"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Orden Cisco: weight, local preference, originada localmente, AS_PATH más corto, origin, MED, eBGP sobre iBGP, métrica IGP al next hop, etc.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "BGP best path",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué atributo compara primero un router Cisco al elegir el mejor camino BGP (sin contar weight)?",
+    "opciones": {
+     "A": "Mayor local preference",
+     "B": "AS path más corto",
+     "C": "Menor tipo de origin",
+     "D": "Menor MED"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "What problem does a BGP route reflector solve?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It removes the need for a full mesh of iBGP sessions"
+    },
+    {
+     "id": "B",
+     "texto": "It prevents eBGP loops"
+    },
+    {
+     "id": "C",
+     "texto": "It hides private AS numbers"
+    },
+    {
+     "id": "D",
+     "texto": "It summarizes routes automatically"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "iBGP no reanuncia rutas aprendidas por iBGP, por eso exige full mesh. El RR refleja rutas a sus clientes y usa ORIGINATOR_ID y CLUSTER_LIST para evitar bucles.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "Route reflectors",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué problema resuelve un route reflector BGP?",
+    "opciones": {
+     "A": "Elimina la necesidad de un full mesh de sesiones iBGP",
+     "B": "Evita bucles eBGP",
+     "C": "Oculta números de AS privados",
+     "D": "Resume rutas automáticamente"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0020",
+   "numero": 20,
+   "tipo": "multiple",
+   "enunciado": "Which BGP attributes prevent loops in a route reflector design? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "MED"
+    },
+    {
+     "id": "B",
+     "texto": "ORIGINATOR_ID"
+    },
+    {
+     "id": "C",
+     "texto": "ATOMIC_AGGREGATE"
+    },
+    {
+     "id": "D",
+     "texto": "CLUSTER_LIST"
+    }
+   ],
+   "correctas": [
+    "B",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "El RR agrega ORIGINATOR_ID (router que originó la ruta en el AS) y su cluster ID a CLUSTER_LIST; si un router ve su ID descarta la ruta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "Route reflectors",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué atributos BGP evitan bucles en un diseño con route reflectors? (Elige dos.)",
+    "opciones": {
+     "A": "MED",
+     "B": "ORIGINATOR_ID",
+     "C": "ATOMIC_AGGREGATE",
+     "D": "CLUSTER_LIST"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Which IOS XR behavior applies to eBGP sessions by default?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only the default route is advertised"
+    },
+    {
+     "id": "B",
+     "texto": "All routes are accepted and advertised"
+    },
+    {
+     "id": "C",
+     "texto": "No routes are accepted or advertised unless a route policy is applied"
+    },
+    {
+     "id": "D",
+     "texto": "eBGP sessions do not come up without MD5"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En IOS XR una sesión eBGP sin route-policy in/out no acepta ni anuncia rutas (RFC 8212). Es una diferencia clásica con IOS XE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "BGP on IOS XR",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué comportamiento aplica IOS XR por defecto a las sesiones eBGP?",
+    "opciones": {
+     "A": "Solo anuncia la ruta por defecto",
+     "B": "Acepta y anuncia todas las rutas",
+     "C": "No acepta ni anuncia rutas si no se aplica una route policy",
+     "D": "Las sesiones no suben sin MD5"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "What is BGP PIC (prefix independent convergence) edge used for?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Pre-installing a backup path in the FIB so failover does not depend on the number of prefixes"
+    },
+    {
+     "id": "B",
+     "texto": "Compressing BGP updates"
+    },
+    {
+     "id": "C",
+     "texto": "Increasing the number of BGP peers"
+    },
+    {
+     "id": "D",
+     "texto": "Filtering bogon prefixes"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PIC precarga un camino de respaldo; al caer el next hop principal, el cambio es uno solo para todos los prefijos, en milisegundos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "Fast convergence",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa BGP PIC (prefix independent convergence) edge?",
+    "opciones": {
+     "A": "Para precargar un camino de respaldo en la FIB y que la conmutación no dependa de la cantidad de prefijos",
+     "B": "Para comprimir updates BGP",
+     "C": "Para aumentar la cantidad de peers",
+     "D": "Para filtrar prefijos bogon"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "Which mechanism provides sub-50 ms protection for IP traffic by precomputing a loop-free backup next hop?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "HSRP"
+    },
+    {
+     "id": "B",
+     "texto": "BGP graceful restart"
+    },
+    {
+     "id": "C",
+     "texto": "OSPF stub areas"
+    },
+    {
+     "id": "D",
+     "texto": "LFA / TI-LFA fast reroute"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "LFA y TI-LFA calculan de antemano un next hop alternativo sin bucles e instalan el respaldo en la FIB. TI-LFA usa SR para cubrir el 100 % de topologías.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "Fast convergence",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo da protección menor a 50 ms al tráfico IP precalculando un next hop alternativo sin bucles?",
+    "opciones": {
+     "A": "HSRP",
+     "B": "BGP graceful restart",
+     "C": "Áreas stub de OSPF",
+     "D": "LFA / TI-LFA fast reroute"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "What does BFD add to routing protocols?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Fast, protocol-independent failure detection of the forwarding path"
+    },
+    {
+     "id": "B",
+     "texto": "Encryption of routing updates"
+    },
+    {
+     "id": "C",
+     "texto": "Load balancing"
+    },
+    {
+     "id": "D",
+     "texto": "Route summarization"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BFD envía paquetes cortos a intervalos de milisegundos y avisa a OSPF, IS-IS o BGP de la caída mucho antes que sus temporizadores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "Fast convergence",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué aporta BFD a los protocolos de ruteo?",
+    "opciones": {
+     "A": "Detección rápida de fallas del camino de reenvío, independiente del protocolo",
+     "B": "Cifrado de las actualizaciones",
+     "C": "Balanceo de carga",
+     "D": "Resumen de rutas"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Which IPv6 transition technique lets IPv6 islands communicate across an IPv4-only MPLS core using MP-BGP and the provider's IPv4 LSPs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "NAT64"
+    },
+    {
+     "id": "B",
+     "texto": "Dual stack on every core router"
+    },
+    {
+     "id": "C",
+     "texto": "ISATAP"
+    },
+    {
+     "id": "D",
+     "texto": "6PE / 6VPE"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "6PE (y 6VPE para VPN) anuncia prefijos IPv6 por MP-BGP con next hop IPv4 mapeado y los transporta sobre LSP IPv4 del núcleo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "IPv6 transition",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué técnica de transición permite comunicar islas IPv6 a través de un núcleo MPLS solo IPv4 usando MP-BGP y los LSP IPv4 del proveedor?",
+    "opciones": {
+     "A": "NAT64",
+     "B": "Dual stack en cada router del núcleo",
+     "C": "ISATAP",
+     "D": "6PE / 6VPE"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of carrier-grade NAT (CGN, NAT444)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To translate IPv6 to IPv4"
+    },
+    {
+     "id": "B",
+     "texto": "To replace BGP"
+    },
+    {
+     "id": "C",
+     "texto": "To encrypt subscriber traffic"
+    },
+    {
+     "id": "D",
+     "texto": "To share scarce public IPv4 addresses among many subscribers"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "CGN agrega una capa de NAT en el proveedor (100.64.0.0/10 entre CPE y CGN) para ahorrar IPv4 públicas. NAT64 traduce IPv6 a IPv4.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "IPv6 transition",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el propósito del NAT de grado operador (CGN, NAT444)?",
+    "opciones": {
+     "A": "Traducir IPv6 a IPv4",
+     "B": "Reemplazar BGP",
+     "C": "Cifrar el tráfico de los suscriptores",
+     "D": "Compartir las escasas IPv4 públicas entre muchos suscriptores"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "Which PIM mode builds a shared tree rooted at a rendezvous point before optionally switching to the shortest path tree?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Bidirectional PIM without RP"
+    },
+    {
+     "id": "B",
+     "texto": "PIM SSM"
+    },
+    {
+     "id": "C",
+     "texto": "PIM dense mode"
+    },
+    {
+     "id": "D",
+     "texto": "PIM sparse mode"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PIM-SM usa primero el árbol compartido del RP y luego puede pasar al SPT. SSM usa directamente (S,G) sin RP. Bidir usa RP pero nunca pasa a SPT.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "Multicast",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué modo de PIM construye un árbol compartido con raíz en un RP antes de pasar opcionalmente al árbol de camino más corto?",
+    "opciones": {
+     "A": "PIM bidireccional sin RP",
+     "B": "PIM SSM",
+     "C": "PIM dense mode",
+     "D": "PIM sparse mode"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "Which IGMP version is required for source-specific multicast (SSM) on the receiver side?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IGMPv3"
+    },
+    {
+     "id": "B",
+     "texto": "IGMPv2"
+    },
+    {
+     "id": "C",
+     "texto": "MLDv1"
+    },
+    {
+     "id": "D",
+     "texto": "IGMPv1"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "SSM necesita que el receptor indique la fuente (S,G); IGMPv3 (o MLDv2 en IPv6) lo permite.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "Multicast",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué versión de IGMP necesita el receptor para multicast de fuente específica (SSM)?",
+    "opciones": {
+     "A": "IGMPv3",
+     "B": "IGMPv2",
+     "C": "MLDv1",
+     "D": "IGMPv1"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "How many bits make up the label value field of an MPLS label?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "8"
+    },
+    {
+     "id": "B",
+     "texto": "20"
+    },
+    {
+     "id": "C",
+     "texto": "12"
+    },
+    {
+     "id": "D",
+     "texto": "32"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Etiqueta MPLS de 32 bits: 20 de valor, 3 de TC, 1 de S (fondo de pila) y 8 de TTL.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 MPLS and Segment Routing",
+   "subtema": "MPLS fundamentals",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Cuántos bits tiene el campo de valor de una etiqueta MPLS?",
+    "opciones": {
+     "A": "8",
+     "B": "20",
+     "C": "12",
+     "D": "32"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "Which LDP feature keeps LDP labels and sessions available so traffic is not black-holed when the IGP converges before LDP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "LDP session protection only"
+    },
+    {
+     "id": "B",
+     "texto": "LDP-IGP synchronization"
+    },
+    {
+     "id": "C",
+     "texto": "Explicit null"
+    },
+    {
+     "id": "D",
+     "texto": "Targeted LDP"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con LDP-IGP sync el IGP anuncia métrica máxima en un enlace hasta que LDP está operativo en él, así no se envía tráfico por un camino sin etiquetas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 MPLS and Segment Routing",
+   "subtema": "LDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué función de LDP evita perder tráfico cuando el IGP converge antes que LDP en un enlace?",
+    "opciones": {
+     "A": "Solo protección de sesión LDP",
+     "B": "Sincronización LDP-IGP",
+     "C": "Explicit null",
+     "D": "LDP dirigido (targeted)"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "What does LDP session protection do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Encrypts LDP messages"
+    },
+    {
+     "id": "B",
+     "texto": "Keeps a targeted LDP session alive over an alternate path so labels are retained when a link fails"
+    },
+    {
+     "id": "C",
+     "texto": "Replaces the IGP"
+    },
+    {
+     "id": "D",
+     "texto": "Prevents label allocation for BGP prefixes"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Mantiene la sesión con el vecino por una sesión dirigida mientras haya otro camino; al volver el enlace no hay que reaprender etiquetas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 MPLS and Segment Routing",
+   "subtema": "LDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace la protección de sesión LDP?",
+    "opciones": {
+     "A": "Cifra los mensajes LDP",
+     "B": "Mantiene una sesión LDP dirigida por otro camino para conservar las etiquetas cuando cae un enlace",
+     "C": "Reemplaza al IGP",
+     "D": "Evita asignar etiquetas a prefijos BGP"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "What is penultimate hop popping (PHP)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Labels are removed at every hop"
+    },
+    {
+     "id": "B",
+     "texto": "The router before the egress PE removes the top label, signaled by implicit null (label 3)"
+    },
+    {
+     "id": "C",
+     "texto": "The egress PE adds a new label"
+    },
+    {
+     "id": "D",
+     "texto": "The ingress PE removes all labels"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El egress anuncia implicit null (3) y el penúltimo salto quita la etiqueta superior, ahorrando una búsqueda al PE de salida. Explicit null (0) conserva la etiqueta para mantener el TC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 MPLS and Segment Routing",
+   "subtema": "MPLS forwarding",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué es el penultimate hop popping (PHP)?",
+    "opciones": {
+     "A": "Se quitan etiquetas en cada salto",
+     "B": "El router anterior al PE de salida quita la etiqueta superior, señalizado con implicit null (etiqueta 3)",
+     "C": "El PE de salida agrega una nueva etiqueta",
+     "D": "El PE de entrada quita todas las etiquetas"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "Which protocol signals MPLS-TE tunnels with bandwidth reservations along an explicit path?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "LDP"
+    },
+    {
+     "id": "B",
+     "texto": "PIM"
+    },
+    {
+     "id": "C",
+     "texto": "RSVP-TE"
+    },
+    {
+     "id": "D",
+     "texto": "BGP-LU"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RSVP-TE señaliza el LSP con mensajes PATH/RESV y reserva ancho de banda. El IGP (OSPF-TE o IS-IS-TE) distribuye el ancho de banda disponible.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 MPLS and Segment Routing",
+   "subtema": "MPLS-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo señaliza túneles MPLS-TE con reserva de ancho de banda a lo largo de un camino explícito?",
+    "opciones": {
+     "A": "LDP",
+     "B": "PIM",
+     "C": "RSVP-TE",
+     "D": "BGP-LU"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "Which MPLS-TE feature provides local protection by switching traffic to a pre-signaled backup tunnel around a failed link?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Affinity bits"
+    },
+    {
+     "id": "B",
+     "texto": "Forwarding adjacency"
+    },
+    {
+     "id": "C",
+     "texto": "Autoroute announce"
+    },
+    {
+     "id": "D",
+     "texto": "Fast reroute (FRR) link protection"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "FRR link protection tiene un túnel de respaldo que rodea el enlace; el PLR conmuta en menos de 50 ms. Node protection rodea al siguiente nodo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 MPLS and Segment Routing",
+   "subtema": "MPLS-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué función de MPLS-TE da protección local conmutando a un túnel de respaldo preseñalizado alrededor del enlace caído?",
+    "opciones": {
+     "A": "Bits de afinidad",
+     "B": "Forwarding adjacency",
+     "C": "Autoroute announce",
+     "D": "Fast reroute (FRR) link protection"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "What does autoroute announce do on an MPLS-TE head-end?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It announces the tunnel to BGP peers"
+    },
+    {
+     "id": "B",
+     "texto": "It lets the IGP use the TE tunnel as a next hop for destinations behind the tail-end"
+    },
+    {
+     "id": "C",
+     "texto": "It advertises the tunnel bandwidth to all routers"
+    },
+    {
+     "id": "D",
+     "texto": "It creates a backup tunnel"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Autoroute announce hace que el head-end trate el túnel como un enlace directo al tail en su SPF local, así el tráfico entra por el túnel.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 MPLS and Segment Routing",
+   "subtema": "MPLS-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace autoroute announce en el head-end de MPLS-TE?",
+    "opciones": {
+     "A": "Anuncia el túnel a peers BGP",
+     "B": "Permite al IGP usar el túnel como next hop hacia destinos detrás del tail-end",
+     "C": "Anuncia el ancho de banda del túnel a todos",
+     "D": "Crea un túnel de respaldo"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "In SR-MPLS, what is a prefix SID?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A globally significant segment identifying a prefix (usually a loopback), expressed as an index in the SRGB"
+    },
+    {
+     "id": "B",
+     "texto": "An LDP label"
+    },
+    {
+     "id": "C",
+     "texto": "A BGP community"
+    },
+    {
+     "id": "D",
+     "texto": "A locally significant label for one adjacency"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El prefix SID es global en el dominio; el índice se suma a la base del SRGB (por defecto 16000) para obtener la etiqueta. El adjacency SID es local.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 MPLS and Segment Routing",
+   "subtema": "Segment routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "En SR-MPLS, ¿qué es un prefix SID?",
+    "opciones": {
+     "A": "Un segmento de significado global que identifica un prefijo (normalmente una loopback), expresado como índice en el SRGB",
+     "B": "Una etiqueta LDP",
+     "C": "Una community BGP",
+     "D": "Una etiqueta local para una adyacencia"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "A router uses the default SRGB on IOS XR. Which label represents prefix SID index 101?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "15101"
+    },
+    {
+     "id": "B",
+     "texto": "24101"
+    },
+    {
+     "id": "C",
+     "texto": "101"
+    },
+    {
+     "id": "D",
+     "texto": "16101"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El SRGB por defecto en IOS XR es 16000-23999. Etiqueta = base + índice = 16000 + 101 = 16101.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 MPLS and Segment Routing",
+   "subtema": "Segment routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "Un router usa el SRGB por defecto de IOS XR. ¿Qué etiqueta representa el prefix SID de índice 101?",
+    "opciones": {
+     "A": "15101",
+     "B": "24101",
+     "C": "101",
+     "D": "16101"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Which protocols distribute segment routing SIDs in an SR-MPLS domain without LDP or RSVP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The IGP (IS-IS or OSPF) with SR extensions"
+    },
+    {
+     "id": "B",
+     "texto": "VRRP"
+    },
+    {
+     "id": "C",
+     "texto": "DHCP"
+    },
+    {
+     "id": "D",
+     "texto": "PIM"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "SR elimina LDP/RSVP: los SID viajan como extensiones de IS-IS u OSPF (y BGP-LU/BGP-LS entre dominios).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 MPLS and Segment Routing",
+   "subtema": "Segment routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolos distribuyen los SID en un dominio SR-MPLS sin LDP ni RSVP?",
+    "opciones": {
+     "A": "El IGP (IS-IS u OSPF) con extensiones de SR",
+     "B": "VRRP",
+     "C": "DHCP",
+     "D": "PIM"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "What is the role of the mapping server in an SR and LDP interworking design?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It replaces the route reflector"
+    },
+    {
+     "id": "B",
+     "texto": "It allocates VPN labels"
+    },
+    {
+     "id": "C",
+     "texto": "It advertises prefix SIDs on behalf of LDP-only routers"
+    },
+    {
+     "id": "D",
+     "texto": "It converts IPv4 to IPv6"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El mapping server anuncia SID para prefijos de routers que solo hablan LDP, así los nodos SR pueden llegar a ellos durante la migración.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 MPLS and Segment Routing",
+   "subtema": "SR and LDP interworking",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué rol cumple el mapping server en un diseño de interoperabilidad SR-LDP?",
+    "opciones": {
+     "A": "Reemplaza al route reflector",
+     "B": "Asigna etiquetas VPN",
+     "C": "Anuncia prefix SID en nombre de routers que solo usan LDP",
+     "D": "Convierte IPv4 a IPv6"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "What is an SR-TE policy identified by?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only the destination prefix"
+    },
+    {
+     "id": "B",
+     "texto": "The RSVP session ID"
+    },
+    {
+     "id": "C",
+     "texto": "Head-end, color and endpoint"
+    },
+    {
+     "id": "D",
+     "texto": "The VRF route distinguisher"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una SR policy se identifica por (headend, color, endpoint). El color permite steering automático de rutas BGP con esa extended community (ODN).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 MPLS and Segment Routing",
+   "subtema": "SR-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué identifica a una SR-TE policy?",
+    "opciones": {
+     "A": "Solo el prefijo de destino",
+     "B": "El ID de sesión RSVP",
+     "C": "Head-end, color y endpoint",
+     "D": "El route distinguisher de la VRF"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "What does TI-LFA provide in a segment routing network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Topology-independent sub-50 ms protection using the post-convergence path"
+    },
+    {
+     "id": "B",
+     "texto": "Multicast replication"
+    },
+    {
+     "id": "C",
+     "texto": "Traffic engineering with bandwidth reservation"
+    },
+    {
+     "id": "D",
+     "texto": "BGP session protection"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "TI-LFA calcula el camino post-convergencia y lo expresa con una lista de SID, cubriendo cualquier topología sin RSVP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 MPLS and Segment Routing",
+   "subtema": "Segment routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué ofrece TI-LFA en una red con segment routing?",
+    "opciones": {
+     "A": "Protección menor a 50 ms independiente de la topología usando el camino post-convergencia",
+     "B": "Replicación multicast",
+     "C": "Ingeniería de tráfico con reserva de ancho de banda",
+     "D": "Protección de sesiones BGP"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "What is SRv6?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A tunneling mode of GRE"
+    },
+    {
+     "id": "B",
+     "texto": "Segment routing over MPLS labels with IPv6 payload only"
+    },
+    {
+     "id": "C",
+     "texto": "A version of RSVP for IPv6"
+    },
+    {
+     "id": "D",
+     "texto": "Segment routing that encodes segments as IPv6 addresses in the segment routing header"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "SRv6 usa SID con forma de direcciones IPv6 (locator + function) y el SRH; no necesita MPLS en el plano de datos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 MPLS and Segment Routing",
+   "subtema": "SRv6",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué es SRv6?",
+    "opciones": {
+     "A": "Un modo de túnel GRE",
+     "B": "Segment routing sobre etiquetas MPLS con carga IPv6",
+     "C": "Una versión de RSVP para IPv6",
+     "D": "Segment routing que codifica los segmentos como direcciones IPv6 en el encabezado SRH"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of the route distinguisher in MPLS L3VPN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To control which VRFs import a route"
+    },
+    {
+     "id": "B",
+     "texto": "To make overlapping customer prefixes unique in MP-BGP as VPNv4 routes"
+    },
+    {
+     "id": "C",
+     "texto": "To mark QoS"
+    },
+    {
+     "id": "D",
+     "texto": "To identify the customer in RADIUS"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RD + prefijo IPv4 = ruta VPNv4 única de 96 bits. Las route targets controlan importación y exportación entre VRF.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Services",
+   "subtema": "L3VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirve el route distinguisher en MPLS L3VPN?",
+    "opciones": {
+     "A": "Para controlar qué VRF importan una ruta",
+     "B": "Para que prefijos de clientes que se solapan sean únicos en MP-BGP como rutas VPNv4",
+     "C": "Para marcar QoS",
+     "D": "Para identificar al cliente en RADIUS"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "Which BGP attribute controls which VRFs import a VPNv4 route?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Local preference"
+    },
+    {
+     "id": "B",
+     "texto": "Route target extended community"
+    },
+    {
+     "id": "C",
+     "texto": "Route distinguisher"
+    },
+    {
+     "id": "D",
+     "texto": "Site of origin"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las route target (extended communities) se agregan al exportar y cada VRF importa las RT configuradas. Así se arman hub-and-spoke o extranets.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Services",
+   "subtema": "L3VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué atributo BGP controla qué VRF importan una ruta VPNv4?",
+    "opciones": {
+     "A": "Local preference",
+     "B": "Extended community route target",
+     "C": "Route distinguisher",
+     "D": "Site of origin"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "How many labels does a packet usually carry across the core in MPLS L3VPN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Three: transport, VPN and QoS labels"
+    },
+    {
+     "id": "B",
+     "texto": "None; the core uses IP routing"
+    },
+    {
+     "id": "C",
+     "texto": "One: the VPN label only"
+    },
+    {
+     "id": "D",
+     "texto": "Two: a transport label and a VPN label"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La etiqueta externa (LDP o SR) lleva el paquete al PE de salida; la interna (VPN, asignada por MP-BGP) indica la VRF o prefijo destino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Services",
+   "subtema": "L3VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Cuántas etiquetas lleva normalmente un paquete por el núcleo en MPLS L3VPN?",
+    "opciones": {
+     "A": "Tres: transporte, VPN y QoS",
+     "B": "Ninguna; el núcleo usa ruteo IP",
+     "C": "Una: solo la de VPN",
+     "D": "Dos: una de transporte y una de VPN"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "Which feature prevents routing loops when a multihomed customer site uses the same AS number at every site?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "as-override on the PE (with site-of-origin for loop prevention)"
+    },
+    {
+     "id": "B",
+     "texto": "allowas-in on the core"
+    },
+    {
+     "id": "C",
+     "texto": "BGP confederations"
+    },
+    {
+     "id": "D",
+     "texto": "Route dampening"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si todos los sitios usan el mismo AS, el CE descarta rutas con su propio AS. as-override en el PE reemplaza ese AS; el SoO evita bucles en sitios multihomed.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Services",
+   "subtema": "L3VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "Un cliente usa el mismo número de AS en todos sus sitios. ¿Qué función permite que reciban las rutas de otros sitios y evita bucles?",
+    "opciones": {
+     "A": "as-override en el PE (con site-of-origin para evitar bucles)",
+     "B": "allowas-in en el núcleo",
+     "C": "Confederaciones BGP",
+     "D": "Route dampening"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "Which inter-AS L3VPN option exchanges VPNv4 routes directly between ASBRs using MP-eBGP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Option B"
+    },
+    {
+     "id": "B",
+     "texto": "Option A"
+    },
+    {
+     "id": "C",
+     "texto": "Option C"
+    },
+    {
+     "id": "D",
+     "texto": "Option D"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Opción A: VRF a VRF entre ASBR (como CE). Opción B: MP-eBGP VPNv4 entre ASBR. Opción C: VPNv4 multihop entre RR y transporte etiquetado entre AS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Services",
+   "subtema": "Inter-AS VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué opción de L3VPN inter-AS intercambia rutas VPNv4 directamente entre ASBR mediante MP-eBGP?",
+    "opciones": {
+     "A": "Opción B",
+     "B": "Opción A",
+     "C": "Opción C",
+     "D": "Opción D"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "What is the difference between VPWS and VPLS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They are identical"
+    },
+    {
+     "id": "B",
+     "texto": "VPWS is a point-to-point Layer 2 service, VPLS is a multipoint emulated LAN"
+    },
+    {
+     "id": "C",
+     "texto": "VPWS is Layer 3 and VPLS is Layer 2"
+    },
+    {
+     "id": "D",
+     "texto": "VPLS uses only one pseudowire"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "VPWS (E-Line) une dos puntos con un pseudowire; VPLS (E-LAN) emula un switch con MAC learning y varios pseudowires.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Services",
+   "subtema": "L2VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué diferencia hay entre VPWS y VPLS?",
+    "opciones": {
+     "A": "Son idénticos",
+     "B": "VPWS es un servicio de capa 2 punto a punto y VPLS una LAN multipunto emulada",
+     "C": "VPWS es de capa 3 y VPLS de capa 2",
+     "D": "VPLS usa un solo pseudowire"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "Which VPLS mechanism prevents loops inside the provider core without spanning tree?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Route targets"
+    },
+    {
+     "id": "B",
+     "texto": "STP on every PE"
+    },
+    {
+     "id": "C",
+     "texto": "TTL in the Ethernet header"
+    },
+    {
+     "id": "D",
+     "texto": "Split horizon: frames received from a core pseudowire are not forwarded to other core pseudowires"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con full mesh de pseudowires y split horizon, lo que llega de un PW del núcleo no se reenvía a otros PW del núcleo. H-VPLS relaja esto con spokes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Services",
+   "subtema": "L2VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo de VPLS evita bucles en el núcleo sin spanning tree?",
+    "opciones": {
+     "A": "Route targets",
+     "B": "STP en cada PE",
+     "C": "TTL en el encabezado Ethernet",
+     "D": "Split horizon: lo que llega por un pseudowire del núcleo no se reenvía a otros del núcleo"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "Which technology uses BGP to advertise MAC addresses and supports all-active multihoming for L2VPN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "EVPN"
+    },
+    {
+     "id": "B",
+     "texto": "GRE"
+    },
+    {
+     "id": "C",
+     "texto": "LDP-based VPLS"
+    },
+    {
+     "id": "D",
+     "texto": "Q-in-Q"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EVPN aprende MAC en el plano de control (BGP, ruta tipo 2) y permite multihoming all-active con ESI, aliasing y split horizon por etiqueta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Services",
+   "subtema": "EVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué tecnología usa BGP para anunciar direcciones MAC y admite multihoming all-active en L2VPN?",
+    "opciones": {
+     "A": "EVPN",
+     "B": "GRE",
+     "C": "VPLS con LDP",
+     "D": "Q-in-Q"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "Which EVPN route type advertises MAC and IP addresses?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type 3"
+    },
+    {
+     "id": "B",
+     "texto": "Type 1"
+    },
+    {
+     "id": "C",
+     "texto": "Type 5"
+    },
+    {
+     "id": "D",
+     "texto": "Type 2"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Tipo 1: Ethernet auto-discovery; 2: MAC/IP; 3: inclusive multicast; 4: Ethernet segment; 5: IP prefix.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Services",
+   "subtema": "EVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de ruta EVPN anuncia direcciones MAC e IP?",
+    "opciones": {
+     "A": "Tipo 3",
+     "B": "Tipo 1",
+     "C": "Tipo 5",
+     "D": "Tipo 2"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "What is an Ethernet segment identifier (ESI) used for in EVPN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To mark QoS"
+    },
+    {
+     "id": "B",
+     "texto": "To number pseudowires"
+    },
+    {
+     "id": "C",
+     "texto": "To identify the VPN customer"
+    },
+    {
+     "id": "D",
+     "texto": "To identify a set of links that connect a multihomed CE to several PEs"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El ESI identifica el segmento de un CE multihomed; los PE con el mismo ESI eligen un DF y hacen aliasing y mass withdrawal.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Services",
+   "subtema": "EVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa el ESI (Ethernet segment identifier) en EVPN?",
+    "opciones": {
+     "A": "Para marcar QoS",
+     "B": "Para numerar pseudowires",
+     "C": "Para identificar al cliente VPN",
+     "D": "Para identificar los enlaces que conectan un CE multihomed a varios PE"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "In a Carrier Ethernet design, which MEF service type is a point-to-multipoint (rooted multipoint) service?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "E-Tree"
+    },
+    {
+     "id": "B",
+     "texto": "E-Access"
+    },
+    {
+     "id": "C",
+     "texto": "E-LAN"
+    },
+    {
+     "id": "D",
+     "texto": "E-Line"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "E-Line es punto a punto, E-LAN multipunto y E-Tree raíz-hojas (las hojas solo hablan con la raíz).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Services",
+   "subtema": "Carrier Ethernet",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "En Carrier Ethernet, ¿qué servicio MEF es punto a multipunto con raíz (rooted multipoint)?",
+    "opciones": {
+     "A": "E-Tree",
+     "B": "E-Access",
+     "C": "E-LAN",
+     "D": "E-Line"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "Which technique lets a provider carry customer VLAN tags inside its own service tag?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "802.1X"
+    },
+    {
+     "id": "B",
+     "texto": "802.1D"
+    },
+    {
+     "id": "C",
+     "texto": "802.1ad (Q-in-Q)"
+    },
+    {
+     "id": "D",
+     "texto": "802.3ad"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "802.1ad agrega una S-tag del proveedor sobre la C-tag del cliente. 802.3ad es agregación de enlaces y 802.1X autenticación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Services",
+   "subtema": "Carrier Ethernet",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué técnica permite al proveedor transportar las VLAN del cliente dentro de su propia etiqueta de servicio?",
+    "opciones": {
+     "A": "802.1X",
+     "B": "802.1D",
+     "C": "802.1ad (Q-in-Q)",
+     "D": "802.3ad"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "How is multicast typically offered to customers of an MPLS L3VPN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Multicast VPN (mVPN) profiles using PIM or mLDP in the core"
+    },
+    {
+     "id": "B",
+     "texto": "It is not possible in L3VPN"
+    },
+    {
+     "id": "C",
+     "texto": "By flooding multicast as broadcast"
+    },
+    {
+     "id": "D",
+     "texto": "Only with GRE tunnels from CE to CE"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "mVPN transporta multicast de clientes por el núcleo con árboles PIM (Rosen/GRE) o mLDP/P2MP-TE según el perfil, con señalización BGP en los perfiles modernos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Services",
+   "subtema": "Multicast VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Cómo se ofrece normalmente multicast a clientes de una MPLS L3VPN?",
+    "opciones": {
+     "A": "Con perfiles de multicast VPN (mVPN) usando PIM o mLDP en el núcleo",
+     "B": "No es posible en L3VPN",
+     "C": "Inundando multicast como broadcast",
+     "D": "Solo con túneles GRE de CE a CE"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "Which protocol uses YANG data models over SSH with XML encoding and supports candidate configurations and commits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SNMPv2c"
+    },
+    {
+     "id": "B",
+     "texto": "Syslog"
+    },
+    {
+     "id": "C",
+     "texto": "TFTP"
+    },
+    {
+     "id": "D",
+     "texto": "NETCONF"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NETCONF (puerto 830 sobre SSH) usa XML y operaciones como get-config, edit-config y commit sobre datastores candidate/running.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Automation and Assurance",
+   "subtema": "Programmability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo usa modelos YANG sobre SSH con codificación XML y admite configuraciones candidatas y commit?",
+    "opciones": {
+     "A": "SNMPv2c",
+     "B": "Syslog",
+     "C": "TFTP",
+     "D": "NETCONF"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "Which protocol is commonly used for model-driven streaming telemetry over HTTP/2?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Telnet"
+    },
+    {
+     "id": "B",
+     "texto": "RADIUS"
+    },
+    {
+     "id": "C",
+     "texto": "gRPC (gNMI)"
+    },
+    {
+     "id": "D",
+     "texto": "SNMP polling"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La telemetría por streaming usa gRPC/gNMI sobre HTTP/2 con codificación GPB o JSON; el router empuja datos en lugar de esperar consultas SNMP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Automation and Assurance",
+   "subtema": "Telemetry",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo se usa habitualmente para telemetría por streaming basada en modelos sobre HTTP/2?",
+    "opciones": {
+     "A": "Telnet",
+     "B": "RADIUS",
+     "C": "gRPC (gNMI)",
+     "D": "Polling SNMP"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "What is the advantage of model-driven telemetry over SNMP polling?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It works only on IOS"
+    },
+    {
+     "id": "B",
+     "texto": "Data is pushed periodically or on change with less overhead and higher granularity"
+    },
+    {
+     "id": "C",
+     "texto": "It requires no configuration"
+    },
+    {
+     "id": "D",
+     "texto": "It replaces routing protocols"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La telemetría empuja datos en intervalos cortos o al cambiar, con menos carga que el polling y datos estructurados por YANG.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Automation and Assurance",
+   "subtema": "Telemetry",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué ventaja tiene la telemetría basada en modelos frente al polling SNMP?",
+    "opciones": {
+     "A": "Solo funciona en IOS",
+     "B": "Los datos se envían periódicamente o al cambiar, con menos carga y más detalle",
+     "C": "No requiere configuración",
+     "D": "Reemplaza a los protocolos de ruteo"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "Which telemetry subscription mode has the router initiate the connection to the collector?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Dial-out"
+    },
+    {
+     "id": "B",
+     "texto": "Trap-only"
+    },
+    {
+     "id": "C",
+     "texto": "Dial-in"
+    },
+    {
+     "id": "D",
+     "texto": "Polling"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En dial-out el router abre la sesión hacia el colector configurado; en dial-in el colector se conecta al router (por ejemplo, con gNMI).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Automation and Assurance",
+   "subtema": "Telemetry",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿En qué modo de suscripción de telemetría el router inicia la conexión hacia el colector?",
+    "opciones": {
+     "A": "Dial-out",
+     "B": "Solo traps",
+     "C": "Dial-in",
+     "D": "Polling"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0060",
+   "numero": 60,
+   "tipo": "unica",
+   "enunciado": "Which YANG model type is defined by standards bodies and is vendor-neutral?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Proprietary CLI parsers"
+    },
+    {
+     "id": "B",
+     "texto": "OpenConfig or IETF models"
+    },
+    {
+     "id": "C",
+     "texto": "Cisco native models"
+    },
+    {
+     "id": "D",
+     "texto": "MIB-II only"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OpenConfig e IETF son modelos neutrales; los nativos de cada fabricante cubren todo el equipo pero son propios.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Automation and Assurance",
+   "subtema": "Data models",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de modelo YANG está definido por organismos o grupos neutrales y no es de un solo fabricante?",
+    "opciones": {
+     "A": "Parsers propietarios de CLI",
+     "B": "Modelos OpenConfig o IETF",
+     "C": "Modelos nativos de Cisco",
+     "D": "Solo MIB-II"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0061",
+   "numero": 61,
+   "tipo": "unica",
+   "enunciado": "Which Python library is commonly used to send NETCONF RPCs to network devices?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "paramiko-scp"
+    },
+    {
+     "id": "B",
+     "texto": "pysnmp"
+    },
+    {
+     "id": "C",
+     "texto": "ncclient"
+    },
+    {
+     "id": "D",
+     "texto": "requests only"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "ncclient implementa NETCONF en Python (get, get-config, edit-config). requests sirve para RESTCONF, paramiko para SSH genérico.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Automation and Assurance",
+   "subtema": "Programmability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué librería de Python se usa habitualmente para enviar RPC NETCONF a equipos de red?",
+    "opciones": {
+     "A": "paramiko-scp",
+     "B": "pysnmp",
+     "C": "ncclient",
+     "D": "solo requests"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0062",
+   "numero": 62,
+   "tipo": "unica",
+   "enunciado": "Which data encoding formats does RESTCONF support?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only YAML"
+    },
+    {
+     "id": "B",
+     "texto": "Only CSV"
+    },
+    {
+     "id": "C",
+     "texto": "ASN.1 BER"
+    },
+    {
+     "id": "D",
+     "texto": "JSON and XML"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RESTCONF expone los modelos YANG por HTTPS con codificación JSON o XML y métodos GET, POST, PUT, PATCH y DELETE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Automation and Assurance",
+   "subtema": "Programmability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué formatos de codificación admite RESTCONF?",
+    "opciones": {
+     "A": "Solo YAML",
+     "B": "Solo CSV",
+     "C": "ASN.1 BER",
+     "D": "JSON y XML"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0063",
+   "numero": 63,
+   "tipo": "unica",
+   "enunciado": "What does Cisco Crosswork Network Controller primarily provide in an SP network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Path computation, service provisioning and closed-loop automation, including SR-PCE integration"
+    },
+    {
+     "id": "B",
+     "texto": "Subscriber billing"
+    },
+    {
+     "id": "C",
+     "texto": "Layer 1 optical amplification"
+    },
+    {
+     "id": "D",
+     "texto": "DNS resolution"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Crosswork integra visibilidad de topología (BGP-LS), cálculo de caminos con SR-PCE, provisión de servicios con NSO y automatización en lazo cerrado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Automation and Assurance",
+   "subtema": "Automation tools",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué ofrece principalmente Cisco Crosswork Network Controller en una red de proveedor?",
+    "opciones": {
+     "A": "Cálculo de caminos, provisión de servicios y automatización en lazo cerrado, integrando SR-PCE",
+     "B": "Facturación de suscriptores",
+     "C": "Amplificación óptica de capa 1",
+     "D": "Resolución DNS"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0064",
+   "numero": 64,
+   "tipo": "unica",
+   "enunciado": "Which protocol does a path computation element (PCE) use to receive topology from the network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "CDP"
+    },
+    {
+     "id": "B",
+     "texto": "RIP"
+    },
+    {
+     "id": "C",
+     "texto": "LACP"
+    },
+    {
+     "id": "D",
+     "texto": "BGP-LS"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BGP link-state exporta la base de datos de topología del IGP (incluido TE y SR) al PCE o controlador. PCEP se usa para instruir los caminos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Automation and Assurance",
+   "subtema": "SR-PCE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo usa un PCE (elemento de cálculo de caminos) para recibir la topología de la red?",
+    "opciones": {
+     "A": "CDP",
+     "B": "RIP",
+     "C": "LACP",
+     "D": "BGP-LS"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0065",
+   "numero": 65,
+   "tipo": "unica",
+   "enunciado": "Which protocol is used between a PCE and the head-end router to request and deliver computed paths?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "NETCONF only"
+    },
+    {
+     "id": "B",
+     "texto": "BGP-LS"
+    },
+    {
+     "id": "C",
+     "texto": "OSPF"
+    },
+    {
+     "id": "D",
+     "texto": "PCEP"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PCEP (path computation element protocol) permite al PCC pedir caminos y al PCE crearlos o actualizarlos (stateful).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Automation and Assurance",
+   "subtema": "SR-PCE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo se usa entre un PCE y el router head-end para pedir y entregar caminos calculados?",
+    "opciones": {
+     "A": "Solo NETCONF",
+     "B": "BGP-LS",
+     "C": "OSPF",
+     "D": "PCEP"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0066",
+   "numero": 66,
+   "tipo": "unica",
+   "enunciado": "Which IOS XR feature measures delay and loss on links so the IGP can advertise them for latency-based SR-TE?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SNMP interface counters"
+    },
+    {
+     "id": "B",
+     "texto": "IP SLA only on IOS XE"
+    },
+    {
+     "id": "C",
+     "texto": "NetFlow sampling"
+    },
+    {
+     "id": "D",
+     "texto": "Performance measurement (TWAMP-based link delay measurement)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Performance measurement mide el retardo de enlace (TWAMP light) y el IGP lo anuncia; SR-TE puede optimizar por latencia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Automation and Assurance",
+   "subtema": "Assurance",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué función de IOS XR mide retardo y pérdida en los enlaces para que el IGP los anuncie y SR-TE optimice por latencia?",
+    "opciones": {
+     "A": "Contadores SNMP de interfaz",
+     "B": "Solo IP SLA en IOS XE",
+     "C": "Muestreo NetFlow",
+     "D": "Performance measurement (medición de retardo de enlace con TWAMP)"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0067",
+   "numero": 67,
+   "tipo": "unica",
+   "enunciado": "Which tool exports flow records with information about source, destination, ports and bytes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "NetFlow / IPFIX"
+    },
+    {
+     "id": "B",
+     "texto": "SNMP traps"
+    },
+    {
+     "id": "C",
+     "texto": "Syslog"
+    },
+    {
+     "id": "D",
+     "texto": "LLDP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NetFlow/IPFIX exporta registros de flujo a un colector para análisis de tráfico, capacidad y seguridad.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Automation and Assurance",
+   "subtema": "Assurance",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta exporta registros de flujo con origen, destino, puertos y bytes?",
+    "opciones": {
+     "A": "NetFlow / IPFIX",
+     "B": "Traps SNMP",
+     "C": "Syslog",
+     "D": "LLDP"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0068",
+   "numero": 68,
+   "tipo": "unica",
+   "enunciado": "Which Ethernet OAM standard provides continuity check messages, loopback and linktrace across a provider network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IEEE 802.3ah only"
+    },
+    {
+     "id": "B",
+     "texto": "IEEE 802.1X"
+    },
+    {
+     "id": "C",
+     "texto": "IEEE 802.1ag (CFM)"
+    },
+    {
+     "id": "D",
+     "texto": "IEEE 802.1p"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "CFM (802.1ag / Y.1731) usa MEP y MIP con CCM, loopback y linktrace extremo a extremo. 802.3ah es OAM de enlace (primera milla).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Automation and Assurance",
+   "subtema": "Assurance",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué estándar de OAM Ethernet ofrece mensajes de continuidad, loopback y linktrace a través de la red del proveedor?",
+    "opciones": {
+     "A": "Solo IEEE 802.3ah",
+     "B": "IEEE 802.1X",
+     "C": "IEEE 802.1ag (CFM)",
+     "D": "IEEE 802.1p"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0069",
+   "numero": 69,
+   "tipo": "unica",
+   "enunciado": "Which feature protects the IOS XR route processor from excessive control plane traffic by default?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "uRPF"
+    },
+    {
+     "id": "B",
+     "texto": "CoPP must always be configured manually"
+    },
+    {
+     "id": "C",
+     "texto": "LPTS (local packet transport services)"
+    },
+    {
+     "id": "D",
+     "texto": "NAT"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En IOS XR, LPTS filtra y limita por defecto el tráfico destinado al RP (por flujo y protocolo). En IOS XE se usa CoPP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "Infrastructure security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué función protege por defecto al procesador de rutas de IOS XR del exceso de tráfico de control?",
+    "opciones": {
+     "A": "uRPF",
+     "B": "CoPP siempre debe configurarse a mano",
+     "C": "LPTS (local packet transport services)",
+     "D": "NAT"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0070",
+   "numero": 70,
+   "tipo": "unica",
+   "enunciado": "Which feature drops packets whose source address is not reachable through the receiving interface?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "uRPF strict mode"
+    },
+    {
+     "id": "B",
+     "texto": "BGP flowspec"
+    },
+    {
+     "id": "C",
+     "texto": "Route dampening"
+    },
+    {
+     "id": "D",
+     "texto": "GTSM"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "uRPF estricto comprueba que la ruta de vuelta al origen sea por la misma interfaz y descarta lo falsificado. El modo loose solo exige que exista una ruta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "Infrastructure security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué función descarta paquetes cuya dirección de origen no es alcanzable por la interfaz de entrada?",
+    "opciones": {
+     "A": "uRPF en modo estricto",
+     "B": "BGP flowspec",
+     "C": "Route dampening",
+     "D": "GTSM"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0071",
+   "numero": 71,
+   "tipo": "unica",
+   "enunciado": "What is BGP TTL security (GTSM) used for?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To limit the number of prefixes"
+    },
+    {
+     "id": "B",
+     "texto": "To reduce update size"
+    },
+    {
+     "id": "C",
+     "texto": "To encrypt BGP sessions"
+    },
+    {
+     "id": "D",
+     "texto": "To accept eBGP packets only if their TTL shows they came from a directly connected peer"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con GTSM el peer envía TTL 255 y el receptor exige un TTL mínimo, así paquetes de atacantes lejanos se descartan.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "BGP security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa BGP TTL security (GTSM)?",
+    "opciones": {
+     "A": "Para limitar la cantidad de prefijos",
+     "B": "Para reducir el tamaño de updates",
+     "C": "Para cifrar sesiones BGP",
+     "D": "Para aceptar paquetes eBGP solo si su TTL indica que vienen de un peer directamente conectado"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0072",
+   "numero": 72,
+   "tipo": "unica",
+   "enunciado": "Which BGP mechanism distributes traffic filtering rules (match and action) to edge routers, for example to mitigate DDoS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "BGP communities only"
+    },
+    {
+     "id": "B",
+     "texto": "BGP flowspec"
+    },
+    {
+     "id": "C",
+     "texto": "Route reflection"
+    },
+    {
+     "id": "D",
+     "texto": "BGP-LS"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Flowspec lleva reglas de match (origen, destino, puertos) y acciones (descartar, limitar, redirigir) por BGP a los routers de borde.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "BGP security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo BGP distribuye reglas de filtrado (match y acción) a los routers de borde, por ejemplo para mitigar DDoS?",
+    "opciones": {
+     "A": "Solo communities",
+     "B": "BGP flowspec",
+     "C": "Route reflection",
+     "D": "BGP-LS"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0073",
+   "numero": 73,
+   "tipo": "unica",
+   "enunciado": "Which technique blackholes attack traffic toward a victim prefix across the network by tagging a route with a community?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "HSRP"
+    },
+    {
+     "id": "B",
+     "texto": "BGP dampening"
+    },
+    {
+     "id": "C",
+     "texto": "LFA"
+    },
+    {
+     "id": "D",
+     "texto": "Remotely triggered black hole (RTBH)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En RTBH un router trigger anuncia la víctima con una community; los bordes ponen su next hop hacia Null0 y descartan el tráfico.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "BGP security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué técnica descarta en toda la red el tráfico de un ataque hacia un prefijo víctima marcando una ruta con una community?",
+    "opciones": {
+     "A": "HSRP",
+     "B": "BGP dampening",
+     "C": "LFA",
+     "D": "Remotely triggered black hole (RTBH)"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0074",
+   "numero": 74,
+   "tipo": "unica",
+   "enunciado": "Which feature limits how many prefixes a BGP neighbor can send before the session is reset or a warning is generated?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "next-hop-self"
+    },
+    {
+     "id": "B",
+     "texto": "soft-reconfiguration inbound"
+    },
+    {
+     "id": "C",
+     "texto": "route-reflector-client"
+    },
+    {
+     "id": "D",
+     "texto": "maximum-prefix"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "maximum-prefix protege de fugas de rutas: al superar el límite avisa o corta la sesión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Networking",
+   "subtema": "BGP security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué función limita cuántos prefijos puede enviar un vecino BGP antes de reiniciar la sesión o generar un aviso?",
+    "opciones": {
+     "A": "next-hop-self",
+     "B": "soft-reconfiguration inbound",
+     "C": "route-reflector-client",
+     "D": "maximum-prefix"
+    }
+   }
+  },
+  {
+   "id": "350-501-v1.1-0075",
+   "numero": 75,
+   "tipo": "unica",
+   "enunciado": "Which high availability feature lets the standby route processor take over while forwarding continues and neighbors keep their sessions?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "VRRP"
+    },
+    {
+     "id": "B",
+     "texto": "NSR with NSF"
+    },
+    {
+     "id": "C",
+     "texto": "STP"
+    },
+    {
+     "id": "D",
+     "texto": "HSRP"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NSF mantiene el reenvío durante la conmutación de RP; NSR mantiene el estado de los protocolos en el standby para que los vecinos no noten el cambio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "High availability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-501 SPCOR (Implementing and Operating Cisco Service Provider Network Core Technologies)"
+   },
+   "es": {
+    "enunciado": "¿Qué función de alta disponibilidad permite que el RP de respaldo tome el control mientras sigue el reenvío y los vecinos mantienen sus sesiones?",
+    "opciones": {
+     "A": "VRRP",
+     "B": "NSR con NSF",
+     "C": "STP",
+     "D": "HSRP"
+    }
+   }
+  }
+ ]
+}

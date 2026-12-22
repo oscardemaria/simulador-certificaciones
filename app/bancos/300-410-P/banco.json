@@ -1,0 +1,3408 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "300-410-P",
+  "titulo": "ENARSI 300-410 (banco propio según el temario oficial)",
+  "fuente": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI",
+  "puntajeAprobacion": 82,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 60,
+  "nota": "Cisco publica 90 minutos, pero no la cantidad de preguntas ni el corte; se usan 60 preguntas y 82 % como referencia. Pesos por dominio del temario oficial. No contiene preguntas del examen real.",
+  "temas": [
+   {
+    "tema": "1.0 Layer 3 Technologies",
+    "peso": 35
+   },
+   {
+    "tema": "2.0 VPN Technologies",
+    "peso": 20
+   },
+   {
+    "tema": "3.0 Infrastructure Security",
+    "peso": 20
+   },
+   {
+    "tema": "4.0 Infrastructure Services",
+    "peso": 25
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "300-410-P-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "R1 learns 10.50.0.0/16 from OSPF as an intra-area route and from an iBGP peer. No distances were changed. Which route is installed in the routing table?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The OSPF route, because 110 is lower than 200"
+    },
+    {
+     "id": "B",
+     "texto": "The iBGP route, because BGP carries more attributes"
+    },
+    {
+     "id": "C",
+     "texto": "Both routes, as equal-cost paths"
+    },
+    {
+     "id": "D",
+     "texto": "The iBGP route, because 20 is lower than 110"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con el mismo prefijo gana la menor distancia administrativa: OSPF 110 contra iBGP 200. El valor 20 corresponde a eBGP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "Distancia administrativa",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "R1 aprende 10.50.0.0/16 por OSPF como ruta intra-area y también de un vecino iBGP. No se cambió ninguna distancia. ¿Qué ruta se instala en la tabla?",
+    "opciones": {
+     "A": "La de OSPF, porque 110 es menor que 200",
+     "B": "La de iBGP, porque BGP lleva más atributos",
+     "C": "Las dos, como caminos de igual costo",
+     "D": "La de iBGP, porque 20 es menor que 110"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "A floating static route must back up an EIGRP internal route to 172.20.0.0/16. Which command meets the requirement?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ip route 172.20.0.0 255.255.0.0 192.0.2.1 5"
+    },
+    {
+     "id": "B",
+     "texto": "ip route 172.20.0.0 255.255.0.0 192.0.2.1 90 permanent"
+    },
+    {
+     "id": "C",
+     "texto": "ip route 172.20.0.0 255.255.0.0 192.0.2.1"
+    },
+    {
+     "id": "D",
+     "texto": "ip route 172.20.0.0 255.255.0.0 192.0.2.1 95"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La estática flotante necesita una distancia mayor que la del protocolo que respalda. EIGRP interno usa 90, así que 95 queda en espera hasta que la ruta EIGRP desaparece.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "Distancia administrativa",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Una ruta estática flotante debe respaldar una ruta interna de EIGRP hacia 172.20.0.0/16. ¿Qué comando cumple el requisito?"
+   }
+  },
+  {
+   "id": "300-410-P-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "This route map is used to redistribute connected routes. What happens to 10.1.1.0/24, which matches ACL 10?\n\nroute-map RM deny 10\n match ip address 10\nroute-map RM permit 20\n set tag 100",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It is not redistributed"
+    },
+    {
+     "id": "B",
+     "texto": "It is dropped from the routing table"
+    },
+    {
+     "id": "C",
+     "texto": "It is redistributed with tag 100"
+    },
+    {
+     "id": "D",
+     "texto": "It is redistributed without a tag"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La secuencia 10 es deny y la ACL permite el prefijo, así que hay coincidencia y no se redistribuye. La ruta sigue en la tabla local. El resto cae en la secuencia 20 y sale con tag 100.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "Route maps",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Este route map se usa para redistribuir rutas conectadas. ¿Qué pasa con 10.1.1.0/24, que coincide con la ACL 10?\n\nroute-map RM deny 10\n match ip address 10\nroute-map RM permit 20\n set tag 100",
+    "opciones": {
+     "A": "No se redistribuye",
+     "B": "Se elimina de la tabla de enrutamiento",
+     "C": "Se redistribuye con tag 100",
+     "D": "Se redistribuye sin tag"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Two routers perform mutual redistribution between OSPF and EIGRP. Which technique best prevents routes from being fed back into the domain where they originated?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Increase the OSPF reference bandwidth on both routers"
+    },
+    {
+     "id": "B",
+     "texto": "Tag routes when they are redistributed and deny that tag in the opposite direction"
+    },
+    {
+     "id": "C",
+     "texto": "Enable split horizon on the OSPF interfaces"
+    },
+    {
+     "id": "D",
+     "texto": "Configure both routers with the same router ID"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Marcar las rutas con un tag al redistribuir y negar ese tag en el sentido contrario evita la realimentación, sin mantener listas de prefijos. OSPF no usa split horizon y los router ID repetidos rompen la adyacencia o la base de datos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "Prevención de bucles",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Dos routers hacen redistribución mutua entre OSPF y EIGRP. ¿Qué técnica evita mejor que las rutas vuelvan al dominio donde nacieron?",
+    "opciones": {
+     "A": "Aumentar el ancho de banda de referencia de OSPF en ambos",
+     "B": "Poner un tag al redistribuir y negar ese tag en sentido contrario",
+     "C": "Activar split horizon en las interfaces OSPF",
+     "D": "Configurar el mismo router ID en ambos"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "An engineer configures the following, but no OSPF routes appear in EIGRP. What is missing?\n\nrouter eigrp 100\n redistribute ospf 1",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The no auto-summary command"
+    },
+    {
+     "id": "B",
+     "texto": "An OSPF distribute list"
+    },
+    {
+     "id": "C",
+     "texto": "A seed metric for the redistributed routes"
+    },
+    {
+     "id": "D",
+     "texto": "The subnets keyword"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EIGRP trata como inalcanzable la métrica de las rutas de otros protocolos si no se indica una semilla. Se define con metric en el redistribute o con default-metric. La palabra subnets se usa al redistribuir hacia OSPF.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "Redistribución",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Se configura lo siguiente, pero no aparece ninguna ruta OSPF en EIGRP. ¿Qué falta?\n\nrouter eigrp 100\n redistribute ospf 1",
+    "opciones": {
+     "A": "El comando no auto-summary",
+     "B": "Una distribute list de OSPF",
+     "C": "Una métrica semilla para las rutas redistribuidas",
+     "D": "La palabra subnets"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "Which routes does OSPF redistribute by default when a BGP process is redistributed into it on Cisco IOS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "All BGP routes"
+    },
+    {
+     "id": "B",
+     "texto": "Only iBGP-learned routes"
+    },
+    {
+     "id": "C",
+     "texto": "Only eBGP-learned routes"
+    },
+    {
+     "id": "D",
+     "texto": "No routes until a route map is applied"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por defecto IOS solo redistribuye a un IGP las rutas aprendidas por eBGP. Para incluir las de iBGP hace falta bgp redistribute-internal, con cuidado por el riesgo de bucles.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "Redistribución",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué rutas toma OSPF por defecto al redistribuir un proceso BGP en Cisco IOS?",
+    "opciones": {
+     "A": "Todas las rutas BGP",
+     "B": "Solo las aprendidas por iBGP",
+     "C": "Solo las aprendidas por eBGP",
+     "D": "Ninguna hasta aplicar un route map"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "Why does a router install a route to Null0 when it advertises an EIGRP summary?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To force load balancing between components"
+    },
+    {
+     "id": "B",
+     "texto": "To hide the component routes from the local table"
+    },
+    {
+     "id": "C",
+     "texto": "To drop packets for missing component networks and prevent a loop"
+    },
+    {
+     "id": "D",
+     "texto": "To authenticate the summary route"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La ruta a Null0 descarta el tráfico hacia subredes incluidas en el resumen que no existen. Sin ella, ese tráfico podría seguir una ruta por defecto y volver, formando un bucle.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "Sumarización",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Por qué un router instala una ruta a Null0 cuando anuncia un resumen EIGRP?",
+    "opciones": {
+     "A": "Para forzar balanceo entre componentes",
+     "B": "Para ocultar las rutas componentes de la tabla local",
+     "C": "Para descartar tráfico a redes componentes inexistentes y evitar bucles",
+     "D": "Para autenticar la ruta resumen"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "On which router is the area range command effective for summarizing OSPF intra-area prefixes toward another area?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only the ASBR"
+    },
+    {
+     "id": "B",
+     "texto": "The DR of the segment"
+    },
+    {
+     "id": "C",
+     "texto": "The ABR of the area that contains the prefixes"
+    },
+    {
+     "id": "D",
+     "texto": "Any internal router in the area"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los prefijos de un área se resumen en su ABR con area range. Las rutas externas se resumen en el ASBR con summary-address. Dentro del área todos deben tener la misma LSDB.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "Sumarización",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿En qué router tiene efecto area range para resumir prefijos intra-area de OSPF hacia otra área?",
+    "opciones": {
+     "A": "Solo en el ASBR",
+     "B": "En el DR del segmento",
+     "C": "En el ABR del área que contiene los prefijos",
+     "D": "En cualquier router interno del área"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "Policy-based routing is applied with ip policy route-map PBR on Gi0/1. Traffic generated by the router itself ignores the policy. Which command applies a policy to that traffic?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ip policy route-map PBR out"
+    },
+    {
+     "id": "B",
+     "texto": "ip local policy route-map PBR"
+    },
+    {
+     "id": "C",
+     "texto": "ip route-cache policy"
+    },
+    {
+     "id": "D",
+     "texto": "service-policy output PBR"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "ip policy en una interfaz solo afecta a los paquetes que entran por ella. El tráfico generado por el propio router necesita ip local policy, en configuración global.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "PBR",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Se aplicó PBR con ip policy route-map PBR en Gi0/1. El tráfico que genera el propio router ignora la política. ¿Qué comando aplica una política a ese tráfico?"
+   }
+  },
+  {
+   "id": "300-410-P-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "What is the difference between set ip next-hop and set ip default next-hop in a PBR route map?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "set ip next-hop works only with VRFs"
+    },
+    {
+     "id": "B",
+     "texto": "set ip default next-hop is used only when there is no explicit route to the destination"
+    },
+    {
+     "id": "C",
+     "texto": "set ip default next-hop always overrides the routing table"
+    },
+    {
+     "id": "D",
+     "texto": "set ip next-hop is used only when the routing table has no match"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "set ip next-hop se aplica antes de mirar la tabla. set ip default next-hop solo actúa si no hay una ruta explícita al destino; una ruta por defecto no cuenta como explícita.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "PBR",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué diferencia hay entre set ip next-hop y set ip default next-hop en un route map de PBR?",
+    "opciones": {
+     "A": "set ip next-hop solo funciona con VRF",
+     "B": "set ip default next-hop solo se usa si no hay ruta explícita al destino",
+     "C": "set ip default next-hop siempre pasa por encima de la tabla",
+     "D": "set ip next-hop solo se usa si la tabla no tiene coincidencia"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "An engineer enters vrf forwarding CUST-A on an interface that already has an IPv4 address. What must be done next?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Reload the router to activate the VRF"
+    },
+    {
+     "id": "B",
+     "texto": "Enable MPLS on the interface"
+    },
+    {
+     "id": "C",
+     "texto": "Configure a route target"
+    },
+    {
+     "id": "D",
+     "texto": "Reconfigure the IP address, because it is removed"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al asociar la interfaz a una VRF, IOS borra su dirección IP y hay que volver a ponerla. VRF-Lite no necesita MPLS ni route targets.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "VRF-Lite",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Se ingresa vrf forwarding CUST-A en una interfaz que ya tenía dirección IPv4. ¿Qué hay que hacer después?",
+    "opciones": {
+     "A": "Reiniciar el router para activar la VRF",
+     "B": "Activar MPLS en la interfaz",
+     "C": "Configurar un route target",
+     "D": "Volver a configurar la IP, porque se elimina"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "What is the main benefit of using BFD with a routing protocol?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It encrypts routing updates"
+    },
+    {
+     "id": "B",
+     "texto": "It detects forwarding path failures in less than a second with low overhead"
+    },
+    {
+     "id": "C",
+     "texto": "It calculates a backup path"
+    },
+    {
+     "id": "D",
+     "texto": "It replaces the routing protocol hello packets for neighbor discovery"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BFD detecta fallas de reenvío en milisegundos y avisa al protocolo, que reconverge. No descubre vecinos, no cifra ni calcula caminos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "BFD",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el principal beneficio de usar BFD con un protocolo de enrutamiento?",
+    "opciones": {
+     "A": "Cifra las actualizaciones",
+     "B": "Detecta fallas del camino en menos de un segundo y con poca carga",
+     "C": "Calcula un camino de respaldo",
+     "D": "Reemplaza los hello para descubrir vecinos"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "EIGRP on R1 shows these paths to 10.9.0.0/16. Which path is a feasible successor?\n\nVia R2: FD 3072, RD 2816\nVia R3: FD 3584, RD 3000\nVia R4: FD 4096, RD 3072",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Via R3"
+    },
+    {
+     "id": "B",
+     "texto": "Via R4"
+    },
+    {
+     "id": "C",
+     "texto": "Both R3 and R4"
+    },
+    {
+     "id": "D",
+     "texto": "Neither R3 nor R4"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El successor es R2, con FD 3072. La condición de factibilidad exige RD menor que esa FD: R3 cumple (3000 < 3072) y R4 no, porque 3072 no es menor que 3072.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "EIGRP: DUAL",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "EIGRP en R1 muestra estos caminos a 10.9.0.0/16. ¿Cuál es un feasible successor?\n\nVía R2: FD 3072, RD 2816\nVía R3: FD 3584, RD 3000\nVía R4: FD 4096, RD 3072",
+    "opciones": {
+     "A": "Vía R3",
+     "B": "Vía R4",
+     "C": "R3 y R4",
+     "D": "Ni R3 ni R4"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0014",
+   "numero": 14,
+   "tipo": "multiple",
+   "enunciado": "Two EIGRP routers on the same subnet do not form an adjacency. Which two mismatches cause this? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Router uptime"
+    },
+    {
+     "id": "B",
+     "texto": "Hold time"
+    },
+    {
+     "id": "C",
+     "texto": "K values"
+    },
+    {
+     "id": "D",
+     "texto": "Autonomous system number"
+    },
+    {
+     "id": "E",
+     "texto": "Interface bandwidth"
+    }
+   ],
+   "correctas": [
+    "C",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "El número de AS y los valores K deben coincidir. Los temporizadores pueden ser distintos en EIGRP, porque cada router anuncia su propio hold time, y el ancho de banda solo cambia la métrica.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "EIGRP: vecinos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Dos routers EIGRP de la misma subred no forman adyacencia. ¿Qué dos diferencias lo provocan? (Elige dos.)",
+    "opciones": {
+     "A": "Tiempo encendido del router",
+     "B": "Hold time",
+     "C": "Valores K",
+     "D": "Número de sistema autónomo",
+     "E": "Ancho de banda de la interfaz"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "A branch router causes EIGRP routes at headquarters to become stuck in active. Which feature on the branch router reduces the query scope?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "variance 2"
+    },
+    {
+     "id": "B",
+     "texto": "passive-interface default"
+    },
+    {
+     "id": "C",
+     "texto": "maximum-paths 1"
+    },
+    {
+     "id": "D",
+     "texto": "eigrp stub"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un router stub avisa a sus vecinos que no le envíen consultas para rutas perdidas. Así se acota el alcance de las queries y baja el riesgo de SIA.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "EIGRP: stub",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Un router de sucursal provoca que rutas EIGRP de la sede queden stuck in active. ¿Qué función en la sucursal reduce el alcance de las consultas?"
+   }
+  },
+  {
+   "id": "300-410-P-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "The successor metric is 2000. A feasible successor has a metric of 5000. What is the lowest variance value that allows load balancing across both paths?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "5"
+    },
+    {
+     "id": "B",
+     "texto": "3"
+    },
+    {
+     "id": "C",
+     "texto": "2"
+    },
+    {
+     "id": "D",
+     "texto": "4"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se usa el camino si su métrica es menor que variance × FD. Con 2 el límite es 4000 y no alcanza; con 3 es 6000 y sí entra 5000. Además debe ser feasible successor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "EIGRP: balanceo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "La métrica del successor es 2000. Un feasible successor tiene métrica 5000. ¿Cuál es el menor valor de variance que permite balancear entre ambos?"
+   }
+  },
+  {
+   "id": "300-410-P-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "Two OSPF routers remain in the EXSTART state. Which is the most likely cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The area IDs do not match"
+    },
+    {
+     "id": "B",
+     "texto": "The hello intervals do not match"
+    },
+    {
+     "id": "C",
+     "texto": "The process IDs do not match"
+    },
+    {
+     "id": "D",
+     "texto": "The interface MTU values do not match"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una diferencia de MTU traba el intercambio de DBD y deja la adyacencia en EXSTART o EXCHANGE. Hello o área distintos impiden siquiera descubrirse, y el process ID es solo local.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "OSPF: vecinos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Dos routers OSPF quedan en estado EXSTART. ¿Cuál es la causa más probable?",
+    "opciones": {
+     "A": "Los ID de área no coinciden",
+     "B": "Los intervalos hello no coinciden",
+     "C": "Los process ID no coinciden",
+     "D": "El MTU de las interfaces no coincide"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Which LSA types are blocked in a totally stubby area, apart from the type 3 default route?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Types 3, 4 and 5"
+    },
+    {
+     "id": "B",
+     "texto": "Types 1 and 2"
+    },
+    {
+     "id": "C",
+     "texto": "Type 7 only"
+    },
+    {
+     "id": "D",
+     "texto": "Types 2 and 5"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un área totally stubby no recibe LSA 3, 4 ni 5, salvo la ruta por defecto que inyecta el ABR como tipo 3. Las LSA 1 y 2 siempre existen dentro del área.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "OSPF: áreas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué tipos de LSA se bloquean en un área totally stubby, además de recibir la ruta por defecto tipo 3?",
+    "opciones": {
+     "A": "Tipos 3, 4 y 5",
+     "B": "Tipos 1 y 2",
+     "C": "Solo el tipo 7",
+     "D": "Tipos 2 y 5"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "An ASBR inside an NSSA redistributes static routes. How do those routes reach the backbone?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "As type 7 LSAs that an NSSA ABR translates to type 5"
+    },
+    {
+     "id": "B",
+     "texto": "As type 3 LSAs generated by the ASBR"
+    },
+    {
+     "id": "C",
+     "texto": "They cannot leave the NSSA"
+    },
+    {
+     "id": "D",
+     "texto": "As type 5 LSAs generated by the ASBR"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Dentro de la NSSA no se permiten LSA 5, por eso el ASBR genera tipo 7. El ABR las traduce a tipo 5 para el resto del dominio; si hay varios ABR, traduce el de mayor router ID.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "OSPF: áreas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Un ASBR dentro de una NSSA redistribuye rutas estáticas. ¿Cómo llegan esas rutas al backbone?",
+    "opciones": {
+     "A": "Como LSA tipo 7 que un ABR traduce a tipo 5",
+     "B": "Como LSA tipo 3 generadas por el ASBR",
+     "C": "No pueden salir de la NSSA",
+     "D": "Como LSA tipo 5 generadas por el ASBR"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "OSPF has an inter-area route with cost 20 and an intra-area route with cost 80 to the same prefix. Which one is preferred?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The intra-area route, regardless of cost"
+    },
+    {
+     "id": "B",
+     "texto": "The inter-area route, because its cost is lower"
+    },
+    {
+     "id": "C",
+     "texto": "Both, with unequal-cost load balancing"
+    },
+    {
+     "id": "D",
+     "texto": "The one learned first"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OSPF compara primero el tipo de ruta: intra-area, inter-area, externas/NSSA tipo 1 y luego tipo 2. El costo solo desempata entre rutas del mismo tipo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "OSPF: preferencia",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "OSPF tiene una ruta inter-area de costo 20 y una intra-area de costo 80 al mismo prefijo. ¿Cuál se prefiere?",
+    "opciones": {
+     "A": "La intra-area, sin importar el costo",
+     "B": "La inter-area, por tener menor costo",
+     "C": "Las dos, con balanceo desigual",
+     "D": "La que se aprendió primero"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Which OSPF network type elects a DR and requires neighbors to be configured manually?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Broadcast"
+    },
+    {
+     "id": "B",
+     "texto": "Point-to-multipoint"
+    },
+    {
+     "id": "C",
+     "texto": "Point-to-point"
+    },
+    {
+     "id": "D",
+     "texto": "Nonbroadcast"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Nonbroadcast (NBMA) elige DR/BDR y no usa multicast para descubrir vecinos, así que se declaran con neighbor. Broadcast elige DR pero descubre solo; los tipos punto a punto y punto a multipunto no eligen DR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "OSPF: tipos de red",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de red OSPF elige DR y necesita que los vecinos se configuren a mano?"
+   }
+  },
+  {
+   "id": "300-410-P-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "Through which kind of area can an OSPF virtual link be built?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A totally stubby area"
+    },
+    {
+     "id": "B",
+     "texto": "A stub area"
+    },
+    {
+     "id": "C",
+     "texto": "A normal transit area"
+    },
+    {
+     "id": "D",
+     "texto": "The backbone area only"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El enlace virtual cruza un área de tránsito con información completa de enrutamiento. No se permite a través de áreas stub ni NSSA.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "OSPF: virtual link",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿A través de qué tipo de área se puede armar un virtual link de OSPF?",
+    "opciones": {
+     "A": "Un área totally stubby",
+     "B": "Un área stub",
+     "C": "Un área de tránsito normal",
+     "D": "Solo el área backbone"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "An iBGP router receives a prefix whose next hop is the external peer of its neighbor. The prefix is not marked as best. What solves the problem on the border router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "neighbor 10.0.0.2 next-hop-self"
+    },
+    {
+     "id": "B",
+     "texto": "neighbor 10.0.0.2 ebgp-multihop 2"
+    },
+    {
+     "id": "C",
+     "texto": "neighbor 10.0.0.2 send-community"
+    },
+    {
+     "id": "D",
+     "texto": "neighbor 10.0.0.2 soft-reconfiguration inbound"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "iBGP no cambia el next hop. Si el vecino interno no tiene ruta a esa IP externa, el prefijo es inaccesible y no compite. El router de borde lo reemplaza por el suyo con next-hop-self.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "BGP: next hop",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Un router iBGP recibe un prefijo cuyo next hop es el peer externo de su vecino. El prefijo no queda como mejor ruta. ¿Qué lo resuelve en el router de borde?"
+   }
+  },
+  {
+   "id": "300-410-P-0024",
+   "numero": 24,
+   "tipo": "multiple",
+   "enunciado": "An eBGP session between loopback interfaces stays in the Idle or Active state. Both routers can ping each other's loopback. Which two commands are typically required? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "neighbor x.x.x.x next-hop-self"
+    },
+    {
+     "id": "B",
+     "texto": "neighbor x.x.x.x remove-private-as"
+    },
+    {
+     "id": "C",
+     "texto": "neighbor x.x.x.x ebgp-multihop 2"
+    },
+    {
+     "id": "D",
+     "texto": "neighbor x.x.x.x route-reflector-client"
+    },
+    {
+     "id": "E",
+     "texto": "neighbor x.x.x.x update-source Loopback0"
+    }
+   ],
+   "correctas": [
+    "C",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Entre loopbacks el vecino no está directamente conectado, así que eBGP necesita más TTL (ebgp-multihop) y que la sesión salga con la IP de la loopback (update-source).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "BGP: vecinos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Una sesión eBGP entre loopbacks queda en Idle o Active. Los dos routers alcanzan por ping la loopback del otro. ¿Qué dos comandos suelen hacer falta? (Elige dos.)"
+   }
+  },
+  {
+   "id": "300-410-P-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Which attribute is compared first in the Cisco BGP best-path selection when all paths have a reachable next hop?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Weight"
+    },
+    {
+     "id": "B",
+     "texto": "AS path length"
+    },
+    {
+     "id": "C",
+     "texto": "Local preference"
+    },
+    {
+     "id": "D",
+     "texto": "MED"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Cisco el orden empieza por weight (local al router), luego local preference, rutas originadas localmente, AS path, origen y MED.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "BGP: mejor camino",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué atributo compara primero Cisco al elegir la mejor ruta BGP si todos los next hop son alcanzables?"
+   }
+  },
+  {
+   "id": "300-410-P-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "A company with two ISPs wants inbound traffic to prefer ISP-A. Which action influences the choice of remote autonomous systems?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Lower the administrative distance of eBGP"
+    },
+    {
+     "id": "B",
+     "texto": "Prepend the AS path on updates sent to ISP-B"
+    },
+    {
+     "id": "C",
+     "texto": "Raise the weight on routes from ISP-A"
+    },
+    {
+     "id": "D",
+     "texto": "Raise the local preference on routes from ISP-A"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para influir en el tráfico entrante hay que cambiar lo que se anuncia: alargar el AS path hacia ISP-B lo hace menos atractivo. Local preference, weight y distancia afectan solo el tráfico saliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "BGP: políticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Una empresa con dos ISP quiere que el tráfico entrante prefiera al ISP-A. ¿Qué acción influye en los sistemas autónomos remotos?",
+    "opciones": {
+     "A": "Bajar la distancia administrativa de eBGP",
+     "B": "Repetir el AS en los anuncios hacia ISP-B (prepend)",
+     "C": "Subir weight en rutas de ISP-A",
+     "D": "Subir local preference en rutas de ISP-A"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "A route reflector receives a route from a nonclient iBGP peer. To which peers does it advertise the route?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "All iBGP peers, including other nonclients"
+    },
+    {
+     "id": "B",
+     "texto": "Clients and eBGP peers"
+    },
+    {
+     "id": "C",
+     "texto": "No peers"
+    },
+    {
+     "id": "D",
+     "texto": "Only other nonclients"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Lo aprendido de un no cliente se refleja a los clientes y se anuncia a eBGP, pero no a otros no clientes, que deben estar en malla completa. Lo aprendido de un cliente sí va a todos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "BGP: route reflector",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Un route reflector recibe una ruta de un vecino iBGP no cliente. ¿A quiénes la anuncia?",
+    "opciones": {
+     "A": "A todos los iBGP, incluidos otros no clientes",
+     "B": "A los clientes y a los vecinos eBGP",
+     "C": "A nadie",
+     "D": "Solo a otros no clientes"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "What does this prefix list permit?\n\nip prefix-list PL seq 5 permit 10.0.0.0/8 ge 24 le 24",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "All prefixes longer than /24 inside 10.0.0.0/8"
+    },
+    {
+     "id": "B",
+     "texto": "The 10.0.0.0/8 prefix only"
+    },
+    {
+     "id": "C",
+     "texto": "Only /24 prefixes inside 10.0.0.0/8"
+    },
+    {
+     "id": "D",
+     "texto": "All prefixes from /8 to /24 inside 10.0.0.0/8"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los primeros 8 bits deben coincidir con 10 y la longitud debe ser entre 24 y 24, es decir, exactamente /24. El propio 10.0.0.0/8 no entra.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "Filtrado de rutas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué permite esta prefix list?\n\nip prefix-list PL seq 5 permit 10.0.0.0/8 ge 24 le 24",
+    "opciones": {
+     "A": "Todos los prefijos más largos que /24",
+     "B": "Solo el prefijo 10.0.0.0/8",
+     "C": "Solo prefijos /24 dentro de 10.0.0.0/8",
+     "D": "Todos los prefijos de /8 a /24 dentro de 10.0.0.0/8"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "What does an MPLS label switch router use to forward a labeled packet?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The top label and the LFIB"
+    },
+    {
+     "id": "B",
+     "texto": "The inner label and the VRF table"
+    },
+    {
+     "id": "C",
+     "texto": "The source IP address and the FIB"
+    },
+    {
+     "id": "D",
+     "texto": "The destination IP address and the RIB"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un LSR reenvía según la etiqueta superior y la LFIB. No necesita mirar el encabezado IP ni la etiqueta interna de VPN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 VPN Technologies",
+   "subtema": "MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué usa un label switch router MPLS para reenviar un paquete etiquetado?",
+    "opciones": {
+     "A": "La etiqueta superior y la LFIB",
+     "B": "La etiqueta interna y la tabla VRF",
+     "C": "La IP origen y la FIB",
+     "D": "La IP destino y la RIB"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "Which transport does LDP use to discover directly connected neighbors and then to exchange labels?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "UDP 646 for discovery and TCP 646 for the session"
+    },
+    {
+     "id": "B",
+     "texto": "IP protocol 89 for both"
+    },
+    {
+     "id": "C",
+     "texto": "UDP 500 for discovery and TCP 646 for the session"
+    },
+    {
+     "id": "D",
+     "texto": "TCP 179 for both"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "LDP envía hellos por UDP 646 a 224.0.0.2 y luego abre una sesión TCP 646 para intercambiar etiquetas. TCP 179 es BGP y el protocolo 89 es OSPF.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 VPN Technologies",
+   "subtema": "MPLS: LDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué transporte usa LDP para descubrir vecinos conectados y luego intercambiar etiquetas?",
+    "opciones": {
+     "A": "UDP 646 para descubrir y TCP 646 para la sesión",
+     "B": "Protocolo IP 89 para ambos",
+     "C": "UDP 500 para descubrir y TCP 646 para la sesión",
+     "D": "TCP 179 para ambos"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "An LDP neighbor is discovered but the session does not come up. The LDP router ID is 10.255.0.2. What should be verified first?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "That the VRF names match"
+    },
+    {
+     "id": "B",
+     "texto": "That there is a route to 10.255.0.2"
+    },
+    {
+     "id": "C",
+     "texto": "That the route distinguisher is unique"
+    },
+    {
+     "id": "D",
+     "texto": "That BGP is enabled in the core"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por defecto la sesión TCP de LDP se abre hacia el router ID anunciado como dirección de transporte. Si no hay ruta a esa loopback, el hello funciona pero la sesión no sube.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 VPN Technologies",
+   "subtema": "MPLS: LDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Se descubre un vecino LDP pero la sesión no sube. El router ID de LDP es 10.255.0.2. ¿Qué hay que verificar primero?",
+    "opciones": {
+     "A": "Que coincidan los nombres de VRF",
+     "B": "Que haya ruta a 10.255.0.2",
+     "C": "Que el route distinguisher sea único",
+     "D": "Que BGP esté activo en el core"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of the implicit null label?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It identifies the customer VRF"
+    },
+    {
+     "id": "B",
+     "texto": "It encrypts the payload"
+    },
+    {
+     "id": "C",
+     "texto": "It asks the upstream router to remove the label before the last hop"
+    },
+    {
+     "id": "D",
+     "texto": "It marks packets that must be dropped"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El router de salida anuncia implicit null (valor 3) para que el penúltimo quite la etiqueta (PHP). Así el último salto evita una consulta doble.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 VPN Technologies",
+   "subtema": "MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirve la etiqueta implicit null?",
+    "opciones": {
+     "A": "Identifica la VRF del cliente",
+     "B": "Cifra la carga útil",
+     "C": "Pide al router anterior quitar la etiqueta antes del último salto",
+     "D": "Marca paquetes que se deben descartar"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "In an MPLS Layer 3 VPN, two customers use 10.0.0.0/24. Which value keeps the routes unique in MP-BGP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "LDP router ID"
+    },
+    {
+     "id": "B",
+     "texto": "Route distinguisher"
+    },
+    {
+     "id": "C",
+     "texto": "Local preference"
+    },
+    {
+     "id": "D",
+     "texto": "Route target"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El route distinguisher se antepone al prefijo IPv4 y forma una ruta VPNv4 única. El route target decide en qué VRF se importa o exporta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 VPN Technologies",
+   "subtema": "MPLS L3VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "En una VPN MPLS de capa 3, dos clientes usan 10.0.0.0/24. ¿Qué valor mantiene únicas las rutas en MP-BGP?"
+   }
+  },
+  {
+   "id": "300-410-P-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "PE1 receives a VPNv4 route, but it does not appear in the CUST-A VRF. Which configuration is the most likely problem?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The VRF name differs between PE routers"
+    },
+    {
+     "id": "B",
+     "texto": "The route-target import value does not match the exported value"
+    },
+    {
+     "id": "C",
+     "texto": "The CE router does not run LDP"
+    },
+    {
+     "id": "D",
+     "texto": "The route distinguisher differs between PE routers"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La importación depende de que un route target de importación coincida con uno exportado. El RD y el nombre de la VRF pueden ser distintos en cada PE, y el CE no participa en LDP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 VPN Technologies",
+   "subtema": "MPLS L3VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "PE1 recibe una ruta VPNv4, pero no aparece en la VRF CUST-A. ¿Qué configuración es el problema más probable?",
+    "opciones": {
+     "A": "El nombre de la VRF es distinto entre los PE",
+     "B": "El route-target de importación no coincide con el exportado",
+     "C": "El router CE no usa LDP",
+     "D": "El route distinguisher es distinto entre los PE"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "Which routers in an MPLS Layer 3 VPN need to know the customer routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only the route reflector"
+    },
+    {
+     "id": "B",
+     "texto": "All P and PE routers"
+    },
+    {
+     "id": "C",
+     "texto": "PE routers only, inside the provider network"
+    },
+    {
+     "id": "D",
+     "texto": "P routers only"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Dentro del proveedor, las rutas de cliente viven en las VRF de los PE. Los P solo conmutan por la etiqueta de transporte, y por eso la solución escala.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 VPN Technologies",
+   "subtema": "MPLS L3VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué routers de una VPN MPLS de capa 3 necesitan conocer las rutas del cliente?",
+    "opciones": {
+     "A": "Solo el route reflector",
+     "B": "Todos los P y PE",
+     "C": "Solo los PE, dentro de la red del proveedor",
+     "D": "Solo los P"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "Which protocol lets a DMVPN spoke learn the public address of another spoke?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "GRE keepalive"
+    },
+    {
+     "id": "B",
+     "texto": "IKE"
+    },
+    {
+     "id": "C",
+     "texto": "LDP"
+    },
+    {
+     "id": "D",
+     "texto": "NHRP"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NHRP asocia la IP del túnel con la IP pública (NBMA). El hub actúa como servidor y los spokes se registran y consultan.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 VPN Technologies",
+   "subtema": "DMVPN: NHRP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo permite a un spoke de DMVPN conocer la dirección pública de otro spoke?"
+   }
+  },
+  {
+   "id": "300-410-P-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "What is the advantage of an mGRE interface on the DMVPN hub?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It removes the need for a routing protocol"
+    },
+    {
+     "id": "B",
+     "texto": "One tunnel interface serves many spokes"
+    },
+    {
+     "id": "C",
+     "texto": "It encrypts traffic without IPsec"
+    },
+    {
+     "id": "D",
+     "texto": "It lets spokes share the same tunnel IP address"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con mGRE una sola interfaz atiende a todos los spokes, sin tunnel destination fijo. No cifra: para eso se aplica un perfil IPsec.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 VPN Technologies",
+   "subtema": "DMVPN: mGRE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué ventaja da una interfaz mGRE en el hub de DMVPN?",
+    "opciones": {
+     "A": "Elimina la necesidad de un protocolo de enrutamiento",
+     "B": "Una sola interfaz de túnel atiende a muchos spokes",
+     "C": "Cifra el tráfico sin IPsec",
+     "D": "Permite que los spokes compartan la misma IP de túnel"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Which pair of commands enables DMVPN phase 3 shortcut switching?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ip nhrp nhs on the hub and no ip nhrp map on the spokes"
+    },
+    {
+     "id": "B",
+     "texto": "tunnel mode gre ip on the hub and spokes"
+    },
+    {
+     "id": "C",
+     "texto": "ip nhrp redirect on the hub and ip nhrp shortcut on the spokes"
+    },
+    {
+     "id": "D",
+     "texto": "ip nhrp shortcut on the hub and ip nhrp redirect on the spokes"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En fase 3 el hub avisa con ip nhrp redirect que existe un camino mejor y el spoke instala el atajo con ip nhrp shortcut. Eso permite resumir rutas en el hub.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 VPN Technologies",
+   "subtema": "DMVPN: fases",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué par de comandos activa los atajos de DMVPN fase 3?",
+    "opciones": {
+     "A": "ip nhrp nhs en el hub y no ip nhrp map en los spokes",
+     "B": "tunnel mode gre ip en hub y spokes",
+     "C": "ip nhrp redirect en el hub e ip nhrp shortcut en los spokes",
+     "D": "ip nhrp shortcut en el hub e ip nhrp redirect en los spokes"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "EIGRP runs over a DMVPN phase 2 network. Spokes do not learn each other's networks. Which command is needed on the hub tunnel interface?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "no ip split-horizon eigrp 100"
+    },
+    {
+     "id": "B",
+     "texto": "ip summary-address eigrp 100 0.0.0.0 0.0.0.0"
+    },
+    {
+     "id": "C",
+     "texto": "passive-interface Tunnel0"
+    },
+    {
+     "id": "D",
+     "texto": "eigrp stub connected"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El hub aprende las redes por Tunnel0 y split horizon impide anunciarlas por la misma interfaz. Se desactiva para que lleguen a los demás spokes. En fase 2 también se usa no ip next-hop-self eigrp para el tráfico directo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 VPN Technologies",
+   "subtema": "DMVPN: EIGRP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "EIGRP corre sobre una red DMVPN fase 2. Los spokes no aprenden las redes de los otros. ¿Qué comando hace falta en el túnel del hub?"
+   }
+  },
+  {
+   "id": "300-410-P-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "DMVPN tunnels work, but large TCP transfers stall while ping succeeds. Which configuration on the tunnel interface is commonly applied?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "keepalive 10 3"
+    },
+    {
+     "id": "B",
+     "texto": "bandwidth 1400"
+    },
+    {
+     "id": "C",
+     "texto": "ip mtu 1400 and ip tcp adjust-mss 1360"
+    },
+    {
+     "id": "D",
+     "texto": "ip mtu 1500 and no ip tcp adjust-mss"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "GRE e IPsec agregan encabezados. Con un MTU de 1400 y MSS de 1360 (1400 menos 40 de IP y TCP) se evita la fragmentación o el descarte de paquetes grandes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 VPN Technologies",
+   "subtema": "DMVPN: MTU",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Los túneles DMVPN funcionan, pero las transferencias TCP grandes se traban aunque el ping responde. ¿Qué configuración se suele aplicar en el túnel?",
+    "opciones": {
+     "A": "keepalive 10 3",
+     "B": "bandwidth 1400",
+     "C": "ip mtu 1400 e ip tcp adjust-mss 1360",
+     "D": "ip mtu 1500 y no ip tcp adjust-mss"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "How is IPsec protection normally applied to a DMVPN tunnel?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "tunnel protection ipsec profile DMVPN-PROF"
+    },
+    {
+     "id": "B",
+     "texto": "ip nhrp authentication SECRET"
+    },
+    {
+     "id": "C",
+     "texto": "crypto map DMVPN-MAP on the tunnel source interface with one peer per spoke"
+    },
+    {
+     "id": "D",
+     "texto": "tunnel key 100"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El perfil IPsec se aplica en la interfaz de túnel y NHRP aporta las direcciones de los pares. ip nhrp authentication viaja en texto claro y tunnel key solo distingue túneles.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 VPN Technologies",
+   "subtema": "DMVPN: IPsec",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Cómo se aplica normalmente la protección IPsec a un túnel DMVPN?",
+    "opciones": {
+     "A": "tunnel protection ipsec profile DMVPN-PROF",
+     "B": "ip nhrp authentication SECRET",
+     "C": "crypto map DMVPN-MAP en la interfaz origen, con un par por spoke",
+     "D": "tunnel key 100"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "Two DMVPN clouds share the same tunnel source interface on a router. Traffic reaches the wrong tunnel. Which command separates them?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ip mtu with a different value for each cloud"
+    },
+    {
+     "id": "B",
+     "texto": "ip nhrp holdtime with a different value for each cloud"
+    },
+    {
+     "id": "C",
+     "texto": "tunnel destination on each mGRE interface"
+    },
+    {
+     "id": "D",
+     "texto": "tunnel key with a different value for each cloud"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con el mismo origen, el router distingue los túneles por la clave GRE, que debe coincidir en todos los miembros de cada nube. Una interfaz mGRE no lleva destino fijo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 VPN Technologies",
+   "subtema": "DMVPN: mGRE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Dos nubes DMVPN comparten la misma interfaz origen en un router y el tráfico llega al túnel equivocado. ¿Qué comando las separa?",
+    "opciones": {
+     "A": "ip mtu con un valor distinto por nube",
+     "B": "ip nhrp holdtime con un valor distinto por nube",
+     "C": "tunnel destination en cada interfaz mGRE",
+     "D": "tunnel key con un valor distinto por nube"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "The TACACS+ servers are unreachable. What happens to a user who logs in with this configuration?\n\naaa authentication login default group tacacs+ local",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The router denies access immediately"
+    },
+    {
+     "id": "B",
+     "texto": "The router checks the local user database"
+    },
+    {
+     "id": "C",
+     "texto": "The router grants access without a password"
+    },
+    {
+     "id": "D",
+     "texto": "The router asks for the enable password only"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El segundo método se usa solo si el primero no responde. Si TACACS+ contesta que la clave es incorrecta, no se prueba la base local.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure Security",
+   "subtema": "AAA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Los servidores TACACS+ no responden. ¿Qué pasa con un usuario que inicia sesión con esta configuración?\n\naaa authentication login default group tacacs+ local",
+    "opciones": {
+     "A": "El router niega el acceso de inmediato",
+     "B": "El router consulta la base de usuarios local",
+     "C": "El router da acceso sin clave",
+     "D": "El router pide solo la clave enable"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0044",
+   "numero": 44,
+   "tipo": "multiple",
+   "enunciado": "Which two statements describe TACACS+ compared with RADIUS? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It uses UDP ports 1812 and 1813"
+    },
+    {
+     "id": "B",
+     "texto": "It encrypts only the password"
+    },
+    {
+     "id": "C",
+     "texto": "It separates authentication, authorization and accounting"
+    },
+    {
+     "id": "D",
+     "texto": "It cannot authorize individual commands"
+    },
+    {
+     "id": "E",
+     "texto": "It uses TCP port 49"
+    }
+   ],
+   "correctas": [
+    "C",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "TACACS+ usa TCP 49, protege todo el cuerpo del mensaje y separa las tres funciones, por lo que permite autorizar comando por comando. RADIUS usa UDP 1812/1813 y oculta solo la clave.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure Security",
+   "subtema": "AAA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué dos afirmaciones describen a TACACS+ frente a RADIUS? (Elige dos.)",
+    "opciones": {
+     "A": "Usa los puertos UDP 1812 y 1813",
+     "B": "Cifra solo la contraseña",
+     "C": "Separa autenticación, autorización y contabilidad",
+     "D": "No puede autorizar comandos individuales",
+     "E": "Usa el puerto TCP 49"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "After aaa new-model is enabled, console access must keep working without contacting any server. Which configuration is appropriate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "no aaa authorization console"
+    },
+    {
+     "id": "B",
+     "texto": "enable secret on the console line"
+    },
+    {
+     "id": "C",
+     "texto": "aaa authentication login default group radius, and no login under line con 0"
+    },
+    {
+     "id": "D",
+     "texto": "aaa authentication login CON local, and login authentication CON under line con 0"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una lista con nombre aplicada a la consola la independiza de la lista default. Con el usuario local creado, el acceso no depende de la red.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure Security",
+   "subtema": "AAA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Después de activar aaa new-model, la consola debe seguir funcionando sin consultar servidores. ¿Qué configuración corresponde?",
+    "opciones": {
+     "A": "no aaa authorization console",
+     "B": "enable secret en la línea de consola",
+     "C": "aaa authentication login default group radius, y no login en line con 0",
+     "D": "aaa authentication login CON local, y login authentication CON en line con 0"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "This ACL is applied inbound on Gi0/0. Users report that web browsing to 192.0.2.10 fails. Why?\n\nip access-list extended WEB\n 10 deny tcp any host 192.0.2.10\n 20 permit tcp any host 192.0.2.10 eq 443\n 30 permit ip any any",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Sequence 30 is missing the established keyword"
+    },
+    {
+     "id": "B",
+     "texto": "Sequence 10 matches before the permit statement"
+    },
+    {
+     "id": "C",
+     "texto": "The ACL must be applied outbound"
+    },
+    {
+     "id": "D",
+     "texto": "The implicit deny blocks the traffic"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las ACL se evalúan en orden y paran en la primera coincidencia. La línea 10 bloquea todo TCP a ese host, así que la 20 nunca actúa. Hay que poner el permit antes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure Security",
+   "subtema": "ACL IPv4",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Esta ACL se aplica de entrada en Gi0/0. Los usuarios no pueden navegar a 192.0.2.10. ¿Por qué?\n\nip access-list extended WEB\n 10 deny tcp any host 192.0.2.10\n 20 permit tcp any host 192.0.2.10 eq 443\n 30 permit ip any any",
+    "opciones": {
+     "A": "A la secuencia 30 le falta established",
+     "B": "La secuencia 10 coincide antes que el permit",
+     "C": "La ACL debe aplicarse de salida",
+     "D": "El deny implícito bloquea el tráfico"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "A time-based ACL does not match during the configured hours. What should be checked first?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The router clock and time zone"
+    },
+    {
+     "id": "B",
+     "texto": "The OSPF timers"
+    },
+    {
+     "id": "C",
+     "texto": "The MTU of the interface"
+    },
+    {
+     "id": "D",
+     "texto": "The ACL number range"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El time-range depende del reloj del router. Se comprueba con show clock y show time-range, y conviene sincronizarlo con NTP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure Security",
+   "subtema": "ACL IPv4",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Una ACL basada en horario no coincide en las horas configuradas. ¿Qué se revisa primero?",
+    "opciones": {
+     "A": "El reloj y la zona horaria del router",
+     "B": "Los temporizadores de OSPF",
+     "C": "El MTU de la interfaz",
+     "D": "El rango de números de la ACL"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "An IPv6 ACL ends with an explicit deny ipv6 any any. After it is applied, IPv6 neighbors on the link become unreachable. What is the reason?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Neighbor discovery uses UDP 546"
+    },
+    {
+     "id": "B",
+     "texto": "The ACL must use wildcard masks"
+    },
+    {
+     "id": "C",
+     "texto": "The explicit deny overrides the implicit permits for neighbor discovery"
+    },
+    {
+     "id": "D",
+     "texto": "IPv6 ACLs cannot be applied to physical interfaces"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al final de una ACL IPv6 hay permisos implícitos para NS y NA antes del deny implícito. Un deny explícito los anula, y hay que permitir nd-na y nd-ns a mano. IPv6 no usa máscaras wildcard en ACL.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure Security",
+   "subtema": "ACL IPv6",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Una ACL IPv6 termina con deny ipv6 any any explícito. Al aplicarla, los vecinos IPv6 del enlace quedan inalcanzables. ¿Cuál es el motivo?",
+    "opciones": {
+     "A": "Neighbor discovery usa UDP 546",
+     "B": "La ACL debe usar máscaras wildcard",
+     "C": "El deny explícito anula los permisos implícitos de neighbor discovery",
+     "D": "Las ACL IPv6 no se aplican a interfaces físicas"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "A router has asymmetric paths to two ISPs. Which uRPF mode verifies the source without dropping valid asymmetric traffic?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ip access-group in on both links"
+    },
+    {
+     "id": "B",
+     "texto": "ip verify unicast source reachable-via rx"
+    },
+    {
+     "id": "C",
+     "texto": "ip verify unicast source reachable-via any"
+    },
+    {
+     "id": "D",
+     "texto": "ip verify unicast source reachable-via rx allow-default on both links"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El modo loose (any) solo exige que exista una ruta al origen por cualquier interfaz. El modo strict (rx) exige que el camino de vuelta sea la interfaz de entrada y descarta tráfico asimétrico.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure Security",
+   "subtema": "uRPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Un router tiene caminos asimétricos hacia dos ISP. ¿Qué modo de uRPF verifica el origen sin descartar tráfico asimétrico válido?",
+    "opciones": {
+     "A": "ip access-group in en ambos enlaces",
+     "B": "ip verify unicast source reachable-via rx",
+     "C": "ip verify unicast source reachable-via any",
+     "D": "ip verify unicast source reachable-via rx allow-default en ambos enlaces"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "Where is a CoPP policy applied?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Under each physical interface, with service-policy output"
+    },
+    {
+     "id": "B",
+     "texto": "Under line vty, with access-class"
+    },
+    {
+     "id": "C",
+     "texto": "Under the routing process"
+    },
+    {
+     "id": "D",
+     "texto": "Under control-plane, with service-policy input"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "CoPP usa MQC (class map y policy map) y se aplica en control-plane. Así protege la CPU de todo el tráfico dirigido al router, sin importar la interfaz.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure Security",
+   "subtema": "CoPP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Dónde se aplica una política CoPP?",
+    "opciones": {
+     "A": "En cada interfaz física, con service-policy output",
+     "B": "En line vty, con access-class",
+     "C": "En el proceso de enrutamiento",
+     "D": "En control-plane, con service-policy input"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "OSPF adjacencies flap after CoPP is deployed. show policy-map control-plane shows drops in class-default. What is the best correction?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Raise the OSPF cost of the interfaces"
+    },
+    {
+     "id": "B",
+     "texto": "Apply the policy in the output direction"
+    },
+    {
+     "id": "C",
+     "texto": "Match OSPF (IP protocol 89) in its own class with an adequate rate"
+    },
+    {
+     "id": "D",
+     "texto": "Remove class-default from the policy"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OSPF está cayendo en class-default y compite con el resto. Una clase propia para el protocolo 89, con tasa suficiente, protege la adyacencia sin quitar la protección de la CPU.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure Security",
+   "subtema": "CoPP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Las adyacencias OSPF se caen después de activar CoPP. show policy-map control-plane muestra descartes en class-default. ¿Cuál es la mejor corrección?",
+    "opciones": {
+     "A": "Subir el costo OSPF de las interfaces",
+     "B": "Aplicar la política de salida",
+     "C": "Clasificar OSPF (protocolo IP 89) en su propia clase con tasa adecuada",
+     "D": "Quitar class-default de la política"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "In a CoPP class map that references an ACL, what does a deny entry in the ACL mean?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The traffic is not matched by that class and is evaluated by the next one"
+    },
+    {
+     "id": "B",
+     "texto": "The traffic is permitted without a limit forever"
+    },
+    {
+     "id": "C",
+     "texto": "The traffic is dropped immediately"
+    },
+    {
+     "id": "D",
+     "texto": "The ACL is ignored"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En una clase, la ACL solo clasifica. Deny significa «no pertenece a esta clase», y el paquete sigue con la clase siguiente. El descarte lo decide la acción del policy map.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure Security",
+   "subtema": "CoPP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "En un class map de CoPP que usa una ACL, ¿qué significa una línea deny de la ACL?",
+    "opciones": {
+     "A": "El tráfico no coincide con esa clase y pasa a la siguiente",
+     "B": "El tráfico se permite sin límite para siempre",
+     "C": "El tráfico se descarta de inmediato",
+     "D": "La ACL se ignora"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "Hosts on an access VLAN receive a wrong IPv6 default gateway from an unauthorized device. Which feature blocks the cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IPv6 uRPF on the core"
+    },
+    {
+     "id": "B",
+     "texto": "RA Guard"
+    },
+    {
+     "id": "C",
+     "texto": "DHCPv6 relay"
+    },
+    {
+     "id": "D",
+     "texto": "BPDU Guard"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El gateway IPv6 se aprende de los Router Advertisement. RA Guard descarta los RA que llegan por puertos donde no debe haber un router.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure Security",
+   "subtema": "IPv6 first-hop security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Los equipos de una VLAN de acceso reciben un gateway IPv6 incorrecto desde un dispositivo no autorizado. ¿Qué función bloquea la causa?",
+    "opciones": {
+     "A": "uRPF IPv6 en el core",
+     "B": "RA Guard",
+     "C": "DHCPv6 relay",
+     "D": "BPDU Guard"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "Which IPv6 first-hop security feature drops traffic whose source address is not in the binding table?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IPv6 Destination Guard"
+    },
+    {
+     "id": "B",
+     "texto": "IPv6 Source Guard"
+    },
+    {
+     "id": "C",
+     "texto": "RA Guard"
+    },
+    {
+     "id": "D",
+     "texto": "DHCPv6 Guard"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Source Guard compara el origen con la tabla de asociaciones que llena IPv6 snooping. DHCPv6 Guard bloquea servidores no autorizados y Destination Guard controla la resolución de destinos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure Security",
+   "subtema": "IPv6 first-hop security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué función de seguridad IPv6 de primer salto descarta tráfico cuyo origen no está en la tabla de asociaciones?"
+   }
+  },
+  {
+   "id": "300-410-P-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "What builds the IPv6 binding table on a Cisco switch?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Inspection of neighbor discovery and DHCPv6 messages"
+    },
+    {
+     "id": "B",
+     "texto": "CDP announcements"
+    },
+    {
+     "id": "C",
+     "texto": "MAC address aging"
+    },
+    {
+     "id": "D",
+     "texto": "OSPFv3 LSAs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IPv6 snooping observa los mensajes ND y DHCPv6 y registra dirección, MAC, puerto y VLAN. Otras funciones, como Source Guard, usan esa tabla.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure Security",
+   "subtema": "IPv6 first-hop security",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué construye la tabla de asociaciones IPv6 en un switch Cisco?",
+    "opciones": {
+     "A": "La inspección de neighbor discovery y DHCPv6",
+     "B": "Los anuncios CDP",
+     "C": "El envejecimiento de direcciones MAC",
+     "D": "Las LSA de OSPFv3"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "SSH access must be allowed only from 10.10.0.0/16. Which configuration achieves this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "access-class 10 in under line vty, with ACL 10 permitting 10.10.0.0 0.0.255.255"
+    },
+    {
+     "id": "B",
+     "texto": "access-class 10 in under line con 0"
+    },
+    {
+     "id": "C",
+     "texto": "ip access-group 10 in under line vty, with ACL 10 permitting 10.10.0.0 0.0.255.255"
+    },
+    {
+     "id": "D",
+     "texto": "access-class 10 out under line vty"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "access-class con dirección in filtra quién puede abrir sesión en las líneas VTY. ip access-group es para interfaces, y out controla las sesiones que salen desde el router.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure Security",
+   "subtema": "Acceso al equipo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "El acceso SSH debe permitirse solo desde 10.10.0.0/16. ¿Qué configuración lo logra?",
+    "opciones": {
+     "A": "access-class 10 in en line vty, con la ACL 10 permitiendo 10.10.0.0 0.0.255.255",
+     "B": "access-class 10 in en line con 0",
+     "C": "ip access-group 10 in en line vty, con esa misma ACL",
+     "D": "access-class 10 out en line vty"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0057",
+   "numero": 57,
+   "tipo": "multiple",
+   "enunciado": "An administrator can use Telnet but not SSH on a new router. Which two items are required for SSH? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A TFTP server"
+    },
+    {
+     "id": "B",
+     "texto": "An HTTP server"
+    },
+    {
+     "id": "C",
+     "texto": "An SNMP community"
+    },
+    {
+     "id": "D",
+     "texto": "An RSA key pair"
+    },
+    {
+     "id": "E",
+     "texto": "transport input ssh, or an equivalent setting, on the VTY lines"
+    }
+   ],
+   "correctas": [
+    "D",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "SSH necesita un par de claves RSA (que a su vez requiere hostname y dominio, o una etiqueta) y que las líneas VTY acepten SSH con transport input. También hace falta un método de login con usuario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "Gestión: SSH",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Un administrador puede usar Telnet pero no SSH en un router nuevo. ¿Qué dos elementos necesita SSH? (Elige dos.)",
+    "opciones": {
+     "A": "Un servidor TFTP",
+     "B": "Un servidor HTTP",
+     "C": "Una comunidad SNMP",
+     "D": "Un par de claves RSA",
+     "E": "transport input ssh, o equivalente, en las líneas VTY"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "A file copy to a router with SCP fails, although SSH login works. Which command is most likely missing?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ip http secure-server"
+    },
+    {
+     "id": "B",
+     "texto": "ip tftp source-interface Loopback0"
+    },
+    {
+     "id": "C",
+     "texto": "ip scp server enable"
+    },
+    {
+     "id": "D",
+     "texto": "ip ftp username admin"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "SCP usa SSH, pero el servidor SCP se activa aparte. También requiere que el usuario tenga privilegio suficiente, normalmente con autorización AAA exec.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "Gestión: SCP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Falla la copia de un archivo hacia un router con SCP, aunque el login por SSH funciona. ¿Qué comando falta con mayor probabilidad?"
+   }
+  },
+  {
+   "id": "300-410-P-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "All VTY lines are in use by idle sessions. Which command on the VTY lines prevents this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "logging synchronous"
+    },
+    {
+     "id": "B",
+     "texto": "no login"
+    },
+    {
+     "id": "C",
+     "texto": "privilege level 15"
+    },
+    {
+     "id": "D",
+     "texto": "exec-timeout 5 0"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "exec-timeout 5 0 cierra las sesiones con 5 minutos de inactividad. Con exec-timeout 0 0 nunca se cierran, que suele ser la causa del problema.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "Gestión: VTY",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Todas las líneas VTY están ocupadas por sesiones inactivas. ¿Qué comando en las VTY lo evita?"
+   }
+  },
+  {
+   "id": "300-410-P-0060",
+   "numero": 60,
+   "tipo": "unica",
+   "enunciado": "Which SNMPv3 security level provides both authentication and encryption?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "authPriv"
+    },
+    {
+     "id": "B",
+     "texto": "community string RW"
+    },
+    {
+     "id": "C",
+     "texto": "authNoPriv"
+    },
+    {
+     "id": "D",
+     "texto": "noAuthNoPriv"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "authPriv autentica y cifra. authNoPriv solo autentica, y noAuthNoPriv no hace ninguna de las dos. Las comunidades son de v1 y v2c, en texto claro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "SNMP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué nivel de seguridad de SNMPv3 ofrece autenticación y cifrado?"
+   }
+  },
+  {
+   "id": "300-410-P-0061",
+   "numero": 61,
+   "tipo": "unica",
+   "enunciado": "An NMS polls a router with SNMPv2c and receives no answer. Ping works. The configuration is shown. What is the cause?\n\naccess-list 20 permit 10.5.5.10\nsnmp-server community NETMON ro 20\n\nThe NMS address is 10.5.5.100.",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The trap host is not configured"
+    },
+    {
+     "id": "B",
+     "texto": "The community must be configured as rw"
+    },
+    {
+     "id": "C",
+     "texto": "ACL 20 does not permit the NMS address"
+    },
+    {
+     "id": "D",
+     "texto": "SNMPv2c requires a user name"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La comunidad solo responde a los orígenes que permite la ACL 20, y 10.5.5.100 no está. Para consultas alcanza con ro, y el host de traps no influye en el polling.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "SNMP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Un NMS consulta un router con SNMPv2c y no recibe respuesta. El ping funciona. Se muestra la configuración. ¿Cuál es la causa?\n\naccess-list 20 permit 10.5.5.10\nsnmp-server community NETMON ro 20\n\nLa dirección del NMS es 10.5.5.100.",
+    "opciones": {
+     "A": "No está configurado el host de traps",
+     "B": "La comunidad debe ser rw",
+     "C": "La ACL 20 no permite la dirección del NMS",
+     "D": "SNMPv2c requiere un usuario"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0062",
+   "numero": 62,
+   "tipo": "unica",
+   "enunciado": "The command logging trap warnings is configured. Which severity levels are sent to the syslog server?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "0 through 5"
+    },
+    {
+     "id": "B",
+     "texto": "4 through 7"
+    },
+    {
+     "id": "C",
+     "texto": "4 only"
+    },
+    {
+     "id": "D",
+     "texto": "0 through 4"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El nivel configurado incluye todos los más graves. Warnings es 4, así que se envían de 0 (emergencies) a 4. El 5 es notifications.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "Syslog",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Está configurado logging trap warnings. ¿Qué niveles de severidad se envían al servidor syslog?",
+    "opciones": {
+     "A": "De 0 a 5",
+     "B": "De 4 a 7",
+     "C": "Solo 4",
+     "D": "De 0 a 4"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0063",
+   "numero": 63,
+   "tipo": "unica",
+   "enunciado": "Debug output is not displayed during an SSH session, although debugging is enabled. Which command solves this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "terminal monitor"
+    },
+    {
+     "id": "B",
+     "texto": "logging console"
+    },
+    {
+     "id": "C",
+     "texto": "service timestamps debug"
+    },
+    {
+     "id": "D",
+     "texto": "debug all"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los mensajes van a la consola por defecto. terminal monitor los muestra en la sesión VTY actual, si logging monitor tiene un nivel adecuado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "Logging",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "La salida de debug no se ve en una sesión SSH, aunque el debug está activo. ¿Qué comando lo resuelve?"
+   }
+  },
+  {
+   "id": "300-410-P-0064",
+   "numero": 64,
+   "tipo": "unica",
+   "enunciado": "A busy router must be debugged for only one interface to limit CPU load. Which command is used before enabling the debug?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "debug condition interface GigabitEthernet0/1"
+    },
+    {
+     "id": "B",
+     "texto": "logging buffered 4096"
+    },
+    {
+     "id": "C",
+     "texto": "debug all"
+    },
+    {
+     "id": "D",
+     "texto": "undebug all"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El debug condicional limita los mensajes a lo que cumple la condición. Nunca conviene usar debug all en producción.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "Debug condicional",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Hay que depurar una sola interfaz de un router cargado para no saturar la CPU. ¿Qué comando se usa antes de activar el debug?"
+   }
+  },
+  {
+   "id": "300-410-P-0065",
+   "numero": 65,
+   "tipo": "unica",
+   "enunciado": "Log messages must show the date and the time with milliseconds. Which command is required?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "clock timezone UTC 0"
+    },
+    {
+     "id": "B",
+     "texto": "service timestamps log datetime msec"
+    },
+    {
+     "id": "C",
+     "texto": "logging trap debugging"
+    },
+    {
+     "id": "D",
+     "texto": "service timestamps log uptime"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "service timestamps log datetime msec agrega fecha, hora y milisegundos. Con uptime muestra el tiempo encendido. NTP asegura que la hora sea correcta entre equipos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "Logging",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Los mensajes de log deben mostrar fecha y hora con milisegundos. ¿Qué comando se necesita?"
+   }
+  },
+  {
+   "id": "300-410-P-0066",
+   "numero": 66,
+   "tipo": "unica",
+   "enunciado": "Clients in VLAN 30 do not get an address from a DHCP server in another subnet. Where is ip helper-address configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "On the access ports of VLAN 30"
+    },
+    {
+     "id": "B",
+     "texto": "On the Layer 3 interface of VLAN 30"
+    },
+    {
+     "id": "C",
+     "texto": "On the DHCP server"
+    },
+    {
+     "id": "D",
+     "texto": "On the interface facing the DHCP server"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El relay va en la interfaz que recibe el broadcast del cliente. Convierte el pedido en unicast y pone su IP en giaddr, que el servidor usa para elegir el pool.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "DHCPv4",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Los clientes de la VLAN 30 no reciben dirección de un servidor DHCP en otra subred. ¿Dónde se configura ip helper-address?",
+    "opciones": {
+     "A": "En los puertos de acceso de la VLAN 30",
+     "B": "En la interfaz de capa 3 de la VLAN 30",
+     "C": "En el servidor DHCP",
+     "D": "En la interfaz hacia el servidor DHCP"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0067",
+   "numero": 67,
+   "tipo": "unica",
+   "enunciado": "A router acts as a DHCP server. Clients get an address but cannot reach other networks. Which pool command is missing?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "dns-server 10.30.0.1"
+    },
+    {
+     "id": "B",
+     "texto": "domain-name example.com"
+    },
+    {
+     "id": "C",
+     "texto": "default-router 10.30.0.1"
+    },
+    {
+     "id": "D",
+     "texto": "lease 0 8"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "default-router entrega la puerta de enlace (opción 3). Sin ella los clientes solo se comunican dentro de su subred.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "DHCPv4",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Un router es servidor DHCP. Los clientes reciben dirección, pero no llegan a otras redes. ¿Qué comando falta en el pool?"
+   }
+  },
+  {
+   "id": "300-410-P-0068",
+   "numero": 68,
+   "tipo": "unica",
+   "enunciado": "IPv6 hosts must use SLAAC for addresses and DHCPv6 only for the DNS server. Which interface command signals this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ipv6 nd managed-config-flag"
+    },
+    {
+     "id": "B",
+     "texto": "ipv6 nd other-config-flag"
+    },
+    {
+     "id": "C",
+     "texto": "ipv6 address dhcp"
+    },
+    {
+     "id": "D",
+     "texto": "ipv6 nd ra suppress all"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La marca O indica DHCPv6 sin estado: dirección por SLAAC y otros datos por DHCPv6. La marca M indica que la dirección también se pide por DHCPv6.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "DHCPv6",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Los equipos IPv6 deben usar SLAAC para la dirección y DHCPv6 solo para el servidor DNS. ¿Qué comando de interfaz lo indica?"
+   }
+  },
+  {
+   "id": "300-410-P-0069",
+   "numero": 69,
+   "tipo": "multiple",
+   "enunciado": "A static default route must be removed when the ISP gateway stops responding. Which three elements are combined? (Choose three.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An EEM applet that reloads the router"
+    },
+    {
+     "id": "B",
+     "texto": "An IP SLA ICMP echo operation"
+    },
+    {
+     "id": "C",
+     "texto": "The track keyword on the static route"
+    },
+    {
+     "id": "D",
+     "texto": "A track object linked to the operation"
+    },
+    {
+     "id": "E",
+     "texto": "A NetFlow exporter"
+    }
+   ],
+   "correctas": [
+    "B",
+    "C",
+    "D"
+   ],
+   "seleccionesRequeridas": 3,
+   "explicacion": "IP SLA mide, track convierte el resultado en un estado y la ruta estática con track se retira si el estado es down. Hay que programar la operación con ip sla schedule.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "IP SLA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Una ruta estática por defecto debe retirarse cuando el gateway del ISP deja de responder. ¿Qué tres elementos se combinan? (Elige tres.)",
+    "opciones": {
+     "A": "Un applet EEM que reinicie el router",
+     "B": "Una operación IP SLA icmp-echo",
+     "C": "La palabra track en la ruta estática",
+     "D": "Un objeto track asociado a la operación",
+     "E": "Un exportador NetFlow"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0070",
+   "numero": 70,
+   "tipo": "unica",
+   "enunciado": "An IP SLA UDP jitter operation fails although the target responds to ping. What is required on the target Cisco router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "snmp-server enable traps"
+    },
+    {
+     "id": "B",
+     "texto": "ip sla schedule"
+    },
+    {
+     "id": "C",
+     "texto": "ip nhrp redirect"
+    },
+    {
+     "id": "D",
+     "texto": "ip sla responder"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "udp-jitter necesita que el destino marque tiempos y responda en el puerto indicado. Eso lo hace el responder. icmp-echo no lo requiere.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "IP SLA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "Una operación IP SLA udp-jitter falla aunque el destino responde al ping. ¿Qué se necesita en el router Cisco de destino?"
+   }
+  },
+  {
+   "id": "300-410-P-0071",
+   "numero": 71,
+   "tipo": "multiple",
+   "enunciado": "Which three components make up a working Flexible NetFlow configuration on an interface? (Choose three.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Flow record"
+    },
+    {
+     "id": "B",
+     "texto": "Flow community"
+    },
+    {
+     "id": "C",
+     "texto": "Flow trap"
+    },
+    {
+     "id": "D",
+     "texto": "Flow exporter"
+    },
+    {
+     "id": "E",
+     "texto": "Flow monitor"
+    }
+   ],
+   "correctas": [
+    "A",
+    "D",
+    "E"
+   ],
+   "seleccionesRequeridas": 3,
+   "explicacion": "El record define campos clave y no clave, el exporter indica el colector y el monitor los une y se aplica a la interfaz. Sin exporter los datos quedan solo en el equipo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "NetFlow",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué tres componentes forman una configuración completa de Flexible NetFlow en una interfaz? (Elige tres.)"
+   }
+  },
+  {
+   "id": "300-410-P-0072",
+   "numero": 72,
+   "tipo": "unica",
+   "enunciado": "The NetFlow collector receives no data. show flow monitor cache displays active flows. What should be checked next?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The MTU of the monitored interface"
+    },
+    {
+     "id": "B",
+     "texto": "The OSPF neighbor state on the collector"
+    },
+    {
+     "id": "C",
+     "texto": "The exporter destination, UDP port and source interface"
+    },
+    {
+     "id": "D",
+     "texto": "The match fields in the flow record"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si la caché tiene flujos, el record y el monitor funcionan. Falta revisar la exportación: destino, puerto, interfaz origen, ruta y si el exporter está asociado al monitor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "NetFlow",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "El colector NetFlow no recibe datos. show flow monitor cache muestra flujos activos. ¿Qué se revisa después?",
+    "opciones": {
+     "A": "El MTU de la interfaz monitoreada",
+     "B": "El estado OSPF del colector",
+     "C": "El destino, el puerto UDP y la interfaz origen del exporter",
+     "D": "Los campos match del flow record"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0073",
+   "numero": 73,
+   "tipo": "unica",
+   "enunciado": "In Cisco DNA Center Assurance, what does a low client health score that is caused by the onboarding stage indicate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A missing QoS policy on the WAN"
+    },
+    {
+     "id": "B",
+     "texto": "Problems with association, authentication or DHCP"
+    },
+    {
+     "id": "C",
+     "texto": "An expired software license"
+    },
+    {
+     "id": "D",
+     "texto": "High CPU on the core switch"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La salud del cliente considera el ingreso (asociación, autenticación, DHCP) y la calidad de la conexión. Un puntaje bajo en onboarding apunta a esos pasos. El producto hoy se llama Catalyst Center.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "DNA Center Assurance",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "En Cisco DNA Center Assurance, ¿qué indica un puntaje bajo de salud del cliente causado por la etapa de onboarding?",
+    "opciones": {
+     "A": "Falta de una política QoS en la WAN",
+     "B": "Problemas de asociación, autenticación o DHCP",
+     "C": "Una licencia vencida",
+     "D": "CPU alta en el switch core"
+    }
+   }
+  },
+  {
+   "id": "300-410-P-0074",
+   "numero": 74,
+   "tipo": "unica",
+   "enunciado": "Which Cisco DNA Center Assurance tool shows the hop-by-hop path between two endpoints and the ACLs that may block traffic?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Network Hierarchy"
+    },
+    {
+     "id": "B",
+     "texto": "Image Repository"
+    },
+    {
+     "id": "C",
+     "texto": "Path Trace"
+    },
+    {
+     "id": "D",
+     "texto": "Template Editor"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Path Trace dibuja el recorrido entre origen y destino y puede señalar ACL e interfaces con problemas. Las otras opciones son de diseño y aprovisionamiento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Infrastructure Services",
+   "subtema": "DNA Center Assurance",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta de Cisco DNA Center Assurance muestra el camino salto a salto entre dos extremos y las ACL que pueden bloquear el tráfico?"
+   }
+  }
+ ]
+}
