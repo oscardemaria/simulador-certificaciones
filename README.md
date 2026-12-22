@@ -6,6 +6,23 @@ Funciona en Windows, macOS y Linux. Solo necesita Python 3.8 o superior, sin ins
 
 ![Pantalla para elegir un examen](docs/examen.jpg)
 
+## Qué incluye
+
+- **Portada con mapa de red.** Cada nodo es un fabricante y el número indica cuántas preguntas tiene. Al pulsarlo, la lista muestra solo sus exámenes.
+- **Modo examen y modo estudio.** Con tiempo y resultado al final, o con la corrección y la explicación de cada pregunta.
+- **Resultado por tema.** Muestra qué temas repasar y permite reintentar solo las falladas.
+- **Carga de bancos propios.** Lee un PDF o un JSON en el navegador y muestra las preguntas antes de guardarlas.
+- **Inglés y español**, con cambio en cualquier pregunta.
+- **Tema claro u oscuro**, según la configuración de tu sistema, en computadora y celular.
+
+| Resultado del examen | Revisión de un PDF cargado |
+|---|---|
+| ![Resultado con porcentaje por tema](docs/resultados.jpg) | ![Preguntas reconocidas en un PDF](docs/revision.jpg) |
+| **Tema oscuro** | **En el celular** |
+| ![Portada en tema oscuro](docs/oscuro.jpg) | ![Portada y pregunta en el celular](docs/celular.jpg) |
+
+**Ir a:** [Instalación](#instalación) · [Uso](#uso) · [Cargar tus bancos](#cargar-tus-bancos) · [Formato JSON](#formato-json) · [Bancos incluidos](#bancos-incluidos) · [Servidor](#instalarlo-en-un-servidor)
+
 ## Instalación
 
 ```bash
@@ -36,7 +53,7 @@ Los lanzadores buscan la última versión en cada inicio con `git pull`. Si desc
 
 ## Uso
 
-1. En **Examen**, busca el examen o filtra por fabricante y elígelo.
+1. En **Examen**, elige un fabricante en el mapa de red o en los filtros, o busca por código, y selecciona el examen.
 2. Elige el modo:
    - **Modo examen**: con tiempo, y el resultado al terminar.
    - **Modo estudio**: corrige y explica cada pregunta al pulsar Siguiente.
