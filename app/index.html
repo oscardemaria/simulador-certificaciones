@@ -74,6 +74,8 @@ label{display:block}.mute{color:var(--mute)}.small{font-size:14px}
 .trad{font-size:13px;background:var(--sub);border:1px solid var(--line);color:var(--mute);padding:6px 10px;border-radius:8px;margin-bottom:8px}
 .verd{font-size:20px;font-weight:700;margin-bottom:6px}
 .exp{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.exp h4{margin:18px 0 8px;font:600 16px/1.3 Sora,Inter,sans-serif}.exp h4:first-child{margin-top:0}.exp p{margin:8px 0;max-width:75ch}
+.exp pre{margin:8px 0;padding:12px 14px;overflow-x:auto;white-space:pre;overflow-wrap:normal;font:13px/1.5 "JetBrains Mono",monospace;background:var(--abismo);color:#e4eef2;border-radius:8px}
 .side{border-left:1px solid var(--line);overflow:auto;background:var(--sub)}
 .side table{width:100%;border-collapse:collapse;font-size:14px}
 .side th{position:sticky;top:0;background:var(--navy2);color:#fff;text-align:left;padding:6px 8px;font-weight:600}
@@ -216,6 +218,7 @@ summary{cursor:pointer;font-weight:600}
           <div class="chips">
             <label class="chip"><input type="checkbox" id="optShuffle" checked> Orden aleatorio</label>
             <label class="chip"><input type="checkbox" id="optSelf"> Incluir arrastrar y laboratorios</label>
+            <label class="chip hide" id="wLab"><input type="checkbox" id="optLab"> Solo laboratorios <span class="mute" id="nLab"></span></label>
             <label class="chip hide" id="wPeso" title="Reparte las preguntas por tema según el peso del temario oficial"><input type="checkbox" id="optPeso" checked> Reparto por tema como el examen real</label>
           </div>
           <div><div class="small mute" style="margin-bottom:6px">Temas</div><div class="chips" id="topics"></div></div>
@@ -365,7 +368,7 @@ function renderCat(){
   const ok=banks.filter(b=>(!provF||b.prov===provF)&&(!t||(b.codigo+' '+b.titulo+' '+b.prov).toLowerCase().includes(t)));
   $('#exList').innerHTML=pv.map(p=>{const l=ok.filter(b=>b.prov===p);if(!l.length)return'';return `<h3>${esc(p)} <span>${l.length} ${l.length===1?'examen':'exámenes'}</span></h3>`+l.map(b=>{
     const h=hist.filter(x=>x.bank===b.key),mejor=h.length?Math.max(...h.map(x=>x.pct)):null;
-    return `<button class="ex" data-bank="${esc(b.key)}" aria-pressed="${b.key===selKey}"><span><b class="cod">${esc(b.codigo||b.titulo)}</b><br><span class="small mute">${esc(b.codigo?b.titulo:'')}</span></span><span class="n small">${b.n??'…'} preg.</span><span class="n small">${mejor===null?'<span class="mute">sin intentos</span>':`mejor <b>${esc(mejor)}%</b>`}</span></button>`}).join('')}).join('')||`<p class="mute" style="padding:18px;margin:0">${banks.length?'Ningún examen coincide con la búsqueda.':'Todavía no hay exámenes. Agrega uno en “Cargar bancos”.'}</p>`;
+    return `<button class="ex" data-bank="${esc(b.key)}" aria-pressed="${b.key===selKey}"><span><b class="cod">${esc(b.codigo||b.titulo)}</b><br><span class="small mute">${esc(b.codigo?b.titulo:'')}${b.labs?` · <b>${b.labs} ${b.labs===1?'laboratorio':'laboratorios'}</b>`:''}</span></span><span class="n small">${b.n??'…'} preg.</span><span class="n small">${mejor===null?'<span class="mute">sin intentos</span>':`mejor <b>${esc(mejor)}%</b>`}</span></button>`}).join('')}).join('')||`<p class="mute" style="padding:18px;margin:0">${banks.length?'Ningún examen coincide con la búsqueda.':'Todavía no hay exámenes. Agrega uno en “Cargar bancos”.'}</p>`;
   const tq=banks.reduce((a,b)=>a+(b.n||0),0);
   topoN=pv.map(p=>({p,n:banks.reduce((a,b)=>a+(b.prov===p?b.n||0:0),0)}));topo();
   $('#figs').innerHTML=[[banks.length,'exámenes'],[tq.toLocaleString('es'),'preguntas'],[hist.length>=30?'30+':hist.length,'intentos']].map(([n,l])=>`<div><dt>${l}</dt><dd>${n}</dd></div>`).join('');
@@ -393,7 +396,7 @@ async function elegir(k,ir){
   let b;try{b=await cargarBanco(m)}catch(e){if(turno===selN)$('#cfgSub').textContent='No se pudo descargar este banco. Revisa la conexión y vuelve a elegirlo.';return}
   if(turno!==selN)return;bank=b;$('#btnStart').disabled=false;
   $('#cfgTitle').textContent=b.codigo||b.titulo;$('#cfgSub').textContent=b.codigo?b.titulo:'';
-  $('#nPass').value=b.aprob||80;$('#nMin').value=b.min??90;$('#nQ').value=Math.min(b.nEx||60,b.qs.length);
+  $('#nPass').value=b.aprob||80;const nl=labs(b);$('#wLab').classList.toggle('hide',!nl);$('#nLab').textContent=nl;if(!nl)$('#optLab').checked=false;sugeridos();
   $('#wPeso').classList.toggle('hide',!b.pesos.length);$('#exNota').textContent=b.nota;
   const nums=b.qs.map(q=>+q.numero||0);$('#rFrom').value=nums.length?nums.reduce((a,x)=>Math.min(a,x))||1:1;$('#rTo').value=nums.reduce((a,x)=>Math.max(a,x),0)||b.qs.length;
   const temas=[...new Set(b.qs.map(q=>q.tema))].sort();
@@ -457,10 +460,13 @@ async function descargar(m){const data=JSON.stringify(m.raw,null,1),nom=(m.codig
   if(window.claude?.use){try{const d=await window.claude.use('downloads');if(d){await d.save({filename:nom,data});return}}catch(e){return}
     dialog('Descargar banco','<p class="mute" style="margin:0">Aquí no se puede descargar. Abre el simulador en tu equipo para exportarlo.</p>');return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=nom;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-function pool(){if(!bank)return[];const ts=new Set([...document.querySelectorAll('#topics input:checked')].map(i=>i.value));const self=$('#optSelf').checked;
+function pool(){if(!bank)return[];const ts=new Set([...document.querySelectorAll('#topics input:checked')].map(i=>i.value));const lab=soloLab(),self=$('#optSelf').checked;
   const a=+$('#rFrom').value||0,z=+$('#rTo').value||1e9;
-  const p=bank.qs.filter(q=>ts.has(q.tema)&&(self||q.tipo==='unica'||q.tipo==='multiple')&&q.numero>=a&&q.numero<=z);
-  $('#poolInfo').textContent=p.length===1?'1 pregunta disponible con estos filtros.':`${p.length} preguntas disponibles con estos filtros.`;return p}
+  const p=bank.qs.filter(q=>ts.has(q.tema)&&(lab?q.tipo==='laboratorio':self||q.tipo==='unica'||q.tipo==='multiple')&&q.numero>=a&&q.numero<=z);
+  $('#poolInfo').textContent=(lab?(p.length===1?'1 laboratorio disponible':`${p.length} laboratorios disponibles`):p.length===1?'1 pregunta disponible':`${p.length} preguntas disponibles`)+' con estos filtros.'+(lab?' Los resuelves en tu propio laboratorio y luego comparas con la solución.':'');return p}
+const labs=b=>b.qs.filter(q=>q.tipo==='laboratorio').length,soloLab=()=>$('#optLab').checked;
+/* cantidad y minutos sugeridos: los del examen, o todos los laboratorios sin límite de tiempo */
+function sugeridos(){const lab=soloLab();$('#nQ').value=lab?labs(bank):Math.min(bank.nEx||60,bank.qs.length);$('#nMin').value=lab?0:bank.min??90;$('#optSelf').disabled=$('#optPeso').disabled=lab}
 function renderSessions(){
   const ss=(store.get('simx.sessions')||[]).filter(s=>!s.done);
   $('#sessList').innerHTML=ss.length?ss.map((s,k)=>{const b=banks.find(x=>x.key===s.bank);const ans=Object.values(s.resp).filter(r=>r.length).length+Object.keys(s.self).length;
@@ -528,7 +534,9 @@ function renderQ(){
   $('#qView').innerHTML=h;$('#qView').querySelectorAll('.t,.exp').forEach(e=>e.style.fontSize=(zoomPct/100)+'em');$('#qView').scrollTop=0;
   if(!$('#side').classList.contains('hide'))renderList();
 }
-function expl(q){return `${q.explicacion?`<div class="exp">${esc(q.explicacion)}</div>`:''}${q.imagenesExplicacion.length?`<div class="shots">${q.imagenesExplicacion.map(p=>img(q,p,'Explicación')).join('')}</div>`:''}`}
+/* las soluciones con bloques ``` (laboratorios propios) separan texto, subtítulos ### y configuración */
+const rico=t=>!/^(```|### )/m.test(t)?esc(t):t.split(/^```\n?/m).map((p,i)=>i%2?`<pre tabindex="0">${esc(p.trimEnd())}</pre>`:p.split('\n').filter(l=>l.trim()).map(l=>l.startsWith('### ')?`<h4>${esc(l.slice(4))}</h4>`:`<p>${esc(l)}</p>`).join('')).join('');
+function expl(q){return `${q.explicacion?`<div class="exp">${rico(q.explicacion)}</div>`:''}${q.imagenesExplicacion.length?`<div class="shots">${q.imagenesExplicacion.map(p=>img(q,p,'Explicación')).join('')}</div>`:''}`}
 function stat(id){const q=Q(id);if(S.review||S.shown[id]||showAns){const g=grade(q);if(g===1)return['✔','st-g'];if(g===0)return['✘','st-b']}
   if(S.mk.includes(id))return['★','st-m'];return answered(id)?['●','st-a']:['○','mute']}
 function renderList(){
@@ -615,7 +623,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.delsess){store.set('simx.sessions',(store.get('simx.sessions')||[]).filter(x=>x.sid!==t.dataset.delsess));renderSessions();return}
   switch(t.id){
     case'btnStart':{const p=pool();if(!p.length)return;const n=Math.max(1,Math.min(p.length,+$('#nQ').value||p.length));
-      let sel=$('#optShuffle').checked?shuffle(p).slice(0,n):p.slice(0,n);if(bank.pesos.length&&$('#optPeso').checked)sel=porPeso(p,n,bank.pesos);start(sel.map(q=>q.id),{modo:cfg.modo,min:Math.max(0,+$('#nMin').value||0),aprob:+$('#nPass').value||80});break}
+      let sel=$('#optShuffle').checked?shuffle(p).slice(0,n):p.slice(0,n);if(bank.pesos.length&&$('#optPeso').checked&&!soloLab())sel=porPeso(p,n,bank.pesos);start(sel.map(q=>q.id),{modo:cfg.modo,min:Math.max(0,+$('#nMin').value||0),aprob:+$('#nPass').value||80});break}
     case'btnPrev':go(S.i-1);break;case'btnNext':next();break;
     case'btnReview':$('#revPop').classList.toggle('hide');break;
     case'btnShowAns':if(S.modo==='practica'||S.review){showAns=!showAns;renderQ()}break;
@@ -653,6 +661,7 @@ document.addEventListener('keydown',e=>{
   else if(/^[a-fA-F]$/.test(e.key))pick(e.key.toUpperCase());
   else if((e.key==='m'||e.key==='M')&&!S.review)$('#chkMark').click();
 });
+$('#optLab').addEventListener('change',()=>{if(bank){sugeridos();pool()}});
 $('#file').addEventListener('change',e=>recibir(e.target.files[0]));
 $('#buscar').addEventListener('input',renderCat);
 const tieneArchivo=e=>[...(e.dataTransfer?.types||[])].includes('Files');
@@ -690,7 +699,7 @@ tab();
 (async()=>{
   /* bancos/index.json = [{"id","ruta","titulo","preguntas"}]. Sin "preguntas" (un banco recién registrado) se lee el banco para contarlas. */
   let list=null;try{const r=await fetch('bancos/index.json',{cache:'no-cache'});if(r.ok)list=await r.json()}catch(e){}
-  const served=(Array.isArray(list)?list:[]).map(it=>{if(it.paquetes)PACKED.add(it.ruta||'');return{key:it.id,codigo:it.codigo||it.id,titulo:it.titulo||'',n:it.preguntas,ruta:it.ruta||'',prov:it.proveedor||provDe(it.id)}});
+  const served=(Array.isArray(list)?list:[]).map(it=>{if(it.paquetes)PACKED.add(it.ruta||'');return{key:it.id,codigo:it.codigo||it.id,titulo:it.titulo||'',n:it.preguntas,labs:it.laboratorios||0,ruta:it.ruta||'',prov:it.proveedor||provDe(it.id)}});
   let own=[];try{const viejos=store.get('simx.banks');if(viejos){for(const[key,raw]of Object.entries(viejos))await db.put({key,raw});store.del('simx.banks')}
     own=(await db.all()).flatMap(({key,raw})=>{try{return[propio(key,raw)]}catch(e){return[]}})}catch(e){}
   own.forEach(m=>{if(served.some(s=>s.key===m.key))m.key=m.full.key=m.key+' (mío)'});

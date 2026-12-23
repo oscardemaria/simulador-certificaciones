@@ -4148,6 +4148,102 @@
      "D": "BFD usa los mismos temporizadores que los hellos de OSPF"
     }
    }
+  },
+  {
+   "id": "JN0-352-LAB-01",
+   "numero": 91,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: VLANs, trunk and IRB on EX switches\n\nTwo EX switches with ELS syntax. SW1 is the gateway of both VLANs.\n\nTasks\n1. Create VLANs v10 and v20 on both switches.\n2. Join the switches with an LACP aggregated link (ae0) in trunk mode.\n3. Configure the IRB interfaces of SW1 as gateways.\n4. On SW2, assign an access port and limit it to three MAC addresses.",
+   "imagenes": [
+    "img/lab-01.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### Los dos switches\n```\nset vlans v10 vlan-id 10\nset vlans v20 vlan-id 20\nset chassis aggregated-devices ethernet device-count 1\ndelete interfaces ge-0/0/46\ndelete interfaces ge-0/0/47\nset interfaces ge-0/0/46 ether-options 802.3ad ae0\nset interfaces ge-0/0/47 ether-options 802.3ad ae0\nset interfaces ae0 aggregated-ether-options lacp active\nset interfaces ae0 unit 0 family ethernet-switching interface-mode trunk\nset interfaces ae0 unit 0 family ethernet-switching vlan members [ v10 v20 ]\n```\n\n### SW1\n```\nset interfaces irb unit 10 family inet address 192.168.10.1/24\nset interfaces irb unit 20 family inet address 192.168.20.1/24\nset vlans v10 l3-interface irb.10\nset vlans v20 l3-interface irb.20\ncommit\n```\n\n### SW2\n```\nset interfaces ge-0/0/1 unit 0 family ethernet-switching interface-mode access\nset interfaces ge-0/0/1 unit 0 family ethernet-switching vlan members v10\nset switch-options interface ge-0/0/1.0 interface-mac-limit 3\nset switch-options interface ge-0/0/1.0 interface-mac-limit packet-action drop\ncommit\n```\n\n### Verificación\n```\nSW1> show vlans\nSW1> show lacp interfaces                    (Collecting distributing)\nSW1> show interfaces irb terse\nSW2> show ethernet-switching table\n```\nError típico: olvidar \"l3-interface\". La IRB existe, pero queda down porque no está asociada a ninguna VLAN. También queda down si la VLAN no tiene ningún puerto activo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Layer 2 Switching and VLANs",
+   "subtema": "VLAN / IRB",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: VLAN, trunk e IRB en switches EX\n\nDos switches EX con sintaxis ELS. SW1 es el gateway de las dos VLAN.\n\nTareas\n1. Crear las VLAN v10 y v20 en los dos switches.\n2. Unir los switches con un enlace agregado LACP (ae0) en modo trunk.\n3. Configurar las interfaces IRB de SW1 como gateways.\n4. En SW2, asignar un puerto de acceso y limitarlo a tres direcciones MAC."
+   }
+  },
+  {
+   "id": "JN0-352-LAB-02",
+   "numero": 92,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Multi-area OSPF with a stub area and authentication\n\nR2 is the ABR. Area 10 has routers with little memory and must receive only a default route.\n\nTasks\n1. Configure areas 0 and 10 with point-to-point links.\n2. Make area 10 stub without summaries, with a default route of metric 10.\n3. Summarize 172.16.0.0/22 of area 10 toward area 0.\n4. Authenticate the area 0 link with MD5.",
+   "imagenes": [
+    "img/lab-02.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\nset protocols ospf area 0 interface ge-0/0/0.0 interface-type p2p\nset protocols ospf area 0 interface ge-0/0/0.0 authentication md5 1 key Lab-Ospf\nset protocols ospf area 0 interface lo0.0 passive\ncommit\n```\n\n### R2\n```\nset protocols ospf area 0 interface ge-0/0/0.0 interface-type p2p\nset protocols ospf area 0 interface ge-0/0/0.0 authentication md5 1 key Lab-Ospf\nset protocols ospf area 0 interface lo0.0 passive\nset protocols ospf area 10 stub default-metric 10 no-summaries\nset protocols ospf area 10 area-range 172.16.0.0/22\nset protocols ospf area 10 interface ge-0/0/1.0 interface-type p2p\ncommit\n```\n\n### R3\n```\nset protocols ospf area 10 stub\nset protocols ospf area 10 interface ge-0/0/0.0 interface-type p2p\nset protocols ospf area 10 interface ge-0/0/1.0 passive\nset protocols ospf area 10 interface lo0.0 passive\ncommit\n```\n\n### Verificación\n```\nR3> show route protocol ospf                 (solo 0.0.0.0/0, métrica 11)\nR1> show route 172.16.0.0/16                 (solo 172.16.0.0/22)\nR2> show ospf overview\nR2> show ospf neighbor\n```\nEn Junos el ABR no inyecta la ruta por defecto en un área stub hasta que se configura \"default-metric\". Es distinto de Cisco, que lo hace solo.\nError típico: omitir \"stub\" en R3. El bit E de los hellos no coincide y la vecindad no se forma.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. OSPF",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: OSPF multiárea con área stub y autenticación\n\nR2 es el ABR. El área 10 tiene routers con poca memoria y debe recibir solo una ruta por defecto.\n\nTareas\n1. Configurar las áreas 0 y 10 con enlaces punto a punto.\n2. Hacer que el área 10 sea stub sin resúmenes, con ruta por defecto de métrica 10.\n3. Resumir 172.16.0.0/22 del área 10 hacia el área 0.\n4. Autenticar el enlace del área 0 con MD5."
+   }
+  },
+  {
+   "id": "JN0-352-LAB-03",
+   "numero": 93,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: iBGP and eBGP with policies\n\nR1 and R2 (AS 65001) use iBGP on loopbacks. R1 has eBGP with the provider (AS 64501).\n\nTasks\n1. Configure both groups. OSPF already carries the loopbacks.\n2. Announce to the provider only the aggregate 203.0.113.0/24.\n3. Accept from the provider only the default route, with local preference 150.\n4. R2 must be able to use the routes learned by R1.",
+   "imagenes": [
+    "img/lab-03.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\nset routing-options autonomous-system 65001\nset routing-options aggregate route 203.0.113.0/24\nset policy-options policy-statement A-ISP term PROPIO from protocol aggregate\nset policy-options policy-statement A-ISP term PROPIO from route-filter 203.0.113.0/24 exact\nset policy-options policy-statement A-ISP term PROPIO then accept\nset policy-options policy-statement A-ISP term RESTO then reject\nset policy-options policy-statement DE-ISP term DEFECTO from route-filter 0.0.0.0/0 exact\nset policy-options policy-statement DE-ISP term DEFECTO then local-preference 150\nset policy-options policy-statement DE-ISP term DEFECTO then accept\nset policy-options policy-statement DE-ISP term RESTO then reject\nset policy-options policy-statement NHS term 1 from protocol bgp\nset policy-options policy-statement NHS term 1 from route-type external\nset policy-options policy-statement NHS term 1 then next-hop self\nset protocols bgp group ISP type external\nset protocols bgp group ISP peer-as 64501\nset protocols bgp group ISP neighbor 198.51.100.1\nset protocols bgp group ISP import DE-ISP\nset protocols bgp group ISP export A-ISP\nset protocols bgp group INTERNO type internal\nset protocols bgp group INTERNO local-address 10.255.0.1\nset protocols bgp group INTERNO neighbor 10.255.0.2\nset protocols bgp group INTERNO export NHS\ncommit\n```\n\n### R2\n```\nset routing-options autonomous-system 65001\nset protocols bgp group INTERNO type internal\nset protocols bgp group INTERNO local-address 10.255.0.2\nset protocols bgp group INTERNO neighbor 10.255.0.1\ncommit\n```\n\n### Verificación\n```\nR1> show bgp summary\nR1> show route advertising-protocol bgp 198.51.100.1\nR1> show route receive-protocol bgp 198.51.100.1\nR2> show route 0.0.0.0/0 detail              (Localpref: 150, Protocol next hop: 10.255.0.1)\nR2> show route hidden\n```\nLa ruta agregada solo se activa si hay al menos una ruta más específica que contribuya dentro de 203.0.113.0/24.\nError típico: olvidar next-hop self. R2 recibe la ruta y la deja oculta, porque no sabe llegar a 198.51.100.1: aparece en \"show route hidden\".",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. BGP",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: iBGP y eBGP con políticas\n\nR1 y R2 (AS 65001) usan iBGP por loopbacks. R1 tiene eBGP con el proveedor (AS 64501).\n\nTareas\n1. Configurar los dos grupos. OSPF ya anuncia las loopbacks.\n2. Anunciar al proveedor solo el agregado 203.0.113.0/24.\n3. Aceptar del proveedor solo la ruta por defecto, con local preference 150.\n4. R2 debe poder usar las rutas aprendidas por R1."
+   }
+  },
+  {
+   "id": "JN0-352-LAB-04",
+   "numero": 94,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: VRRP with interface tracking\n\nR1 and R2 are the gateways of 10.10.10.0/24.\n\nTasks\n1. Configure VRRP group 10 with virtual address 10.10.10.1 and R1 as master.\n2. R1 must give up the role if its uplink ge-0/0/0 fails.\n3. The virtual address must answer ping.\n4. Detect the failure of the master in less than one second.",
+   "imagenes": [
+    "img/lab-04.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\nedit interfaces ge-0/0/1 unit 0 family inet address 10.10.10.2/24 vrrp-group 10\nset virtual-address 10.10.10.1\nset priority 200\nset accept-data\nset fast-interval 200\nset track interface ge-0/0/0 priority-cost 150\ntop\ncommit\n```\n\n### R2\n```\nedit interfaces ge-0/0/1 unit 0 family inet address 10.10.10.3/24 vrrp-group 10\nset virtual-address 10.10.10.1\nset priority 100\nset accept-data\nset fast-interval 200\ntop\ncommit\n```\n\n### Verificación\n```\nR1> show vrrp summary\nR1> show vrrp detail                         (master, prioridad actual 200)\nR1> show vrrp track\n   (baje ge-0/0/0 de R1)\nR1> show vrrp track                          (prioridad actual 50)\nR2> show vrrp summary                        (master)\n```\nCon fast-interval 200 ms, la falla se detecta en unos 600 ms (tres anuncios perdidos más un pequeño desfase).\n200 menos 150 da 50, menor que 100, y R2 toma el rol. En Junos preempt está activo por defecto: al volver el enlace, R1 lo recupera.\nError típico: probar con ping a la dirección virtual sin \"accept-data\". El gateway reenvía bien, pero no responde ping si no es dueño de la dirección.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "9. High Availability",
+   "subtema": "High availability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: VRRP con seguimiento de interfaz\n\nR1 y R2 son los gateways de 10.10.10.0/24.\n\nTareas\n1. Configurar VRRP grupo 10 con dirección virtual 10.10.10.1 y R1 como master.\n2. R1 debe ceder el rol si cae su enlace ge-0/0/0.\n3. La dirección virtual debe responder ping.\n4. Detectar la falla del master en menos de un segundo."
+   }
   }
  ]
 }

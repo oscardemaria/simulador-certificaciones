@@ -4931,6 +4931,78 @@
      "D": "Un prefix SID corresponde a la misma etiqueta en cada router, lo que simplifica la operación y el diagnóstico"
     }
    }
+  },
+  {
+   "id": "300-510-v1.1-LAB-01",
+   "numero": 112,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Route policy with prefix sets and communities (IOS XR)\n\nPE1 (AS 65000) receives routes from customer AS 65200, which owns 203.0.113.0/24 and 198.51.100.0/24.\n\nTasks\n1. Accept only the customer's prefixes, from /24 up to /28.\n2. Set local preference 200, or 80 if the customer sends community 65000:80.\n3. Add community 65000:200 to everything accepted, keeping the existing ones.\n4. Limit the session to 50 prefixes with a warning at 80 %.",
+   "imagenes": [
+    "img/lab-01.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### PE1\n```\nprefix-set PS-CLIENTE\n  203.0.113.0/24 le 28,\n  198.51.100.0/24 le 28\nend-set\n!\ncommunity-set CS-RESPALDO\n  65000:80\nend-set\n!\nroute-policy RP-CLIENTE-IN\n  if destination in PS-CLIENTE then\n    if community matches-any CS-RESPALDO then\n      set local-preference 80\n    else\n      set local-preference 200\n    endif\n    set community (65000:200) additive\n    pass\n  else\n    drop\n  endif\nend-policy\n!\nroute-policy RP-CLIENTE-OUT\n  pass\nend-policy\n!\nrouter bgp 65000\n neighbor 192.0.2.2\n  remote-as 65200\n  address-family ipv4 unicast\n   route-policy RP-CLIENTE-IN in\n   route-policy RP-CLIENTE-OUT out\n   maximum-prefix 50 80\n  !\n !\n!\ncommit\n```\n\n### Verificación\n```\nPE1# show rpl route-policy RP-CLIENTE-IN detail\nPE1# show bgp neighbors 192.0.2.2 routes\nPE1# show bgp 203.0.113.0/24               (local preference y comunidades)\n```\n\"le 28\" acepta las subredes de /24 a /28. Sin \"additive\", \"set community\" borra las comunidades que envió el cliente.\nUn punto fino: \"if community matches-any\" se evalúa antes de agregar 65000:200, por eso el orden no cambia el resultado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Routing Policy and Manipulation",
+   "subtema": "RPL",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Política de rutas con prefix-set y comunidades (IOS XR)\n\nPE1 (AS 65000) recibe rutas del cliente AS 65200, dueño de 203.0.113.0/24 y 198.51.100.0/24.\n\nTareas\n1. Aceptar solo los prefijos del cliente, desde /24 hasta /28.\n2. Asignar local preference 200, u 80 si el cliente envía la comunidad 65000:80.\n3. Agregar la comunidad 65000:200 a todo lo aceptado, conservando las existentes.\n4. Limitar la sesión a 50 prefijos con aviso al 80 %."
+   }
+  },
+  {
+   "id": "300-510-v1.1-LAB-02",
+   "numero": 113,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: PIM sparse mode with a static RP (IOS XR)\n\nThe source is behind R1 and the receivers are behind R3. R2 must be the rendezvous point with address 10.255.0.2. OSPF already carries every network.\n\nTasks\n1. Enable multicast routing on every interface of the three routers.\n2. Define R2 as static RP only for 239.1.0.0/16.\n3. Enable IGMP version 3 toward the receivers and allow SSM in 232.0.0.0/8.\n4. Verify the shared tree and the change to the source tree.",
+   "imagenes": [
+    "img/lab-02.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1, R2 y R3 (configuración común)\n```\nmulticast-routing\n address-family ipv4\n  interface all enable\n !\n!\nipv4 access-list GRUPOS-RP\n 10 permit ipv4 239.1.0.0 0.0.255.255 any\n!\nrouter pim\n address-family ipv4\n  rp-address 10.255.0.2 GRUPOS-RP\n !\n!\ncommit\n```\n\n### R3 (hacia los receptores)\n```\nrouter igmp\n interface GigabitEthernet0/0/0/2\n  version 3\n !\n!\ncommit\n```\n\n### Verificación\n```\nR1# show pim neighbor\nR3# show pim rp mapping\nR3# show igmp groups\nR3# show mrib route 239.1.1.1              ((*,G) y luego (S,G))\nR3# show pim topology 239.1.1.1\n```\nIOS XR ya trata 232.0.0.0/8 como SSM y usa IGMPv3 por defecto, así que esa parte se verifica más de lo que se configura.\nEl receptor se une primero al árbol compartido (*,G) hacia R2. Con el primer paquete, R3 conoce la fuente y se une al árbol (S,G).\nError típico: RP distinto en algún router. Los join llegan a otro equipo y el (*,G) no se completa. \"show pim rp mapping\" debe coincidir en los tres.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Multicast Routing",
+   "subtema": "PIM-SM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: PIM sparse mode con RP estático (IOS XR)\n\nLa fuente está detrás de R1 y los receptores detrás de R3. R2 debe ser el rendezvous point con la dirección 10.255.0.2. OSPF ya anuncia todas las redes.\n\nTareas\n1. Habilitar el enrutamiento multicast en todas las interfaces de los tres routers.\n2. Definir a R2 como RP estático solo para 239.1.0.0/16.\n3. Usar IGMP versión 3 hacia los receptores y permitir SSM en 232.0.0.0/8.\n4. Verificar el árbol compartido y el paso al árbol de la fuente."
+   }
+  },
+  {
+   "id": "300-510-v1.1-LAB-03",
+   "numero": 114,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: SR-TE policy with an explicit path (IOS XR)\n\nThe ring runs IS-IS with SR-MPLS and SRGB 16000. The IGP sends traffic from PE1 to PE2 through P1, but voice must go through P2.\n\nTasks\n1. Create a segment list that goes through P2 and ends at PE2.\n2. Create a policy with color 100 and endpoint 2.2.2.2: explicit path preferred, dynamic IGP path as backup.\n3. PE2 must mark the voice prefix 10.50.0.0/16 with color 100 so that PE1 uses the policy automatically.",
+   "imagenes": [
+    "img/lab-03.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### PE1\n```\nsegment-routing\n traffic-eng\n  segment-list VIA-P2\n   index 10 mpls label 16004\n   index 20 mpls label 16002\n  !\n  policy VOZ\n   color 100 end-point ipv4 2.2.2.2\n   candidate-paths\n    preference 200\n     explicit segment-list VIA-P2\n     !\n    !\n    preference 100\n     dynamic\n      metric\n       type igp\n      !\n     !\n    !\n   !\n  !\n !\n!\ncommit\n```\n\n### PE2\n```\nextcommunity-set opaque COLOR-VOZ\n  100\nend-set\nprefix-set PS-VOZ\n  10.50.0.0/16\nend-set\nroute-policy RP-MARCAR-VOZ\n  if destination in PS-VOZ then\n    set extcommunity color COLOR-VOZ\n  endif\n  pass\nend-policy\nrouter bgp 65000\n neighbor 1.1.1.1\n  address-family ipv4 unicast\n   route-policy RP-MARCAR-VOZ out\n  !\n !\n!\ncommit\n```\n\n### Verificación\n```\nPE1# show segment-routing traffic-eng policy color 100   (Operational: up, preferencia 200 activa)\nPE1# show bgp 10.50.0.0/16                               (extended community Color:100)\nPE1# show cef 10.50.0.0/16\n```\nLa ruta usa la política cuando coinciden color y siguiente salto BGP con color y destino de la política. Por eso el next hop debe ser 2.2.2.2.\nGana la candidate-path de mayor preferencia que sea válida.\nError típico: poner solo 16002. Es el prefix-SID de PE2 y el tráfico sigue el camino del IGP, por P1.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 MPLS and Segment Routing",
+   "subtema": "SR-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Política SR-TE con camino explícito (IOS XR)\n\nEl anillo corre IS-IS con SR-MPLS y SRGB 16000. El IGP envía el tráfico de PE1 a PE2 por P1, pero la voz debe ir por P2.\n\nTareas\n1. Crear una lista de segmentos que pase por P2 y termine en PE2.\n2. Crear una política con color 100 y destino 2.2.2.2: camino explícito preferido y dinámico por IGP como respaldo.\n3. PE2 debe marcar el prefijo de voz 10.50.0.0/16 con color 100 para que PE1 use la política en forma automática."
+   }
   }
  ]
 }

@@ -3546,6 +3546,78 @@
      "D": "HSRP"
     }
    }
+  },
+  {
+   "id": "350-501-v1.1-LAB-01",
+   "numero": 76,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: SR-MPLS over IS-IS with TI-LFA (IOS XR)\n\nPE1, P1, P2 and PE2 form a ring. Interfaces and loopbacks are already addressed.\n\nTasks\n1. Configure IS-IS CORE, level 2 only, with wide metrics.\n2. Enable segment routing with the SRGB 16000-23999 and prefix-SID index equal to the node number.\n3. Protect every link with TI-LFA.\n4. Verify the label that PE1 uses to reach PE2.",
+   "imagenes": [
+    "img/lab-01.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### PE1 (en los demás cambian la net, el índice y las interfaces)\n```\nsegment-routing\n global-block 16000 23999\n!\nrouter isis CORE\n is-type level-2-only\n net 49.0001.0000.0000.0001.00\n address-family ipv4 unicast\n  metric-style wide\n  segment-routing mpls\n !\n interface Loopback0\n  passive\n  address-family ipv4 unicast\n   prefix-sid index 1\n  !\n !\n interface GigabitEthernet0/0/0/0\n  point-to-point\n  address-family ipv4 unicast\n   fast-reroute per-prefix\n   fast-reroute per-prefix ti-lfa\n  !\n !\n interface GigabitEthernet0/0/0/1\n  point-to-point\n  address-family ipv4 unicast\n   fast-reroute per-prefix\n   fast-reroute per-prefix ti-lfa\n  !\n !\n!\ncommit\n```\n\n### Verificación\n```\nPE1# show isis neighbors\nPE1# show isis segment-routing label table   (16002 = PE2)\nPE1# show mpls forwarding prefix 2.2.2.2/32\nPE1# show isis fast-reroute 2.2.2.2/32 detail\nPE1# traceroute sr-mpls 2.2.2.2/32\n```\nEtiqueta = base del SRGB + índice: 16000 + 2 = 16002. Es la misma en toda la red porque todos usan el mismo SRGB. No hace falta LDP.\nError típico: olvidar \"commit\". En IOS XR nada se aplica hasta confirmarlo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 MPLS and Segment Routing",
+   "subtema": "SR-MPLS / IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: SR-MPLS sobre IS-IS con TI-LFA (IOS XR)\n\nPE1, P1, P2 y PE2 forman un anillo. Las interfaces y loopbacks ya tienen dirección.\n\nTareas\n1. Configurar IS-IS CORE, solo nivel 2, con métricas anchas.\n2. Habilitar segment routing con SRGB 16000-23999 e índice de prefix-SID igual al número de nodo.\n3. Proteger todos los enlaces con TI-LFA.\n4. Verificar la etiqueta que usa PE1 para llegar a PE2."
+   }
+  },
+  {
+   "id": "350-501-v1.1-LAB-02",
+   "numero": 77,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: MPLS L3VPN between two PE routers (IOS XR)\n\nThe core already runs IS-IS and SR-MPLS, and the PE loopbacks are reachable through a label. Customer ACME connects one site to each PE with eBGP.\n\nTasks\n1. Create VRF ACME with route targets 65000:10 on both PE routers.\n2. Establish VPNv4 iBGP between the loopbacks of PE1 and PE2 (AS 65000).\n3. Establish eBGP with CE1 and CE2, both in AS 65100.\n4. Both sites must accept each other's routes even though they share the same AS.",
+   "imagenes": [
+    "img/lab-02.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### PE1 (en PE2 cambian las direcciones y el RD)\n```\nvrf ACME\n address-family ipv4 unicast\n  import route-target\n   65000:10\n  !\n  export route-target\n   65000:10\n  !\n !\n!\ninterface GigabitEthernet0/0/0/5\n vrf ACME\n ipv4 address 10.0.1.1 255.255.255.252\n!\nroute-policy PASS\n  pass\nend-policy\n!\nrouter bgp 65000\n bgp router-id 1.1.1.1\n address-family ipv4 unicast\n !\n address-family vpnv4 unicast\n !\n neighbor 2.2.2.2\n  remote-as 65000\n  update-source Loopback0\n  address-family vpnv4 unicast\n  !\n !\n vrf ACME\n  rd 65000:1\n  address-family ipv4 unicast\n   redistribute connected\n  !\n  neighbor 10.0.1.2\n   remote-as 65100\n   address-family ipv4 unicast\n    route-policy PASS in\n    route-policy PASS out\n    as-override\n   !\n  !\n !\n!\ncommit\n```\n\n### Verificación\n```\nPE1# show bgp vpnv4 unicast summary\nPE1# show bgp vrf ACME\nPE1# show route vrf ACME\nPE1# show cef vrf ACME <red de CE2>      (dos etiquetas: transporte y VPN)\nCE1# ping <LAN de CE2> source <LAN de CE1>\n```\nSin \"as-override\", CE2 ve su propio AS 65100 en el camino y descarta la ruta. La alternativa es allowas-in en los CE.\nError típico: olvidar la route-policy en el vecino eBGP. IOS XR descarta por defecto todas las rutas de eBGP que no tengan política.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Services",
+   "subtema": "L3VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: L3VPN MPLS entre dos PE (IOS XR)\n\nEl core ya corre IS-IS y SR-MPLS, y las loopbacks de los PE se alcanzan por etiqueta. El cliente ACME conecta una sede a cada PE con eBGP.\n\nTareas\n1. Crear la VRF ACME con route targets 65000:10 en los dos PE.\n2. Establecer iBGP VPNv4 entre las loopbacks de PE1 y PE2 (AS 65000).\n3. Establecer eBGP con CE1 y CE2, ambos en el AS 65100.\n4. Las dos sedes deben aceptar las rutas de la otra aunque compartan el AS."
+   }
+  },
+  {
+   "id": "350-501-v1.1-LAB-03",
+   "numero": 78,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: EVPN-VPWS point-to-point service (IOS XR)\n\nThe core already runs IS-IS and SR-MPLS, with BGP AS 65000 between the PE loopbacks. A customer wants its two sites joined at Layer 2 in VLAN 200.\n\nTasks\n1. Enable the EVPN address family between PE1 and PE2.\n2. Create an l2transport subinterface for VLAN 200 on each PE and remove the tag on ingress.\n3. Configure the EVPN-VPWS cross-connect with EVI 200, using AC-ID 1 on PE1 and 2 on PE2.",
+   "imagenes": [
+    "img/lab-03.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### PE1\n```\nrouter bgp 65000\n address-family l2vpn evpn\n !\n neighbor 2.2.2.2\n  address-family l2vpn evpn\n  !\n !\n!\ninterface GigabitEthernet0/0/0/6.200 l2transport\n encapsulation dot1q 200\n rewrite ingress tag pop 1 symmetric\n!\nl2vpn\n xconnect group CLIENTE\n  p2p SEDES\n   interface GigabitEthernet0/0/0/6.200\n   neighbor evpn evi 200 target 2 source 1\n  !\n !\n!\ncommit\n```\n\n### PE2 (lo que cambia)\n```\nrouter bgp 65000\n address-family l2vpn evpn\n !\n neighbor 1.1.1.1\n  address-family l2vpn evpn\n!\nl2vpn\n xconnect group CLIENTE\n  p2p SEDES\n   interface GigabitEthernet0/0/0/6.200\n   neighbor evpn evi 200 target 1 source 2\n!\ncommit\n```\n\n### Verificación\n```\nPE1# show bgp l2vpn evpn summary\nPE1# show l2vpn xconnect group CLIENTE detail   (state up en AC y EVPN)\nPE1# show evpn evi vpn-id 200 detail\n```\n\"source\" es el AC-ID local y \"target\" el remoto: en el otro PE van al revés. EVPN-VPWS anuncia rutas de tipo 1 y no aprende MAC.\nError típico: poner el mismo source y target en los dos PE. El cross-connect queda down porque ninguno encuentra el AC-ID que espera.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Services",
+   "subtema": "L2VPN EVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Servicio punto a punto EVPN-VPWS (IOS XR)\n\nEl core ya corre IS-IS y SR-MPLS, con BGP AS 65000 entre las loopbacks de los PE. Un cliente quiere unir sus dos sedes en capa 2 por la VLAN 200.\n\nTareas\n1. Habilitar la familia de direcciones EVPN entre PE1 y PE2.\n2. Crear en cada PE una subinterfaz l2transport para la VLAN 200 y quitar la etiqueta al entrar.\n3. Configurar el cross-connect EVPN-VPWS con EVI 200, con AC-ID 1 en PE1 y 2 en PE2."
+   }
   }
  ]
 }

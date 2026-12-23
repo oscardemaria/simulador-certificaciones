@@ -4456,6 +4456,78 @@
      "D": "Tránsito"
     }
    }
+  },
+  {
+   "id": "JN0-106-LAB-01",
+   "numero": 101,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Initial configuration of a Junos device\n\nvMX R1 comes with the factory configuration. You have console access.\n\nTasks\n1. Set the host name, root password and a user noc with the operator class.\n2. Address ge-0/0/0 with 10.0.0.1/30 and lo0 with 10.255.0.1/32, with descriptions.\n3. Enable SSH without root login, and NTP and syslog to 10.10.0.5.\n4. Apply the change so that it is undone automatically if you lose access.\n5. Save a rescue configuration and practice a rollback.",
+   "imagenes": [
+    "img/lab-01.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\nroot> configure\nset system host-name R1\nset system root-authentication plain-text-password\nset system login user noc class operator\nset system login user noc authentication plain-text-password\nset system services ssh root-login deny\nset system ntp server 10.10.0.5\nset system syslog host 10.10.0.5 any notice\nset system syslog host 10.10.0.5 authorization info\nset interfaces ge-0/0/0 description \"a R2\"\nset interfaces ge-0/0/0 unit 0 family inet address 10.0.0.1/30\nset interfaces lo0 unit 0 family inet address 10.255.0.1/32\nset routing-options static route 10.10.0.0/24 next-hop 10.0.0.2\n```\nLos comandos con \"plain-text-password\" piden la contraseña dos veces y la guardan cifrada.\n\n### Aplicar en forma segura\n```\n[edit]\nroot# show | compare\nroot# commit check\nroot# commit confirmed 5 comment \"alta inicial\"\n   (pruebe el acceso; si funciona, antes de 5 minutos:)\nroot# commit\n```\n\n### Rescate y rollback\n```\nroot@R1> request system configuration rescue save\nroot@R1> show system commit\n[edit]\nroot@R1# rollback 1\nroot@R1# show | compare\nroot@R1# commit\n```\n\n### Verificación\n```\nroot@R1> show interfaces terse\nroot@R1> show ntp associations\nroot@R1> show configuration | display set\n```\n\"rollback 0\" descarta los cambios de la candidata, y \"rollback 1\" carga la configuración anterior. En los dos casos hay que hacer commit para que la configuración cargada quede activa.\nError típico: intentar el primer commit sin contraseña de root. Junos lo rechaza.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Configuration Basics",
+   "subtema": "Initial configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Configuración inicial de un equipo Junos\n\nEl vMX R1 viene con la configuración de fábrica. Hay acceso por consola.\n\nTareas\n1. Configurar el nombre, la contraseña de root y un usuario noc con clase operator.\n2. Direccionar ge-0/0/0 con 10.0.0.1/30 y lo0 con 10.255.0.1/32, con descripciones.\n3. Habilitar SSH sin acceso de root, y NTP y syslog hacia 10.10.0.5.\n4. Aplicar el cambio de modo que se deshaga solo si pierde el acceso.\n5. Guardar una configuración de rescate y practicar un rollback."
+   }
+  },
+  {
+   "id": "JN0-106-LAB-02",
+   "numero": 102,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Static routes, OSPF and route preference\n\nR1, R2 and R3 form a triangle. R3 has the LAN 172.16.3.0/24.\n\nTasks\n1. Run OSPF area 0 on every link and loopback, with the LAN as passive.\n2. On R1, create a static route to the LAN through R2 that is used only if OSPF loses the route.\n3. Make R1 prefer the path through R2 by changing the OSPF metric.\n4. Explain which route is active and why.",
+   "imagenes": [
+    "img/lab-02.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\nset routing-options router-id 10.255.0.1\nset protocols ospf area 0 interface ge-0/0/0.0 interface-type p2p\nset protocols ospf area 0 interface ge-0/0/1.0 interface-type p2p\nset protocols ospf area 0 interface ge-0/0/1.0 metric 100\nset protocols ospf area 0 interface lo0.0 passive\nset routing-options static route 172.16.3.0/24 next-hop 10.0.12.2 preference 200\ncommit\n```\n\n### R3\n```\nset routing-options router-id 10.255.0.3\nset protocols ospf area 0 interface ge-0/0/0.0 interface-type p2p\nset protocols ospf area 0 interface ge-0/0/1.0 interface-type p2p\nset protocols ospf area 0 interface ge-0/0/2.0 passive\nset protocols ospf area 0 interface lo0.0 passive\ncommit\n```\nR2 lleva la misma configuración en sus dos enlaces y en lo0.\n\n### Verificación\n```\nR1> show ospf neighbor                       (Full)\nR1> show route 172.16.3.0/24\n      *[OSPF/10] ... via ge-0/0/0.0\n       [Static/200] ... via ge-0/0/0.0\nR1> show route protocol static\nR1> show ospf interface detail\n```\nEn Junos gana la preferencia más baja: directa 0, estática 5, OSPF interna 10, OSPF externa 150 y BGP 170. Una estática sin cambios (5) le ganaría a OSPF, por eso se sube a 200.\nEl camino por R2 cuesta 1 + 1 y el directo 100, así que OSPF elige R2. La métrica solo afecta la salida de R1; para la vuelta hay que cambiarla también en R3.\nError típico: configurar OSPF sobre la interfaz sin \"family inet\" o sin el número de unidad. Junos usa ge-0/0/0.0, la unidad lógica.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Routing Fundamentals",
+   "subtema": "Static / OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Rutas estáticas, OSPF y preferencia\n\nR1, R2 y R3 forman un triángulo. R3 tiene la LAN 172.16.3.0/24.\n\nTareas\n1. Usar OSPF área 0 en todos los enlaces y loopbacks, con la LAN como pasiva.\n2. En R1, crear una ruta estática hacia la LAN por R2 que se use solo si OSPF pierde la ruta.\n3. Hacer que R1 prefiera el camino por R2 cambiando la métrica de OSPF.\n4. Explicar qué ruta queda activa y por qué."
+   }
+  },
+  {
+   "id": "JN0-106-LAB-03",
+   "numero": 103,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Routing policy and firewall filter\n\nR1 runs OSPF and has static routes to customer networks 10.50.0.0/16. The control plane must be protected.\n\nTasks\n1. Export to OSPF only static routes within 10.50.0.0/16 with lengths up to /24.\n2. Protect lo0: SSH only from 10.10.0.0/24, OSPF and ping allowed, the rest discarded and counted.\n3. Allow return traffic of the sessions started by R1.\n4. Apply it without risk of losing access.",
+   "imagenes": [
+    "img/lab-03.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### Política\n```\nset policy-options policy-statement EST-A-OSPF term CLIENTES from protocol static\nset policy-options policy-statement EST-A-OSPF term CLIENTES from route-filter 10.50.0.0/16 upto /24\nset policy-options policy-statement EST-A-OSPF term CLIENTES then accept\nset policy-options policy-statement EST-A-OSPF term RESTO then reject\nset protocols ospf export EST-A-OSPF\n```\n\n### Filtro de lo0\n```\nedit firewall family inet filter PROTEGE-RE\nset term SSH from source-address 10.10.0.0/24\nset term SSH from protocol tcp\nset term SSH from destination-port ssh\nset term SSH then accept\nset term OSPF from protocol ospf\nset term OSPF then accept\nset term PING from protocol icmp\nset term PING then accept\nset term VUELTA-TCP from protocol tcp\nset term VUELTA-TCP from tcp-established\nset term VUELTA-TCP then accept\nset term SERVICIOS from source-address 10.10.0.0/24\nset term SERVICIOS from protocol udp\nset term SERVICIOS from source-port [ domain ntp ]\nset term SERVICIOS then accept\nset term DESCARTE then count DESCARTADOS\nset term DESCARTE then discard\ntop\nset interfaces lo0 unit 0 family inet filter input PROTEGE-RE\ncommit confirmed 5\n```\n\n### Verificación\n```\nR2> show ospf database external\nR2> show route 10.50.0.0/16                  (OSPF/150)\nR1> show firewall filter PROTEGE-RE\nR1> show ospf neighbor                       (sigue Full)\nR1> show policy EST-A-OSPF\n```\nEl filtro en lo0 protege a la routing engine sin importar por qué interfaz llegue el tráfico.\nTodo filtro termina con un discard implícito. El término DESCARTE lo hace visible con un contador.\nError típico: olvidar el término de OSPF. El commit funciona y, unos 40 segundos después, caen las vecindades. Con \"commit confirmed\" se recupera solo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "7. Routing Policy and Firewall Filters",
+   "subtema": "Policy / firewall filter",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Política de enrutamiento y filtro de firewall\n\nR1 usa OSPF y tiene rutas estáticas hacia las redes de clientes 10.50.0.0/16. Hay que proteger el plano de control.\n\nTareas\n1. Exportar a OSPF solo las rutas estáticas dentro de 10.50.0.0/16 con largo hasta /24.\n2. Proteger lo0: SSH solo desde 10.10.0.0/24, OSPF y ping permitidos, el resto descartado y contado.\n3. Permitir el tráfico de vuelta de las sesiones iniciadas por R1.\n4. Aplicarlo sin riesgo de perder el acceso."
+   }
   }
  ]
 }

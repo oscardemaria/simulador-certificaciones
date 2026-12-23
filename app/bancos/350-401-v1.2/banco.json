@@ -10166,6 +10166,102 @@
      "D": "Diccionario"
     }
    }
+  },
+  {
+   "id": "350-401-v1.2-LAB-01",
+   "numero": 228,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Multi-area OSPF with summarization and authentication\n\nR2 is the ABR between area 0 and area 1. R3 has four contiguous LANs, 10.1.0.0/24 to 10.1.3.0/24.\n\nTasks\n1. Configure OSPF with the areas shown, using interface commands instead of network statements.\n2. Make area 1 a totally stubby area.\n3. R2 must advertise only 10.1.0.0/22 to area 0.\n4. Authenticate the R1-R2 adjacency with HMAC-SHA-256.",
+   "imagenes": [
+    "img/lab-01.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\nkey chain OSPF-KEY\n key 1\n  key-string Lab-Ospf\n  cryptographic-algorithm hmac-sha-256\nrouter ospf 1\n router-id 1.1.1.1\ninterface GigabitEthernet1\n ip ospf 1 area 0\n ip ospf authentication key-chain OSPF-KEY\n```\n\n### R2\n```\nkey chain OSPF-KEY\n key 1\n  key-string Lab-Ospf\n  cryptographic-algorithm hmac-sha-256\nrouter ospf 1\n router-id 2.2.2.2\n area 1 stub no-summary\n area 1 range 10.1.0.0 255.255.252.0\ninterface GigabitEthernet1\n ip ospf 1 area 0\n ip ospf authentication key-chain OSPF-KEY\ninterface GigabitEthernet2\n ip ospf 1 area 1\n```\n\n### R3\n```\nrouter ospf 1\n router-id 3.3.3.3\n area 1 stub\ninterface GigabitEthernet1\n ip ospf 1 area 1\ninterface range Loopback0 - 3\n ip ospf network point-to-point\n ip ospf 1 area 1\n```\n\n### Verificación\n```\nR1# show ip route ospf              (O IA 10.1.0.0/22 y ninguna /24)\nR3# show ip route ospf              (O*IA 0.0.0.0/0 y nada más)\nR2# show ip ospf interface Gi1      (Cryptographic authentication enabled)\n```\n\"no-summary\" va solo en el ABR. \"area 1 stub\" va en todos los routers del área: si falta en R3, la vecindad no se forma.\nSin \"ip ospf network point-to-point\", las loopbacks se anuncian como /32.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "OSPF multiarea",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: OSPF multiárea con sumarización y autenticación\n\nR2 es el ABR entre el área 0 y el área 1. R3 tiene cuatro LAN contiguas, de 10.1.0.0/24 a 10.1.3.0/24.\n\nTareas\n1. Configurar OSPF con las áreas indicadas, con comandos de interfaz en lugar de network.\n2. Hacer que el área 1 sea totally stubby.\n3. R2 debe anunciar solo 10.1.0.0/22 hacia el área 0.\n4. Autenticar la adyacencia R1-R2 con HMAC-SHA-256."
+   }
+  },
+  {
+   "id": "350-401-v1.2-LAB-02",
+   "numero": 229,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Dual-homed eBGP with path selection\n\nThe company (AS 65001) has two edge routers, each with one provider. Its prefix is 203.0.113.0/24.\n\nTasks\n1. Establish eBGP with each provider and iBGP between R1 and R2 on their loopbacks. OSPF already carries the loopbacks.\n2. Outbound traffic must prefer ISP1.\n3. Inbound traffic must also prefer ISP1.\n4. The company must not become a transit AS between the providers.",
+   "imagenes": [
+    "img/lab-02.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\nip route 203.0.113.0 255.255.255.0 Null0\nip prefix-list PROPIOS permit 203.0.113.0/24\nroute-map ISP1-IN permit 10\n set local-preference 200\nroute-map ISP1-OUT permit 10\n match ip address prefix-list PROPIOS\n!\nrouter bgp 65001\n neighbor 198.51.100.1 remote-as 64501\n neighbor 10.255.0.2 remote-as 65001\n neighbor 10.255.0.2 update-source Loopback0\n address-family ipv4\n  network 203.0.113.0 mask 255.255.255.0\n  neighbor 198.51.100.1 activate\n  neighbor 198.51.100.1 route-map ISP1-IN in\n  neighbor 198.51.100.1 route-map ISP1-OUT out\n  neighbor 10.255.0.2 activate\n  neighbor 10.255.0.2 next-hop-self\n```\n\n### R2\n```\nip route 203.0.113.0 255.255.255.0 Null0\nip prefix-list PROPIOS permit 203.0.113.0/24\nroute-map ISP2-OUT permit 10\n match ip address prefix-list PROPIOS\n set as-path prepend 65001 65001 65001\n!\nrouter bgp 65001\n neighbor 192.0.2.1 remote-as 64502\n neighbor 10.255.0.1 remote-as 65001\n neighbor 10.255.0.1 update-source Loopback0\n address-family ipv4\n  network 203.0.113.0 mask 255.255.255.0\n  neighbor 192.0.2.1 activate\n  neighbor 192.0.2.1 route-map ISP2-OUT out\n  neighbor 10.255.0.1 activate\n  neighbor 10.255.0.1 next-hop-self\n```\n\n### Verificación\n```\nR2# show ip bgp                     (el mejor camino usa 10.255.0.1, LocPrf 200)\nR1# show ip bgp neighbors 198.51.100.1 advertised-routes\nR2# show ip bgp neighbors 192.0.2.1 advertised-routes\n```\nLa salida se decide con local preference (interno al AS). La entrada se sugiere con AS-path prepend. El route-map de salida evita el tránsito, porque solo deja pasar el prefijo propio.\nError típico: omitir next-hop-self. R2 recibe las rutas de ISP1 con siguiente salto 198.51.100.1 y, si no sabe llegar, no las usa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: eBGP con dos proveedores y selección de camino\n\nLa empresa (AS 65001) tiene dos routers de borde, cada uno con un proveedor. Su prefijo es 203.0.113.0/24.\n\nTareas\n1. Establecer eBGP con cada proveedor e iBGP entre R1 y R2 por sus loopbacks. OSPF ya anuncia las loopbacks.\n2. El tráfico saliente debe preferir ISP1.\n3. El tráfico entrante también debe preferir ISP1.\n4. La empresa no debe convertirse en AS de tránsito entre los proveedores."
+   }
+  },
+  {
+   "id": "350-401-v1.2-LAB-03",
+   "numero": 230,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: VRF-Lite with a GRE tunnel per tenant\n\nR1 and R2 are connected through a provider network that only knows their WAN addresses. The BLUE tenant must stay isolated from the global table.\n\nTasks\n1. Create VRF BLUE for IPv4 on both routers and assign Gi2 to it.\n2. Build a GRE tunnel (10.99.0.0/30) that belongs to VRF BLUE and whose endpoints are the WAN addresses in the global table.\n3. Run OSPF process 10 inside VRF BLUE between both LANs.\n4. Adjust MTU and MSS to avoid fragmentation.",
+   "imagenes": [
+    "img/lab-03.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\nvrf definition BLUE\n address-family ipv4\n exit-address-family\ninterface GigabitEthernet2\n vrf forwarding BLUE\n ip address 10.1.1.1 255.255.255.0\n no shutdown\ninterface Tunnel10\n vrf forwarding BLUE\n ip address 10.99.0.1 255.255.255.252\n ip mtu 1400\n ip tcp adjust-mss 1360\n tunnel source GigabitEthernet1\n tunnel destination 192.0.2.1\nrouter ospf 10 vrf BLUE\n router-id 10.99.0.1\n network 10.99.0.0 0.0.0.3 area 0\n network 10.1.1.0 0.0.0.255 area 0\n passive-interface GigabitEthernet2\n```\n\n### R2\n```\nvrf definition BLUE\n address-family ipv4\n exit-address-family\ninterface GigabitEthernet2\n vrf forwarding BLUE\n ip address 10.2.2.1 255.255.255.0\n no shutdown\ninterface Tunnel10\n vrf forwarding BLUE\n ip address 10.99.0.2 255.255.255.252\n ip mtu 1400\n ip tcp adjust-mss 1360\n tunnel source GigabitEthernet1\n tunnel destination 198.51.100.1\nrouter ospf 10 vrf BLUE\n router-id 10.99.0.2\n network 10.99.0.0 0.0.0.3 area 0\n network 10.2.2.0 0.0.0.255 area 0\n passive-interface GigabitEthernet2\n```\n\n### Verificación\n```\nR1# show vrf\nR1# show ip ospf 10 neighbor\nR1# show ip route vrf BLUE\nR1# ping vrf BLUE 10.2.2.1 source GigabitEthernet2\nR1# show ip route 10.2.2.0          (no debe existir en la tabla global)\n```\n\"vrf forwarding\" ubica el túnel en la VRF; \"tunnel vrf\" solo haría falta si el transporte también estuviera en una VRF.\nError típico: aplicar \"vrf forwarding\" con la IP ya puesta. IOS XE borra la dirección y hay que volver a escribirla.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Virtualization",
+   "subtema": "VRF-Lite / GRE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: VRF-Lite con túnel GRE por cliente\n\nR1 y R2 se conectan por una red de proveedor que solo conoce sus direcciones WAN. El cliente BLUE debe quedar aislado de la tabla global.\n\nTareas\n1. Crear la VRF BLUE para IPv4 en los dos routers y asignarle Gi2.\n2. Armar un túnel GRE (10.99.0.0/30) que pertenezca a la VRF BLUE y cuyos extremos sean las IP WAN de la tabla global.\n3. Usar OSPF proceso 10 dentro de la VRF BLUE entre las dos LAN.\n4. Ajustar MTU y MSS para evitar la fragmentación."
+   }
+  },
+  {
+   "id": "350-401-v1.2-LAB-04",
+   "numero": 231,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: HSRP with IP SLA tracking and Flexible NetFlow\n\nR1 and R2 are the gateways of the LAN 10.10.10.0/24. R1 must stop being active if its provider stops responding, even if the interface stays up.\n\nTasks\n1. Configure HSRP version 2, group 10, virtual IP .1, with R1 active by priority 110 and preemption on both.\n2. Create an IP SLA on R1 that pings 198.51.100.1 every 5 seconds.\n3. If the SLA fails, R1 must lower its priority enough for R2 to take over.\n4. Export traffic entering the LAN interface of R1 to the collector 10.10.20.50, UDP 2055, with NetFlow v9.",
+   "imagenes": [
+    "img/lab-04.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\nip sla 1\n icmp-echo 198.51.100.1 source-interface GigabitEthernet1\n frequency 5\nip sla schedule 1 life forever start-time now\ntrack 1 ip sla 1 reachability\n!\nflow record REC-LAN\n match ipv4 source address\n match ipv4 destination address\n match ipv4 protocol\n match transport source-port\n match transport destination-port\n collect counter bytes long\n collect counter packets long\nflow exporter EXP-1\n destination 10.10.20.50\n transport udp 2055\n export-protocol netflow-v9\nflow monitor MON-LAN\n record REC-LAN\n exporter EXP-1\n!\ninterface GigabitEthernet2\n ip address 10.10.10.2 255.255.255.0\n standby version 2\n standby 10 ip 10.10.10.1\n standby 10 priority 110\n standby 10 preempt\n standby 10 track 1 decrement 20\n ip flow monitor MON-LAN input\n```\n\n### R2\n```\ninterface GigabitEthernet2\n ip address 10.10.10.3 255.255.255.0\n standby version 2\n standby 10 ip 10.10.10.1\n standby 10 preempt\n```\n\n### Verificación\n```\nR1# show standby brief              (Active, prioridad 110)\nR1# show ip sla statistics 1\nR1# show track 1\nR1# show flow monitor MON-LAN cache\n```\nR2 queda con la prioridad por defecto, 100. Con decrement 20, R1 baja a 90 y R2 toma el rol gracias a su preempt.\nError típico: usar decrement 10. R1 queda en 100, igual que R2, y el cambio no es seguro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Network Assurance",
+   "subtema": "HSRP / IP SLA / NetFlow",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: HSRP con seguimiento por IP SLA y Flexible NetFlow\n\nR1 y R2 son los gateways de la LAN 10.10.10.0/24. R1 debe dejar de ser activo si su proveedor no responde, aunque la interfaz siga arriba.\n\nTareas\n1. Configurar HSRP versión 2, grupo 10, IP virtual .1, con R1 activo por prioridad 110 y preempt en ambos.\n2. Crear en R1 un IP SLA que haga ping a 198.51.100.1 cada 5 segundos.\n3. Si falla el SLA, R1 debe bajar su prioridad lo suficiente para que R2 tome el rol.\n4. Exportar el tráfico que entra por la LAN de R1 al colector 10.10.20.50, UDP 2055, con NetFlow v9."
+   }
   }
  ]
 }

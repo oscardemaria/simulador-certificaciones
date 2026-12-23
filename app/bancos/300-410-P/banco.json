@@ -15170,6 +15170,150 @@
      "D": "Latencia, jitter y pérdida de paquetes"
     }
    }
+  },
+  {
+   "id": "300-410-P-LAB-01",
+   "numero": 339,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Mutual redistribution at two points without loops\n\nR1 and R2 both join the EIGRP 100 domain with the OSPF 1 domain. Neighbor relationships are already up.\n\nTasks\n1. Redistribute OSPF into EIGRP and EIGRP into OSPF on R1 and R2.\n2. Tag the routes so that none returns to the domain it came from.\n3. EIGRP routes must enter OSPF as E1.\n4. Use the seed metric 1000000 10 255 1 1500 in EIGRP.",
+   "imagenes": [
+    "img/lab-01.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1 y R2 (la misma configuración)\n```\nroute-map EIGRP-A-OSPF deny 10\n match tag 110\nroute-map EIGRP-A-OSPF permit 20\n set tag 90\n!\nroute-map OSPF-A-EIGRP deny 10\n match tag 90\nroute-map OSPF-A-EIGRP permit 20\n set tag 110\n!\nrouter ospf 1\n redistribute eigrp 100 subnets metric-type 1 route-map EIGRP-A-OSPF\nrouter eigrp 100\n redistribute ospf 1 metric 1000000 10 255 1 1500 route-map OSPF-A-EIGRP\n```\n\n### Verificación\n```\nR4# show ip route ospf                      (O E1 para las redes de EIGRP)\nR3# show ip route eigrp                     (D EX para las redes de OSPF)\nR1# show ip eigrp topology                 (tag 110 en las externas)\nR1# show ip ospf database external          (External Route Tag: 90)\n```\nTag 90 marca lo que nació en EIGRP y tag 110 lo que nació en OSPF. Cuando R2 aprende por OSPF una ruta con tag 90, no la devuelve a EIGRP.\nQueda un camino subóptimo posible: las rutas externas de EIGRP que R2 recibe también por OSPF (distancia 110) le ganan a las EIGRP externas (170). Si aparece, y OSPF no tiene externas propias, se corrige en R1 y R2 subiendo la distancia de las externas de OSPF:\n```\nrouter ospf 1\n distance ospf external 180\n```\nError típico: redistribuir en EIGRP sin métrica inicial. La métrica por defecto es infinita y no se anuncia nada.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "Redistribution",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Redistribución mutua en dos puntos sin bucles\n\nR1 y R2 unen el dominio EIGRP 100 con el dominio OSPF 1. Las vecindades ya están formadas.\n\nTareas\n1. Redistribuir OSPF en EIGRP y EIGRP en OSPF en R1 y R2.\n2. Etiquetar las rutas para que ninguna vuelva al dominio del que salió.\n3. Las rutas de EIGRP deben entrar a OSPF como E1.\n4. Usar en EIGRP la métrica inicial 1000000 10 255 1 1500."
+   }
+  },
+  {
+   "id": "300-410-P-LAB-02",
+   "numero": 340,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: EIGRP named mode: authentication, stub and summary\n\nR1 is the hub and R2 and R3 are branches. R2 has four LANs, 172.16.4.0/24 to 172.16.7.0/24.\n\nTasks\n1. Configure EIGRP named mode (LAB), autonomous system 200, on the three routers.\n2. Authenticate every adjacency with HMAC-SHA-256.\n3. R2 must send a single summary of its LANs to R1.\n4. Configure the branches as stub so that R1 does not query them.",
+   "imagenes": [
+    "img/lab-02.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\nrouter eigrp LAB\n address-family ipv4 unicast autonomous-system 200\n  eigrp router-id 1.1.1.1\n  network 10.0.12.0 0.0.0.3\n  network 10.0.13.0 0.0.0.3\n  af-interface default\n   authentication mode hmac-sha-256 Lab-Eigrp\n  exit-af-interface\n```\n\n### R2\n```\nrouter eigrp LAB\n address-family ipv4 unicast autonomous-system 200\n  eigrp router-id 2.2.2.2\n  network 10.0.12.0 0.0.0.3\n  network 172.16.4.0 0.0.3.255\n  eigrp stub connected summary\n  af-interface GigabitEthernet0/0\n   authentication mode hmac-sha-256 Lab-Eigrp\n   summary-address 172.16.4.0 255.255.252.0\n  exit-af-interface\n```\n\n### R3\n```\nrouter eigrp LAB\n address-family ipv4 unicast autonomous-system 200\n  eigrp router-id 3.3.3.3\n  network 10.0.13.0 0.0.0.3\n  network 172.16.8.0 0.0.0.255\n  eigrp stub connected summary\n  af-interface GigabitEthernet0/0\n   authentication mode hmac-sha-256 Lab-Eigrp\n  exit-af-interface\n```\n\n### Verificación\n```\nR1# show ip route eigrp                    (172.16.4.0/22 y 172.16.8.0/24)\nR1# show ip eigrp neighbors detail         (Stub Peer Advertising (CONNECTED SUMMARY) Routes)\nR2# show ip route | include Null0          (ruta de descarte del resumen)\n```\nError típico: buscar key-chain. HMAC-SHA-256 en modo nombrado lleva la contraseña en el mismo comando; key-chain es solo para MD5.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "EIGRP named mode",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: EIGRP en modo nombrado: autenticación, stub y resumen\n\nR1 es el hub y R2 y R3 son sucursales. R2 tiene cuatro LAN, de 172.16.4.0/24 a 172.16.7.0/24.\n\nTareas\n1. Configurar EIGRP en modo nombrado (LAB), sistema autónomo 200, en los tres routers.\n2. Autenticar todas las adyacencias con HMAC-SHA-256.\n3. R2 debe enviar a R1 un único resumen de sus LAN.\n4. Configurar las sucursales como stub para que R1 no les envíe queries."
+   }
+  },
+  {
+   "id": "300-410-P-LAB-03",
+   "numero": 341,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: BGP troubleshooting: four faults\n\nR1 (AS 65010) must exchange routes with R2 (AS 65010, iBGP between loopbacks) and with R3 (AS 65030, eBGP between loopbacks over one direct link). Nothing works. The loopbacks are reachable through static routes, and R2 and R3 are already correct.\n\nTasks\n1. Current configuration of R1:\n   router bgp 65010\n    neighbor 10.255.0.2 remote-as 65010\n    neighbor 10.255.0.3 remote-as 65003\n    neighbor 10.255.0.3 update-source Loopback0\n    network 10.1.0.0\n   (R1 has the route 10.1.0.0/16 in its table)\n   Find the four faults.\n2. Correct R1 so that both sessions reach Established.\n3. R2 must be able to use the routes learned from R3.\n4. Name the command that reveals each fault.",
+   "imagenes": [
+    "img/lab-03.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### Las cuatro fallas\n1. Falta update-source hacia R2. R1 abre la sesión desde la IP de la interfaz y R2 la rechaza, porque espera 10.255.0.1.\n2. El AS de R3 es 65030, no 65003.\n3. Falta ebgp-multihop hacia R3. Entre loopbacks el TTL de 1 no alcanza y falla la comprobación de vecino conectado.\n4. \"network 10.1.0.0\" sin máscara busca la ruta exacta 10.0.0.0/8 de clase A, que no existe en la tabla.\n\n### R1 corregido\n```\nrouter bgp 65010\n no neighbor 10.255.0.3 remote-as 65003\n neighbor 10.255.0.3 remote-as 65030\n neighbor 10.255.0.3 update-source Loopback0\n neighbor 10.255.0.3 ebgp-multihop 2\n neighbor 10.255.0.2 update-source Loopback0\n no network 10.1.0.0\n network 10.1.0.0 mask 255.255.0.0\n neighbor 10.255.0.2 next-hop-self\n```\nAl borrar \"remote-as\" se elimina el vecino completo, por eso se vuelve a escribir su update-source.\n\n### Qué comando delata cada falla\n```\nR1# show ip bgp summary                    (Idle o Active en lugar de un número)\nR1# show ip bgp neighbors 10.255.0.3       (\"not directly connected\" si falta multihop)\nR1# debug ip bgp                           (peer in wrong AS)\nR1# show tcp brief all                     (IP de origen de la sesión)\nR1# show ip bgp 10.1.0.0/16                (no aparece hasta corregir la máscara)\nR2# show ip bgp                            (sin next-hop-self el camino queda sin \">\" )\n```",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Diagnóstico de BGP: cuatro fallas\n\nR1 (AS 65010) debe intercambiar rutas con R2 (AS 65010, iBGP entre loopbacks) y con R3 (AS 65030, eBGP entre loopbacks por un enlace directo). Nada funciona. Las loopbacks se alcanzan por rutas estáticas, y R2 y R3 ya están bien configurados.\n\nTareas\n1. Configuración actual de R1:\n   router bgp 65010\n    neighbor 10.255.0.2 remote-as 65010\n    neighbor 10.255.0.3 remote-as 65003\n    neighbor 10.255.0.3 update-source Loopback0\n    network 10.1.0.0\n   (R1 tiene la ruta 10.1.0.0/16 en su tabla)\n   Encontrar las cuatro fallas.\n2. Corregir R1 para que las dos sesiones lleguen a Established.\n3. R2 debe poder usar las rutas aprendidas de R3.\n4. Indicar qué comando delata cada falla."
+   }
+  },
+  {
+   "id": "300-410-P-LAB-04",
+   "numero": 342,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: DMVPN phase 3 protected with IPsec\n\nHUB has a fixed public address and the branches must be able to build direct tunnels between them. Underlay connectivity already exists.\n\nTasks\n1. Configure mGRE tunnels in 10.0.0.0/24 (HUB = .1, S1 = .11, S2 = .12) with NHRP network-id 100.\n2. Enable phase 3 so that traffic between branches goes direct.\n3. Run EIGRP 100 on the tunnel and send only a default summary from the HUB.\n4. Protect the tunnel with IKEv2 and AES-256.",
+   "imagenes": [
+    "img/lab-04.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### Los tres routers: IPsec\n```\ncrypto ikev2 keyring KR\n peer ANY\n  address 0.0.0.0 0.0.0.0\n  pre-shared-key Lab-Dmvpn\ncrypto ikev2 profile IKEV2-PROF\n match identity remote address 0.0.0.0\n authentication remote pre-share\n authentication local pre-share\n keyring local KR\ncrypto ipsec transform-set TS esp-aes 256 esp-sha256-hmac\n mode transport\ncrypto ipsec profile DMVPN-PROF\n set transform-set TS\n set ikev2-profile IKEV2-PROF\n```\n\n### HUB\n```\ninterface Tunnel0\n ip address 10.0.0.1 255.255.255.0\n ip mtu 1400\n ip tcp adjust-mss 1360\n ip nhrp network-id 100\n ip nhrp map multicast dynamic\n ip nhrp redirect\n ip summary-address eigrp 100 0.0.0.0 0.0.0.0\n tunnel source GigabitEthernet0/0\n tunnel mode gre multipoint\n tunnel key 100\n tunnel protection ipsec profile DMVPN-PROF\nrouter eigrp 100\n network 10.0.0.0 0.0.0.255\n```\n\n### S1 (en S2 cambia la IP a 10.0.0.12 y la LAN a 10.1.12.0)\n```\ninterface Tunnel0\n ip address 10.0.0.11 255.255.255.0\n ip mtu 1400\n ip tcp adjust-mss 1360\n ip nhrp network-id 100\n ip nhrp nhs 10.0.0.1 nbma 203.0.113.1 multicast\n ip nhrp shortcut\n tunnel source GigabitEthernet0/0\n tunnel mode gre multipoint\n tunnel key 100\n tunnel protection ipsec profile DMVPN-PROF\nrouter eigrp 100\n network 10.0.0.0 0.0.0.255\n network 10.1.11.0 0.0.0.255\n```\n\n### Verificación\n```\nHUB# show dmvpn                             (dos spokes, atributo D)\nS1# show crypto ikev2 sa\nS1# traceroute 10.1.12.1 source 10.1.11.1   (la primera vez pasa por 10.0.0.1; la segunda va directo)\nS1# show ip route nhrp                      (rutas H instaladas por la fase 3)\n```\n\"ip nhrp redirect\" va en el HUB y \"ip nhrp shortcut\" en las sucursales. En fase 3 el HUB puede resumir, y no hace falta quitar split horizon.\nCuidado con la ruta por defecto: si la sucursal usa una estática 0.0.0.0/0 hacia Internet, su distancia 1 le gana a la de EIGRP. Lo habitual es poner el transporte en una VRF y agregar \"tunnel vrf\".",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 VPN Technologies",
+   "subtema": "DMVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: DMVPN fase 3 protegido con IPsec\n\nHUB tiene IP pública fija y las sucursales deben poder armar túneles directos entre sí. La conectividad de transporte ya existe.\n\nTareas\n1. Configurar túneles mGRE en 10.0.0.0/24 (HUB = .1, S1 = .11, S2 = .12) con NHRP network-id 100.\n2. Activar la fase 3 para que el tráfico entre sucursales vaya directo.\n3. Usar EIGRP 100 sobre el túnel y enviar desde el HUB solo un resumen por defecto.\n4. Proteger el túnel con IKEv2 y AES-256."
+   }
+  },
+  {
+   "id": "300-410-P-LAB-05",
+   "numero": 343,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Control Plane Policing\n\nR1 must protect its CPU. Management comes only from 10.10.0.0/16 and the routing protocol is OSPF.\n\nTasks\n1. Classify OSPF as critical and never drop it.\n2. Limit SSH and SNMP from 10.10.0.0/16 to 64 kbps.\n3. Limit ICMP and UDP traceroute to 32 kbps.\n4. Drop SSH, Telnet and SNMP from any other source, and limit everything else to 32 kbps.",
+   "imagenes": [
+    "img/lab-05.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\nip access-list extended ACL-CRITICO\n permit ospf any any\nip access-list extended ACL-GESTION\n permit tcp 10.10.0.0 0.0.255.255 any eq 22\n permit udp 10.10.0.0 0.0.255.255 any eq snmp\nip access-list extended ACL-MONITOREO\n permit icmp any any\n permit udp any any range 33434 33523\nip access-list extended ACL-PROHIBIDO\n permit tcp any any eq 22\n permit tcp any any eq telnet\n permit udp any any eq snmp\n!\nclass-map match-all CM-CRITICO\n match access-group name ACL-CRITICO\nclass-map match-all CM-GESTION\n match access-group name ACL-GESTION\nclass-map match-all CM-MONITOREO\n match access-group name ACL-MONITOREO\nclass-map match-all CM-PROHIBIDO\n match access-group name ACL-PROHIBIDO\n!\npolicy-map PM-COPP\n class CM-CRITICO\n  police 512000 conform-action transmit exceed-action transmit\n class CM-GESTION\n  police 64000 conform-action transmit exceed-action drop\n class CM-MONITOREO\n  police 32000 conform-action transmit exceed-action drop\n class CM-PROHIBIDO\n  police 32000 conform-action drop exceed-action drop\n class class-default\n  police 32000 conform-action transmit exceed-action drop\n!\ncontrol-plane\n service-policy input PM-COPP\n```\n\n### Verificación\n```\nR1# show policy-map control-plane input\nR1# show ip ospf neighbor                  (sigue FULL)\nR2# ssh -l admin <IP de R1>                (sin respuesta: el origen no es 10.10.0.0/16)\n```\nEl orden de las clases importa: CM-GESTION debe estar antes que CM-PROHIBIDO, porque la primera coincidencia decide.\nError típico: escribir \"deny\" en la ACL para descartar. En CoPP, \"deny\" solo significa que el tráfico no pertenece a esa clase y sigue a la siguiente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure Security",
+   "subtema": "CoPP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Control Plane Policing (CoPP)\n\nR1 debe proteger su CPU. La gestión viene solo de 10.10.0.0/16 y el protocolo de enrutamiento es OSPF.\n\nTareas\n1. Clasificar OSPF como crítico y no descartarlo nunca.\n2. Limitar SSH y SNMP desde 10.10.0.0/16 a 64 kbps.\n3. Limitar ICMP y traceroute UDP a 32 kbps.\n4. Descartar SSH, Telnet y SNMP desde cualquier otro origen, y limitar el resto a 32 kbps."
+   }
+  },
+  {
+   "id": "300-410-P-LAB-06",
+   "numero": 344,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Policy-based routing with next-hop tracking\n\nR1 has two exits. By default everything uses ISP1. The guest network 192.168.50.0/24 must use ISP2 while it responds.\n\nTasks\n1. Monitor 192.0.2.1 with ICMP every 5 seconds.\n2. Send guest traffic to 192.0.2.1 only while the monitor is up.\n3. Guest traffic to internal networks 10.0.0.0/8 must follow the routing table.\n4. Verify the behavior when ISP2 fails.",
+   "imagenes": [
+    "img/lab-06.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\nip route 0.0.0.0 0.0.0.0 198.51.100.1\n!\nip sla 10\n icmp-echo 192.0.2.1 source-interface GigabitEthernet0/1\n frequency 5\nip sla schedule 10 life forever start-time now\ntrack 10 ip sla 10 reachability\n!\nip access-list extended INVITADOS\n deny ip 192.168.50.0 0.0.0.255 10.0.0.0 0.255.255.255\n permit ip 192.168.50.0 0.0.0.255 any\n!\nroute-map PBR-INVITADOS permit 10\n match ip address INVITADOS\n set ip next-hop verify-availability 192.0.2.1 10 track 10\n!\ninterface GigabitEthernet0/2\n ip policy route-map PBR-INVITADOS\n```\n\n### Verificación\n```\nR1# show route-map PBR-INVITADOS           (contador de paquetes y track up)\nR1# show track 10\nGUEST> traceroute 8.8.8.8                  (sale por 192.0.2.1)\n(caída de ISP2)\nR1# show track 10                          (Down)\nGUEST> traceroute 8.8.8.8                  (sale por 198.51.100.1)\n```\nSi el seguimiento cae, el \"set\" se ignora y el paquete sigue la tabla de rutas. No hace falta una segunda secuencia.\nError típico: aplicar la política en la interfaz de salida. PBR actúa sobre el tráfico que entra. Para el tráfico generado por el propio router se usa \"ip local policy route-map\".",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Layer 3 Technologies",
+   "subtema": "PBR / IP SLA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: PBR con seguimiento del siguiente salto\n\nR1 tiene dos salidas. Por defecto todo usa ISP1. La red de invitados 192.168.50.0/24 debe usar ISP2 mientras responda.\n\nTareas\n1. Monitorear 192.0.2.1 con ICMP cada 5 segundos.\n2. Enviar el tráfico de invitados a 192.0.2.1 solo mientras el monitoreo esté bien.\n3. El tráfico de invitados hacia redes internas 10.0.0.0/8 debe seguir la tabla de rutas.\n4. Verificar el comportamiento cuando falla ISP2."
+   }
   }
  ]
 }

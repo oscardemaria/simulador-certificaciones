@@ -4787,6 +4787,102 @@
    "es": {
     "enunciado": "¿Qué herramienta muestra cada salto hasta un destino en un equipo Huawei?"
    }
+  },
+  {
+   "id": "H12-811_V2.0-LAB-01",
+   "numero": 108,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: VLANs and Layer 3 gateway with VLANIF\n\nSW2 connects the users and SW1 is the Layer 3 switch that acts as gateway and DHCP server.\n\nTasks\n1. Create VLANs 10 and 20 on both switches and assign the access ports of SW2.\n2. Configure the link between switches as a trunk only for those VLANs.\n3. Create the VLANIF gateways on SW1 with address .1.\n4. Give out addresses with DHCP from global pools.",
+   "imagenes": [
+    "img/lab-01.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### SW2\n```\nsystem-view\nsysname SW2\nvlan batch 10 20\ninterface GigabitEthernet0/0/1\n port link-type access\n port default vlan 10\ninterface GigabitEthernet0/0/2\n port link-type access\n port default vlan 20\ninterface GigabitEthernet0/0/24\n port link-type trunk\n port trunk allow-pass vlan 10 20\n undo port trunk allow-pass vlan 1\n```\n\n### SW1\n```\nsystem-view\nsysname SW1\nvlan batch 10 20\ninterface GigabitEthernet0/0/24\n port link-type trunk\n port trunk allow-pass vlan 10 20\n undo port trunk allow-pass vlan 1\nquit\ndhcp enable\nip pool vlan10\n network 192.168.10.0 mask 255.255.255.0\n gateway-list 192.168.10.1\n dns-list 8.8.8.8\nip pool vlan20\n network 192.168.20.0 mask 255.255.255.0\n gateway-list 192.168.20.1\n dns-list 8.8.8.8\ninterface Vlanif10\n ip address 192.168.10.1 255.255.255.0\n dhcp select global\ninterface Vlanif20\n ip address 192.168.20.1 255.255.255.0\n dhcp select global\n```\n\n### Verificación\n```\n[SW1] display port vlan\n[SW1] display ip interface brief\n[SW1] display ip pool name vlan10 used\nPC1> ping 192.168.20.254\n```\nGuarde con \"save\" desde la vista de usuario.\nError típico: suponer que el trunk deja pasar todo. En Huawei un trunk solo permite la VLAN 1 hasta que se agregan las demás con \"port trunk allow-pass vlan\".",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "VLAN / VLANIF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: VLAN y gateway de capa 3 con VLANIF\n\nSW2 conecta a los usuarios y SW1 es el switch de capa 3 que hace de gateway y servidor DHCP.\n\nTareas\n1. Crear las VLAN 10 y 20 en los dos switches y asignar los puertos de acceso de SW2.\n2. Configurar el enlace entre switches como trunk solo para esas VLAN.\n3. Crear en SW1 los gateways VLANIF con la dirección .1.\n4. Entregar direcciones por DHCP desde pools globales."
+   }
+  },
+  {
+   "id": "H12-811_V2.0-LAB-02",
+   "numero": 109,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: OSPF in two areas\n\nAR2 is the ABR between area 0 and area 1. Interfaces are not configured yet.\n\nTasks\n1. Address the links and loopbacks as in the topology.\n2. Configure OSPF process 1 with the loopback as router ID.\n3. AR1 must be the DR on its link with AR2.\n4. Verify that AR1 learns the loopback of AR3 as an inter-area route.",
+   "imagenes": [
+    "img/lab-02.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### AR1\n```\ninterface LoopBack0\n ip address 1.1.1.1 32\ninterface GigabitEthernet0/0/0\n ip address 10.0.12.1 24\n ospf dr-priority 100\nospf 1 router-id 1.1.1.1\n area 0\n  network 1.1.1.1 0.0.0.0\n  network 10.0.12.0 0.0.0.255\n```\n\n### AR2\n```\ninterface LoopBack0\n ip address 2.2.2.2 32\ninterface GigabitEthernet0/0/0\n ip address 10.0.12.2 24\ninterface GigabitEthernet0/0/1\n ip address 10.0.23.2 24\nospf 1 router-id 2.2.2.2\n area 0\n  network 2.2.2.2 0.0.0.0\n  network 10.0.12.0 0.0.0.255\n area 1\n  network 10.0.23.0 0.0.0.255\n```\n\n### AR3\n```\ninterface LoopBack0\n ip address 3.3.3.3 32\ninterface GigabitEthernet0/0/0\n ip address 10.0.23.3 24\nospf 1 router-id 3.3.3.3\n area 1\n  network 3.3.3.3 0.0.0.0\n  network 10.0.23.0 0.0.0.255\n```\n\n### Verificación\n```\n<AR1> display ospf peer brief               (Full)\n<AR1> display ospf interface GigabitEthernet0/0/0\n<AR1> display ip routing-table protocol ospf   (3.3.3.3/32, Pre 10)\n<AR1> display ospf lsdb                     (Sum-Net 3.3.3.3)\n```\nEn Huawei la preferencia de OSPF es 10 y la de las rutas externas, 150.\nError típico: cambiar la prioridad con la vecindad ya formada. El DR no se vuelve a elegir hasta reiniciar el proceso en los dos routers: \"reset ospf process\".",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "03 IP Technology Basics",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: OSPF en dos áreas\n\nAR2 es el ABR entre el área 0 y el área 1. Las interfaces todavía no están configuradas.\n\nTareas\n1. Direccionar los enlaces y loopbacks según la topología.\n2. Configurar OSPF proceso 1 con la loopback como router ID.\n3. AR1 debe ser el DR en su enlace con AR2.\n4. Verificar que AR1 aprenda la loopback de AR3 como ruta entre áreas."
+   }
+  },
+  {
+   "id": "H12-811_V2.0-LAB-03",
+   "numero": 110,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Eth-Trunk with LACP and RSTP\n\nSW1 and SW2 are joined by GE0/0/21 to GE0/0/23. SW3 connects to both.\n\nTasks\n1. Create Eth-Trunk 1 in LACP mode with two active links and one as backup.\n2. SW1 must decide which links are active.\n3. Run RSTP with SW1 as primary root and SW2 as secondary.\n4. Configure GE0/0/1 of SW3 as an edge port with BPDU protection.",
+   "imagenes": [
+    "img/lab-03.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### SW1\n```\nlacp priority 100\ninterface Eth-Trunk1\n mode lacp\n max active-linknumber 2\n trunkport GigabitEthernet 0/0/21 to 0/0/23\n port link-type trunk\n port trunk allow-pass vlan 10 20\nstp mode rstp\nstp root primary\n```\n\n### SW2\n```\ninterface Eth-Trunk1\n mode lacp\n max active-linknumber 2\n trunkport GigabitEthernet 0/0/21 to 0/0/23\n port link-type trunk\n port trunk allow-pass vlan 10 20\nstp mode rstp\nstp root secondary\n```\nEn versiones VRP más viejas y en eNSP el modo se llama \"mode lacp-static\".\n\n### SW3\n```\nstp mode rstp\nstp bpdu-protection\ninterface GigabitEthernet0/0/1\n stp edged-port enable\n```\n\n### Verificación\n```\n[SW1] display eth-trunk 1                    (dos Selected y uno Unselect)\n[SW1] display stp                            (CIST Root igual al propio Bridge)\n[SW3] display stp brief                      (un puerto ALTE en DISCARDING)\n```\nLa prioridad LACP del sistema por defecto es 32768 y gana la menor. Con 100, SW1 es el actor y sus prioridades de puerto deciden.\nError típico: agregar al Eth-Trunk un puerto que ya tiene configuración de VLAN. VRP lo rechaza; hay que borrar antes esa configuración.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "02 Ethernet Technology Basics",
+   "subtema": "Eth-Trunk / STP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Eth-Trunk con LACP y RSTP\n\nSW1 y SW2 están unidos por GE0/0/21 a GE0/0/23. SW3 se conecta a los dos.\n\nTareas\n1. Crear Eth-Trunk 1 en modo LACP con dos enlaces activos y uno de respaldo.\n2. SW1 debe decidir qué enlaces quedan activos.\n3. Usar RSTP con SW1 como raíz primaria y SW2 como secundaria.\n4. Configurar GE0/0/1 de SW3 como puerto edge con protección BPDU."
+   }
+  },
+  {
+   "id": "H12-811_V2.0-LAB-04",
+   "numero": 111,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: ACL and Easy IP on the edge router\n\nAR1 connects the office to the Internet with a single public address.\n\nTasks\n1. Give Internet access to 192.168.1.0/24 with Easy IP.\n2. Publish 192.168.1.80 port 80 on public port 8080.\n3. Block FTP (TCP 21) from the LAN with an advanced ACL.\n4. Allow remote access to the router only by SSH from 192.168.1.10.",
+   "imagenes": [
+    "img/lab-04.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### AR1\n```\nacl 2000\n rule 5 permit source 192.168.1.0 0.0.0.255\nacl 2001\n rule 5 permit source 192.168.1.10 0\nacl 3000\n rule 5 deny tcp source 192.168.1.0 0.0.0.255 destination-port eq 21\n#\ninterface GigabitEthernet0/0/0\n ip address 192.168.1.1 24\n traffic-filter inbound acl 3000\ninterface GigabitEthernet0/0/1\n ip address 203.0.113.2 30\n nat outbound 2000\n nat server protocol tcp global current-interface 8080 inside 192.168.1.80 80\nip route-static 0.0.0.0 0 203.0.113.1\n#\naaa\n local-user admin password irreversible-cipher Lab-Passw0rd\n local-user admin privilege level 15\n local-user admin service-type ssh\nstelnet server enable\nrsa local-key-pair create\nssh user admin authentication-type password\nuser-interface vty 0 4\n authentication-mode aaa\n protocol inbound ssh\n acl 2001 inbound\n```\n\n### Verificación\n```\n<AR1> display nat outbound\n<AR1> display nat server\n<AR1> display nat session all\n<AR1> display traffic-filter applied-record\n<AR1> display acl 3000\n```\nLo que no coincide con ninguna regla de la ACL 3000 pasa: traffic-filter en Huawei permite por defecto. En cambio, en las VTY y en NAT solo se acepta lo que la ACL permite.\nLos números importan: 2000 a 2999 son ACL básicas (solo origen) y 3000 a 3999, avanzadas.\nError típico: traer la costumbre de Cisco y agregar un permit final pensando que hay un deny implícito, o confiar en uno que no existe.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "04 Network Security and Services",
+   "subtema": "ACL / NAT",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: ACL y Easy IP en el router de borde\n\nAR1 conecta la oficina a Internet con una sola dirección pública.\n\nTareas\n1. Dar salida a Internet a 192.168.1.0/24 con Easy IP.\n2. Publicar 192.168.1.80 puerto 80 en el puerto público 8080.\n3. Bloquear FTP (TCP 21) desde la LAN con una ACL avanzada.\n4. Permitir el acceso remoto al router solo por SSH desde 192.168.1.10."
+   }
   }
  ]
 }

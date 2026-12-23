@@ -25,6 +25,14 @@ async function sincronizar() {
     for (const k of await cache.keys())
       if (k.url.startsWith(abs('bancos/')) && k.url.endsWith('.json') && !vigentes.has(k.url)) await cache.delete(k);
   }
+  /* topologías de los laboratorios: se bajan una sola vez, porque cada banco puede traer varias */
+  if (conRed) await Promise.all(lista.filter(b => b.laboratorios).map(async b => {
+    try {
+      const banco = await (await cache.match(abs((b.ruta || '') + 'banco.json'))).json();
+      const imgs = banco.preguntas.filter(q => q.tipo === 'laboratorio').flatMap(q => q.imagenes || []).filter(i => !i.startsWith('data:'));
+      for (const i of imgs) if (!await cache.match(abs((b.ruta || '') + i))) await bajar(cache, (b.ruta || '') + i);
+    } catch (e) { /* se completa en la próxima visita */ }
+  }));
   const hay = await Promise.all(rutas.map(r => cache.match(abs(r))));
   return { listos: hay.filter(Boolean).length, total: rutas.length };
 }

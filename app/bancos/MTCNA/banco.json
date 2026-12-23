@@ -2777,6 +2777,102 @@
      "D": "Para que la configuración sea legible y más fácil de mantener y diagnosticar"
     }
    }
+  },
+  {
+   "id": "MTCNA-LAB-01",
+   "numero": 62,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Configure a router from scratch\n\nA MikroTik without configuration must give Internet access to an office. The provider assigns the WAN address by DHCP.\n\nTasks\n1. Create a bridge with ether2 to ether5 and the address 192.168.88.1/24.\n2. Get the WAN address on ether1 with a DHCP client.\n3. Configure the DHCP server of the LAN (.10 to .254) and DNS.\n4. Apply source NAT toward the Internet.\n5. Create a new administrator and disable the default one.",
+   "imagenes": [
+    "img/lab-01.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\n/system/identity/set name=R1\n/interface/bridge/add name=bridge-lan\n/interface/bridge/port/add bridge=bridge-lan interface=ether2\n/interface/bridge/port/add bridge=bridge-lan interface=ether3\n/interface/bridge/port/add bridge=bridge-lan interface=ether4\n/interface/bridge/port/add bridge=bridge-lan interface=ether5\n/ip/address/add address=192.168.88.1/24 interface=bridge-lan\n/ip/dhcp-client/add interface=ether1 disabled=no\n/ip/pool/add name=pool-lan ranges=192.168.88.10-192.168.88.254\n/ip/dhcp-server/add name=dhcp-lan interface=bridge-lan address-pool=pool-lan disabled=no\n/ip/dhcp-server/network/add address=192.168.88.0/24 gateway=192.168.88.1 dns-server=192.168.88.1\n/ip/dns/set servers=8.8.8.8,1.1.1.1 allow-remote-requests=yes\n/ip/firewall/nat/add chain=srcnat out-interface=ether1 action=masquerade\n/user/add name=oper group=full password=Lab-Passw0rd\n   (salga, vuelva a entrar con oper y recién entonces:)\n/user/disable admin\n```\n\n### Verificación\n```\n/ip/dhcp-client/print                        (status=bound)\n/ip/route/print                              (0.0.0.0/0 con flags DAd)\n/ip/dhcp-server/lease/print\n/ping 8.8.8.8\n```\n\"allow-remote-requests=yes\" convierte al router en servidor DNS de la LAN. Hay que bloquear el puerto 53 desde la WAN: es el tema del laboratorio de firewall.\nError típico: poner la IP en ether2 en lugar del bridge. Con el puerto dentro de un bridge, la dirección va en el bridge.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction",
+   "subtema": "Initial setup",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Configurar un router desde cero\n\nUn MikroTik sin configuración debe dar Internet a una oficina. El proveedor asigna la dirección WAN por DHCP.\n\nTareas\n1. Crear un bridge con ether2 a ether5 y la dirección 192.168.88.1/24.\n2. Obtener la dirección WAN en ether1 con un cliente DHCP.\n3. Configurar el servidor DHCP de la LAN (.10 a .254) y el DNS.\n4. Aplicar NAT de origen hacia Internet.\n5. Crear un administrador nuevo y deshabilitar el de fábrica."
+   }
+  },
+  {
+   "id": "MTCNA-LAB-02",
+   "numero": 63,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Protect the router and the LAN\n\nR1 already gives Internet access (ether1 = WAN, bridge-lan = LAN), but it has no filter rules.\n\nTasks\n1. Protect the router (input): accept established traffic, ICMP and everything from the LAN, and drop the rest.\n2. Protect the LAN (forward): drop invalid traffic and everything from the WAN that is not port-forwarded.\n3. Publish the server 192.168.88.10 on TCP 443.\n4. Disable the management services that are not used and restrict SSH and WinBox to the LAN.",
+   "imagenes": [
+    "img/lab-02.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\n/interface/list/add name=WAN\n/interface/list/add name=LAN\n/interface/list/member/add list=WAN interface=ether1\n/interface/list/member/add list=LAN interface=bridge-lan\n\n/ip/firewall/filter\nadd chain=input action=accept connection-state=established,related,untracked\nadd chain=input action=drop connection-state=invalid\nadd chain=input action=accept protocol=icmp\nadd chain=input action=accept in-interface-list=LAN\nadd chain=input action=drop\nadd chain=forward action=accept connection-state=established,related,untracked\nadd chain=forward action=drop connection-state=invalid\nadd chain=forward action=drop connection-state=new connection-nat-state=!dstnat in-interface-list=WAN\n\n/ip/firewall/nat\nadd chain=dstnat action=dst-nat in-interface-list=WAN protocol=tcp dst-port=443 to-addresses=192.168.88.10 to-ports=443\n\n/ip/service/disable telnet,ftp,www,api,api-ssl\n/ip/service/set ssh address=192.168.88.0/24\n/ip/service/set winbox address=192.168.88.0/24\n```\n\n### Verificación\n```\n/ip/firewall/filter/print stats              (contadores por regla)\n/ip/firewall/connection/print where dst-port=443\n/ip/service/print\n```\n\"input\" es el tráfico dirigido al router y \"forward\" el que lo atraviesa. El orden de las reglas decide.\nError típico: agregar el drop final de input antes de aceptar la LAN y quedarse sin acceso. Use Safe Mode (Ctrl+X en la terminal): si se corta la sesión, los cambios se deshacen.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Firewall",
+   "subtema": "Firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Proteger el router y la LAN\n\nR1 ya da salida a Internet (ether1 = WAN, bridge-lan = LAN), pero no tiene reglas de filtrado.\n\nTareas\n1. Proteger al router (input): aceptar lo establecido, ICMP y todo lo de la LAN, y descartar el resto.\n2. Proteger la LAN (forward): descartar lo inválido y todo lo que venga de la WAN sin reenvío de puertos.\n3. Publicar el servidor 192.168.88.10 en TCP 443.\n4. Deshabilitar los servicios de gestión que no se usan y limitar SSH y WinBox a la LAN."
+   }
+  },
+  {
+   "id": "MTCNA-LAB-03",
+   "numero": 64,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Static routing between two offices\n\nR1 and R2 are joined by a dedicated link. Each one has its own LAN and Internet access.\n\nTasks\n1. Address the link with 10.0.12.0/30 and the LANs as in the topology.\n2. Create the static routes between LANs.\n3. R1 must use its own Internet link and, if the gateway stops responding, go out through R2.\n4. Verify with traceroute.",
+   "imagenes": [
+    "img/lab-03.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\n/ip/address/add address=10.0.12.1/30 interface=ether2\n/ip/address/add address=192.168.1.1/24 interface=ether3\n/ip/route/add dst-address=192.168.2.0/24 gateway=10.0.12.2\n/ip/route/add dst-address=0.0.0.0/0 gateway=203.0.113.1 distance=1 check-gateway=ping\n/ip/route/add dst-address=0.0.0.0/0 gateway=10.0.12.2 distance=2\n```\n\n### R2\n```\n/ip/address/add address=10.0.12.2/30 interface=ether2\n/ip/address/add address=192.168.2.1/24 interface=ether3\n/ip/route/add dst-address=192.168.1.0/24 gateway=10.0.12.1\n```\nLa regla masquerade de R2 debe filtrar solo por la interfaz de salida, para que también traduzca la LAN de R1 cuando use el respaldo.\n\n### Verificación\n```\n/ip/route/print where dst-address=0.0.0.0/0  (la de distancia 1 con flag A)\n/tool/traceroute 192.168.2.1\n```\n\"check-gateway=ping\" envía un ping cada 10 segundos y, tras dos fallas, desactiva la ruta.\nError típico: confiar solo en check-gateway. Comprueba el primer salto, no Internet. Si el proveedor falla más adelante, la ruta sigue activa. En MTCRE se resuelve con rutas recursivas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "Static routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Enrutamiento estático entre dos oficinas\n\nR1 y R2 están unidos por un enlace dedicado. Cada uno tiene su propia LAN y su salida a Internet.\n\nTareas\n1. Direccionar el enlace con 10.0.12.0/30 y las LAN según la topología.\n2. Crear las rutas estáticas entre las LAN.\n3. R1 debe usar su propia salida a Internet y, si el gateway deja de responder, salir por R2.\n4. Verificar con traceroute."
+   }
+  },
+  {
+   "id": "MTCNA-LAB-04",
+   "numero": 65,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Remote access with WireGuard and a bandwidth limit\n\nA technician must reach the office LAN from home. The guest PC 192.168.88.50 uses too much bandwidth.\n\nTasks\n1. Create a WireGuard interface on port 13231 with the network 10.8.0.0/24.\n2. Add the technician as a peer with the address 10.8.0.2.\n3. Open the port in the firewall and allow access to the LAN.\n4. Limit the guest to 5 Mbps up and 10 Mbps down.",
+   "imagenes": [
+    "img/lab-04.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\n/interface/wireguard/add name=wg-remoto listen-port=13231\n/ip/address/add address=10.8.0.1/24 interface=wg-remoto\n/interface/wireguard/peers/add interface=wg-remoto public-key=\"<clave pública del técnico>\" allowed-address=10.8.0.2/32\n\n/ip/firewall/filter\nadd chain=input action=accept protocol=udp dst-port=13231 in-interface=ether1 place-before=0\nadd chain=forward action=accept in-interface=wg-remoto out-interface=bridge-lan place-before=0\n\n/queue/simple/add name=invitado target=192.168.88.50/32 max-limit=5M/10M\n```\n\n\"place-before=0\" pone la regla primera; ejecute antes \"print\" en ese menú para que la consola conozca los números.\n\n### Cliente del técnico\n```\n[Interface]\nPrivateKey = <clave privada del técnico>\nAddress = 10.8.0.2/24\n\n[Peer]\nPublicKey = <clave pública de R1>\nEndpoint = <IP pública de R1>:13231\nAllowedIPs = 10.8.0.0/24, 192.168.88.0/24\nPersistentKeepalive = 25\n```\n\n### Verificación\n```\n/interface/wireguard/print                   (muestra la clave pública de R1)\n/interface/wireguard/peers/print             (last-handshake reciente)\n/queue/simple/print stats\n```\nEn max-limit el orden es subida/bajada, visto desde el equipo limitado.\nError típico: tener FastTrack activo. Las conexiones con FastTrack se saltean las colas simples y el límite no se aplica. Hay que exceptuar ese equipo o quitar la regla.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "8. Tunnels",
+   "subtema": "WireGuard / queues",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Acceso remoto con WireGuard y límite de ancho de banda\n\nUn técnico debe llegar a la LAN de la oficina desde su casa. El equipo invitado 192.168.88.50 consume demasiado ancho de banda.\n\nTareas\n1. Crear una interfaz WireGuard en el puerto 13231 con la red 10.8.0.0/24.\n2. Agregar al técnico como peer con la dirección 10.8.0.2.\n3. Abrir el puerto en el firewall y permitir el acceso a la LAN.\n4. Limitar al invitado a 5 Mbps de subida y 10 Mbps de bajada."
+   }
   }
  ]
 }

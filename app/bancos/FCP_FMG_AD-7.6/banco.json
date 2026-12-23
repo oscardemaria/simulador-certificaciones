@@ -4079,6 +4079,78 @@
      "D": "Correr los chequeos de integridad y guardar un backup"
     }
    }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-LAB-01",
+   "numero": 89,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Register a FortiGate in its own ADOM\n\nFortiManager (10.0.1.10) will manage the FortiGate of a customer. The FortiGate is already in production.\n\nTasks\n1. Enable ADOMs and create ADOM CLIENTE-A for FortiGate 7.6.\n2. Start the registration from the FortiGate.\n3. Authorize the device in the right ADOM.\n4. Import its policies and objects without changing the running configuration.\n5. Create an administrator restricted to that ADOM.",
+   "imagenes": [
+    "img/lab-01.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### FortiManager: ADOM\n```\nconfig system global\n    set adom-status enable\nend\n```\nTambién en la GUI: Dashboard > System Information > Administrative Domain. La sesión se cierra y hay que volver a entrar.\nLuego System Settings > ADOMs > Create New: nombre CLIENTE-A, tipo FortiGate, versión 7.6.\n\n### FortiGate\n```\nconfig system interface\n    edit \"port1\"\n        append allowaccess fgfm\n    next\nend\nconfig system central-management\n    set type fortimanager\n    set fmg \"10.0.1.10\"\nend\n```\n\n### FortiManager: autorizar e importar\n1. En el ADOM root, Device Manager > Unauthorized Devices: seleccione el equipo y elija Authorize.\n2. Asígnelo al ADOM CLIENTE-A.\n3. En CLIENTE-A, Device Manager: clic derecho sobre el equipo > Import Configuration.\n4. En el asistente, mapee las interfaces, elija importar todas las políticas y revise los conflictos de objetos: \"Use Value From\" define si queda el valor del FortiGate o el de FortiManager.\n5. System Settings > Administrators > Create New: perfil Standard_User y Administrative Domain = CLIENTE-A.\n\n### Verificación\n```\nFMG# diagnose dvm device list                  (conn: up, conf: in sync)\nFMG# diagnose dvm adom list\nFGT# diagnose fdsm central-mgmt-status         (Connection status: Up, Registration: Registered)\n```\nLa importación solo lee del FortiGate y crea un paquete de políticas en FortiManager; no instala nada.\nError típico: instalar un paquete sin haber importado antes. El paquete vacío o distinto reemplaza las políticas que estaban en producción.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Device Registration",
+   "subtema": "ADOM / device registration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Registrar un FortiGate en su propio ADOM\n\nFortiManager (10.0.1.10) administrará el FortiGate de un cliente. El FortiGate ya está en producción.\n\nTareas\n1. Habilitar los ADOM y crear el ADOM CLIENTE-A para FortiGate 7.6.\n2. Iniciar el registro desde el FortiGate.\n3. Autorizar el equipo en el ADOM correcto.\n4. Importar sus políticas y objetos sin cambiar la configuración en producción.\n5. Crear un administrador limitado a ese ADOM."
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-LAB-02",
+   "numero": 90,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: One policy package for two sites with per-device mapping\n\nFGT-A and FGT-B are in the same ADOM. Their LANs differ, but the policies must be the same.\n\nTasks\n1. Create an address object LAN-SEDE whose value depends on the device.\n2. Create normalized interfaces LAN and WAN: port2 and port1 on FGT-A, port5 and port3 on FGT-B.\n3. Create one package SEDES with a policy from LAN to WAN with NAT.\n4. Preview the changes, install on both devices and check the result.",
+   "imagenes": [
+    "img/lab-02.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### Objeto con mapeo por equipo\n1. Policy & Objects > Object Configurations > Firewall Objects > Addresses > Create New.\n2. Nombre LAN-SEDE, valor por defecto 10.0.0.0/24.\n3. Active Per-Device Mapping y agregue: FGT-A = 10.1.0.0/24, FGT-B = 10.2.0.0/24.\n\n### Interfaces normalizadas\n1. Policy & Objects > Object Configurations > Normalized Interface > Create New.\n2. LAN: mapeo por equipo FGT-A = port2, FGT-B = port5.\n3. WAN: mapeo por equipo FGT-A = port1, FGT-B = port3.\n\n### Paquete\n1. Policy & Objects > Policy Packages > Policy Package > New: SEDES.\n2. Installation Targets: agregue FGT-A y FGT-B.\n3. Firewall Policy > Create New: de LAN a WAN, origen LAN-SEDE, destino all, servicio ALL, Accept, NAT activado.\n\n### Instalación\n1. Install > Install Wizard > Install Policy Package & Device Settings, paquete SEDES.\n2. En la validación, elija Install Preview para cada equipo antes de confirmar.\n3. Install.\n\n### Verificación\n```\nFGT-A # show firewall address LAN-SEDE         (10.1.0.0/24)\nFGT-B # show firewall address LAN-SEDE         (10.2.0.0/24)\nFGT-B # show firewall policy                   (srcintf \"port5\", dstintf \"port3\")\n```\nEn FortiManager, la columna Policy Package Status debe quedar en Installed para los dos equipos.\nError típico: olvidar el mapeo de un equipo. En la dirección se instala el valor por defecto sin avisar. En la interfaz, la instalación falla porque no encuentra a qué puerto corresponde.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Policy and Objects",
+   "subtema": "Policy packages",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Un paquete de políticas para dos sedes con mapeo por equipo\n\nFGT-A y FGT-B están en el mismo ADOM. Sus LAN son distintas, pero las políticas deben ser iguales.\n\nTareas\n1. Crear un objeto de dirección LAN-SEDE cuyo valor dependa del equipo.\n2. Crear las interfaces normalizadas LAN y WAN: port2 y port1 en FGT-A, port5 y port3 en FGT-B.\n3. Crear un solo paquete SEDES con una política de LAN a WAN con NAT.\n4. Previsualizar los cambios, instalar en los dos equipos y comprobar el resultado."
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-LAB-03",
+   "numero": 91,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Recover a device that was changed locally\n\nSomeone changed FGT-A directly. FortiManager shows Out of Sync for the policy package and a change of configuration status.\n\nTasks\n1. Identify what was changed and by whom.\n2. Case 1: the local DNS change is valid and must be kept.\n3. Case 2: the local policy change is not valid and must be reverted from FortiManager.\n4. Prevent future local changes during normal operation.",
+   "imagenes": [
+    "img/lab-03.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### Identificar el cambio\n1. Device Manager > FGT-A > Dashboard > Configuration and Installation > Revision History.\n2. Seleccione las dos últimas revisiones y elija Revision Diff. La revisión generada por el cambio local aparece como Auto Updated o Retrieved, con su usuario.\n3. En el FortiGate, el detalle del usuario está en Log & Report > System Events.\n\n### Caso 1: conservar el DNS\nEl DNS es configuración del equipo (device-level). Con la actualización automática, FortiManager ya lo guardó en su base. Si el estado es Out of Sync o Conflict:\n1. En Revision History, elija Retrieve Config.\n2. Compruebe que Config Status quede en Synchronized.\n\n### Caso 2: revertir la política\nLas políticas no pasan solas al paquete, por eso el paquete queda Out of Sync.\n1. Install Wizard > Install Policy Package & Device Settings.\n2. En Install Preview compruebe que se elimina el cambio local y se repone la política original.\n3. Install. El estado del paquete debe quedar en Installed.\n\nSi el cambio local fuera válido, se usa Import Configuration para llevarlo al paquete.\n\n### Evitar cambios locales\n```\nFGT-A # config system central-management\nFGT-A (central-management) # set mode normal\nFGT-A (central-management) # show full-configuration\n```\nUn equipo administrado avisa al entrar a la GUI y ofrece acceso de solo lectura. Lo más efectivo es dar a los administradores locales un perfil de solo lectura y dejar una cuenta de emergencia.\n\n### Verificación\n```\nFMG# diagnose dvm device list FGT-A\n```\nError típico: usar Retrieve para arreglar un paquete Out of Sync. Retrieve actualiza la base del equipo, pero no toca el paquete de políticas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Troubleshooting and Additional Configuration",
+   "subtema": "Revision / out-of-sync",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Recuperar un equipo modificado localmente\n\nAlguien modificó FGT-A directamente. FortiManager muestra el paquete de políticas en Out of Sync y un cambio en el estado de la configuración.\n\nTareas\n1. Identificar qué se cambió y quién lo hizo.\n2. Caso 1: el cambio local de DNS es válido y se debe conservar.\n3. Caso 2: el cambio local en una política no es válido y se debe revertir desde FortiManager.\n4. Evitar futuros cambios locales durante la operación normal."
+   }
   }
  ]
 }

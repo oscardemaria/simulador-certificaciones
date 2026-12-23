@@ -7581,6 +7581,102 @@
      "D": "Elige solo la mejor propuesta de cifrado"
     }
    }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-LAB-01",
+   "numero": 168,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: ADVPN with iBGP: one hub and two spokes\n\nSpokes must open direct tunnels between them on demand. The tunnel network is 10.10.10.0/24 and the AS is 65412.\n\nTasks\n1. Configure a dial-up phase 1 on the hub that offers shortcuts.\n2. Configure the spokes to accept shortcuts.\n3. Use a BGP neighbor range on the hub, with the spokes as route-reflector clients.\n4. Allow spoke-to-spoke traffic through the hub until the shortcut comes up.",
+   "imagenes": [
+    "img/lab-01.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### HUB\n```\nconfig vpn ipsec phase1-interface\n    edit \"advpn-hub\"\n        set type dynamic\n        set interface \"port9\"\n        set ike-version 2\n        set peertype any\n        set net-device disable\n        set proposal aes256-sha256\n        set add-route disable\n        set dpd on-idle\n        set auto-discovery-sender enable\n        set psksecret Lab-Advpn\n    next\nend\nconfig vpn ipsec phase2-interface\n    edit \"advpn-hub\"\n        set phase1name \"advpn-hub\"\n        set proposal aes256-sha256\n    next\nend\nconfig system interface\n    edit \"advpn-hub\"\n        set ip 10.10.10.254 255.255.255.255\n        set remote-ip 10.10.10.253 255.255.255.0\n    next\nend\nconfig router bgp\n    set as 65412\n    set router-id 10.10.10.254\n    config neighbor-group\n        edit \"advpn\"\n            set remote-as 65412\n            set link-down-failover enable\n            set route-reflector-client enable\n        next\n    end\n    config neighbor-range\n        edit 1\n            set prefix 10.10.10.0 255.255.255.0\n            set neighbor-group \"advpn\"\n        next\n    end\n    config network\n        edit 1\n            set prefix 172.16.101.0 255.255.255.0\n        next\n    end\nend\n```\nEn el hub hacen falta estas políticas: advpn-hub a la LAN, la LAN a advpn-hub, y advpn-hub a advpn-hub para el tráfico entre spokes.\n\n### SPOKE1 (en SPOKE2 cambian la IP del túnel, 10.10.10.3, y la red)\n```\nconfig vpn ipsec phase1-interface\n    edit \"spoke1\"\n        set interface \"wan1\"\n        set ike-version 2\n        set peertype any\n        set net-device enable\n        set proposal aes256-sha256\n        set add-route disable\n        set dpd on-idle\n        set auto-discovery-receiver enable\n        set remote-gw 22.1.1.1\n        set psksecret Lab-Advpn\n    next\nend\nconfig vpn ipsec phase2-interface\n    edit \"spoke1\"\n        set phase1name \"spoke1\"\n        set proposal aes256-sha256\n        set auto-negotiate enable\n    next\nend\nconfig system interface\n    edit \"spoke1\"\n        set ip 10.10.10.1 255.255.255.255\n        set remote-ip 10.10.10.254 255.255.255.0\n    next\nend\nconfig router bgp\n    set as 65412\n    set router-id 10.10.10.1\n    config neighbor\n        edit \"10.10.10.254\"\n            set remote-as 65412\n            set link-down-failover enable\n        next\n    end\n    config network\n        edit 1\n            set prefix 10.1.100.0 255.255.255.0\n        next\n    end\nend\n```\n\n### Verificación\n```\nHUB# get router info bgp summary\nSPOKE1# get router info routing-table bgp        (192.168.4.0/24 vía 10.10.10.3)\nSPOKE1# execute ping-options source 10.1.100.1\nSPOKE1# execute ping 192.168.4.1\nSPOKE1# diagnose vpn tunnel list                 (aparece el atajo spoke1_0)\nSPOKE1# get router info routing-table all        (10.10.10.3 por spoke1_0)\n```\nEl reflector no cambia el siguiente salto, y eso permite el atajo: SPOKE1 ve la red de SPOKE2 por 10.10.10.3.\nError típico: activar next-hop-self en el hub. Todo el tráfico queda pasando por él.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced IPsec",
+   "subtema": "ADVPN / BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: ADVPN con iBGP: un hub y dos spokes\n\nLos spokes deben abrir túneles directos entre sí bajo demanda. La red del túnel es 10.10.10.0/24 y el AS es 65412.\n\nTareas\n1. Configurar en el hub una fase 1 dial-up que ofrezca atajos.\n2. Configurar los spokes para que acepten atajos.\n3. Usar en el hub un rango de vecinos BGP, con los spokes como clientes de route reflector.\n4. Permitir el tráfico entre spokes por el hub hasta que levante el atajo."
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-LAB-02",
+   "numero": 169,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Steer business traffic across two overlays\n\nA branch reaches the data center through tunnels VPN-MPLS and VPN-INET, already up. BGP learns 10.100.0.0/16 through both.\n\nTasks\n1. Create the zone OVERLAY with both tunnels and measure 10.100.0.1 every 500 ms.\n2. Voice (DSCP EF) must use the link with the lowest jitter.\n3. Everything else toward 10.100.0.0/16 must be balanced over the links that meet a latency of 100 ms.\n4. Withdraw the static routes of a member whose health check fails.",
+   "imagenes": [
+    "img/lab-02.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### BRANCH\n```\nconfig firewall address\n    edit \"RED-DC\"\n        set subnet 10.100.0.0 255.255.0.0\n    next\nend\nconfig system sdwan\n    set status enable\n    config zone\n        edit \"OVERLAY\"\n        next\n    end\n    config members\n        edit 1\n            set interface \"VPN-MPLS\"\n            set zone \"OVERLAY\"\n        next\n        edit 2\n            set interface \"VPN-INET\"\n            set zone \"OVERLAY\"\n        next\n    end\n    config health-check\n        edit \"HC-DC\"\n            set server \"10.100.0.1\"\n            set protocol ping\n            set interval 500\n            set update-static-route enable\n            set members 1 2\n            config sla\n                edit 1\n                    set link-cost-factor latency\n                    set latency-threshold 100\n                next\n            end\n        next\n    end\n    config service\n        edit 1\n            set name \"VOZ\"\n            set mode priority\n            set dst \"RED-DC\"\n            set tos 0xb8\n            set tos-mask 0xfc\n            set health-check \"HC-DC\"\n            set link-cost-factor jitter\n            set priority-members 1 2\n        next\n        edit 2\n            set name \"DATOS-DC\"\n            set mode sla\n            set load-balance enable\n            set dst \"RED-DC\"\n            config sla\n                edit \"HC-DC\"\n                    set id 1\n                next\n            end\n            set priority-members 1 2\n        next\n    end\nend\n```\nEn versiones anteriores a 7.4, el balanceo se elige con \"set mode load-balance\" en lugar de \"set load-balance enable\".\n\n### Verificación\n```\ndiagnose sys sdwan health-check status HC-DC\ndiagnose sys sdwan service4 1\ndiagnose sys sdwan service4 2\ndiagnose sniffer packet any 'host 10.100.0.50' 4\n```\nDSCP EF es 46. En el byte ToS ocupa los seis bits altos: 46 x 4 = 184 = 0xb8, con máscara 0xfc.\nEl orden de las reglas importa: la voz también coincide con la regla 2, por eso VOZ va primero.\nError típico: esperar que la regla actúe sin ruta. SD-WAN solo elige entre miembros que ya tienen una ruta válida al destino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "SD-WAN over IPsec",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Dirigir el tráfico crítico entre dos overlays\n\nUna sucursal llega al data center por los túneles VPN-MPLS y VPN-INET, ya levantados. BGP aprende 10.100.0.0/16 por los dos.\n\nTareas\n1. Crear la zona OVERLAY con los dos túneles y medir 10.100.0.1 cada 500 ms.\n2. La voz (DSCP EF) debe usar el enlace con menor jitter.\n3. El resto hacia 10.100.0.0/16 debe balancearse entre los enlaces que cumplan 100 ms de latencia.\n4. Retirar las rutas estáticas de un miembro cuando falla su health check."
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-LAB-03",
+   "numero": 170,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Two VDOMs joined by an inter-VDOM link\n\nOne FortiGate will serve two departments. VDOM CORP has the Internet link and VDOM LAB must go out through CORP.\n\nTasks\n1. Enable multi-VDOM mode and create CORP and LAB.\n2. Assign port1 (WAN) and port2 to CORP, and port3 to LAB.\n3. Join both VDOMs with a VDOM link using 169.254.10.0/30.\n4. LAB (10.30.0.0/24) must reach the Internet but not the CORP LAN (10.20.0.0/24).",
+   "imagenes": [
+    "img/lab-03.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### Global\n```\nconfig system global\n    set vdom-mode multi-vdom\nend\n   (la sesión se cierra; vuelva a entrar)\nconfig vdom\n    edit CORP\n    next\n    edit LAB\n    next\nend\nconfig global\n    config system vdom-link\n        edit \"lnk\"\n        next\n    end\n    config system interface\n        edit \"port1\"\n            set vdom \"CORP\"\n            set ip 203.0.113.2 255.255.255.252\n        next\n        edit \"port2\"\n            set vdom \"CORP\"\n            set ip 10.20.0.1 255.255.255.0\n        next\n        edit \"port3\"\n            set vdom \"LAB\"\n            set ip 10.30.0.1 255.255.255.0\n        next\n        edit \"lnk0\"\n            set vdom \"CORP\"\n            set ip 169.254.10.1 255.255.255.252\n        next\n        edit \"lnk1\"\n            set vdom \"LAB\"\n            set ip 169.254.10.2 255.255.255.252\n        next\n    end\nend\n```\n\n### VDOM LAB\n```\nconfig vdom\n    edit LAB\n        config router static\n            edit 1\n                set gateway 169.254.10.1\n                set device \"lnk1\"\n            next\n        end\n        config firewall policy\n            edit 1\n                set name \"LAB-a-CORP\"\n                set srcintf \"port3\"\n                set dstintf \"lnk1\"\n                set srcaddr \"all\"\n                set dstaddr \"all\"\n                set action accept\n                set schedule \"always\"\n                set service \"ALL\"\n            next\n        end\n    next\nend\n```\n\n### VDOM CORP\n```\nconfig vdom\n    edit CORP\n        config router static\n            edit 1\n                set gateway 203.0.113.1\n                set device \"port1\"\n            next\n            edit 2\n                set dst 10.30.0.0 255.255.255.0\n                set gateway 169.254.10.2\n                set device \"lnk0\"\n            next\n        end\n        config firewall policy\n            edit 1\n                set name \"LAB-a-Internet\"\n                set srcintf \"lnk0\"\n                set dstintf \"port1\"\n                set srcaddr \"all\"\n                set dstaddr \"all\"\n                set action accept\n                set schedule \"always\"\n                set service \"ALL\"\n                set nat enable\n            next\n        end\n    next\nend\n```\nNo hace falta una política de bloqueo hacia port2: sin una política que lo permita, actúa el deny implícito.\n\n### Verificación\n```\nconfig vdom\nedit CORP\nget router info routing-table all\ndiagnose sniffer packet any 'net 10.30.0.0/24' 4    (port3, lnk1, lnk0 y port1 con NAT)\n```\nCada paquete se evalúa dos veces, una política por VDOM.\nError típico: olvidar la ruta de vuelta 10.30.0.0/24 en CORP. El tráfico sale, pero la respuesta no encuentra el camino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. System Configuration and SD-WAN",
+   "subtema": "VDOM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Dos VDOM unidos por un enlace inter-VDOM\n\nUn FortiGate atenderá a dos áreas. El VDOM CORP tiene la salida a Internet y el VDOM LAB debe salir a través de CORP.\n\nTareas\n1. Habilitar el modo multi-VDOM y crear CORP y LAB.\n2. Asignar port1 (WAN) y port2 a CORP, y port3 a LAB.\n3. Unir los dos VDOM con un vdom-link usando 169.254.10.0/30.\n4. LAB (10.30.0.0/24) debe llegar a Internet pero no a la LAN de CORP (10.20.0.0/24)."
+   }
+  },
+  {
+   "id": "NSE7_FSN_AR-7.6-LAB-04",
+   "numero": 171,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: BGP with route maps and graceful restart\n\nThe FortiGate (AS 65001) has two eBGP neighbors: ISP-A (AS 64501) as primary and ISP-B (AS 64502) as backup. Its prefix is 203.0.113.0/24.\n\nTasks\n1. Establish both sessions and announce only 203.0.113.0/24.\n2. Prefer ISP-A for outbound traffic with local preference.\n3. Make ISP-B less attractive for inbound traffic.\n4. Keep forwarding during an HA failover and apply policy changes without resetting the sessions.",
+   "imagenes": [
+    "img/lab-04.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### FGT\n```\nconfig router static\n    edit 100\n        set dst 203.0.113.0 255.255.255.0\n        set blackhole enable\n        set distance 254\n    next\nend\nconfig router prefix-list\n    edit \"PROPIOS\"\n        config rule\n            edit 1\n                set prefix 203.0.113.0 255.255.255.0\n                unset ge\n                unset le\n            next\n        end\n    next\nend\nconfig router route-map\n    edit \"ISPA-IN\"\n        config rule\n            edit 1\n                set set-local-preference 200\n            next\n        end\n    next\n    edit \"ISPA-OUT\"\n        config rule\n            edit 1\n                set match-ip-address \"PROPIOS\"\n            next\n        end\n    next\n    edit \"ISPB-OUT\"\n        config rule\n            edit 1\n                set match-ip-address \"PROPIOS\"\n                set set-aspath \"65001 65001 65001\"\n            next\n        end\n    next\nend\nconfig router bgp\n    set as 65001\n    set router-id 203.0.113.1\n    set graceful-restart enable\n    config neighbor\n        edit \"198.51.100.1\"\n            set remote-as 64501\n            set route-map-in \"ISPA-IN\"\n            set route-map-out \"ISPA-OUT\"\n            set soft-reconfiguration enable\n            set capability-graceful-restart enable\n        next\n        edit \"192.0.2.1\"\n            set remote-as 64502\n            set route-map-out \"ISPB-OUT\"\n            set soft-reconfiguration enable\n            set capability-graceful-restart enable\n        next\n    end\n    config network\n        edit 1\n            set prefix 203.0.113.0 255.255.255.0\n        next\n    end\nend\n```\n\n### Verificación\n```\nget router info bgp summary\nget router info bgp neighbors 192.0.2.1 advertised-routes\nget router info bgp network                    (mejor camino por 198.51.100.1, LocPrf 200)\nexecute router clear bgp ip 192.0.2.1 soft out\n```\nUn route map termina con un deny implícito: lo que no coincide con PROPIOS no se anuncia, y así se evita ser tránsito.\nError típico: anunciar un prefijo que no está en la tabla. FortiOS exige por defecto (network-import-check) que exista la ruta, y por eso se crea la blackhole.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Rules and Routing",
+   "subtema": "BGP routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: BGP con route maps y graceful restart\n\nEl FortiGate (AS 65001) tiene dos vecinos eBGP: ISP-A (AS 64501) como principal e ISP-B (AS 64502) como respaldo. Su prefijo es 203.0.113.0/24.\n\nTareas\n1. Establecer las dos sesiones y anunciar solo 203.0.113.0/24.\n2. Preferir ISP-A para la salida con local preference.\n3. Hacer menos atractivo a ISP-B para el tráfico entrante.\n4. Mantener el reenvío durante un failover de HA y aplicar cambios de política sin cortar las sesiones."
+   }
   }
  ]
 }

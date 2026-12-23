@@ -12013,6 +12013,150 @@
      "D": "Una IP pública con su FQDN"
     }
    }
+  },
+  {
+   "id": "NSE4_FGT_AD-8.0-LAB-01",
+   "numero": 260,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: First configuration and Internet access\n\nA new FortiGate must give Internet access to the LAN and be managed only from the LAN.\n\nTasks\n1. Configure port1 (WAN) with 203.0.113.2/30 and port2 (LAN) with 192.168.1.99/24.\n2. Allow HTTPS, SSH and ping on the LAN and only ping on the WAN.\n3. Create the default route and a DHCP server for .100 to .200.\n4. Create a policy with NAT from the LAN to the Internet that logs all sessions.\n5. Restrict the admin account to connections from 192.168.1.0/24.",
+   "imagenes": [
+    "img/lab-01.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### FGT\n```\nconfig system interface\n    edit \"port1\"\n        set mode static\n        set ip 203.0.113.2 255.255.255.252\n        set allowaccess ping\n        set role wan\n    next\n    edit \"port2\"\n        set mode static\n        set ip 192.168.1.99 255.255.255.0\n        set allowaccess ping https ssh\n        set role lan\n    next\nend\nconfig router static\n    edit 1\n        set gateway 203.0.113.1\n        set device \"port1\"\n    next\nend\nconfig system dhcp server\n    edit 1\n        set interface \"port2\"\n        set default-gateway 192.168.1.99\n        set netmask 255.255.255.0\n        set dns-service default\n        config ip-range\n            edit 1\n                set start-ip 192.168.1.100\n                set end-ip 192.168.1.200\n            next\n        end\n    next\nend\nconfig firewall address\n    edit \"LAN\"\n        set subnet 192.168.1.0 255.255.255.0\n    next\nend\nconfig firewall policy\n    edit 1\n        set name \"LAN-a-Internet\"\n        set srcintf \"port2\"\n        set dstintf \"port1\"\n        set srcaddr \"LAN\"\n        set dstaddr \"all\"\n        set action accept\n        set schedule \"always\"\n        set service \"ALL\"\n        set logtraffic all\n        set nat enable\n    next\nend\nconfig system admin\n    edit \"admin\"\n        set trusthost1 192.168.1.0 255.255.255.0\n    next\nend\n```\n\n### Verificación\n```\nget router info routing-table all\nexecute dhcp lease-list\nexecute ping 8.8.8.8\ndiagnose sys session filter src 192.168.1.100\ndiagnose sys session list                     (busque \"act=snat\")\n```\nEn la GUI: Network > Interfaces, Network > Static Routes, Policy & Objects > Firewall Policy y System > Administrators.\nError típico: definir trusthost sin incluir la red desde la que está conectado. Se pierde el acceso y hay que entrar por consola.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Deployment and System Configuration",
+   "subtema": "Initial setup",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Puesta en marcha y salida a Internet\n\nUn FortiGate nuevo debe dar salida a Internet a la LAN y administrarse solo desde la LAN.\n\nTareas\n1. Configurar port1 (WAN) con 203.0.113.2/30 y port2 (LAN) con 192.168.1.99/24.\n2. Permitir HTTPS, SSH y ping en la LAN y solo ping en la WAN.\n3. Crear la ruta por defecto y un servidor DHCP de .100 a .200.\n4. Crear una política con NAT desde la LAN hacia Internet que registre todas las sesiones.\n5. Restringir la cuenta admin a conexiones desde 192.168.1.0/24."
+   }
+  },
+  {
+   "id": "NSE4_FGT_AD-8.0-LAB-02",
+   "numero": 261,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Publish a server with a VIP and diagnose it\n\nWeb server 10.0.10.10 is in the DMZ (port3) and must be reachable from the Internet at 203.0.113.10.\n\nTasks\n1. Publish only external TCP port 443, forwarded to internal port 8443.\n2. Allow the traffic with a policy and apply the default IPS sensor.\n3. Use debug flow to show which policy matches.\n4. Block source 198.51.100.66 before the publishing policy.",
+   "imagenes": [
+    "img/lab-02.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### FGT\n```\nconfig firewall vip\n    edit \"VIP-WEB\"\n        set extip 203.0.113.10\n        set extintf \"port1\"\n        set portforward enable\n        set protocol tcp\n        set extport 443\n        set mappedip \"10.0.10.10\"\n        set mappedport 8443\n    next\nend\nconfig firewall address\n    edit \"BLOQUEADO\"\n        set subnet 198.51.100.66 255.255.255.255\n    next\nend\nconfig firewall policy\n    edit 20\n        set name \"Bloqueo-origen\"\n        set srcintf \"port1\"\n        set dstintf \"port3\"\n        set srcaddr \"BLOQUEADO\"\n        set dstaddr \"all\"\n        set action deny\n        set schedule \"always\"\n        set service \"ALL\"\n        set match-vip enable\n        set logtraffic all\n    next\n    edit 21\n        set name \"Internet-a-Web\"\n        set srcintf \"port1\"\n        set dstintf \"port3\"\n        set srcaddr \"all\"\n        set dstaddr \"VIP-WEB\"\n        set action accept\n        set schedule \"always\"\n        set service \"ALL\"\n        set utm-status enable\n        set ssl-ssh-profile \"certificate-inspection\"\n        set ips-sensor \"default\"\n        set logtraffic all\n    next\nend\n```\n\n### Verificación\n```\ndiagnose debug flow filter addr 203.0.113.10\ndiagnose debug flow filter port 443\ndiagnose debug flow trace start 10\ndiagnose debug enable\n   (desde afuera: https://203.0.113.10)\n   salida esperada: \"find DNAT: IP-10.0.10.10, port-8443\" y \"Allowed by Policy-21\"\ndiagnose debug disable\ndiagnose debug reset\n```\nLa política de bloqueo con destino \"all\" solo afecta al tráfico hacia un VIP si tiene match-vip habilitado. En FortiOS actual ya viene habilitado por defecto en las políticas deny; conviene comprobarlo con \"show full-configuration\".\nError típico: usar \"set service HTTPS\" en la política 21. El DNAT ocurre antes de la búsqueda de política y el servicio se compara con el puerto ya traducido, 8443. Para restringirlo, cree un servicio TCP/8443.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Firewall Policies and Authentication",
+   "subtema": "VIP / DNAT",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Publicar un servidor con VIP y diagnosticarlo\n\nEl servidor web 10.0.10.10 está en la DMZ (port3) y debe ser accesible desde Internet en 203.0.113.10.\n\nTareas\n1. Publicar solo el puerto externo TCP 443, reenviado al puerto interno 8443.\n2. Permitir el tráfico con una política y aplicar el sensor IPS por defecto.\n3. Usar debug flow para ver qué política coincide.\n4. Bloquear el origen 198.51.100.66 antes de la política de publicación."
+   }
+  },
+  {
+   "id": "NSE4_FGT_AD-8.0-LAB-03",
+   "numero": 262,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: IKEv2 site-to-site VPN between two FortiGates\n\nHQ (198.51.100.1) and BRANCH (192.0.2.1) must join their LANs through a route-based IPsec tunnel.\n\nTasks\n1. Configure phase 1 with IKEv2, AES256-SHA256, DH group 20 and a pre-shared key.\n2. Configure phase 2 with only the two LANs as selectors.\n3. Add the route and a blackhole route so that VPN traffic never leaves in clear text.\n4. Allow traffic in both directions without NAT.",
+   "imagenes": [
+    "img/lab-03.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### HQ\n```\nconfig vpn ipsec phase1-interface\n    edit \"a-BRANCH\"\n        set interface \"port1\"\n        set ike-version 2\n        set peertype any\n        set net-device disable\n        set proposal aes256-sha256\n        set dhgrp 20\n        set remote-gw 192.0.2.1\n        set psksecret Lab-Psk-2026\n        set dpd on-idle\n    next\nend\nconfig vpn ipsec phase2-interface\n    edit \"a-BRANCH-p2\"\n        set phase1name \"a-BRANCH\"\n        set proposal aes256-sha256\n        set dhgrp 20\n        set src-subnet 10.1.0.0 255.255.255.0\n        set dst-subnet 10.2.0.0 255.255.255.0\n        set auto-negotiate enable\n    next\nend\nconfig router static\n    edit 10\n        set dst 10.2.0.0 255.255.255.0\n        set device \"a-BRANCH\"\n    next\n    edit 11\n        set dst 10.2.0.0 255.255.255.0\n        set blackhole enable\n        set distance 254\n    next\nend\nconfig firewall address\n    edit \"LAN-HQ\"\n        set subnet 10.1.0.0 255.255.255.0\n    next\n    edit \"LAN-BRANCH\"\n        set subnet 10.2.0.0 255.255.255.0\n    next\nend\nconfig firewall policy\n    edit 30\n        set name \"HQ-a-BRANCH\"\n        set srcintf \"port2\"\n        set dstintf \"a-BRANCH\"\n        set srcaddr \"LAN-HQ\"\n        set dstaddr \"LAN-BRANCH\"\n        set action accept\n        set schedule \"always\"\n        set service \"ALL\"\n    next\n    edit 31\n        set name \"BRANCH-a-HQ\"\n        set srcintf \"a-BRANCH\"\n        set dstintf \"port2\"\n        set srcaddr \"LAN-BRANCH\"\n        set dstaddr \"LAN-HQ\"\n        set action accept\n        set schedule \"always\"\n        set service \"ALL\"\n    next\nend\n```\nEn BRANCH es el espejo: remote-gw 198.51.100.1, selectores y rutas invertidos.\n\n### Verificación\n```\ndiagnose vpn ike gateway list name a-BRANCH      (established)\ndiagnose vpn tunnel list name a-BRANCH           (contadores enc y dec)\nget router info routing-table details 10.2.0.0\ndiagnose debug application ike -1                (si no levanta)\ndiagnose debug enable\n```\nLa ruta blackhole con distancia 254 solo se instala cuando cae el túnel. Sin ella, el tráfico seguiría la ruta por defecto y crearía una sesión hacia Internet que persiste cuando el túnel vuelve.\nError típico: selectores de fase 2 que no son espejo exacto. La fase 1 levanta, la fase 2 no, y el debug muestra \"no matching phase2\" o TS_UNACCEPTABLE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. VPNs",
+   "subtema": "IPsec site-to-site",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: VPN sitio a sitio IKEv2 entre dos FortiGate\n\nHQ (198.51.100.1) y BRANCH (192.0.2.1) deben unir sus LAN con un túnel IPsec basado en rutas.\n\nTareas\n1. Configurar la fase 1 con IKEv2, AES256-SHA256, grupo DH 20 y clave precompartida.\n2. Configurar la fase 2 con solo las dos LAN como selectores.\n3. Agregar la ruta y una ruta blackhole para que el tráfico de la VPN nunca salga sin cifrar.\n4. Permitir el tráfico en los dos sentidos sin NAT."
+   }
+  },
+  {
+   "id": "NSE4_FGT_AD-8.0-LAB-04",
+   "numero": 263,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Active-passive HA cluster\n\nTwo identical FortiGates with the same firmware and licenses must form a cluster.\n\nTasks\n1. Form an active-passive cluster with two heartbeat links, port5 and port6.\n2. FGT-1 must be primary whenever it is healthy.\n3. Monitor port1 and port2, and synchronize sessions.\n4. Give each unit its own management address on port4.\n5. Test a failover without disconnecting cables.",
+   "imagenes": [
+    "img/lab-04.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### FGT-1\n```\nconfig system ha\n    set group-id 10\n    set group-name \"LAB-HA\"\n    set mode a-p\n    set password Lab-Ha-2026\n    set hbdev \"port5\" 50 \"port6\" 50\n    set session-pickup enable\n    set override enable\n    set priority 200\n    set monitor \"port1\" \"port2\"\n    set ha-mgmt-status enable\n    config ha-mgmt-interfaces\n        edit 1\n            set interface \"port4\"\n            set gateway 172.16.0.1\n        next\n    end\nend\nconfig system interface\n    edit \"port4\"\n        set ip 172.16.0.11 255.255.255.0\n        set allowaccess ping https ssh\n    next\nend\n```\n\n### FGT-2\nLa misma configuración de HA con \"set priority 100\", y port4 con 172.16.0.12.\n\n### Verificación y prueba\n```\nget system ha status\ndiagnose sys ha checksum cluster              (los valores deben coincidir)\nexecute ha failover set 1                     (en el primario: fuerza el cambio)\nexecute ha failover status\nexecute ha failover unset 1\n```\nCon override habilitado, el orden de elección es: interfaces monitoreadas activas, prioridad, tiempo activo y número de serie. Sin override, el tiempo activo va antes que la prioridad.\nLa prioridad, override, el hostname y la interfaz de gestión reservada no se sincronizan.\nError típico: distinto group-id, group-name o contraseña. Cada equipo se queda como primario y los dos responden por las mismas direcciones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Deployment and System Configuration",
+   "subtema": "High availability",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Clúster HA activo-pasivo\n\nDos FortiGate iguales, con el mismo firmware y licencias, deben formar un clúster.\n\nTareas\n1. Formar un clúster activo-pasivo con dos enlaces heartbeat, port5 y port6.\n2. FGT-1 debe ser el primario siempre que esté sano.\n3. Monitorear port1 y port2, y sincronizar sesiones.\n4. Dar a cada equipo su propia dirección de gestión en port4.\n5. Probar un failover sin desconectar cables."
+   }
+  },
+  {
+   "id": "NSE4_FGT_AD-8.0-LAB-05",
+   "numero": 264,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: SD-WAN with two links and a performance SLA\n\nport1 (fiber, gateway 203.0.113.1) and port4 (LTE, gateway 192.0.2.1) go to the Internet. No policy or route uses them yet.\n\nTasks\n1. Create the zone WAN with both links as members.\n2. Measure 8.8.8.8 with ping. Healthy means latency up to 150 ms, jitter up to 30 ms and loss up to 2 %.\n3. LAN traffic must use fiber while it meets the SLA, and otherwise LTE.\n4. Create the default route and the policy using the zone.",
+   "imagenes": [
+    "img/lab-05.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### FGT\n```\nconfig system sdwan\n    set status enable\n    config zone\n        edit \"WAN\"\n        next\n    end\n    config members\n        edit 1\n            set interface \"port1\"\n            set zone \"WAN\"\n            set gateway 203.0.113.1\n        next\n        edit 2\n            set interface \"port4\"\n            set zone \"WAN\"\n            set gateway 192.0.2.1\n        next\n    end\n    config health-check\n        edit \"SLA-INTERNET\"\n            set server \"8.8.8.8\"\n            set protocol ping\n            set members 1 2\n            config sla\n                edit 1\n                    set link-cost-factor latency jitter packet-loss\n                    set latency-threshold 150\n                    set jitter-threshold 30\n                    set packetloss-threshold 2\n                next\n            end\n        next\n    end\n    config service\n        edit 1\n            set name \"LAN-Internet\"\n            set mode sla\n            set src \"LAN\"\n            set dst \"all\"\n            config sla\n                edit \"SLA-INTERNET\"\n                    set id 1\n                next\n            end\n            set priority-members 1 2\n        next\n    end\nend\nconfig router static\n    edit 1\n        set distance 1\n        set sdwan-zone \"WAN\"\n    next\nend\nconfig firewall policy\n    edit 1\n        set name \"LAN-a-WAN\"\n        set srcintf \"port2\"\n        set dstintf \"WAN\"\n        set srcaddr \"LAN\"\n        set dstaddr \"all\"\n        set action accept\n        set schedule \"always\"\n        set service \"ALL\"\n        set nat enable\n    next\nend\n```\n\"LAN\" es un objeto de dirección con 192.168.1.0/24.\n\n### Verificación\n```\ndiagnose sys sdwan health-check\ndiagnose sys sdwan service4                   (en versiones anteriores a 7.4: service)\ndiagnose sys sdwan member\nget router info routing-table all             (dos rutas por defecto, ECMP)\n```\nEn modo SLA gana el primer miembro de priority-members que cumple el objetivo. El orden 1 2 da preferencia a la fibra.\nError típico: intentar agregar una interfaz que ya usa una política o una ruta. FortiOS no la acepta como miembro hasta quitar esas referencias.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Routing",
+   "subtema": "SD-WAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: SD-WAN con dos enlaces y SLA de rendimiento\n\nport1 (fibra, gateway 203.0.113.1) y port4 (LTE, gateway 192.0.2.1) salen a Internet. Ninguna política ni ruta los usa todavía.\n\nTareas\n1. Crear la zona WAN con los dos enlaces como miembros.\n2. Medir 8.8.8.8 con ping. Se considera sano con latencia hasta 150 ms, jitter hasta 30 ms y pérdida hasta 2 %.\n3. El tráfico de la LAN debe usar la fibra mientras cumpla el SLA y, si no, LTE.\n4. Crear la ruta por defecto y la política usando la zona."
+   }
+  },
+  {
+   "id": "NSE4_FGT_AD-8.0-LAB-06",
+   "numero": 265,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Web filtering and antivirus with deep inspection\n\nPolicy 1 allows the LAN to browse without security profiles. Users trust the CA certificate of the FortiGate.\n\nTasks\n1. Block the Gambling category and show a warning for Social Networking.\n2. Block the domain example.net with a URL filter.\n3. Scan downloads for viruses, including HTTPS.\n4. Exempt Finance and Banking and Health and Wellness from decryption.",
+   "imagenes": [
+    "img/lab-06.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### Por la GUI\n1. Security Profiles > SSL/SSH Inspection: clone \"deep-inspection\" como \"DEEP-LAB\". En \"Exempt from SSL Inspection\" deje Finance and Banking y Health and Wellness.\n2. Security Profiles > Web Filter > Create New \"WF-LAB\": en FortiGuard Category Based Filter, Gambling = Block y Social Networking = Warning.\n3. En el mismo perfil, Static URL Filter > URL Filter > Create New: example.net, tipo Simple, acción Block. Agregue *.example.net, tipo Wildcard, para los subdominios.\n4. Security Profiles > AntiVirus: use \"default\", con HTTP habilitado.\n5. Policy & Objects > Firewall Policy > política 1: active AntiVirus \"default\", Web Filter \"WF-LAB\" y SSL Inspection \"DEEP-LAB\".\n\n### Asignación por CLI\n```\nconfig firewall policy\n    edit 1\n        set utm-status enable\n        set ssl-ssh-profile \"DEEP-LAB\"\n        set av-profile \"default\"\n        set webfilter-profile \"WF-LAB\"\n        set logtraffic all\n    next\nend\n```\n\n### Verificación\n```\ndiagnose debug rating                         (servidores FortiGuard alcanzables)\nexecute log filter category 3                 (registros de filtro web)\nexecute log display\n```\nAbra un sitio HTTPS y revise el emisor del certificado: debe ser la CA del FortiGate, salvo en las categorías exceptuadas. Baje el archivo de prueba EICAR por HTTPS: debe bloquearse.\nError típico: usar certificate-inspection. Alcanza para filtrar por categoría, porque se lee el nombre del sitio, pero el antivirus no puede ver el contenido cifrado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Content Inspection",
+   "subtema": "SSL inspection / web filter",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Filtrado web y antivirus con inspección profunda\n\nLa política 1 permite navegar a la LAN sin perfiles de seguridad. Los usuarios confían en el certificado CA del FortiGate.\n\nTareas\n1. Bloquear la categoría Gambling y mostrar una advertencia en Social Networking.\n2. Bloquear el dominio example.net con un filtro de URL.\n3. Analizar las descargas en busca de virus, incluido HTTPS.\n4. Exceptuar del descifrado Finance and Banking y Health and Wellness."
+   }
   }
  ]
 }

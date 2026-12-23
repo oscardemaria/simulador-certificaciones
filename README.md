@@ -1,6 +1,6 @@
 # Simulador de exámenes
 
-Simulador de exámenes de certificación que se usa en el navegador. Trae 17 bancos con 2170 preguntas originales sobre temarios de Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik y Ubiquiti, todas con explicación y versión en español. También permite cargar los tuyos desde un PDF o un JSON.
+Simulador de exámenes de certificación que se usa en el navegador. Trae 17 bancos con 2170 preguntas y 65 laboratorios originales sobre temarios de Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik y Ubiquiti, todas con explicación y versión en español. También permite cargar los tuyos desde un PDF o un JSON.
 
 **Úsalo en el navegador o instálalo en el celular: [oscardemaria.github.io/simulador-certificaciones](https://oscardemaria.github.io/simulador-certificaciones/)**
 
@@ -13,6 +13,7 @@ También puedes correrlo en tu equipo con Windows, macOS o Linux. Solo necesita 
 - **Portada con mapa de red.** Cada nodo es un fabricante y el número indica cuántas preguntas tiene. Al pulsarlo, la lista muestra solo sus exámenes.
 - **Modo examen y modo estudio.** Con tiempo y resultado al final, o con la corrección y la explicación de cada pregunta.
 - **Resultado por tema.** Muestra qué temas repasar y permite reintentar solo las falladas.
+- **Laboratorios.** Consignas con topología para resolver en EVE-NG, GNS3 o equipos reales, con la solución paso a paso y los comandos de verificación.
 - **Carga de bancos propios.** Lee un PDF o un JSON en el navegador y muestra las preguntas antes de guardarlas.
 - **Inglés y español**, con cambio en cualquier pregunta.
 - **App para el celular.** Se instala desde el navegador, con su ícono, y funciona sin conexión.
@@ -73,7 +74,7 @@ Los lanzadores buscan la última versión en cada inicio con `git pull`. Si desc
 2. Elige el modo:
    - **Modo examen**: con tiempo, y el resultado al terminar.
    - **Modo estudio**: corrige y explica cada pregunta al pulsar Siguiente.
-3. Ajusta la cantidad de preguntas, los minutos, el porcentaje de aprobación y los temas, y pulsa **Comenzar**.
+3. Ajusta la cantidad de preguntas, los minutos, el porcentaje de aprobación y los temas, y pulsa **Comenzar**. Marca **Solo laboratorios** para practicarlos aparte, o **Incluir arrastrar y laboratorios** para mezclarlos en el examen.
 
 ![Una pregunta corregida en modo estudio](docs/pregunta.jpg)
 
