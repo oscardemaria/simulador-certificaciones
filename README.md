@@ -1,6 +1,6 @@
 # Simulador de exámenes
 
-Simulador de exámenes de certificación que se usa en el navegador. Trae 17 bancos con 2170 preguntas y 65 laboratorios originales sobre temarios de Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik y Ubiquiti, todas con explicación y versión en español. También permite cargar los tuyos desde un PDF o un JSON.
+Simulador de exámenes de certificación que se usa en el navegador. Trae 17 bancos con 2629 preguntas y 65 laboratorios originales sobre temarios de Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik y Ubiquiti, todas con explicación y versión en español. También permite cargar los tuyos desde un PDF o un JSON.
 
 **Úsalo en el navegador o instálalo en el celular: [oscardemaria.github.io/simulador-certificaciones](https://oscardemaria.github.io/simulador-certificaciones/)**
 
@@ -74,7 +74,7 @@ Los lanzadores buscan la última versión en cada inicio con `git pull`. Si desc
 2. Elige el modo:
    - **Modo examen**: con tiempo, y el resultado al terminar.
    - **Modo estudio**: corrige y explica cada pregunta al pulsar Siguiente.
-3. Ajusta la cantidad de preguntas, los minutos, el porcentaje de aprobación y los temas, y pulsa **Comenzar**. Marca **Solo laboratorios** para practicarlos aparte, o **Incluir arrastrar y laboratorios** para mezclarlos en el examen.
+3. Ajusta la cantidad de preguntas, los minutos, el porcentaje de aprobación y los temas, y pulsa **Comenzar**. Marca **Solo laboratorios** para practicarlos aparte, o **Incluir laboratorios y las de autoevaluación** para mezclarlos en el examen.
 
 ![Una pregunta corregida en modo estudio](docs/pregunta.jpg)
 
@@ -175,7 +175,8 @@ Lo mínimo es el enunciado, las opciones y la respuesta:
 | `opciones` | Sí | Lista de `{id, texto, imagen}`, o solo textos |
 | `correctas` | Sí | Letras correctas, siempre como lista: `["A", "C"]` |
 | `id` | No | Identificador único. Si falta, se genera |
-| `tipo` | No | `unica`, `multiple`, `arrastrar` o `laboratorio`. Los dos últimos se autoevalúan y no necesitan `opciones` ni `correctas` |
+| `tipo` | No | `unica`, `multiple`, `arrastrar` o `laboratorio`. Los dos últimos no necesitan `opciones` ni `correctas` y se autoevalúan, salvo que una `arrastrar` lleve `pares` |
+| `pares` | No | Solo en `arrastrar`: lista de `{elemento, destino}`. La página muestra un desplegable por elemento y corrige la respuesta. La traducción va en `es.pares`, en el mismo orden |
 | `seleccionesRequeridas` | No | Cuántas opciones pide elegir |
 | `explicacion` | No | Se muestra al corregir |
 | `tema` | No | Agrupa los resultados. Por defecto, `General` |

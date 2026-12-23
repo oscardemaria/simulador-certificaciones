@@ -172,6 +172,8 @@ summary{cursor:pointer;font-weight:600}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button[aria-pressed=true]{background:var(--blue);color:var(--onb);border-color:var(--blue)}
 #imgModal{cursor:zoom-out}#imgModal img{max-width:100%;max-height:100%;background:#fff}
 @media(max-width:860px){.band>div{grid-template-columns:minmax(0,1fr)}#topo{height:320px}.figs{margin-top:20px}.flow{justify-content:start}.cols{grid-template-columns:minmax(0,1fr)}.cfg{position:static}.cat{max-height:420px}.body.list{grid-template-columns:minmax(0,1fr)}.body.list .content{display:none}.verdict{grid-template-columns:minmax(0,1fr)}}
+.pares{display:grid;gap:8px;margin:14px 0}.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,42%);gap:4px 14px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.par select{width:100%;min-height:42px}.par>b{grid-column:2}.par.good{border-color:var(--ok)}.par.wrong{border-color:var(--bad)}.par>.t+b{grid-column:auto}
+@media(max-width:600px){.par{grid-template-columns:minmax(0,1fr)}.par>b{grid-column:auto}}
 @media(max-width:600px){.top>div{padding-top:12px;gap:4px 8px}.top .logo{width:100%}nav a{padding:0 12px}.inst{padding:0 12px;min-height:38px}table.t th:nth-child(4),table.t td:has(.meter){display:none}.ex{grid-template-columns:1fr auto;gap:2px 12px}.ex>span:first-child{grid-column:1/-1}.ex>.n:nth-child(2){text-align:left}.title{grid-template-columns:1fr auto}.ttl{display:none}.subbar{grid-template-columns:auto 1fr;padding:8px 12px}.subbar .qn{min-width:0;text-align:right}.subbar .ref{display:block;white-space:normal;overflow-wrap:anywhere}.subbar .lang{grid-column:1;justify-self:start;margin:0}.lnk{grid-column:2;justify-self:end}.content{padding:14px}
  .btns,.foot{padding:8px 10px;gap:6px}.btns button,.foot button{flex:1 1 40%;min-width:0;padding:0 8px}.btns .sp{display:none}.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.content{scroll-behavior:smooth}}
@@ -217,7 +219,7 @@ summary{cursor:pointer;font-weight:600}
           <p class="small mute" id="poolInfo" style="margin:0"></p>
           <div class="chips">
             <label class="chip"><input type="checkbox" id="optShuffle" checked> Orden aleatorio</label>
-            <label class="chip"><input type="checkbox" id="optSelf"> Incluir arrastrar y laboratorios</label>
+            <label class="chip"><input type="checkbox" id="optSelf"> Incluir laboratorios y las de autoevaluación</label>
             <label class="chip hide" id="wLab"><input type="checkbox" id="optLab"> Solo laboratorios <span class="mute" id="nLab"></span></label>
             <label class="chip hide" id="wPeso" title="Reparte las preguntas por tema según el peso del temario oficial"><input type="checkbox" id="optPeso" checked> Reparto por tema como el examen real</label>
           </div>
@@ -325,7 +327,7 @@ function normalize(raw,name,base){
     let id=String(r.id??(meta.codigo||'Q')+'-'+n);if(seen.has(id)){errs.push(`#${n}: id repetido ${id}`);id+='_'+n}seen.add(id);
     const q={id,numero:r.numero??n,tipo,enunciado:r.enunciado||r.pregunta||r.question||'',imagenes:r.imagenes||r.images||[],opciones:ops,correctas:c,
       req:r.seleccionesRequeridas||Math.max(1,c.length),es:r.es&&typeof r.es==='object'?r.es:null,explicacion:r.explicacion||r.explanation||'',imagenesRespuesta:r.imagenesRespuesta||[],
-      imagenesExplicacion:r.imagenesExplicacion||[],tema:r.tema||r.dominio||r.topic||'General',subtema:r.subtema||'',base};
+      imagenesExplicacion:r.imagenesExplicacion||[],pares:tipo==='arrastrar'&&Array.isArray(r.pares)&&r.pares.length?r.pares:null,tema:r.tema||r.dominio||r.topic||'General',subtema:r.subtema||'',base};
     if(tipo==='unica'||tipo==='multiple'){
       if(!c.length)errs.push(`#${q.numero}: sin respuesta correcta (se omite)`);
       else if(c.some(x=>!ops.find(o=>o.id===x)))errs.push(`#${q.numero}: respuesta ${c.join('')} no está entre las opciones (se omite)`);
@@ -462,7 +464,7 @@ async function descargar(m){const data=JSON.stringify(m.raw,null,1),nom=(m.codig
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=nom;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 function pool(){if(!bank)return[];const ts=new Set([...document.querySelectorAll('#topics input:checked')].map(i=>i.value));const lab=soloLab(),self=$('#optSelf').checked;
   const a=+$('#rFrom').value||0,z=+$('#rTo').value||1e9;
-  const p=bank.qs.filter(q=>ts.has(q.tema)&&(lab?q.tipo==='laboratorio':self||q.tipo==='unica'||q.tipo==='multiple')&&q.numero>=a&&q.numero<=z);
+  const p=bank.qs.filter(q=>ts.has(q.tema)&&(lab?q.tipo==='laboratorio':self||!isSelf(q))&&q.numero>=a&&q.numero<=z);
   $('#poolInfo').textContent=(lab?(p.length===1?'1 laboratorio disponible':`${p.length} laboratorios disponibles`):p.length===1?'1 pregunta disponible':`${p.length} preguntas disponibles`)+' con estos filtros.'+(lab?' Los resuelves en tu propio laboratorio y luego comparas con la solución.':'');return p}
 const labs=b=>b.qs.filter(q=>q.tipo==='laboratorio').length,soloLab=()=>$('#optLab').checked;
 /* cantidad y minutos sugeridos: los del examen, o todos los laboratorios sin límite de tiempo */
@@ -487,8 +489,11 @@ function start(ids,o){S={sid:'s'+Date.now(),bank:bank.key,ids,i:0,resp:{},mk:[],
   left:o.min?o.min*60:null,used:0,done:false,review:false,filter:null};showAns=false;show('exam')}
 function saveSession(){if(!S)return;S.saved=new Date().toLocaleString();const ss=(store.get('simx.sessions')||[]).filter(s=>s.sid!==S.sid);ss.unshift(S);return store.set('simx.sessions',ss.slice(0,10))}
 const Q=id=>bank.qs.find(q=>q.id===id);
-const isSelf=q=>q.tipo==='arrastrar'||q.tipo==='laboratorio';
-function grade(q){if(isSelf(q))return S.self[q.id]===true?1:S.self[q.id]===false?0:null;const r=S.resp[q.id];if(!r||!r.length)return null;return r.length===q.correctas.length&&r.every(x=>q.correctas.includes(x))?1:0}
+/* arrastrar con "pares" se responde y corrige en la página; con imágenes, se autoevalúa */
+const isSelf=q=>q.tipo==='arrastrar'&&!q.pares||q.tipo==='laboratorio';
+const destinos=q=>[...new Set(q.pares.map(p=>p.destino))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+const okPar=(q,r,k)=>destinos(q)[r[k]]===q.pares[k].destino;
+function grade(q){if(isSelf(q))return S.self[q.id]===true?1:S.self[q.id]===false?0:null;const r=S.resp[q.id];if(!r||!r.length)return null;if(q.pares)return q.pares.every((_,k)=>okPar(q,r,k))?1:0;return r.length===q.correctas.length&&r.every(x=>q.correctas.includes(x))?1:0}
 const answered=id=>(S.resp[id]||[]).length>0||id in S.self;
 let showAns=false;
 let lang=(()=>{try{return localStorage.getItem('simx.lang')||'en'}catch(e){return 'en'}})();
@@ -519,7 +524,12 @@ function renderQ(){
   $('#v-exam .lang').classList.toggle('hide',!hayEs);
   let h=(lang==='es'&&hayEs?(es?'<div class="trad">Traducción al español: algunos términos técnicos pueden prestarse a confusión. Ante la duda, cambia a EN para ver el texto original del examen.</div>':'<div class="trad">Esta pregunta todavía no tiene traducción: se muestra en inglés.</div>'):'')+`<div class="qtype">${tipoTxt[q.tipo]}${multi?` · ELIGE ${q.req}`:''}</div><div class="stem" style="font-size:${17*zoomPct/100}px">${esc(stemTxt)}</div>`;
   if(q.imagenes.length)h+=`<div class="shots">${q.imagenes.map((p,k)=>img(q,p,'Exhibit '+(k+1))).join('')}</div>`;
-  if(!isSelf(q)){
+  if(q.pares){
+    const ds=destinos(q),tr=d=>{const k=q.pares.findIndex(p=>p.destino===d);return es?.pares?.[k]?.destino??d};
+    h+=`<div class="pares">${q.pares.map((p,k)=>{const ok=reveal&&okPar(q,r,k),t=es?.pares?.[k]?.elemento??p.elemento;
+      return `<label class="par${reveal?ok?' good':' wrong':''}"><span class="t">${esc(t)}</span><select data-par="${k}" ${reveal?'disabled':''}><option value="">${es?'Elegir…':'Select…'}</option>${ds.map((d,j)=>`<option value="${j}" ${r[k]===j?'selected':''}>${esc(tr(d))}</option>`).join('')}</select>${reveal&&!ok?`<b class="okc">✔ ${esc(tr(p.destino))}</b>`:''}</label>`}).join('')}</div>`;
+    if(reveal){const g=grade(q),n=q.pares.filter((_,k)=>okPar(q,r,k)).length;h+=`<div class="ans ${g===1?'':'bad'}">${g===null?'':`<div class="verd ${g?'okc':'err'}">${g?'✔ Correcto':'✘ Incorrecto'}. Acertaste ${n} de ${q.pares.length}.</div>`}${expl(q)}</div>`}
+  }else if(!isSelf(q)){
     h+=`<div class="opts" role="${multi?'group':'radiogroup'}">`+q.opciones.map(o=>{let c='opt'+(r.includes(o.id)?' sel':'');
       if(reveal){if(q.correctas.includes(o.id))c+=' good';else if(r.includes(o.id))c+=' wrong'}
       return `<label class="${c}" data-o="${esc(o.id)}"><input type="${multi?'checkbox':'radio'}" name="opt" ${r.includes(o.id)?'checked':''} ${S.review?'disabled':''}><span class="k">${esc(o.id)}.</span><div><div class="t">${esc(optTxt(o))}</div>${o.imagen?img(q,o.imagen,'Opción '+o.id):''}</div></label>`}).join('')+'</div>';
@@ -539,12 +549,15 @@ const rico=t=>!/^(```|### )/m.test(t)?esc(t):t.split(/^```\n?/m).map((p,i)=>i%2?
 function expl(q){return `${q.explicacion?`<div class="exp">${rico(q.explicacion)}</div>`:''}${q.imagenesExplicacion.length?`<div class="shots">${q.imagenesExplicacion.map(p=>img(q,p,'Explicación')).join('')}</div>`:''}`}
 function stat(id){const q=Q(id);if(S.review||S.shown[id]||showAns){const g=grade(q);if(g===1)return['✔','st-g'];if(g===0)return['✘','st-b']}
   if(S.mk.includes(id))return['★','st-m'];return answered(id)?['●','st-a']:['○','mute']}
+const resumen=id=>{const q=Q(id),r=S.resp[id]||[];return q.pares?(r.length?`${r.filter(x=>x!=null&&x!=='').length}/${q.pares.length}`:''):r.join(',')};
 function renderList(){
   $('#side').innerHTML=`<table><thead><tr><th>#</th><th>Estado</th><th>Respuesta</th></tr></thead><tbody>${S.ids.map((id,k)=>{const[s,c]=stat(id);
-    return `<tr data-go="${k}" class="${k===S.i?'cur':''}"><td>${k+1}</td><td class="${c}">${s}${S.mk.includes(id)&&s!=='★'?' <span class="st-m">★</span>':''}</td><td>${esc((S.resp[id]||[]).join(',')||(id in S.self?(S.self[id]?'✔':'✘'):'—'))}</td></tr>`}).join('')}</tbody></table>`;
+    return `<tr data-go="${k}" class="${k===S.i?'cur':''}"><td>${k+1}</td><td class="${c}">${s}${S.mk.includes(id)&&s!=='★'?' <span class="st-m">★</span>':''}</td><td>${esc(resumen(id)||(id in S.self?(S.self[id]?'✔':'✘'):'—'))}</td></tr>`}).join('')}</tbody></table>`;
   $('#side').querySelector('tr.cur')?.scrollIntoView({block:'nearest'});
 }
-function pick(o){const q=Q(S.ids[S.i]);if(S.review||isSelf(q))return;if(S.modo==='practica'&&(S.shown[q.id]||showAns)&&(S.resp[q.id]||[]).length)return;
+function parear(k,v){const q=Q(S.ids[S.i]),r=q.pares.map((_,j)=>S.resp[q.id]?.[j]??'');r[k]=v===''?'':+v;S.resp[q.id]=r.every(x=>x==='')?[]:r;
+  renderQ();$(`#qView [data-par="${k}"]`)?.focus()}
+function pick(o){const q=Q(S.ids[S.i]);if(S.review||isSelf(q)||q.pares)return;if(S.modo==='practica'&&(S.shown[q.id]||showAns)&&(S.resp[q.id]||[]).length)return;
   let r=S.resp[q.id]||[];r=q.tipo==='multiple'?(r.includes(o)?r.filter(x=>x!==o):[...r,o].sort()):[o];S.resp[q.id]=r;
 renderQ()}
 /* modo estudio: Siguiente primero corrige la respuesta y muestra la explicación; el segundo clic avanza */
@@ -588,11 +601,12 @@ function renderRes(){
   <section class="card"><h2>Resultado por tema</h2><div style="padding:6px 6px 10px"><table class="t"><thead><tr><th>Tema</th><th class="n">Aciertos</th><th class="n">%</th><th style="width:34%"></th></tr></thead><tbody>
    ${Object.entries(temas).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n).map(([t,v])=>{const p=Math.round(v.ok/v.n*100);return `<tr><td>${esc(t)}</td><td class="n">${v.ok}/${v.n}</td><td class="n">${p}%</td><td><div class="meter"><i style="width:${p}%;background:${p>=S.aprob?'var(--ok)':'var(--orange)'}"></i></div></td></tr>`}).join('')}</tbody></table></div></section>
   <section class="card"><h2>Falladas y sin responder (${failed.length})</h2><div style="padding:8px 14px 14px">
-   ${failed.length?failed.map(({q})=>{const mine=isSelf(q)?(S.self[q.id]===false?'Marcada como fallada':'Sin autoevaluar'):((S.resp[q.id]||[]).join(', ')||'Sin responder');
+   ${failed.length?failed.map(({q})=>{const mine=isSelf(q)?(S.self[q.id]===false?'Marcada como fallada':'Sin autoevaluar'):q.pares?(resumen(q.id)?`${q.pares.filter((_,k)=>okPar(q,S.resp[q.id],k)).length} de ${q.pares.length} bien`:'Sin responder'):((S.resp[q.id]||[]).join(', ')||'Sin responder');
      return `<details><summary>Q${esc(q.numero)} · ${esc(q.enunciado.slice(0,120))}${q.enunciado.length>120?'…':''}</summary>
       <div class="stem" style="font-size:15px;margin-top:8px">${esc(q.enunciado)}</div><div class="shots">${q.imagenes.map((p,k)=>img(q,p,'Exhibit '+(k+1))).join('')}</div>
       <div class="opts">${q.opciones.map(o=>`<div class="opt ${q.correctas.includes(o.id)?'good':(S.resp[q.id]||[]).includes(o.id)?'wrong':''}" style="grid-template-columns:28px minmax(0,1fr)"><span class="k">${esc(o.id)}.</span><div><div class="t">${esc(o.texto)}</div>${o.imagen?img(q,o.imagen,'Opción '+o.id):''}</div></div>`).join('')}</div>
-      <p>Tu respuesta: <b class="err">${esc(mine)}</b>${isSelf(q)?'':` · Correcta: <b class="okc">${q.correctas.join(', ')}</b>`}</p>
+      ${q.pares?`<div class="pares">${q.pares.map(p=>`<div class="par"><span class="t">${esc(p.elemento)}</span><b class="okc">${esc(p.destino)}</b></div>`).join('')}</div>`:''}
+      <p>Tu respuesta: <b class="err">${esc(mine)}</b>${isSelf(q)||q.pares?'':` · Correcta: <b class="okc">${q.correctas.join(', ')}</b>`}</p>
       <div class="shots">${q.imagenesRespuesta.map(p=>img(q,p,'Respuesta')).join('')}</div>${expl(q)}</details>`}).join(''):'<p class="okc">Sin errores.</p>'}
   </div></section>
   ${hist.length>1?`<section class="card"><h2>Intentos recientes</h2><div style="padding:6px"><table class="t"><tbody>${hist.map(h=>`<tr><td>${esc(h.fecha)}</td><td>${h.modo==='examen'?'Examen':'Estudio'}</td><td class="n">${h.n} preg.</td><td class="n">${h.pct}%</td></tr>`).join('')}</tbody></table></div></section>`:''}`;
@@ -661,6 +675,7 @@ document.addEventListener('keydown',e=>{
   else if(/^[a-fA-F]$/.test(e.key))pick(e.key.toUpperCase());
   else if((e.key==='m'||e.key==='M')&&!S.review)$('#chkMark').click();
 });
+document.addEventListener('change',e=>{if(e.target.dataset?.par!==undefined)parear(+e.target.dataset.par,e.target.value)});
 $('#optLab').addEventListener('change',()=>{if(bank){sugeridos();pool()}});
 $('#file').addEventListener('change',e=>recibir(e.target.files[0]));
 $('#buscar').addEventListener('input',renderCat);
