@@ -1,6 +1,6 @@
 # Simulador de exámenes
 
-Simulador de exámenes de certificación que se usa en el navegador. Trae 41 bancos con 3571 preguntas y 65 laboratorios originales sobre temarios de Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik, Ubiquiti, AWS, Azure y Google Cloud, todas con explicación y versión en español. También permite cargar los tuyos desde un PDF o un JSON.
+Simulador de exámenes de certificación que se usa en el navegador. Trae 42 bancos con 3916 preguntas y 65 laboratorios originales sobre temarios de Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik, Ubiquiti, CompTIA, AWS, Azure y Google Cloud, todas con explicación y versión en español. También permite cargar los tuyos desde un PDF o un JSON.
 
 **Úsalo en el navegador o instálalo en el celular: [oscardemaria.github.io/simulador-certificaciones](https://oscardemaria.github.io/simulador-certificaciones/)**
 
@@ -212,6 +212,7 @@ En un JSON que se carga desde la página, las imágenes tienen que estar incrust
 | Ubiquiti | UWA, URSCA |
 | AWS | Cloud Practitioner CLF-C02, Solutions Architect Associate SAA-C03 |
 | Azure | Azure Fundamentals AZ-900, Azure Network Engineer AZ-700 |
+| CompTIA | Linux+ XK0-006 |
 | Google Cloud | Cloud Digital Leader (GCP-CDL), Professional Cloud Network Engineer (GCP-PCNE) |
 
 Las preguntas se redactaron para este proyecto a partir de temarios públicos, documentación y material de estudio. No provienen de exámenes reales. Pueden tener errores: si encuentras uno, abre un *issue* con el código del examen y el número de pregunta.
@@ -228,7 +229,7 @@ Cada cambio en `app/` que llega a `main` se publica en GitHub Pages con `.github
 
 ## Aviso
 
-Proyecto independiente, sin relación con Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik, Ubiquiti, Amazon Web Services, Microsoft ni Google, y sin su aval. Los nombres y marcas pertenecen a sus dueños. Cada persona es responsable de tener derecho a usar los archivos que carga.
+Proyecto independiente, sin relación con Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik, Ubiquiti, CompTIA, Amazon Web Services, Microsoft ni Google, y sin su aval. Los nombres y marcas pertenecen a sus dueños. Cada persona es responsable de tener derecho a usar los archivos que carga.
 
 ## Instalarlo en un servidor
 

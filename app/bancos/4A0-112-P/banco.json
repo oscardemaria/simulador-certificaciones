@@ -15,15 +15,15 @@
    },
    {
     "tema": "2. Static Routes",
-    "peso": 4
+    "peso": 5
    },
    {
     "tema": "3. Interior Gateway Protocols",
-    "peso": 3
+    "peso": 4
    },
    {
     "tema": "4. IS-IS",
-    "peso": 26
+    "peso": 36
    }
   ]
  },
@@ -1867,6 +1867,570 @@
    },
    "es": {
     "enunciado": "¿Qué comando muestra los LSP que tiene un router, con número de secuencia y tiempo de vida?"
+   }
+  },
+  {
+   "id": "4A0-112-P-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "An IS-IS LSP on SR OS has the default lifetime of 1200 seconds. What happens if its originator disappears?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The LSP ages out when its lifetime gets to 0"
+    },
+    {
+     "id": "B",
+     "texto": "The DIS takes it over and refreshes the LSP"
+    },
+    {
+     "id": "C",
+     "texto": "The LSP is changed into an external prefix"
+    },
+    {
+     "id": "D",
+     "texto": "The LSP stays in the database until a reboot"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El contador baja desde 1200. Un router activo refresca la LSP antes; si no, se purga. OSPF en cambio cuenta la edad hacia arriba hasta 3600.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. IS-IS",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-112"
+   },
+   "es": {
+    "enunciado": "Una LSP de IS-IS en SR OS tiene el tiempo de vida por defecto de 1200 segundos. ¿Qué pasa si su originador desaparece?",
+    "opciones": {
+     "A": "La LSP expira cuando su tiempo de vida llega a 0",
+     "B": "El DIS la adopta y la refresca",
+     "C": "La LSP pasa a ser un prefijo externo",
+     "D": "La LSP queda en la base hasta un reinicio"
+    }
+   }
+  },
+  {
+   "id": "4A0-112-P-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "What does the LSP ID 0100.1001.0002.01-00 represent?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The second fragment of a router LSP"
+    },
+    {
+     "id": "B",
+     "texto": "The LSP of a router in area 01 only"
+    },
+    {
+     "id": "C",
+     "texto": "An LSP that has been purged already"
+    },
+    {
+     "id": "D",
+     "texto": "A pseudonode LSP created by the DIS"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los 6 primeros bytes son el system ID. El siguiente es el pseudonodo: distinto de 00 indica una LAN. El último es el fragmento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. IS-IS",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-112"
+   },
+   "es": {
+    "enunciado": "¿Qué representa el LSP ID 0100.1001.0002.01-00?",
+    "opciones": {
+     "A": "El segundo fragmento de una LSP de router",
+     "B": "La LSP de un router solo del área 01",
+     "C": "Una LSP que ya fue purgada",
+     "D": "Una LSP de pseudonodo creada por el DIS"
+    }
+   }
+  },
+  {
+   "id": "4A0-112-P-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "How many pseudonodes does IS-IS create on a point-to-point link?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "One for each level"
+    },
+    {
+     "id": "B",
+     "texto": "None"
+    },
+    {
+     "id": "C",
+     "texto": "One"
+    },
+    {
+     "id": "D",
+     "texto": "Two, one for each router"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El pseudonodo y el DIS existen solo en enlaces broadcast. En Ethernet entre dos routers conviene configurar point-to-point.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. IS-IS",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-112"
+   },
+   "es": {
+    "enunciado": "¿Cuántos pseudonodos crea IS-IS en un enlace punto a punto?",
+    "opciones": {
+     "A": "Uno por nivel",
+     "B": "Ninguno",
+     "C": "Uno",
+     "D": "Dos, uno por router"
+    }
+   }
+  },
+  {
+   "id": "4A0-112-P-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "Router R4 receives an LSP that is newer than its copy, on interface A. What does R4 do with it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It forwards it only to the L1/L2 routers around"
+    },
+    {
+     "id": "B",
+     "texto": "It stores it and floods it on other interfaces"
+    },
+    {
+     "id": "C",
+     "texto": "It discards it and asks the DIS for a new copy"
+    },
+    {
+     "id": "D",
+     "texto": "It stores it and sends it back on interface A"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es la inundación confiable. Después programa un SPF si la topología cambió.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. IS-IS",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-112"
+   },
+   "es": {
+    "enunciado": "R4 recibe por la interfaz A una LSP más nueva que su copia. ¿Qué hace con ella?",
+    "opciones": {
+     "A": "La reenvía solo a los routers L1/L2",
+     "B": "La guarda y la inunda por las otras interfaces",
+     "C": "La descarta y pide una copia al DIS",
+     "D": "La guarda y la devuelve por la interfaz A"
+    }
+   }
+  },
+  {
+   "id": "4A0-112-P-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "On a LAN, an IS-IS router has priority 0. Can it become DIS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "No, because the range starts at 64"
+    },
+    {
+     "id": "B",
+     "texto": "No, 0 removes it from the election"
+    },
+    {
+     "id": "C",
+     "texto": "Yes, but only for level 2 of IS-IS"
+    },
+    {
+     "id": "D",
+     "texto": "Yes, if no router has a better value"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En OSPF la prioridad 0 excluye al router de la elección de DR. En IS-IS solo es el valor más bajo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. IS-IS",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-112"
+   },
+   "es": {
+    "enunciado": "En una LAN, un router IS-IS tiene prioridad 0. ¿Puede ser DIS?",
+    "opciones": {
+     "A": "No, porque el rango empieza en 64",
+     "B": "No, 0 lo quita de la elección",
+     "C": "Sí, pero solo para el nivel 2",
+     "D": "Sí, si ningún router tiene un valor mejor"
+    }
+   }
+  },
+  {
+   "id": "4A0-112-P-0046",
+   "numero": 46,
+   "tipo": "multiple",
+   "enunciado": "Which two TLVs carry reachability in IS-IS when wide metrics and IPv6 are used in a single topology? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TLV 1 for IPv4"
+    },
+    {
+     "id": "B",
+     "texto": "TLV 128 for IPv6"
+    },
+    {
+     "id": "C",
+     "texto": "TLV 10 for IPv6"
+    },
+    {
+     "id": "D",
+     "texto": "TLV 236 for IPv6"
+    },
+    {
+     "id": "E",
+     "texto": "TLV 135 for IPv4"
+    }
+   ],
+   "correctas": [
+    "D",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "La 135 es Extended IP Reachability y la 236 IPv6 Reachability. Las 128 y 130 son las antiguas de métrica narrow.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. IS-IS",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-112"
+   },
+   "es": {
+    "enunciado": "¿Qué dos TLV llevan alcanzabilidad en IS-IS con métricas wide e IPv6 en topología única? (Elige dos.)",
+    "opciones": {
+     "A": "TLV 1 para IPv4",
+     "B": "TLV 128 para IPv6",
+     "C": "TLV 10 para IPv6",
+     "D": "TLV 236 para IPv6",
+     "E": "TLV 135 para IPv4"
+    }
+   }
+  },
+  {
+   "id": "4A0-112-P-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "An L1/L2 router has no active L2 adjacency to another area. Does it set the attached bit in its L1 LSP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Yes, because it runs the two levels"
+    },
+    {
+     "id": "B",
+     "texto": "No, because it cannot reach other areas"
+    },
+    {
+     "id": "C",
+     "texto": "No, because only the DIS can set it"
+    },
+    {
+     "id": "D",
+     "texto": "Yes, but with the overload bit set too"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El bit ATT ofrece una salida a otras áreas. Sin conexión con ellas, atraería tráfico que no puede entregar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. IS-IS",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-112"
+   },
+   "es": {
+    "enunciado": "Un router L1/L2 no tiene adyacencia L2 activa con otra área. ¿Activa el bit attached en su LSP de nivel 1?",
+    "opciones": {
+     "A": "Sí, porque usa los dos niveles",
+     "B": "No, porque no puede llegar a otras áreas",
+     "C": "No, porque solo el DIS puede activarlo",
+     "D": "Sí, pero también con el bit overload"
+    }
+   }
+  },
+  {
+   "id": "4A0-112-P-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "Two level 1 routers in one area use different authentication keys for hellos. What is the result?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The adjacency does not come up"
+    },
+    {
+     "id": "B",
+     "texto": "The adjacency is up at level 2 only"
+    },
+    {
+     "id": "C",
+     "texto": "The lower system ID sets the key"
+    },
+    {
+     "id": "D",
+     "texto": "The adjacency is up without any LSP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los hellos con clave incorrecta se descartan. También se puede autenticar por separado CSNP, PSNP y LSP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. IS-IS",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-112"
+   },
+   "es": {
+    "enunciado": "Dos routers de nivel 1 de un área usan claves distintas para los hellos. ¿Cuál es el resultado?",
+    "opciones": {
+     "A": "La adyacencia no se establece",
+     "B": "La adyacencia queda solo en nivel 2",
+     "C": "El menor system ID define la clave",
+     "D": "La adyacencia se establece sin LSP"
+    }
+   }
+  },
+  {
+   "id": "4A0-112-P-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "An operator renumbers area 49.0001 into 49.0002 with no outage. Which IS-IS property helps?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A router can have several system IDs"
+    },
+    {
+     "id": "B",
+     "texto": "The area is not used by any adjacency"
+    },
+    {
+     "id": "C",
+     "texto": "A router can have several area addresses"
+    },
+    {
+     "id": "D",
+     "texto": "The area is learned from the DIS"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Dos routers de nivel 1 forman adyacencia si comparten al menos una dirección de área. SR OS admite hasta tres.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. IS-IS",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-112"
+   },
+   "es": {
+    "enunciado": "Un operador pasa el área 49.0001 a 49.0002 sin corte. ¿Qué propiedad de IS-IS ayuda?",
+    "opciones": {
+     "A": "Un router puede tener varios system ID",
+     "B": "El área no se usa en ninguna adyacencia",
+     "C": "Un router puede tener varias direcciones de área",
+     "D": "El área se aprende del DIS"
+    }
+   }
+  },
+  {
+   "id": "4A0-112-P-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "Which IS-IS PDU asks for an LSP that is missing on a broadcast link?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ESH"
+    },
+    {
+     "id": "B",
+     "texto": "CSNP"
+    },
+    {
+     "id": "C",
+     "texto": "PSNP"
+    },
+    {
+     "id": "D",
+     "texto": "IIH"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se comparan los CSNP del DIS con la base local. El PSNP lista lo que falta y el DIS envía la LSP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. IS-IS",
+   "subtema": "IS-IS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-112"
+   },
+   "es": {
+    "enunciado": "¿Qué PDU de IS-IS pide una LSP faltante en un enlace broadcast?"
+   }
+  },
+  {
+   "id": "4A0-112-P-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "A static route is a black hole for 10.50.0.0/16, and the IGP has 10.50.4.0/24. Where does a packet to 10.50.4.9 go?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It is sent to the CPM"
+    },
+    {
+     "id": "B",
+     "texto": "It follows the default route"
+    },
+    {
+     "id": "C",
+     "texto": "It is dropped by the static route"
+    },
+    {
+     "id": "D",
+     "texto": "It follows the IGP route"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La coincidencia más larga decide antes que la preferencia. El black-hole solo descarta lo que no tiene ruta más específica.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Static Routes",
+   "subtema": "Rutas estáticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-112"
+   },
+   "es": {
+    "enunciado": "Hay una ruta estática black-hole para 10.50.0.0/16 y el IGP tiene 10.50.4.0/24. ¿Qué pasa con un paquete a 10.50.4.9?",
+    "opciones": {
+     "A": "Se envía a la CPM",
+     "B": "Sigue la ruta por defecto",
+     "C": "Lo descarta la ruta estática",
+     "D": "Sigue la ruta del IGP"
+    }
+   }
+  },
+  {
+   "id": "4A0-112-P-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "Two routes of one protocol to the same prefix have the same preference. What decides which one is active?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The highest metric"
+    },
+    {
+     "id": "B",
+     "texto": "The longest AS path"
+    },
+    {
+     "id": "C",
+     "texto": "The lowest metric"
+    },
+    {
+     "id": "D",
+     "texto": "The oldest route"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La preferencia compara protocolos y la métrica compara caminos dentro del protocolo. Si también empatan, se puede usar ECMP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Interior Gateway Protocols",
+   "subtema": "Protocolos IGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-112"
+   },
+   "es": {
+    "enunciado": "Dos rutas del mismo protocolo hacia el mismo prefijo tienen igual preferencia. ¿Qué decide cuál queda activa?",
+    "opciones": {
+     "A": "La métrica más alta",
+     "B": "El AS path más largo",
+     "C": "La métrica más baja",
+     "D": "La ruta más antigua"
+    }
    }
   }
  ]

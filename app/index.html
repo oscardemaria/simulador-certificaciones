@@ -171,7 +171,7 @@ summary{cursor:pointer;font-weight:600}
 .rgrid .g{background:light-dark(#e6f6ee,#123526);border-color:var(--ok)}.rgrid .b{background:light-dark(#fdecee,#3a1820);border-color:var(--bad)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button[aria-pressed=true]{background:var(--blue);color:var(--onb);border-color:var(--blue)}
 #imgModal{cursor:zoom-out}#imgModal img{max-width:100%;max-height:100%;background:#fff}
-@media(max-width:860px){.band>div{grid-template-columns:minmax(0,1fr)}#topo{height:320px}.figs{margin-top:20px}.flow{justify-content:start}.cols{grid-template-columns:minmax(0,1fr)}.cfg{position:static}.cat{max-height:420px}.body.list{grid-template-columns:minmax(0,1fr)}.body.list .content{display:none}.verdict{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.band>div{grid-template-columns:minmax(0,1fr)}#topo{height:430px}.figs{margin-top:20px}.flow{justify-content:start}.cols{grid-template-columns:minmax(0,1fr)}.cfg{position:static}.cat{max-height:420px}.body.list{grid-template-columns:minmax(0,1fr)}.body.list .content{display:none}.verdict{grid-template-columns:minmax(0,1fr)}}
 .pares{display:grid;gap:8px;margin:14px 0}.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,42%);gap:4px 14px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.par select{width:100%;min-height:42px}.par>b{grid-column:2}.par.good{border-color:var(--ok)}.par.wrong{border-color:var(--bad)}.par>.t+b{grid-column:auto}
 @media(max-width:600px){.par{grid-template-columns:minmax(0,1fr)}.par>b{grid-column:auto}}
 @media(max-width:600px){.top>div{padding-top:12px;gap:4px 8px}.top .logo{width:100%}nav a{padding:0 12px}.inst{padding:0 12px;min-height:38px}table.t th:nth-child(4),table.t td:has(.meter){display:none}.ex{grid-template-columns:1fr auto;gap:2px 12px}.ex>span:first-child{grid-column:1/-1}.ex>.n:nth-child(2){text-align:left}.title{grid-template-columns:1fr auto}.ttl{display:none}.subbar{grid-template-columns:auto 1fr;padding:8px 12px}.subbar .qn{min-width:0;text-align:right}.subbar .ref{display:block;white-space:normal;overflow-wrap:anywhere}.subbar .lang{grid-column:1;justify-self:start;margin:0}.lnk{grid-column:2;justify-self:end}.content{padding:14px}
@@ -472,7 +472,7 @@ function pool(){if(!bank)return[];const ts=new Set([...document.querySelectorAll
 const labs=b=>b.qs.filter(q=>q.tipo==='laboratorio').length,soloLab=()=>$('#optLab').checked;
 /* la cantidad nunca supera lo que dejan los filtros; si se amplían, vuelve a la que se había pedido */
 let pedidas=60;
-function tope(n){$('#nQ').max=Math.max(1,n);$('#nQ').value=Math.max(1,Math.min(pedidas,n));$('#nMax').textContent=`(máx. ${n})`;$('#btnStart').disabled=!n}
+function tope(n){$('#nQ').max=Math.max(1,n);$('#nQ').value=Math.max(1,Math.min(pedidas,n));$('#nMax').textContent=`de ${n}`;$('#btnStart').disabled=!n}
 /* cantidad y minutos sugeridos: los del examen, o todos los laboratorios sin límite de tiempo */
 function sugeridos(){const lab=soloLab();pedidas=lab?labs(bank):bank.nEx||60;$('#nMin').value=lab?0:bank.min??90;$('#optSelf').disabled=$('#optPeso').disabled=lab}
 function renderSessions(){

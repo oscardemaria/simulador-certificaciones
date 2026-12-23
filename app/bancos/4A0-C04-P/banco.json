@@ -5,8 +5,8 @@
   "titulo": "Nokia NRS II Composite Exam, OSPF 4A0-C04 (banco propio según el temario)",
   "fuente": "Une los bancos propios 4A0-113-P, 4A0-114-P, 4A0-103-P, 4A0-104-P",
   "puntajeAprobacion": 80,
-  "tiempoMinutos": 326,
-  "preguntasExamen": 145,
+  "tiempoMinutos": 360,
+  "preguntasExamen": 160,
   "temas": [
    {
     "tema": "Nokia OSPF Routing Protocol 4A0-113",
@@ -1867,6 +1867,564 @@
    "id": "4A0-C04-P-0041",
    "numero": 41,
    "tipo": "unica",
+   "enunciado": "How often does an OSPF router refresh its own LSAs, and when does an LSA expire?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Refresh at 30 minutes, expiry at 60 minutes"
+    },
+    {
+     "id": "B",
+     "texto": "Refresh at 40 seconds, expiry at 2 minutes"
+    },
+    {
+     "id": "C",
+     "texto": "Refresh at 60 minutes, expiry at 24 hours"
+    },
+    {
+     "id": "D",
+     "texto": "Refresh at 20 minutes, expiry at 30 minutes"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La edad crece desde 0 y al llegar a MaxAge (3600 s) se elimina. El refresco es cada 1800 s.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia OSPF Routing Protocol 4A0-113",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Cada cuánto refresca un router OSPF sus propias LSA y cuándo expira una LSA?",
+    "opciones": {
+     "A": "Refresco a los 30 minutos, expira a los 60",
+     "B": "Refresco a los 40 segundos, expira a los 2 min",
+     "C": "Refresco a los 60 minutos, expira a las 24 h",
+     "D": "Refresco a los 20 minutos, expira a los 30"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "Area 7 is connected only to area 3, not to the backbone. Which temporary solution connects it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A second router ID in area 7"
+    },
+    {
+     "id": "B",
+     "texto": "A stub configuration in area 3"
+    },
+    {
+     "id": "C",
+     "texto": "A virtual link across area 3"
+    },
+    {
+     "id": "D",
+     "texto": "A summary of area 7 in area 3"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El virtual link une al ABR del área 7 con uno del área 0 a través del área 3, que no puede ser stub.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia OSPF Routing Protocol 4A0-113",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "El área 7 está conectada solo al área 3 y no al backbone. ¿Qué solución temporal la conecta?",
+    "opciones": {
+     "A": "Un segundo router ID en el área 7",
+     "B": "Configurar el área 3 como stub",
+     "C": "Un virtual link a través del área 3",
+     "D": "Un resumen del área 7 en el área 3"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "A router in area 0 receives a type 3 LSA for a prefix from an ABR. How does it compute the cost?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An SPF run over the topology of that area"
+    },
+    {
+     "id": "B",
+     "texto": "Only its own cost to the ABR of that area"
+    },
+    {
+     "id": "C",
+     "texto": "Only the cost that is announced in the LSA"
+    },
+    {
+     "id": "D",
+     "texto": "Its cost to the ABR plus the cost in the LSA"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El tratamiento inter-área es de vector distancia: no se conoce la topología de la otra área.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia OSPF Routing Protocol 4A0-113",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Un router del área 0 recibe de un ABR una LSA tipo 3 para un prefijo. ¿Cómo calcula el costo?",
+    "opciones": {
+     "A": "Un SPF sobre la topología de esa área",
+     "B": "Solo su costo hasta el ABR",
+     "C": "Solo el costo anunciado en la LSA",
+     "D": "Su costo hasta el ABR más el costo de la LSA"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "Which routers listen to the multicast address 224.0.0.6 on an Ethernet segment?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The DR and the BDR"
+    },
+    {
+     "id": "B",
+     "texto": "All the OSPF routers"
+    },
+    {
+     "id": "C",
+     "texto": "The ABRs of the segment"
+    },
+    {
+     "id": "D",
+     "texto": "Only the DROTHERs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los DROTHER envían ahí sus LSU y ACK. El DR vuelve a inundar hacia 224.0.0.5, que escuchan todos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia OSPF Routing Protocol 4A0-113",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué routers escuchan la dirección multicast 224.0.0.6 en un segmento Ethernet?",
+    "opciones": {
+     "A": "El DR y el BDR",
+     "B": "Todos los routers OSPF",
+     "C": "Los ABR del segmento",
+     "D": "Solo los DROTHER"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "OSPF has an intra-area route with cost 500 and an inter-area route with cost 20 to the same prefix. Which one is used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The inter-area route"
+    },
+    {
+     "id": "B",
+     "texto": "The one from the higher router ID"
+    },
+    {
+     "id": "C",
+     "texto": "The intra-area route"
+    },
+    {
+     "id": "D",
+     "texto": "The two routes with ECMP"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El orden es intra-área, inter-área, externa tipo 1 y externa tipo 2. El costo solo compara rutas del mismo tipo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia OSPF Routing Protocol 4A0-113",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "OSPF tiene una ruta intra-área de costo 500 y una inter-área de costo 20 al mismo prefijo. ¿Cuál usa?",
+    "opciones": {
+     "A": "La ruta inter-área",
+     "B": "La del router ID más alto",
+     "C": "La ruta intra-área",
+     "D": "Las dos rutas con ECMP"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "A totally stubby area is created on SR OS. What is configured on the ABR, besides stub?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "no area"
+    },
+    {
+     "id": "B",
+     "texto": "area-range suppress"
+    },
+    {
+     "id": "C",
+     "texto": "no summaries"
+    },
+    {
+     "id": "D",
+     "texto": "originate-default-route type-7"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con no summaries el ABR no envía LSA tipo 3 al área, salvo la ruta por defecto. Los internos solo necesitan stub.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia OSPF Routing Protocol 4A0-113",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Se crea un área totally stubby en SR OS. ¿Qué se configura en el ABR, además de stub?"
+   }
+  },
+  {
+   "id": "4A0-C04-P-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "In an area, all the routers must have an identical database. What does a different database on one router cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An automatic reload of the smaller router"
+    },
+    {
+     "id": "B",
+     "texto": "A new election of the area border router"
+    },
+    {
+     "id": "C",
+     "texto": "A change of the area to stub by default"
+    },
+    {
+     "id": "D",
+     "texto": "Loops or black holes in the forwarding"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada router calcula su árbol en forma independiente. Si parten de datos distintos, los caminos pueden no coincidir.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia OSPF Routing Protocol 4A0-113",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "En un área, todos los routers deben tener una base idéntica. ¿Qué causa que un router tenga una base distinta?",
+    "opciones": {
+     "A": "Un reinicio automático del router menor",
+     "B": "Una nueva elección del ABR",
+     "C": "Un cambio del área a stub",
+     "D": "Bucles o agujeros negros en el reenvío"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "On a new Ethernet segment, R1 (priority 1, ID 10.10.10.1) and R2 (priority 1, ID 10.10.10.2) start together. Who becomes DR?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "R1, for its lower router ID"
+    },
+    {
+     "id": "B",
+     "texto": "The two, one for each area"
+    },
+    {
+     "id": "C",
+     "texto": "R2, for its higher router ID"
+    },
+    {
+     "id": "D",
+     "texto": "None until a third router joins"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con prioridades iguales gana el router ID más alto. No hay reemplazo si después entra uno mejor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia OSPF Routing Protocol 4A0-113",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "En un segmento Ethernet nuevo, R1 (prioridad 1, ID 10.10.10.1) y R2 (prioridad 1, ID 10.10.10.2) arrancan juntos. ¿Quién es DR?",
+    "opciones": {
+     "A": "R1, por su router ID más bajo",
+     "B": "Los dos, uno por área",
+     "C": "R2, por su router ID más alto",
+     "D": "Ninguno hasta que entre un tercero"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "A network runs OSPFv3 on SR OS. Which statement about the prefixes and the topology is correct?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They are carried in separate LSAs"
+    },
+    {
+     "id": "B",
+     "texto": "They are carried in the same router LSA"
+    },
+    {
+     "id": "C",
+     "texto": "The prefixes are carried in the hellos"
+    },
+    {
+     "id": "D",
+     "texto": "The topology is taken from OSPFv2"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un cambio de prefijo en OSPFv3 no obliga a un SPF completo, porque las LSA de router ya no llevan prefijos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia OSPF Routing Protocol 4A0-113",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Una red usa OSPFv3 en SR OS. ¿Qué afirmación sobre prefijos y topología es correcta?",
+    "opciones": {
+     "A": "Van en LSA separadas",
+     "B": "Van en la misma LSA de router",
+     "C": "Los prefijos van en los hellos",
+     "D": "La topología se toma de OSPFv2"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "An ABR has an area range 10.20.0.0/16 for area 2. All the component networks of the range go down. What happens with the summary?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The ABR keeps the summary active"
+    },
+    {
+     "id": "B",
+     "texto": "The ABR changes the area to a stub"
+    },
+    {
+     "id": "C",
+     "texto": "The ABR withdraws the summary"
+    },
+    {
+     "id": "D",
+     "texto": "The ABR sends it as an external route"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El resumen existe mientras haya al menos una ruta componente activa. Así no se atrae tráfico sin destino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia OSPF Routing Protocol 4A0-113",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Un ABR tiene un area-range 10.20.0.0/16 para el área 2. Caen todas las redes que lo componen. ¿Qué pasa con el resumen?",
+    "opciones": {
+     "A": "El ABR mantiene el resumen",
+     "B": "El ABR cambia el área a stub",
+     "C": "El ABR retira el resumen",
+     "D": "El ABR lo envía como ruta externa"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "Two static default routes point to ISP A (preference 5) and ISP B (preference 200). When is the route to B in the forwarding table?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "When the route to A is not active"
+    },
+    {
+     "id": "B",
+     "texto": "When the link to A has more traffic"
+    },
+    {
+     "id": "C",
+     "texto": "Always, with load balancing with A"
+    },
+    {
+     "id": "D",
+     "texto": "When B announces a lower metric"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es una ruta flotante. Para detectar fallas más allá del enlace se agrega BFD o cpe-check.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia OSPF Routing Protocol 4A0-113",
+   "subtema": "Static Routes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Dos rutas estáticas por defecto apuntan al ISP A (preferencia 5) y al ISP B (preferencia 200). ¿Cuándo se usa la de B?",
+    "opciones": {
+     "A": "Cuando la ruta a A no está activa",
+     "B": "Cuando el enlace a A tiene más tráfico",
+     "C": "Siempre, balanceando con A",
+     "D": "Cuando B anuncia una métrica menor"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "Which steps does a link-state router follow after a remote link fails, in the right order?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Run SPF, receive the update, flood it"
+    },
+    {
+     "id": "B",
+     "texto": "Receive the update, flood it, run SPF"
+    },
+    {
+     "id": "C",
+     "texto": "Flood it, run SPF, ask for the table"
+    },
+    {
+     "id": "D",
+     "texto": "Send the table to all, wait, run SPF"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El vecino del enlace origina la información nueva. Cada router la inunda de inmediato y después calcula.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia OSPF Routing Protocol 4A0-113",
+   "subtema": "Interior Gateway Protocols",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué pasos sigue un router de estado de enlace cuando falla un enlace remoto, en orden?",
+    "opciones": {
+     "A": "Ejecutar SPF, recibir el aviso, inundarlo",
+     "B": "Recibir el aviso, inundarlo, ejecutar SPF",
+     "C": "Inundarlo, ejecutar SPF, pedir la tabla",
+     "D": "Enviar la tabla a todos, esperar, SPF"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0053",
+   "numero": 53,
+   "tipo": "unica",
    "enunciado": "Which type of protocol is BGP?",
    "imagenes": [],
    "opciones": [
@@ -1911,8 +2469,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0042",
-   "numero": 42,
+   "id": "4A0-C04-P-0054",
+   "numero": 54,
    "tipo": "unica",
    "enunciado": "Why can BGP peers be several hops apart, unlike OSPF neighbors?",
    "imagenes": [],
@@ -1958,8 +2516,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0043",
-   "numero": 43,
+   "id": "4A0-C04-P-0055",
+   "numero": 55,
    "tipo": "unica",
    "enunciado": "When is a BGP session called external?",
    "imagenes": [],
@@ -2005,8 +2563,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0044",
-   "numero": 44,
+   "id": "4A0-C04-P-0056",
+   "numero": 56,
    "tipo": "unica",
    "enunciado": "Which state means that two BGP peers can exchange routes?",
    "imagenes": [],
@@ -2046,8 +2604,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0045",
-   "numero": 45,
+   "id": "4A0-C04-P-0057",
+   "numero": 57,
    "tipo": "unica",
    "enunciado": "How does BGP detect a loop between autonomous systems?",
    "imagenes": [],
@@ -2093,8 +2651,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0046",
-   "numero": 46,
+   "id": "4A0-C04-P-0058",
+   "numero": 58,
    "tipo": "unica",
    "enunciado": "When a route is sent from an eBGP border router to its iBGP peers, what happens to the next hop by default?",
    "imagenes": [],
@@ -2140,8 +2698,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0047",
-   "numero": 47,
+   "id": "4A0-C04-P-0059",
+   "numero": 59,
    "tipo": "unica",
    "enunciado": "A prefix is received with local preference 100 and AS path length 2, and with local preference 100 and AS path length 4. All else is equal. Which is best?",
    "imagenes": [],
@@ -2187,8 +2745,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0048",
-   "numero": 48,
+   "id": "4A0-C04-P-0060",
+   "numero": 60,
    "tipo": "unica",
    "enunciado": "Which attribute is not sent to eBGP peers?",
    "imagenes": [],
@@ -2228,8 +2786,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0049",
-   "numero": 49,
+   "id": "4A0-C04-P-0061",
+   "numero": 61,
    "tipo": "unica",
    "enunciado": "On SR OS, which object is used to change the local preference of routes that a peer sends?",
    "imagenes": [],
@@ -2275,8 +2833,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0050",
-   "numero": 50,
+   "id": "4A0-C04-P-0062",
+   "numero": 62,
    "tipo": "unica",
    "enunciado": "A policy entry matches a prefix list and has the action reject. What happens to a matching route in an import policy?",
    "imagenes": [],
@@ -2322,8 +2880,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0051",
-   "numero": 51,
+   "id": "4A0-C04-P-0063",
+   "numero": 63,
    "tipo": "unica",
    "enunciado": "Which attributes let BGP carry routes other than plain IPv4 unicast?",
    "imagenes": [],
@@ -2369,8 +2927,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0052",
-   "numero": 52,
+   "id": "4A0-C04-P-0064",
+   "numero": 64,
    "tipo": "unica",
    "enunciado": "When do two peers learn which address families the other supports?",
    "imagenes": [],
@@ -2416,8 +2974,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0053",
-   "numero": 53,
+   "id": "4A0-C04-P-0065",
+   "numero": 65,
    "tipo": "unica",
    "enunciado": "Why is the VPN-IPv4 family needed for Layer 3 VPN services?",
    "imagenes": [],
@@ -2463,8 +3021,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0054",
-   "numero": 54,
+   "id": "4A0-C04-P-0066",
+   "numero": 66,
    "tipo": "unica",
    "enunciado": "Which attribute carries the route targets of a VPN route?",
    "imagenes": [],
@@ -2504,8 +3062,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0055",
-   "numero": 55,
+   "id": "4A0-C04-P-0067",
+   "numero": 67,
    "tipo": "unica",
    "enunciado": "Two regions of a network run separate IGPs, and PEs need an end-to-end tunnel. Which BGP family distributes the PE addresses with labels?",
    "imagenes": [],
@@ -2545,8 +3103,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0056",
-   "numero": 56,
+   "id": "4A0-C04-P-0068",
+   "numero": 68,
    "tipo": "unica",
    "enunciado": "An L3VPN uses BGP label-ipv4 tunnels over LDP. How many labels does a packet have in the middle of a region, without PHP?",
    "imagenes": [],
@@ -2586,8 +3144,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0057",
-   "numero": 57,
+   "id": "4A0-C04-P-0069",
+   "numero": 69,
    "tipo": "unica",
    "enunciado": "How are BGP routes of the family vpn-ipv6 transported over an IPv4 MPLS core?",
    "imagenes": [],
@@ -2633,8 +3191,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0058",
-   "numero": 58,
+   "id": "4A0-C04-P-0070",
+   "numero": 70,
    "tipo": "unica",
    "enunciado": "Why does iBGP need a full mesh when no route reflector is used?",
    "imagenes": [],
@@ -2680,8 +3238,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0059",
-   "numero": 59,
+   "id": "4A0-C04-P-0071",
+   "numero": 71,
    "tipo": "unica",
    "enunciado": "What is a route reflection cluster?",
    "imagenes": [],
@@ -2727,8 +3285,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0060",
-   "numero": 60,
+   "id": "4A0-C04-P-0072",
+   "numero": 72,
    "tipo": "unica",
    "enunciado": "A route reflector receives a route that has its own cluster ID in the cluster list. What does it do?",
    "imagenes": [],
@@ -2774,8 +3332,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0061",
-   "numero": 61,
+   "id": "4A0-C04-P-0073",
+   "numero": 73,
    "tipo": "unica",
    "enunciado": "Does a route reflector normally have to be in the data path of the services?",
    "imagenes": [],
@@ -2821,8 +3379,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0062",
-   "numero": 62,
+   "id": "4A0-C04-P-0074",
+   "numero": 74,
    "tipo": "unica",
    "enunciado": "Which design avoids a single point of failure in route reflection?",
    "imagenes": [],
@@ -2868,8 +3426,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0063",
-   "numero": 63,
+   "id": "4A0-C04-P-0075",
+   "numero": 75,
    "tipo": "unica",
    "enunciado": "In a network with 10 clients and one route reflector, how many iBGP sessions are needed?",
    "imagenes": [],
@@ -2909,8 +3467,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0064",
-   "numero": 64,
+   "id": "4A0-C04-P-0076",
+   "numero": 76,
    "tipo": "unica",
    "enunciado": "Which special configuration does a route reflector client need on SR OS?",
    "imagenes": [],
@@ -2956,8 +3514,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0065",
-   "numero": 65,
+   "id": "4A0-C04-P-0077",
+   "numero": 77,
    "tipo": "unica",
    "enunciado": "A new VPN-IPv4 service is deployed, but the reflector does not pass VPN routes. IPv4 routes pass. What is missing on the reflector?",
    "imagenes": [],
@@ -3003,8 +3561,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0066",
-   "numero": 66,
+   "id": "4A0-C04-P-0078",
+   "numero": 78,
    "tipo": "unica",
    "enunciado": "Which device adds the first MPLS label to an IP packet?",
    "imagenes": [],
@@ -3050,8 +3608,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0067",
-   "numero": 67,
+   "id": "4A0-C04-P-0079",
+   "numero": 79,
    "tipo": "unica",
    "enunciado": "In which order do the fields of an MPLS label entry appear?",
    "imagenes": [],
@@ -3091,8 +3649,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0068",
-   "numero": 68,
+   "id": "4A0-C04-P-0080",
+   "numero": 80,
    "tipo": "unica",
    "enunciado": "Is an LSP unidirectional or bidirectional, and what does that imply for a service between two PEs?",
    "imagenes": [],
@@ -3138,8 +3696,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0069",
-   "numero": 69,
+   "id": "4A0-C04-P-0081",
+   "numero": 81,
    "tipo": "unica",
    "enunciado": "What is the purpose of penultimate hop popping?",
    "imagenes": [],
@@ -3185,8 +3743,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0070",
-   "numero": 70,
+   "id": "4A0-C04-P-0082",
+   "numero": 82,
    "tipo": "unica",
    "enunciado": "A packet has three labels. Which one does a transit LSR use to forward it?",
    "imagenes": [],
@@ -3232,8 +3790,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0071",
-   "numero": 71,
+   "id": "4A0-C04-P-0083",
+   "numero": 83,
    "tipo": "unica",
    "enunciado": "Which advantage does MPLS give to a provider that offers VPN services?",
    "imagenes": [],
@@ -3279,8 +3837,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0072",
-   "numero": 72,
+   "id": "4A0-C04-P-0084",
+   "numero": 84,
    "tipo": "unica",
    "enunciado": "An IP packet with TTL 20 enters an LSP with uniform TTL behavior and crosses three label routers. What is the principle applied to the TTL?",
    "imagenes": [],
@@ -3326,8 +3884,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0073",
-   "numero": 73,
+   "id": "4A0-C04-P-0085",
+   "numero": 85,
    "tipo": "unica",
    "enunciado": "Downstream unsolicited label distribution means that:",
    "imagenes": [],
@@ -3373,8 +3931,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0074",
-   "numero": 74,
+   "id": "4A0-C04-P-0086",
+   "numero": 86,
    "tipo": "unica",
    "enunciado": "What is the benefit of liberal label retention?",
    "imagenes": [],
@@ -3420,8 +3978,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0075",
-   "numero": 75,
+   "id": "4A0-C04-P-0087",
+   "numero": 87,
    "tipo": "unica",
    "enunciado": "To which address are LDP link hellos sent, and over which transport?",
    "imagenes": [],
@@ -3467,8 +4025,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0076",
-   "numero": 76,
+   "id": "4A0-C04-P-0088",
+   "numero": 88,
    "tipo": "unica",
    "enunciado": "Which LDP message advertises a label for a FEC?",
    "imagenes": [],
@@ -3508,8 +4066,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0077",
-   "numero": 77,
+   "id": "4A0-C04-P-0089",
+   "numero": 89,
    "tipo": "unica",
    "enunciado": "By default, for which prefixes does an SR OS router originate an LDP label?",
    "imagenes": [],
@@ -3555,8 +4113,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0078",
-   "numero": 78,
+   "id": "4A0-C04-P-0090",
+   "numero": 90,
    "tipo": "unica",
    "enunciado": "Two routers are not directly connected but need an LDP session to signal service labels. Which type is used?",
    "imagenes": [],
@@ -3602,8 +4160,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0079",
-   "numero": 79,
+   "id": "4A0-C04-P-0091",
+   "numero": 91,
    "tipo": "unica",
    "enunciado": "LDP received a label for 10.10.10.4/32 from two neighbors. Which one is placed in the LFIB?",
    "imagenes": [],
@@ -3649,8 +4207,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0080",
-   "numero": 80,
+   "id": "4A0-C04-P-0092",
+   "numero": 92,
    "tipo": "unica",
    "enunciado": "After a link recovers, the IGP converges before LDP and traffic is lost for some seconds. Which feature prevents this?",
    "imagenes": [],
@@ -3696,8 +4254,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0081",
-   "numero": 81,
+   "id": "4A0-C04-P-0093",
+   "numero": 93,
    "tipo": "unica",
    "enunciado": "Which command verifies the label path to 10.10.10.4/32 that was created by LDP?",
    "imagenes": [],
@@ -3737,8 +4295,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0082",
-   "numero": 82,
+   "id": "4A0-C04-P-0094",
+   "numero": 94,
    "tipo": "unica",
    "enunciado": "What does LDP over RSVP offer?",
    "imagenes": [],
@@ -3784,8 +4342,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0083",
-   "numero": 83,
+   "id": "4A0-C04-P-0095",
+   "numero": 95,
    "tipo": "unica",
    "enunciado": "In which direction do the RSVP Path and Resv messages travel?",
    "imagenes": [],
@@ -3831,8 +4389,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0084",
-   "numero": 84,
+   "id": "4A0-C04-P-0096",
+   "numero": 96,
    "tipo": "unica",
    "enunciado": "Which RSVP object lists the hops that the LSP must follow?",
    "imagenes": [],
@@ -3878,8 +4436,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0085",
-   "numero": 85,
+   "id": "4A0-C04-P-0097",
+   "numero": 97,
    "tipo": "unica",
    "enunciado": "RSVP is a soft-state protocol. What does this mean?",
    "imagenes": [],
@@ -3925,8 +4483,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0086",
-   "numero": 86,
+   "id": "4A0-C04-P-0098",
+   "numero": 98,
    "tipo": "unica",
    "enunciado": "A core router has 8000 RSVP sessions and spends much CPU on refresh messages. What reduces this load?",
    "imagenes": [],
@@ -3972,8 +4530,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0087",
-   "numero": 87,
+   "id": "4A0-C04-P-0099",
+   "numero": 99,
    "tipo": "unica",
    "enunciado": "An LSP path has the hops 10.10.10.3 loose and 10.10.10.6 strict. What does loose mean?",
    "imagenes": [],
@@ -4019,8 +4577,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0088",
-   "numero": 88,
+   "id": "4A0-C04-P-0100",
+   "numero": 100,
    "tipo": "unica",
    "enunciado": "An LSP requests 3 Gb/s, but no link has enough free bandwidth and CSPF is enabled. What happens?",
    "imagenes": [],
@@ -4066,8 +4624,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0089",
-   "numero": 89,
+   "id": "4A0-C04-P-0101",
+   "numero": 101,
    "tipo": "unica",
    "enunciado": "Which IGP element carries TE information in OSPF?",
    "imagenes": [],
@@ -4113,8 +4671,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0090",
-   "numero": 90,
+   "id": "4A0-C04-P-0102",
+   "numero": 102,
    "tipo": "unica",
    "enunciado": "Link A-B has 10 Gb/s and RSVP already reserved 6 Gb/s. How much can a new LSP of the same priority reserve, with a subscription of 100 %?",
    "imagenes": [],
@@ -4154,8 +4712,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0091",
-   "numero": 91,
+   "id": "4A0-C04-P-0103",
+   "numero": 103,
    "tipo": "unica",
    "enunciado": "An LSP with setup priority 2 needs bandwidth that is used by an LSP with hold priority 5. What happens?",
    "imagenes": [],
@@ -4201,8 +4759,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0092",
-   "numero": 92,
+   "id": "4A0-C04-P-0104",
+   "numero": 104,
    "tipo": "unica",
    "enunciado": "Why does CSPF need help to compute an LSP through several IGP areas?",
    "imagenes": [],
@@ -4248,8 +4806,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0093",
-   "numero": 93,
+   "id": "4A0-C04-P-0105",
+   "numero": 105,
    "tipo": "unica",
    "enunciado": "What does an IGP shortcut over RSVP-TE LSPs do?",
    "imagenes": [],
@@ -4295,8 +4853,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0094",
-   "numero": 94,
+   "id": "4A0-C04-P-0106",
+   "numero": 106,
    "tipo": "unica",
    "enunciado": "IPv6 islands must communicate across an IPv4-only MPLS core. How does 6PE do it?",
    "imagenes": [],
@@ -4342,8 +4900,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0095",
-   "numero": 95,
+   "id": "4A0-C04-P-0107",
+   "numero": 107,
    "tipo": "unica",
    "enunciado": "What is the difference between a standby and a non-standby secondary path?",
    "imagenes": [],
@@ -4389,8 +4947,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0096",
-   "numero": 96,
+   "id": "4A0-C04-P-0108",
+   "numero": 108,
    "tipo": "unica",
    "enunciado": "In RSVP fast reroute, which router starts the local repair?",
    "imagenes": [],
@@ -4436,8 +4994,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0097",
-   "numero": 97,
+   "id": "4A0-C04-P-0109",
+   "numero": 109,
    "tipo": "unica",
    "enunciado": "Many LSPs cross the same protected link. Which fast reroute method uses one bypass tunnel for all of them?",
    "imagenes": [],
@@ -4477,8 +5035,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0098",
-   "numero": 98,
+   "id": "4A0-C04-P-0110",
+   "numero": 110,
    "tipo": "unica",
    "enunciado": "In facility backup, how many transport labels does a packet have while it crosses the bypass tunnel?",
    "imagenes": [],
@@ -4524,8 +5082,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0099",
-   "numero": 99,
+   "id": "4A0-C04-P-0111",
+   "numero": 111,
    "tipo": "unica",
    "enunciado": "Node protection is requested, but a PLR has no path around the next node. What can it still offer?",
    "imagenes": [],
@@ -4571,8 +5129,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0100",
-   "numero": 100,
+   "id": "4A0-C04-P-0112",
+   "numero": 112,
    "tipo": "unica",
    "enunciado": "How does an operator move an LSP to a better path without losing traffic?",
    "imagenes": [],
@@ -4618,8 +5176,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0101",
-   "numero": 101,
+   "id": "4A0-C04-P-0113",
+   "numero": 113,
    "tipo": "unica",
    "enunciado": "What does LDP fast reroute rely on to find a backup next hop?",
    "imagenes": [],
@@ -4665,8 +5223,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0102",
-   "numero": 102,
+   "id": "4A0-C04-P-0114",
+   "numero": 114,
    "tipo": "unica",
    "enunciado": "On an SR OS router, LDP adjacencies exist but the session does not come up. The peer's transport address is its system IP. What should be verified?",
    "imagenes": [],
@@ -4712,8 +5270,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0103",
-   "numero": 103,
+   "id": "4A0-C04-P-0115",
+   "numero": 115,
    "tipo": "unica",
    "enunciado": "Which RSVP message removes the state of an LSP from the ingress toward the egress?",
    "imagenes": [],
@@ -4753,8 +5311,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0104",
-   "numero": 104,
+   "id": "4A0-C04-P-0116",
+   "numero": 116,
    "tipo": "unica",
    "enunciado": "Gold links belong to admin group gold. An LSP must use only these links. Which constraint is configured?",
    "imagenes": [],
@@ -4800,8 +5358,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0105",
-   "numero": 105,
+   "id": "4A0-C04-P-0117",
+   "numero": 117,
    "tipo": "unica",
    "enunciado": "Two links are in the same SRLG. The primary path uses the first one. What does the srlg option do for the secondary path?",
    "imagenes": [],
@@ -4847,8 +5405,578 @@
    }
   },
   {
-   "id": "4A0-C04-P-0106",
-   "numero": 106,
+   "id": "4A0-C04-P-0118",
+   "numero": 118,
+   "tipo": "unica",
+   "enunciado": "How many bits long is an MPLS label stack entry, and how many of them are the label value?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "32 bits, 24 for the label"
+    },
+    {
+     "id": "B",
+     "texto": "24 bits, 20 for the label"
+    },
+    {
+     "id": "C",
+     "texto": "32 bits, 20 for the label"
+    },
+    {
+     "id": "D",
+     "texto": "64 bits, 32 for the label"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "20 de etiqueta, 3 de EXP/TC, 1 de fondo de pila (S) y 8 de TTL.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Multiprotocol Label Switching 4A0-103",
+   "subtema": "MPLS Fundamentals",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "¿Cuántos bits tiene una entrada de la pila MPLS y cuántos son el valor de la etiqueta?",
+    "opciones": {
+     "A": "32 bits, 24 de etiqueta",
+     "B": "24 bits, 20 de etiqueta",
+     "C": "32 bits, 20 de etiqueta",
+     "D": "64 bits, 32 de etiqueta"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0119",
+   "numero": 119,
+   "tipo": "unica",
+   "enunciado": "R1 receives LDP labels for 10.10.10.6/32 from R2 and R3, but the prefix is not in its routing table. What is installed in the LFIB?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Nothing"
+    },
+    {
+     "id": "B",
+     "texto": "The label from R3"
+    },
+    {
+     "id": "C",
+     "texto": "The label from R2"
+    },
+    {
+     "id": "D",
+     "texto": "The two labels with ECMP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las etiquetas quedan en la LIB. Pasan a la LFIB solo si vienen del next hop del IGP para una ruta que coincide con la FEC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Multiprotocol Label Switching 4A0-103",
+   "subtema": "LDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "R1 recibe etiquetas LDP para 10.10.10.6/32 de R2 y R3, pero el prefijo no está en su tabla de rutas. ¿Qué se instala en la LFIB?",
+    "opciones": {
+     "A": "Nada",
+     "B": "La etiqueta de R3",
+     "C": "La etiqueta de R2",
+     "D": "Las dos etiquetas con ECMP"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0120",
+   "numero": 120,
+   "tipo": "unica",
+   "enunciado": "An operator wants LDP to advertise labels for some static prefixes too. What is configured on SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A new RSVP path for each prefix"
+    },
+    {
+     "id": "B",
+     "texto": "A targeted session to each router"
+    },
+    {
+     "id": "C",
+     "texto": "An export policy applied to LDP"
+    },
+    {
+     "id": "D",
+     "texto": "An import policy applied to IS-IS"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por defecto solo se anuncia la dirección system. Una política de exportación agrega otras FEC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Multiprotocol Label Switching 4A0-103",
+   "subtema": "LDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "Un operador quiere que LDP anuncie etiquetas también para algunos prefijos estáticos. ¿Qué se configura en SR OS?",
+    "opciones": {
+     "A": "Un path RSVP nuevo por prefijo",
+     "B": "Una sesión targeted a cada router",
+     "C": "Una política de exportación en LDP",
+     "D": "Una política de importación en IS-IS"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0121",
+   "numero": 121,
+   "tipo": "unica",
+   "enunciado": "An ABR summarizes system addresses between areas. LDP LSPs to the other area stop working. Why?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The summary uses a label that is reserved"
+    },
+    {
+     "id": "B",
+     "texto": "The ABR removes the labels of every packet"
+    },
+    {
+     "id": "C",
+     "texto": "LDP cannot run over more than one OSPF area"
+    },
+    {
+     "id": "D",
+     "texto": "The /32 FEC has no exact match in the RTM"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La FEC /32 no tiene ruta exacta en la tabla. aggregate-prefix-match permite usar la ruta más larga que coincide.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Multiprotocol Label Switching 4A0-103",
+   "subtema": "LDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "Un ABR resume las direcciones system entre áreas. Los LSP de LDP hacia la otra área dejan de funcionar. ¿Por qué?",
+    "opciones": {
+     "A": "El resumen usa una etiqueta reservada",
+     "B": "El ABR quita las etiquetas de cada paquete",
+     "C": "LDP no puede cruzar más de un área OSPF",
+     "D": "La FEC /32 no tiene coincidencia exacta en la RTM"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0122",
+   "numero": 122,
+   "tipo": "unica",
+   "enunciado": "What are the default setup and hold priorities of an RSVP-TE LSP on SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Setup 4 and hold 4"
+    },
+    {
+     "id": "B",
+     "texto": "Setup 7 and hold 0"
+    },
+    {
+     "id": "C",
+     "texto": "Setup 7 and hold 7"
+    },
+    {
+     "id": "D",
+     "texto": "Setup 0 and hold 7"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El mejor valor es 0. Por defecto, un LSP nuevo no desplaza a nadie y uno establecido no puede ser desplazado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Multiprotocol Label Switching 4A0-103",
+   "subtema": "RSVP-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "¿Cuáles son las prioridades de setup y hold por defecto de un LSP RSVP-TE en SR OS?",
+    "opciones": {
+     "A": "Setup 4 y hold 4",
+     "B": "Setup 7 y hold 0",
+     "C": "Setup 7 y hold 7",
+     "D": "Setup 0 y hold 7"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0123",
+   "numero": 123,
+   "tipo": "unica",
+   "enunciado": "An RSVP Path message meets a link without enough bandwidth, because the topology data was old. What does the head end receive?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A label withdraw message"
+    },
+    {
+     "id": "B",
+     "texto": "A PathErr message"
+    },
+    {
+     "id": "C",
+     "texto": "A Hello message with an error"
+    },
+    {
+     "id": "D",
+     "texto": "A ResvConf message"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PathErr informa la causa y no borra estado. El head end puede recalcular con CSPF excluyendo ese enlace.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Multiprotocol Label Switching 4A0-103",
+   "subtema": "RSVP-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "Un mensaje Path de RSVP encuentra un enlace sin ancho de banda, porque la topología estaba desactualizada. ¿Qué recibe el head end?",
+    "opciones": {
+     "A": "Un label withdraw",
+     "B": "Un mensaje PathErr",
+     "C": "Un Hello con error",
+     "D": "Un mensaje ResvConf"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0124",
+   "numero": 124,
+   "tipo": "unica",
+   "enunciado": "CSPF finds several equal-cost paths that satisfy an LSP. What does the least-fill option change?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It takes the path with the most hops to go"
+    },
+    {
+     "id": "B",
+     "texto": "It prefers the path with more free bandwidth"
+    },
+    {
+     "id": "C",
+     "texto": "It splits the LSP over all the equal paths"
+    },
+    {
+     "id": "D",
+     "texto": "It ignores the bandwidth that is requested"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin la opción, la elección entre iguales es aleatoria. least-fill compara la proporción de ancho de banda libre.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Multiprotocol Label Switching 4A0-103",
+   "subtema": "Traffic Engineering",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "CSPF encuentra varios caminos de igual costo que cumplen con un LSP. ¿Qué cambia la opción least-fill?",
+    "opciones": {
+     "A": "Toma el camino con mayor cantidad de saltos",
+     "B": "Prefiere el camino con más ancho de banda libre",
+     "C": "Divide el LSP entre todos los caminos iguales",
+     "D": "Ignora el ancho de banda solicitado"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0125",
+   "numero": 125,
+   "tipo": "unica",
+   "enunciado": "What is the advantage of soft preemption over hard preemption?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The new LSP waits until the old one is deleted"
+    },
+    {
+     "id": "B",
+     "texto": "The preempted LSP keeps its bandwidth forever"
+    },
+    {
+     "id": "C",
+     "texto": "The priorities of the two LSPs are exchanged"
+    },
+    {
+     "id": "D",
+     "texto": "The preempted LSP moves before it is torn down"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se avisa al head end, que mueve el LSP con make-before-break. En hard preemption, el LSP cae en el momento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Multiprotocol Label Switching 4A0-103",
+   "subtema": "Traffic Engineering",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "¿Qué ventaja tiene soft preemption sobre hard preemption?",
+    "opciones": {
+     "A": "El LSP nuevo espera que se borre el anterior",
+     "B": "El LSP desplazado conserva su ancho de banda",
+     "C": "Se intercambian las prioridades de los dos",
+     "D": "El LSP desplazado se mueve antes de caer"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0126",
+   "numero": 126,
+   "tipo": "multiple",
+   "enunciado": "Which two things does DiffServ-aware TE add to normal TE? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A separate IGP instance for each class"
+    },
+    {
+     "id": "B",
+     "texto": "Bandwidth constraints per class type"
+    },
+    {
+     "id": "C",
+     "texto": "A label range reserved for each class"
+    },
+    {
+     "id": "D",
+     "texto": "TE classes, made of a class type and a priority"
+    },
+    {
+     "id": "E",
+     "texto": "Automatic marking of customer packets"
+    }
+   ],
+   "correctas": [
+    "B",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Los modelos MAM y RDM definen cuánto puede reservar cada class type. El reenvío por colas sigue siendo tarea de QoS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Multiprotocol Label Switching 4A0-103",
+   "subtema": "Traffic Engineering",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "¿Qué dos cosas agrega DiffServ-aware TE a la ingeniería de tráfico común? (Elige dos.)",
+    "opciones": {
+     "A": "Una instancia de IGP por clase",
+     "B": "Restricciones de ancho de banda por class type",
+     "C": "Un rango de etiquetas por clase",
+     "D": "TE classes, con class type y prioridad",
+     "E": "Marcado automático de paquetes del cliente"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0127",
+   "numero": 127,
+   "tipo": "unica",
+   "enunciado": "In one-to-one fast reroute, what is a detour LSP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A standby path signaled by the head end"
+    },
+    {
+     "id": "B",
+     "texto": "A backup from the PLR for a single LSP"
+    },
+    {
+     "id": "C",
+     "texto": "A tunnel shared by all the LSPs of a link"
+    },
+    {
+     "id": "D",
+     "texto": "A static path set in every transit router"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada PLR crea su propio detour para cada LSP. No se comparte, por lo que genera más estado que facility backup.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Multiprotocol Label Switching 4A0-103",
+   "subtema": "Resiliency",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "En fast reroute one-to-one, ¿qué es un detour LSP?",
+    "opciones": {
+     "A": "Un path standby señalizado por el head end",
+     "B": "Un respaldo desde el PLR para un solo LSP",
+     "C": "Un túnel compartido por los LSP de un enlace",
+     "D": "Un path estático en cada router de tránsito"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0128",
+   "numero": 128,
+   "tipo": "unica",
+   "enunciado": "After fast reroute repairs a failure, the traffic is on the bypass. What does the head end do next?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It makes the bypass tunnel the primary path"
+    },
+    {
+     "id": "B",
+     "texto": "It signals a new optimal path and moves to it"
+    },
+    {
+     "id": "C",
+     "texto": "It tears down the LSP and waits for a commit"
+    },
+    {
+     "id": "D",
+     "texto": "It removes the failed link from the IGP area"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La reparación local es temporal y puede no ser óptima. El PLR avisa con PathErr \"tunnel locally repaired\".",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Multiprotocol Label Switching 4A0-103",
+   "subtema": "Resiliency",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "Después de que fast reroute repara una falla, el tráfico va por el bypass. ¿Qué hace luego el head end?",
+    "opciones": {
+     "A": "Convierte el bypass en path primario",
+     "B": "Señaliza un nuevo camino óptimo y se mueve",
+     "C": "Baja el LSP y espera un commit",
+     "D": "Quita el enlace fallado del área del IGP"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0129",
+   "numero": 129,
+   "tipo": "unica",
+   "enunciado": "An LSP has a primary path and two standby secondary paths. The primary fails and later recovers. What happens by default on SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The LSP is deleted and must be recreated"
+    },
+    {
+     "id": "B",
+     "texto": "The traffic is shared by the three paths"
+    },
+    {
+     "id": "C",
+     "texto": "The traffic stays on the secondary path"
+    },
+    {
+     "id": "D",
+     "texto": "The traffic goes back to the primary path"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El primario se vuelve a usar cuando está disponible. Un LSP solo con secundarios no tiene esta preferencia de retorno.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Multiprotocol Label Switching 4A0-103",
+   "subtema": "Resiliency",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "Un LSP tiene un path primario y dos secundarios standby. El primario falla y luego se recupera. ¿Qué ocurre por defecto en SR OS?",
+    "opciones": {
+     "A": "El LSP se borra y hay que recrearlo",
+     "B": "El tráfico se reparte entre los tres",
+     "C": "El tráfico queda en el path secundario",
+     "D": "El tráfico vuelve al path primario"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0130",
+   "numero": 130,
    "tipo": "unica",
    "enunciado": "What is a SAP?",
    "imagenes": [],
@@ -4894,8 +6022,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0107",
-   "numero": 107,
+   "id": "4A0-C04-P-0131",
+   "numero": 131,
    "tipo": "unica",
    "enunciado": "Which port mode is needed on a port that carries MPLS packets toward the core?",
    "imagenes": [],
@@ -4935,8 +6063,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0108",
-   "numero": 108,
+   "id": "4A0-C04-P-0132",
+   "numero": 132,
    "tipo": "unica",
    "enunciado": "Services are local or distributed. What makes a service distributed?",
    "imagenes": [],
@@ -4982,8 +6110,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0109",
-   "numero": 109,
+   "id": "4A0-C04-P-0133",
+   "numero": 133,
    "tipo": "unica",
    "enunciado": "Which encapsulation types can an SDP use on SR OS?",
    "imagenes": [],
@@ -5029,8 +6157,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0110",
-   "numero": 110,
+   "id": "4A0-C04-P-0134",
+   "numero": 134,
    "tipo": "unica",
    "enunciado": "SDP 5 is configured from PE1 to PE2. What else is needed for traffic from PE2 to PE1?",
    "imagenes": [],
@@ -5076,8 +6204,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0111",
-   "numero": 111,
+   "id": "4A0-C04-P-0135",
+   "numero": 135,
    "tipo": "unica",
    "enunciado": "What does the VC ID identify?",
    "imagenes": [],
@@ -5123,8 +6251,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0112",
-   "numero": 112,
+   "id": "4A0-C04-P-0136",
+   "numero": 136,
    "tipo": "unica",
    "enunciado": "Two different protocols often signal the two labels of a service packet. Which pair is correct for an Epipe?",
    "imagenes": [],
@@ -5170,8 +6298,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0113",
-   "numero": 113,
+   "id": "4A0-C04-P-0137",
+   "numero": 137,
    "tipo": "unica",
    "enunciado": "What is the default service MTU of an Epipe or VPLS on SR OS?",
    "imagenes": [],
@@ -5211,8 +6339,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0114",
-   "numero": 114,
+   "id": "4A0-C04-P-0138",
+   "numero": 138,
    "tipo": "unica",
    "enunciado": "A network port must carry an Epipe with service MTU 1514 over MPLS with two labels. What is the minimum port MTU on Ethernet?",
    "imagenes": [],
@@ -5252,8 +6380,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0115",
-   "numero": 115,
+   "id": "4A0-C04-P-0139",
+   "numero": 139,
    "tipo": "unica",
    "enunciado": "A SAP on a dot1q port with MTU 1514 is added to a service with MTU 1514. Why is the SAP down?",
    "imagenes": [],
@@ -5299,8 +6427,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0116",
-   "numero": 116,
+   "id": "4A0-C04-P-0140",
+   "numero": 140,
    "tipo": "unica",
    "enunciado": "Which statement about MAC addresses in an Epipe is correct?",
    "imagenes": [],
@@ -5346,8 +6474,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0117",
-   "numero": 117,
+   "id": "4A0-C04-P-0141",
+   "numero": 141,
    "tipo": "unica",
    "enunciado": "An Epipe has the SAP up, but the SDP binding is down with the flag \"NoEgressVCLabel\". What does it suggest?",
    "imagenes": [],
@@ -5393,8 +6521,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0118",
-   "numero": 118,
+   "id": "4A0-C04-P-0142",
+   "numero": 142,
    "tipo": "unica",
    "enunciado": "A customer wants a point-to-point Ethernet service and also to keep its VLAN tags end to end. Which SAP on a null port is the simplest?",
    "imagenes": [],
@@ -5434,8 +6562,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0119",
-   "numero": 119,
+   "id": "4A0-C04-P-0143",
+   "numero": 143,
    "tipo": "unica",
    "enunciado": "On a dot1q port, what does SAP 1/1/5:* accept?",
    "imagenes": [],
@@ -5481,8 +6609,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0120",
-   "numero": 120,
+   "id": "4A0-C04-P-0144",
+   "numero": 144,
    "tipo": "unica",
    "enunciado": "On which SAP does a frame with outer tag 100 and inner tag 20 arrive, on a QinQ port?",
    "imagenes": [],
@@ -5522,8 +6650,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0121",
-   "numero": 121,
+   "id": "4A0-C04-P-0145",
+   "numero": 145,
    "tipo": "unica",
    "enunciado": "Which table does a VPLS use to forward frames?",
    "imagenes": [],
@@ -5569,8 +6697,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0122",
-   "numero": 122,
+   "id": "4A0-C04-P-0146",
+   "numero": 146,
    "tipo": "unica",
    "enunciado": "Three PEs in a VPLS have a full mesh of mesh SDPs. PE2 loses its pseudowire to PE3 only. What is the effect?",
    "imagenes": [],
@@ -5616,8 +6744,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0123",
-   "numero": 123,
+   "id": "4A0-C04-P-0147",
+   "numero": 147,
    "tipo": "unica",
    "enunciado": "Which two types of frames are always flooded in a VPLS without extra features?",
    "imagenes": [],
@@ -5663,8 +6791,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0124",
-   "numero": 124,
+   "id": "4A0-C04-P-0148",
+   "numero": 148,
    "tipo": "unica",
    "enunciado": "Is a mesh SDP needed in a VPLS where all SAPs are on one router?",
    "imagenes": [],
@@ -5710,8 +6838,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0125",
-   "numero": 125,
+   "id": "4A0-C04-P-0149",
+   "numero": 149,
    "tipo": "unica",
    "enunciado": "Which topology does a VPLS with spoke SDPs from each branch to one central PE create?",
    "imagenes": [],
@@ -5751,8 +6879,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0126",
-   "numero": 126,
+   "id": "4A0-C04-P-0150",
+   "numero": 150,
    "tipo": "unica",
    "enunciado": "Which tool verifies that an SDP works in the two directions and measures the round-trip time?",
    "imagenes": [],
@@ -5792,8 +6920,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0127",
-   "numero": 127,
+   "id": "4A0-C04-P-0151",
+   "numero": 151,
    "tipo": "unica",
    "enunciado": "Which OAM tool checks that a service exists and is consistent on the local and remote routers?",
    "imagenes": [],
@@ -5833,8 +6961,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0128",
-   "numero": 128,
+   "id": "4A0-C04-P-0152",
+   "numero": 152,
    "tipo": "unica",
    "enunciado": "What does oam sdp-mtu find?",
    "imagenes": [],
@@ -5880,8 +7008,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0129",
-   "numero": 129,
+   "id": "4A0-C04-P-0153",
+   "numero": 153,
    "tipo": "unica",
    "enunciado": "Which tool tests whether a MAC address can be reached in a VPLS and at which SAP it is?",
    "imagenes": [],
@@ -5921,8 +7049,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0130",
-   "numero": 130,
+   "id": "4A0-C04-P-0154",
+   "numero": 154,
    "tipo": "unica",
    "enunciado": "A provider needs to analyze a customer's traffic from a distant PE, with the analyzer in the operations center. Which service is used?",
    "imagenes": [],
@@ -5968,8 +7096,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0131",
-   "numero": 131,
+   "id": "4A0-C04-P-0155",
+   "numero": 155,
    "tipo": "unica",
    "enunciado": "Mirrored packets use too much bandwidth, and only headers are needed. Which option is set in the mirror?",
    "imagenes": [],
@@ -6009,8 +7137,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0132",
-   "numero": 132,
+   "id": "4A0-C04-P-0156",
+   "numero": 156,
    "tipo": "unica",
    "enunciado": "Does mirroring change the original customer packets?",
    "imagenes": [],
@@ -6056,8 +7184,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0133",
-   "numero": 133,
+   "id": "4A0-C04-P-0157",
+   "numero": 157,
    "tipo": "unica",
    "enunciado": "In an IES, where are the routes of the customer interface installed?",
    "imagenes": [],
@@ -6103,8 +7231,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0134",
-   "numero": 134,
+   "id": "4A0-C04-P-0158",
+   "numero": 158,
    "tipo": "unica",
    "enunciado": "Which advantage does an IES interface have over a normal network interface for a customer?",
    "imagenes": [],
@@ -6150,8 +7278,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0135",
-   "numero": 135,
+   "id": "4A0-C04-P-0159",
+   "numero": 159,
    "tipo": "unica",
    "enunciado": "Hosts in a VPLS need a default gateway inside the same router. Which solution avoids an external router?",
    "imagenes": [],
@@ -6197,8 +7325,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0136",
-   "numero": 136,
+   "id": "4A0-C04-P-0160",
+   "numero": 160,
    "tipo": "unica",
    "enunciado": "Which service of SR OS keeps customer routes separate from the global table?",
    "imagenes": [],
@@ -6238,8 +7366,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0137",
-   "numero": 137,
+   "id": "4A0-C04-P-0161",
+   "numero": 161,
    "tipo": "unica",
    "enunciado": "Which protocol carries customer routes and VPN labels between the PEs of a VPRN?",
    "imagenes": [],
@@ -6279,8 +7407,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0138",
-   "numero": 138,
+   "id": "4A0-C04-P-0162",
+   "numero": 162,
    "tipo": "unica",
    "enunciado": "What must be unique for each VPRN so that overlapping customer prefixes can coexist in BGP?",
    "imagenes": [],
@@ -6325,8 +7453,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0139",
-   "numero": 139,
+   "id": "4A0-C04-P-0163",
+   "numero": 163,
    "tipo": "unica",
    "enunciado": "A VPRN on PE1 has its SAP up and the CE route in its table, but PE2 does not receive it. BGP is established. What is a likely cause?",
    "imagenes": [],
@@ -6372,8 +7500,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0140",
-   "numero": 140,
+   "id": "4A0-C04-P-0164",
+   "numero": 164,
    "tipo": "unica",
    "enunciado": "Which address families are needed between PEs for a VPRN with dual-stack customers?",
    "imagenes": [],
@@ -6419,8 +7547,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0141",
-   "numero": 141,
+   "id": "4A0-C04-P-0165",
+   "numero": 165,
    "tipo": "unica",
    "enunciado": "Which command lists all services of a router with their type and state?",
    "imagenes": [],
@@ -6460,8 +7588,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0142",
-   "numero": 142,
+   "id": "4A0-C04-P-0166",
+   "numero": 166,
    "tipo": "unica",
    "enunciado": "An operator configures an Epipe with VC ID 100 on PE1 and 200 on PE2. What happens?",
    "imagenes": [],
@@ -6507,8 +7635,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0143",
-   "numero": 143,
+   "id": "4A0-C04-P-0167",
+   "numero": 167,
    "tipo": "unica",
    "enunciado": "What does the customer ID of a service define on SR OS?",
    "imagenes": [],
@@ -6554,8 +7682,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0144",
-   "numero": 144,
+   "id": "4A0-C04-P-0168",
+   "numero": 168,
    "tipo": "unica",
    "enunciado": "oam sdp-ping succeeds between PE1 and PE2, but customers of VPLS 20 cannot communicate. What does this result show?",
    "imagenes": [],
@@ -6601,8 +7729,8 @@
    }
   },
   {
-   "id": "4A0-C04-P-0145",
-   "numero": 145,
+   "id": "4A0-C04-P-0169",
+   "numero": 169,
    "tipo": "unica",
    "enunciado": "Which service fits a customer that connects exactly two offices and runs its own routing protocol between them?",
    "imagenes": [],
@@ -6639,6 +7767,540 @@
    },
    "es": {
     "enunciado": "¿Qué servicio conviene a un cliente que une exactamente dos oficinas y usa su propio protocolo de enrutamiento entre ellas?"
+   }
+  },
+  {
+   "id": "4A0-C04-P-0170",
+   "numero": 170,
+   "tipo": "unica",
+   "enunciado": "A pseudowire packet leaves the ingress PE. In which order are the labels, from top to bottom?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Transport label, then service label"
+    },
+    {
+     "id": "B",
+     "texto": "Service label, then transport label"
+    },
+    {
+     "id": "C",
+     "texto": "Transport label, then customer VLAN tag only"
+    },
+    {
+     "id": "D",
+     "texto": "Service label only, since the SDP has no label"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La de transporte lleva al PE remoto y la de servicio indica el servicio. Puede seguir una control word opcional.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Services Architecture 4A0-104",
+   "subtema": "Services Overview",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Un paquete de pseudowire sale del PE de entrada. ¿En qué orden van las etiquetas, de arriba hacia abajo?",
+    "opciones": {
+     "A": "Etiqueta de transporte y luego la de servicio",
+     "B": "Etiqueta de servicio y luego la de transporte",
+     "C": "Etiqueta de transporte y luego solo la VLAN",
+     "D": "Solo la de servicio, el SDP no usa etiqueta"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0171",
+   "numero": 171,
+   "tipo": "unica",
+   "enunciado": "Fifty services run between PE1 and PE2. How many SDPs are needed from PE1 to PE2 at a minimum?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "2"
+    },
+    {
+     "id": "B",
+     "texto": "1"
+    },
+    {
+     "id": "C",
+     "texto": "50"
+    },
+    {
+     "id": "D",
+     "texto": "25"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un SDP transporta muchos servicios. Cada uno se distingue por su etiqueta de servicio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Services Architecture 4A0-104",
+   "subtema": "Services Overview",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Hay cincuenta servicios entre PE1 y PE2. ¿Cuántos SDP se necesitan como mínimo de PE1 a PE2?"
+   }
+  },
+  {
+   "id": "4A0-C04-P-0172",
+   "numero": 172,
+   "tipo": "unica",
+   "enunciado": "Which VPWS type connects two Frame Relay circuits across the MPLS network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Epipe"
+    },
+    {
+     "id": "B",
+     "texto": "Cpipe"
+    },
+    {
+     "id": "C",
+     "texto": "Fpipe"
+    },
+    {
+     "id": "D",
+     "texto": "Apipe"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Apipe es para ATM, Cpipe para TDM y Epipe para Ethernet. Ipipe interconecta IP entre medios distintos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Services Architecture 4A0-104",
+   "subtema": "Virtual Private Wire Service",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de VPWS une dos circuitos Frame Relay a través de la red MPLS?"
+   }
+  },
+  {
+   "id": "4A0-C04-P-0173",
+   "numero": 173,
+   "tipo": "unica",
+   "enunciado": "A provider moves a TDM E1 line of a customer over MPLS. Which service is used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Cpipe"
+    },
+    {
+     "id": "B",
+     "texto": "Epipe"
+    },
+    {
+     "id": "C",
+     "texto": "Ipipe"
+    },
+    {
+     "id": "D",
+     "texto": "Apipe"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es emulación de circuitos (CES). Requiere sincronización entre los extremos y un búfer contra el jitter.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Services Architecture 4A0-104",
+   "subtema": "Virtual Private Wire Service",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Un proveedor transporta una línea E1 TDM de un cliente sobre MPLS. ¿Qué servicio usa?"
+   }
+  },
+  {
+   "id": "4A0-C04-P-0174",
+   "numero": 174,
+   "tipo": "unica",
+   "enunciado": "In an Epipe, SAP 1/1/1:100 on PE1 is connected to SAP 1/1/2:200 on PE2. How does the customer frame arrive?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With the two VLAN tags"
+    },
+    {
+     "id": "B",
+     "texto": "With VLAN tag 100"
+    },
+    {
+     "id": "C",
+     "texto": "With VLAN tag 200"
+    },
+    {
+     "id": "D",
+     "texto": "It is dropped at PE2"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En SAP dot1q la etiqueta que define al SAP se quita al entrar y el SAP de salida agrega la suya, con vc-type ether.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Services Architecture 4A0-104",
+   "subtema": "Virtual Private Wire Service",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "En un Epipe, el SAP 1/1/1:100 de PE1 se conecta al SAP 1/1/2:200 de PE2. ¿Cómo llega la trama del cliente?",
+    "opciones": {
+     "A": "Con las dos etiquetas de VLAN",
+     "B": "Con la etiqueta de VLAN 100",
+     "C": "Con la etiqueta de VLAN 200",
+     "D": "Se descarta en PE2"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0175",
+   "numero": 175,
+   "tipo": "unica",
+   "enunciado": "In a fully meshed VPLS, PE2 receives a broadcast frame on a mesh SDP. Where does PE2 send it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To the other mesh SDPs only"
+    },
+    {
+     "id": "B",
+     "texto": "To its SAPs and all the mesh SDPs"
+    },
+    {
+     "id": "C",
+     "texto": "To its SAPs and spoke SDPs only"
+    },
+    {
+     "id": "D",
+     "texto": "To the PE that sent the frame"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los mesh SDP forman un split horizon: lo recibido por uno no sale por otro mesh SDP. Por eso se necesita malla completa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Services Architecture 4A0-104",
+   "subtema": "Virtual Private LAN Service",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "En un VPLS con malla completa, PE2 recibe un broadcast por un mesh SDP. ¿A dónde lo envía?",
+    "opciones": {
+     "A": "Solo a los otros mesh SDP",
+     "B": "A sus SAP y todos los mesh SDP",
+     "C": "Solo a sus SAP y spoke SDP",
+     "D": "Al PE que envió la trama"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0176",
+   "numero": 176,
+   "tipo": "unica",
+   "enunciado": "A VPLS learned MAC M on SAP 1. The same MAC now arrives on a spoke SDP. What happens by default?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The FDB entry moves to the spoke SDP"
+    },
+    {
+     "id": "B",
+     "texto": "The two entries are kept in the FDB"
+    },
+    {
+     "id": "C",
+     "texto": "The frame is dropped as a duplicate"
+    },
+    {
+     "id": "D",
+     "texto": "The SAP is shut down immediately"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es un movimiento de MAC normal. Si se repite muchas veces indica un bucle y mac-move puede bloquear el puerto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Services Architecture 4A0-104",
+   "subtema": "Virtual Private LAN Service",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Un VPLS aprendió la MAC M en el SAP 1. Ahora la misma MAC llega por un spoke SDP. ¿Qué ocurre por defecto?",
+    "opciones": {
+     "A": "La entrada de la FDB pasa al spoke SDP",
+     "B": "Se conservan las dos entradas",
+     "C": "La trama se descarta por duplicada",
+     "D": "El SAP se apaga de inmediato"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0177",
+   "numero": 177,
+   "tipo": "unica",
+   "enunciado": "A provider suspects that an LSP to 10.10.10.5 is broken, although the IGP is fine. Which SR OS tool tests only the LSP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "oam mac-ping"
+    },
+    {
+     "id": "B",
+     "texto": "oam sdp-ping"
+    },
+    {
+     "id": "C",
+     "texto": "oam svc-ping"
+    },
+    {
+     "id": "D",
+     "texto": "oam lsp-ping"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "lsp-trace muestra además en qué salto falla. sdp-ping y svc-ping prueban las capas superiores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Services Architecture 4A0-104",
+   "subtema": "OAM and Mirroring",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Un proveedor sospecha que un LSP a 10.10.10.5 está roto, aunque el IGP funciona. ¿Qué herramienta de SR OS prueba solo el LSP?"
+   }
+  },
+  {
+   "id": "4A0-C04-P-0178",
+   "numero": 178,
+   "tipo": "unica",
+   "enunciado": "What is the right order to isolate the fault of an Epipe that is down?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IGP, LSP, SDP, then service"
+    },
+    {
+     "id": "B",
+     "texto": "Service, SDP, IGP, then LSP"
+    },
+    {
+     "id": "C",
+     "texto": "SDP, IGP, service, then LSP"
+    },
+    {
+     "id": "D",
+     "texto": "LSP, service, IGP, then SDP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada capa depende de la anterior. Sin LSP no hay SDP, y sin SDP no hay servicio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Services Architecture 4A0-104",
+   "subtema": "OAM and Mirroring",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el orden correcto para aislar la falla de un Epipe caído?",
+    "opciones": {
+     "A": "IGP, LSP, SDP y luego el servicio",
+     "B": "Servicio, SDP, IGP y luego el LSP",
+     "C": "SDP, IGP, servicio y luego el LSP",
+     "D": "LSP, servicio, IGP y luego el SDP"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0179",
+   "numero": 179,
+   "tipo": "unica",
+   "enunciado": "A VPRN spoke-SDP connects a remote Epipe customer to a VPRN interface. What is the benefit?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The VPRN does not need route targets"
+    },
+    {
+     "id": "B",
+     "texto": "The core does not need any label"
+    },
+    {
+     "id": "C",
+     "texto": "The access PE does not need a VPRN"
+    },
+    {
+     "id": "D",
+     "texto": "The customer does not need an IP address"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El PE de acceso solo necesita servicios de capa 2. El enrutamiento se concentra en el PE con el VPRN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Services Architecture 4A0-104",
+   "subtema": "Layer 3 Services",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "En un VPRN, un spoke SDP conecta a un cliente de un Epipe remoto con una interfaz del VPRN. ¿Cuál es la ventaja?",
+    "opciones": {
+     "A": "El VPRN no necesita route targets",
+     "B": "El core no necesita etiquetas",
+     "C": "El PE de acceso no necesita un VPRN",
+     "D": "El cliente no necesita una dirección IP"
+    }
+   }
+  },
+  {
+   "id": "4A0-C04-P-0180",
+   "numero": 180,
+   "tipo": "unica",
+   "enunciado": "Which command shows the FDB of VPLS 200 with the MAC addresses and where they were learned?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show service id 200 sap detail"
+    },
+    {
+     "id": "B",
+     "texto": "show service id 200 fdb detail"
+    },
+    {
+     "id": "C",
+     "texto": "show router 200 route-table"
+    },
+    {
+     "id": "D",
+     "texto": "show service sdp 200 detail"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La salida indica el SAP o SDP, el tipo (learned, static) y la antigüedad.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Services Architecture 4A0-104",
+   "subtema": "Layer 3 Services",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra la FDB del VPLS 200, con las MAC y dónde se aprendieron?"
+   }
+  },
+  {
+   "id": "4A0-C04-P-0181",
+   "numero": 181,
+   "tipo": "unica",
+   "enunciado": "A VPRN is down on PE1 and its show output says that no route distinguisher is set. What does the service need to come up?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A configured route distinguisher"
+    },
+    {
+     "id": "B",
+     "texto": "A mesh SDP to all the other PEs"
+    },
+    {
+     "id": "C",
+     "texto": "A VLAN tag on the system interface"
+    },
+    {
+     "id": "D",
+     "texto": "A default route toward the CE"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El RD es obligatorio en el VPRN. El route target define qué se importa, pero no evita que el servicio esté activo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Services Architecture 4A0-104",
+   "subtema": "Layer 3 Services",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Un VPRN está caído en PE1 y no tiene route distinguisher configurado. ¿Qué necesita el servicio para levantar?",
+    "opciones": {
+     "A": "Un route distinguisher configurado",
+     "B": "Un mesh SDP a todos los otros PE",
+     "C": "Una VLAN en la interfaz system",
+     "D": "Una ruta por defecto hacia el CE"
+    }
    }
   }
  ]

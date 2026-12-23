@@ -5,8 +5,8 @@
   "titulo": "Nokia SRA Composite Exam 4A0-C02 (banco propio según el temario)",
   "fuente": "Une los bancos propios 4A0-102-P, 4A0-105-P, 4A0-106-P, 4A0-107-P",
   "puntajeAprobacion": 80,
-  "tiempoMinutos": 362,
-  "preguntasExamen": 161,
+  "tiempoMinutos": 360,
+  "preguntasExamen": 160,
   "temas": [
    {
     "tema": "Nokia Border Gateway Protocol for Internet Routing 4A0-102",
@@ -1874,6 +1874,542 @@
   {
    "id": "4A0-C02-P-0042",
    "numero": 42,
+   "tipo": "multiple",
+   "enunciado": "Which two attributes are well-known mandatory in every BGP update that carries IPv4 routes? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Local-Pref"
+    },
+    {
+     "id": "B",
+     "texto": "Atomic-Aggregate"
+    },
+    {
+     "id": "C",
+     "texto": "Communities"
+    },
+    {
+     "id": "D",
+     "texto": "Origin"
+    },
+    {
+     "id": "E",
+     "texto": "AS-Path"
+    }
+   ],
+   "correctas": [
+    "D",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "El tercero es Next-Hop. Local-Pref y Atomic-Aggregate son well-known discretionary.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Border Gateway Protocol for Internet Routing 4A0-102",
+   "subtema": "Inter-domain Routing and BGP Overview",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿Qué dos atributos son well-known mandatory en toda actualización BGP con rutas IPv4? (Elige dos.)"
+   }
+  },
+  {
+   "id": "4A0-C02-P-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "A stub AS has one link to one provider and no need for traffic policies. Which design is the simplest?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A confederation with the provider"
+    },
+    {
+     "id": "B",
+     "texto": "iBGP between the customer and the ISP"
+    },
+    {
+     "id": "C",
+     "texto": "A default route, without BGP"
+    },
+    {
+     "id": "D",
+     "texto": "eBGP with the full Internet table"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin alternativas de salida, BGP no aporta nada. El proveedor puede originar el prefijo del cliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Border Gateway Protocol for Internet Routing 4A0-102",
+   "subtema": "Inter-domain Routing and BGP Overview",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un AS stub tiene un enlace a un único proveedor y no necesita políticas de tráfico. ¿Qué diseño es el más simple?",
+    "opciones": {
+     "A": "Una confederación con el proveedor",
+     "B": "iBGP entre el cliente y el ISP",
+     "C": "Una ruta por defecto, sin BGP",
+     "D": "eBGP con la tabla completa de Internet"
+    }
+   }
+  },
+  {
+   "id": "4A0-C02-P-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "A router has eBGP on the interface address and iBGP on the system address. In which state does a peer remain if no route to its address exists?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Active or Connect"
+    },
+    {
+     "id": "B",
+     "texto": "Established"
+    },
+    {
+     "id": "C",
+     "texto": "OpenConfirm"
+    },
+    {
+     "id": "D",
+     "texto": "OpenSent"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin ruta no se puede abrir la sesión TCP. El vecino alterna entre los estados previos a OpenSent.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Border Gateway Protocol for Internet Routing 4A0-102",
+   "subtema": "BGP in SR OS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un router tiene eBGP por la interfaz e iBGP por la dirección system. ¿En qué estado queda un vecino si no hay ruta a su dirección?",
+    "opciones": {
+     "A": "Active o Connect"
+    }
+   }
+  },
+  {
+   "id": "4A0-C02-P-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "An OPEN message is rejected because the peer-as value is wrong. Which message ends the attempt?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ROUTE-REFRESH"
+    },
+    {
+     "id": "B",
+     "texto": "NOTIFICATION"
+    },
+    {
+     "id": "C",
+     "texto": "UPDATE"
+    },
+    {
+     "id": "D",
+     "texto": "KEEPALIVE"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NOTIFICATION lleva el código y el subcódigo del error, y después se cierra la conexión TCP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Border Gateway Protocol for Internet Routing 4A0-102",
+   "subtema": "BGP in SR OS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un mensaje OPEN se rechaza porque el valor de peer-as es incorrecto. ¿Qué mensaje termina el intento?"
+   }
+  },
+  {
+   "id": "4A0-C02-P-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "A router has an internal OSPF route and an iBGP route to the same prefix, with default preferences. Which one is used for forwarding?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The one learned first"
+    },
+    {
+     "id": "B",
+     "texto": "The two, with ECMP"
+    },
+    {
+     "id": "C",
+     "texto": "The iBGP route"
+    },
+    {
+     "id": "D",
+     "texto": "The OSPF route"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OSPF interna tiene preferencia 10 y BGP 170. En SR OS gana el valor menor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Border Gateway Protocol for Internet Routing 4A0-102",
+   "subtema": "BGP in SR OS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un router tiene una ruta OSPF interna y una iBGP al mismo prefijo, con preferencias por defecto. ¿Cuál se usa para reenviar?",
+    "opciones": {
+     "A": "La primera que se aprendió",
+     "B": "Las dos, con ECMP",
+     "C": "La ruta iBGP",
+     "D": "La ruta OSPF"
+    }
+   }
+  },
+  {
+   "id": "4A0-C02-P-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "IS-IS routes and static routes need the same export action. How is the policy written?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "One prefix list that includes the protocol names"
+    },
+    {
+     "id": "B",
+     "texto": "One policy with no from criteria and action reject"
+    },
+    {
+     "id": "C",
+     "texto": "One entry for each protocol, with the same action"
+    },
+    {
+     "id": "D",
+     "texto": "One entry that requires the two protocols at once"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada entrada compara un protocolo en from. Las condiciones dentro de una misma entrada se combinan con AND.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Border Gateway Protocol for Internet Routing 4A0-102",
+   "subtema": "Routing Policy",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Las rutas de IS-IS y las estáticas necesitan la misma acción de exportación. ¿Cómo se escribe la política?",
+    "opciones": {
+     "A": "Una prefix-list con los nombres de protocolo",
+     "B": "Una política sin criterios from y con reject",
+     "C": "Una entrada por protocolo, con la misma acción",
+     "D": "Una entrada que exige los dos protocolos a la vez"
+    }
+   }
+  },
+  {
+   "id": "4A0-C02-P-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "An AS path regular expression must match only routes originated by the directly connected AS 65020. Which one fits on SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "\".* 65020\""
+    },
+    {
+     "id": "B",
+     "texto": "\"65020\""
+    },
+    {
+     "id": "C",
+     "texto": "\".* 65020 .*\""
+    },
+    {
+     "id": "D",
+     "texto": "\"65020 .*\""
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En SR OS cada término es un número de AS completo y la expresión cubre todo el AS path. \".* 65020\" admite otros AS antes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Border Gateway Protocol for Internet Routing 4A0-102",
+   "subtema": "Routing Policy",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Una expresión de AS path debe coincidir solo con rutas originadas por el AS vecino 65020. ¿Cuál sirve en SR OS?"
+   }
+  },
+  {
+   "id": "4A0-C02-P-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "A policy sets a community with \"community add\". What happens to the communities that the route already has?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They are deleted, and the new one is set"
+    },
+    {
+     "id": "B",
+     "texto": "They are moved to the extended communities"
+    },
+    {
+     "id": "C",
+     "texto": "They are kept, and the new one is added"
+    },
+    {
+     "id": "D",
+     "texto": "They are kept only when the peer is internal"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "replace deja solo las nuevas y remove quita las indicadas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Border Gateway Protocol for Internet Routing 4A0-102",
+   "subtema": "Routing Policy",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Una política usa \"community add\". ¿Qué pasa con las comunidades que la ruta ya tiene?",
+    "opciones": {
+     "A": "Se borran y queda solo la nueva",
+     "B": "Pasan a las comunidades extendidas",
+     "C": "Se conservan y se agrega la nueva",
+     "D": "Se conservan solo si el vecino es interno"
+    }
+   }
+  },
+  {
+   "id": "4A0-C02-P-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "AS 65001 advertises an aggregate and wants to hide its more specific routes from eBGP peers. Which option of the aggregate does it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "black-hole"
+    },
+    {
+     "id": "B",
+     "texto": "as-set"
+    },
+    {
+     "id": "C",
+     "texto": "aggregator"
+    },
+    {
+     "id": "D",
+     "texto": "summary-only"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El agregado se activa si existe al menos una ruta más específica. summary-only suprime el anuncio de esas rutas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Border Gateway Protocol for Internet Routing 4A0-102",
+   "subtema": "Routing Policy",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "El AS 65001 anuncia un agregado y quiere ocultar las rutas más específicas a sus vecinos eBGP. ¿Qué opción del agregado lo hace?"
+   }
+  },
+  {
+   "id": "4A0-C02-P-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "Two route reflectors serve the same clients and use different cluster IDs. What is the effect compared with the same cluster ID?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The clients must peer with only one of them"
+    },
+    {
+     "id": "B",
+     "texto": "Each RR keeps the routes from the other RR"
+    },
+    {
+     "id": "C",
+     "texto": "The clients see a loop and reset the session"
+    },
+    {
+     "id": "D",
+     "texto": "The two RRs stop reflecting to the clients"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con el mismo cluster ID, cada RR descarta las rutas reflejadas por el otro al ver su propio valor en el cluster list.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Border Gateway Protocol for Internet Routing 4A0-102",
+   "subtema": "Scaling iBGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Dos route reflectors atienden a los mismos clientes con cluster ID distintos. ¿Qué efecto tiene frente a usar el mismo?",
+    "opciones": {
+     "A": "Los clientes deben tener sesión con uno solo",
+     "B": "Cada RR conserva las rutas que llegan del otro",
+     "C": "Los clientes ven un bucle y reinician la sesión",
+     "D": "Los dos RR dejan de reflejar a los clientes"
+    }
+   }
+  },
+  {
+   "id": "4A0-C02-P-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "Inside a confederation, which attribute is kept unchanged between member ASs, unlike normal eBGP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Cluster-List"
+    },
+    {
+     "id": "B",
+     "texto": "Local-Pref"
+    },
+    {
+     "id": "C",
+     "texto": "Originator-ID"
+    },
+    {
+     "id": "D",
+     "texto": "Weight"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En las sesiones entre miembros también se conservan el MED y, por defecto, el next hop.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Border Gateway Protocol for Internet Routing 4A0-102",
+   "subtema": "Scaling iBGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Dentro de una confederación, ¿qué atributo se mantiene entre los AS miembros, a diferencia de eBGP normal?"
+   }
+  },
+  {
+   "id": "4A0-C02-P-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "An SR OS router learns the best route through iBGP, but has its own eBGP route to the prefix. By default, what does it advertise to its iBGP peers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The external route"
+    },
+    {
+     "id": "B",
+     "texto": "A default route"
+    },
+    {
+     "id": "C",
+     "texto": "The two routes"
+    },
+    {
+     "id": "D",
+     "texto": "Nothing for this prefix"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Solo se anuncia la mejor ruta y las iBGP no se reenvían por iBGP. advertise-external permite anunciar la mejor ruta externa como respaldo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Border Gateway Protocol for Internet Routing 4A0-102",
+   "subtema": "Advanced BGP Features",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un router SR OS elige una ruta iBGP como mejor y tiene además una ruta eBGP al prefijo. Por defecto, ¿qué anuncia a sus vecinos iBGP?",
+    "opciones": {
+     "A": "La ruta externa",
+     "B": "Una ruta por defecto",
+     "C": "Las dos rutas",
+     "D": "Nada para ese prefijo"
+    }
+   }
+  },
+  {
+   "id": "4A0-C02-P-0054",
+   "numero": 54,
    "tipo": "unica",
    "enunciado": "A customer port uses dot1q encapsulation and the customer sends VLAN 200. Which SAP identifies this traffic on port 1/1/3?",
    "imagenes": [],
@@ -1913,8 +2449,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0043",
-   "numero": 43,
+   "id": "4A0-C02-P-0055",
+   "numero": 55,
    "tipo": "unica",
    "enunciado": "What does an SDP represent in the Nokia service model?",
    "imagenes": [],
@@ -1960,8 +2496,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0044",
-   "numero": 44,
+   "id": "4A0-C02-P-0056",
+   "numero": 56,
    "tipo": "unica",
    "enunciado": "Which protocol signals the service labels of a VPLS that is built with manually configured SDP bindings?",
    "imagenes": [],
@@ -2004,8 +2540,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0045",
-   "numero": 45,
+   "id": "4A0-C02-P-0057",
+   "numero": 57,
    "tipo": "unica",
    "enunciado": "In an MPLS frame that crosses the core for a VPLS, what does the inner label identify?",
    "imagenes": [],
@@ -2051,8 +2587,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0046",
-   "numero": 46,
+   "id": "4A0-C02-P-0058",
+   "numero": 58,
    "tipo": "unica",
    "enunciado": "SAPs with different VLAN tags must share one VPLS. How does a pseudowire of type ether carry the service-delimiting tag by default?",
    "imagenes": [],
@@ -2098,8 +2634,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0047",
-   "numero": 47,
+   "id": "4A0-C02-P-0059",
+   "numero": 59,
    "tipo": "unica",
    "enunciado": "How does a VPLS appear to the customer devices that connect to it?",
    "imagenes": [],
@@ -2145,8 +2681,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0048",
-   "numero": 48,
+   "id": "4A0-C02-P-0060",
+   "numero": 60,
    "tipo": "unica",
    "enunciado": "A PE receives a frame from a remote PE on a mesh SDP. The destination MAC is unknown. Where is the frame flooded?",
    "imagenes": [],
@@ -2192,8 +2728,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0049",
-   "numero": 49,
+   "id": "4A0-C02-P-0061",
+   "numero": 61,
    "tipo": "unica",
    "enunciado": "Why does a VPLS core with mesh SDPs need a full mesh of pseudowires?",
    "imagenes": [],
@@ -2239,8 +2775,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0050",
-   "numero": 50,
+   "id": "4A0-C02-P-0062",
+   "numero": 62,
    "tipo": "unica",
    "enunciado": "On which type of SDP binding are frames from the core forwarded to other SDP bindings of the same VPLS?",
    "imagenes": [],
@@ -2280,8 +2816,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0051",
-   "numero": 51,
+   "id": "4A0-C02-P-0063",
+   "numero": 63,
    "tipo": "unica",
    "enunciado": "A full mesh VPLS has 5 PEs in total. How many pseudowires exist in the whole service?",
    "imagenes": [],
@@ -2321,8 +2857,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0052",
-   "numero": 52,
+   "id": "4A0-C02-P-0064",
+   "numero": 64,
    "tipo": "unica",
    "enunciado": "PE2 receives a frame with an unknown source MAC on a pseudowire from PE1. What does it store in the FDB?",
    "imagenes": [],
@@ -2368,8 +2904,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0053",
-   "numero": 53,
+   "id": "4A0-C02-P-0065",
+   "numero": 65,
    "tipo": "unica",
    "enunciado": "The service MTU of a VPLS is 1514 on PE1 and 1600 on PE2. What happens to the pseudowire between them?",
    "imagenes": [],
@@ -2415,8 +2951,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0054",
-   "numero": 54,
+   "id": "4A0-C02-P-0066",
+   "numero": 66,
    "tipo": "unica",
    "enunciado": "An SDP has a path MTU of 1500 and a VPLS uses the default service MTU of 1514. What is the state of the SDP binding?",
    "imagenes": [],
@@ -2462,8 +2998,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0055",
-   "numero": 55,
+   "id": "4A0-C02-P-0067",
+   "numero": 67,
    "tipo": "unica",
    "enunciado": "A MAC address moves constantly between two SAPs of a VPLS because of a loop. Which feature detects this and can disable a SAP?",
    "imagenes": [],
@@ -2503,8 +3039,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0056",
-   "numero": 56,
+   "id": "4A0-C02-P-0068",
+   "numero": 68,
    "tipo": "unica",
    "enunciado": "Which FDB setting stops a VPLS from flooding frames with an unknown destination?",
    "imagenes": [],
@@ -2544,8 +3080,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0057",
-   "numero": 57,
+   "id": "4A0-C02-P-0069",
+   "numero": 69,
    "tipo": "unica",
    "enunciado": "By default, how long does SR OS keep an idle MAC that was learned on a local SAP and one learned from a remote PE?",
    "imagenes": [],
@@ -2591,8 +3127,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0058",
-   "numero": 58,
+   "id": "4A0-C02-P-0070",
+   "numero": 70,
    "tipo": "unica",
    "enunciado": "A SAP must accept no more than 10 learned MAC addresses. Which parameter is configured on the SAP?",
    "imagenes": [],
@@ -2638,8 +3174,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0059",
-   "numero": 59,
+   "id": "4A0-C02-P-0071",
+   "numero": 71,
    "tipo": "unica",
    "enunciado": "A learned MAC must stay on its first SAP and not be relearned elsewhere while it is active. Which feature does this?",
    "imagenes": [],
@@ -2679,8 +3215,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0060",
-   "numero": 60,
+   "id": "4A0-C02-P-0072",
+   "numero": 72,
    "tipo": "unica",
    "enunciado": "Which command displays the MAC addresses of VPLS 300, with the SAP or SDP where each was learned?",
    "imagenes": [],
@@ -2720,8 +3256,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0061",
-   "numero": 61,
+   "id": "4A0-C02-P-0073",
+   "numero": 73,
    "tipo": "unica",
    "enunciado": "In a VPLS, web traffic from a SAP must be sent to a firewall that is connected to another SAP. Which technique is used?",
    "imagenes": [],
@@ -2767,8 +3303,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0062",
-   "numero": 62,
+   "id": "4A0-C02-P-0074",
+   "numero": 74,
    "tipo": "unica",
    "enunciado": "Many hosts in a VPLS receive multicast video although only a few asked for it. Which feature limits the flooding?",
    "imagenes": [],
@@ -2808,8 +3344,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0063",
-   "numero": 63,
+   "id": "4A0-C02-P-0075",
+   "numero": 75,
    "tipo": "unica",
    "enunciado": "A customer switch connects to two PEs of the same VPLS without any redundancy protocol. What is the risk?",
    "imagenes": [],
@@ -2855,8 +3391,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0064",
-   "numero": 64,
+   "id": "4A0-C02-P-0076",
+   "numero": 76,
    "tipo": "unica",
    "enunciado": "What is the function of a management VPLS (M-VPLS)?",
    "imagenes": [],
@@ -2902,8 +3438,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0065",
-   "numero": 65,
+   "id": "4A0-C02-P-0077",
+   "numero": 77,
    "tipo": "unica",
    "enunciado": "Two M-VPLSs manage different VLAN ranges on the same pair of redundant ports. What is gained compared with only one?",
    "imagenes": [],
@@ -2949,8 +3485,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0066",
-   "numero": 66,
+   "id": "4A0-C02-P-0078",
+   "numero": 78,
    "tipo": "unica",
    "enunciado": "What must the VPLS do after an STP topology change moves a customer site to another PE?",
    "imagenes": [],
@@ -2996,8 +3532,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0067",
-   "numero": 67,
+   "id": "4A0-C02-P-0079",
+   "numero": 79,
    "tipo": "unica",
    "enunciado": "In an RSTP topology, which port role gives a switch its best path toward the root bridge?",
    "imagenes": [],
@@ -3037,8 +3573,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0068",
-   "numero": 68,
+   "id": "4A0-C02-P-0080",
+   "numero": 80,
    "tipo": "unica",
    "enunciado": "A CE connects with one LAG to two PEs that act as one LACP system. Which technology is used on the PEs?",
    "imagenes": [],
@@ -3078,8 +3614,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0069",
-   "numero": 69,
+   "id": "4A0-C02-P-0081",
+   "numero": 81,
    "tipo": "unica",
    "enunciado": "In MC-LAG, how does the CE know that it must not use the links toward the standby PE?",
    "imagenes": [],
@@ -3125,8 +3661,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0070",
-   "numero": 70,
+   "id": "4A0-C02-P-0082",
+   "numero": 82,
    "tipo": "unica",
    "enunciado": "Two spoke SDPs of a VPLS are placed in the same endpoint with precedence 1 and 2. Which one carries traffic?",
    "imagenes": [],
@@ -3172,8 +3708,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0071",
-   "numero": 71,
+   "id": "4A0-C02-P-0083",
+   "numero": 83,
    "tipo": "unica",
    "enunciado": "How does a PE tell a remote PE that its end of a redundant pseudowire is in standby?",
    "imagenes": [],
@@ -3219,8 +3755,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0072",
-   "numero": 72,
+   "id": "4A0-C02-P-0084",
+   "numero": 84,
    "tipo": "unica",
    "enunciado": "Compared with STP, what is a benefit of active/standby pseudowires for a dual-homed access switch?",
    "imagenes": [],
@@ -3266,8 +3802,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0073",
-   "numero": 73,
+   "id": "4A0-C02-P-0085",
+   "numero": 85,
    "tipo": "unica",
    "enunciado": "Which problem does hierarchical VPLS mainly solve?",
    "imagenes": [],
@@ -3313,8 +3849,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0074",
-   "numero": 74,
+   "id": "4A0-C02-P-0086",
+   "numero": 86,
    "tipo": "unica",
    "enunciado": "In H-VPLS, which SDP binding normally connects an access MTU switch to its core PE?",
    "imagenes": [],
@@ -3360,8 +3896,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0075",
-   "numero": 75,
+   "id": "4A0-C02-P-0087",
+   "numero": 87,
    "tipo": "unica",
    "enunciado": "Which scaling problem remains in H-VPLS and motivates Provider Backbone Bridging?",
    "imagenes": [],
@@ -3407,8 +3943,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0076",
-   "numero": 76,
+   "id": "4A0-C02-P-0088",
+   "numero": 88,
    "tipo": "unica",
    "enunciado": "In PBB, which field identifies the customer service inside the backbone?",
    "imagenes": [],
@@ -3454,8 +3990,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0077",
-   "numero": 77,
+   "id": "4A0-C02-P-0089",
+   "numero": 89,
    "tipo": "unica",
    "enunciado": "In a PBB VPLS deployment on SR OS, where are the SAPs of the customers configured?",
    "imagenes": [],
@@ -3501,8 +4037,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0078",
-   "numero": 78,
+   "id": "4A0-C02-P-0090",
+   "numero": 90,
    "tipo": "unica",
    "enunciado": "Why must the service MTU of the B-VPLS be larger than the MTU of its I-VPLS?",
    "imagenes": [],
@@ -3548,8 +4084,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0079",
-   "numero": 79,
+   "id": "4A0-C02-P-0091",
+   "numero": 91,
    "tipo": "unica",
    "enunciado": "Which signaling lets PEs find the other members of a VPLS automatically, while T-LDP still signals the pseudowires?",
    "imagenes": [],
@@ -3595,8 +4131,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0080",
-   "numero": 80,
+   "id": "4A0-C02-P-0092",
+   "numero": 92,
    "tipo": "unica",
    "enunciado": "In a VPLS, SAP 1/1/1:10 and a spoke SDP belong to the same split horizon group. What does this prevent?",
    "imagenes": [],
@@ -3642,8 +4178,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0081",
-   "numero": 81,
+   "id": "4A0-C02-P-0093",
+   "numero": 93,
    "tipo": "unica",
    "enunciado": "A VPLS and an Epipe use the same SDP between PE1 and PE2. How are their frames kept separate?",
    "imagenes": [],
@@ -3689,8 +4225,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0082",
-   "numero": 82,
+   "id": "4A0-C02-P-0094",
+   "numero": 94,
    "tipo": "unica",
    "enunciado": "Where are the customer routes of a VPRN kept in the provider network?",
    "imagenes": [],
@@ -3736,8 +4272,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0083",
-   "numero": 83,
+   "id": "4A0-C02-P-0095",
+   "numero": 95,
    "tipo": "unica",
    "enunciado": "Two customers use 10.1.0.0/16. What lets MP-BGP carry the two prefixes as different routes?",
    "imagenes": [],
@@ -3783,8 +4319,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0084",
-   "numero": 84,
+   "id": "4A0-C02-P-0096",
+   "numero": 96,
    "tipo": "unica",
    "enunciado": "How long is a VPN-IPv4 address?",
    "imagenes": [],
@@ -3824,8 +4360,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0085",
-   "numero": 85,
+   "id": "4A0-C02-P-0097",
+   "numero": 97,
    "tipo": "unica",
    "enunciado": "Which element of an MP-BGP update tells the receiving PE the VRFs that should install a route?",
    "imagenes": [],
@@ -3871,8 +4407,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0086",
-   "numero": 86,
+   "id": "4A0-C02-P-0098",
+   "numero": 98,
    "tipo": "unica",
    "enunciado": "In a VPRN packet that crosses the core over LDP, what does the P router look at?",
    "imagenes": [],
@@ -3918,8 +4454,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0087",
-   "numero": 87,
+   "id": "4A0-C02-P-0099",
+   "numero": 99,
    "tipo": "unica",
    "enunciado": "Which address family must be enabled between PEs to exchange the IPv4 routes of VPRNs?",
    "imagenes": [],
@@ -3959,8 +4495,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0088",
-   "numero": 88,
+   "id": "4A0-C02-P-0100",
+   "numero": 100,
    "tipo": "unica",
    "enunciado": "VPRN 10 uses vrf-target target:65000:10. What does this single command define?",
    "imagenes": [],
@@ -4006,8 +4542,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0089",
-   "numero": 89,
+   "id": "4A0-C02-P-0101",
+   "numero": 101,
    "tipo": "unica",
    "enunciado": "What does auto-bind-tunnel do in a VPRN?",
    "imagenes": [],
@@ -4053,8 +4589,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0090",
-   "numero": 90,
+   "id": "4A0-C02-P-0102",
+   "numero": 102,
    "tipo": "unica",
    "enunciado": "By default, how does SR OS allocate VPN labels for a VPRN?",
    "imagenes": [],
@@ -4100,8 +4636,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0091",
-   "numero": 91,
+   "id": "4A0-C02-P-0103",
+   "numero": 103,
    "tipo": "unica",
    "enunciado": "PE2 shows the VPN-IPv4 routes of PE1 in BGP, but VRF 10 does not have them. What should be checked first?",
    "imagenes": [],
@@ -4147,8 +4683,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0092",
-   "numero": 92,
+   "id": "4A0-C02-P-0104",
+   "numero": 104,
    "tipo": "unica",
    "enunciado": "A VPN route is in the BGP table of PE2 as invalid, and its next hop is 10.10.10.1. Which condition explains it?",
    "imagenes": [],
@@ -4194,8 +4730,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0093",
-   "numero": 93,
+   "id": "4A0-C02-P-0105",
+   "numero": 105,
    "tipo": "unica",
    "enunciado": "A PE learns remote VPN routes, but the CE, which runs eBGP with the PE, does not receive them. What is usually needed on SR OS?",
    "imagenes": [],
@@ -4241,8 +4777,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0094",
-   "numero": 94,
+   "id": "4A0-C02-P-0106",
+   "numero": 106,
    "tipo": "unica",
    "enunciado": "All sites of a customer use AS 65100 with eBGP to the PEs. CE2 drops the routes of CE1. Which PE feature solves it?",
    "imagenes": [],
@@ -4282,8 +4818,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0095",
-   "numero": 95,
+   "id": "4A0-C02-P-0107",
+   "numero": 107,
    "tipo": "unica",
    "enunciado": "After as-override was enabled, a dual-homed site receives its own routes through the second PE. Which community prevents this?",
    "imagenes": [],
@@ -4323,8 +4859,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0096",
-   "numero": 96,
+   "id": "4A0-C02-P-0108",
+   "numero": 108,
    "tipo": "unica",
    "enunciado": "OSPF is used between PE and CE. Which bit protects against a PE learning again, from the CE side, a route that another PE sent?",
    "imagenes": [],
@@ -4370,8 +4906,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0097",
-   "numero": 97,
+   "id": "4A0-C02-P-0109",
+   "numero": 109,
    "tipo": "unica",
    "enunciado": "Two sites of a VPRN use OSPF in area 0 and the PEs have the same domain ID. How do remote intra-area routes appear at the other CE?",
    "imagenes": [],
@@ -4417,8 +4953,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0098",
-   "numero": 98,
+   "id": "4A0-C02-P-0110",
+   "numero": 110,
    "tipo": "unica",
    "enunciado": "Two CEs have a private OSPF link in the same area as their VPRN sites. The customer wants to prefer the MPLS network. What is needed?",
    "imagenes": [],
@@ -4464,8 +5000,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0099",
-   "numero": 99,
+   "id": "4A0-C02-P-0111",
+   "numero": 111,
    "tipo": "unica",
    "enunciado": "Which command displays the routing table of VPRN 10 on an SR OS router?",
    "imagenes": [],
@@ -4505,8 +5041,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0100",
-   "numero": 100,
+   "id": "4A0-C02-P-0112",
+   "numero": 112,
    "tipo": "unica",
    "enunciado": "Which OAM tool tests the path of a VPRN between PEs with the service label in the packet?",
    "imagenes": [],
@@ -4546,8 +5082,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0101",
-   "numero": 101,
+   "id": "4A0-C02-P-0113",
+   "numero": 113,
    "tipo": "unica",
    "enunciado": "In a hub-and-spoke VPRN, spokes must talk only through the hub. How are route targets used at the spokes?",
    "imagenes": [],
@@ -4593,8 +5129,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0102",
-   "numero": 102,
+   "id": "4A0-C02-P-0114",
+   "numero": 114,
    "tipo": "unica",
    "enunciado": "Companies A and B each have a VPRN, and one server subnet of A must be reachable from B. What is this design called?",
    "imagenes": [],
@@ -4634,8 +5170,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0103",
-   "numero": 103,
+   "id": "4A0-C02-P-0115",
+   "numero": 115,
    "tipo": "unica",
    "enunciado": "In an extranet, how is the export of only one subnet to the partner VPRN achieved?",
    "imagenes": [],
@@ -4681,8 +5217,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0104",
-   "numero": 104,
+   "id": "4A0-C02-P-0116",
+   "numero": 116,
    "tipo": "unica",
    "enunciado": "A VPRN needs Internet access through the global routing table of the same PE, without a second interface to the CE. What does SR OS offer?",
    "imagenes": [],
@@ -4728,8 +5264,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0105",
-   "numero": 105,
+   "id": "4A0-C02-P-0117",
+   "numero": 117,
    "tipo": "unica",
    "enunciado": "A customer uses private addresses in its VPRN and receives Internet access from the provider. Which function is also required?",
    "imagenes": [],
@@ -4769,8 +5305,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0106",
-   "numero": 106,
+   "id": "4A0-C02-P-0118",
+   "numero": 118,
    "tipo": "unica",
    "enunciado": "A site is connected to two PEs, and remote PEs should balance traffic between them. A route reflector hides one path because the RD is the same. What is a common solution?",
    "imagenes": [],
@@ -4816,8 +5352,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0107",
-   "numero": 107,
+   "id": "4A0-C02-P-0119",
+   "numero": 119,
    "tipo": "unica",
    "enunciado": "How can a VPLS be connected to a VPRN on the same router without external cables?",
    "imagenes": [],
@@ -4863,8 +5399,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0108",
-   "numero": 108,
+   "id": "4A0-C02-P-0120",
+   "numero": 120,
    "tipo": "unica",
    "enunciado": "In inter-AS model A, how do the two ASBRs see each other?",
    "imagenes": [],
@@ -4910,8 +5446,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0109",
-   "numero": 109,
+   "id": "4A0-C02-P-0121",
+   "numero": 121,
    "tipo": "unica",
    "enunciado": "What is the main disadvantage of inter-AS model A?",
    "imagenes": [],
@@ -4957,8 +5493,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0110",
-   "numero": 110,
+   "id": "4A0-C02-P-0122",
+   "numero": 122,
    "tipo": "unica",
    "enunciado": "In inter-AS model B, what do the ASBRs exchange over their eBGP session?",
    "imagenes": [],
@@ -5004,8 +5540,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0111",
-   "numero": 111,
+   "id": "4A0-C02-P-0123",
+   "numero": 123,
    "tipo": "unica",
    "enunciado": "In model B, what happens to the VPN label when an ASBR sets itself as next hop?",
    "imagenes": [],
@@ -5051,8 +5587,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0112",
-   "numero": 112,
+   "id": "4A0-C02-P-0124",
+   "numero": 124,
    "tipo": "unica",
    "enunciado": "In inter-AS model C, which routers exchange the VPN-IPv4 routes between the two ASs?",
    "imagenes": [],
@@ -5098,8 +5634,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0113",
-   "numero": 113,
+   "id": "4A0-C02-P-0125",
+   "numero": 125,
    "tipo": "unica",
    "enunciado": "In model C, which routes must the ASBRs exchange with labels?",
    "imagenes": [],
@@ -5145,8 +5681,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0114",
-   "numero": 114,
+   "id": "4A0-C02-P-0126",
+   "numero": 126,
    "tipo": "unica",
    "enunciado": "Which inter-AS model gives the ASBRs no knowledge of VPN routes?",
    "imagenes": [],
@@ -5192,8 +5728,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0115",
-   "numero": 115,
+   "id": "4A0-C02-P-0127",
+   "numero": 127,
    "tipo": "unica",
    "enunciado": "What is the purpose of a carrier supporting carrier (CSC) VPRN?",
    "imagenes": [],
@@ -5239,8 +5775,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0116",
-   "numero": 116,
+   "id": "4A0-C02-P-0128",
+   "numero": 128,
    "tipo": "unica",
    "enunciado": "In CSC, which routes of the customer carrier must the backbone carrier know?",
    "imagenes": [],
@@ -5286,8 +5822,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0117",
-   "numero": 117,
+   "id": "4A0-C02-P-0129",
+   "numero": 129,
    "tipo": "unica",
    "enunciado": "What must the CSC-PE and the CSC-CE exchange, in addition to routes?",
    "imagenes": [],
@@ -5333,8 +5869,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0118",
-   "numero": 118,
+   "id": "4A0-C02-P-0130",
+   "numero": 130,
    "tipo": "unica",
    "enunciado": "A customer carrier offers VPRNs to its own customers over a CSC backbone. Who keeps the end customer VRFs?",
    "imagenes": [],
@@ -5380,8 +5916,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0119",
-   "numero": 119,
+   "id": "4A0-C02-P-0131",
+   "numero": 131,
    "tipo": "unica",
    "enunciado": "Which statement about the data path on the link between CSC-CE and CSC-PE is correct?",
    "imagenes": [],
@@ -5427,8 +5963,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0120",
-   "numero": 120,
+   "id": "4A0-C02-P-0132",
+   "numero": 132,
    "tipo": "unica",
    "enunciado": "A route reflector serves the VPN-IPv4 family for 40 PEs. Does it need the customer VPRNs configured?",
    "imagenes": [],
@@ -5474,8 +6010,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0121",
-   "numero": 121,
+   "id": "4A0-C02-P-0133",
+   "numero": 133,
    "tipo": "unica",
    "enunciado": "One customer VRF receives far too many routes from its CE and consumes PE memory. Which VPRN setting limits the damage?",
    "imagenes": [],
@@ -5515,8 +6051,553 @@
    }
   },
   {
-   "id": "4A0-C02-P-0122",
-   "numero": 122,
+   "id": "4A0-C02-P-0134",
+   "numero": 134,
+   "tipo": "unica",
+   "enunciado": "PE1 advertises VPN route 10.1.0.0/24 with label 131060. Which PE assigned this label, and who uses it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "PE1 assigned it and the remote PEs push it"
+    },
+    {
+     "id": "B",
+     "texto": "The route reflector assigned it for every PE"
+    },
+    {
+     "id": "C",
+     "texto": "The remote PEs assigned it and PE1 pushes it"
+    },
+    {
+     "id": "D",
+     "texto": "The P routers assigned it and the CE pushes it"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las etiquetas las asigna el router de salida. El remoto la coloca debajo de la de transporte.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Virtual Private Routed Networks 4A0-106",
+   "subtema": "VPRN Architecture and Operation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "PE1 anuncia la ruta VPN 10.1.0.0/24 con la etiqueta 131060. ¿Quién asignó la etiqueta y quién la usa?",
+    "opciones": {
+     "A": "La asignó PE1 y la agregan los PE remotos",
+     "B": "La asignó el route reflector para cada PE",
+     "C": "La asignaron los PE remotos y la agrega PE1",
+     "D": "La asignaron los P y la agrega el CE"
+    }
+   }
+  },
+  {
+   "id": "4A0-C02-P-0135",
+   "numero": 135,
+   "tipo": "unica",
+   "enunciado": "Which command checks on SR OS which VPN-IPv4 routes PE1 advertises to peer 10.10.10.2?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show router bgp neighbor 10.10.10.2 vpn-ipv4 advertised-routes"
+    },
+    {
+     "id": "B",
+     "texto": "show service id 10 interface neighbor 10.10.10.2 detail"
+    },
+    {
+     "id": "C",
+     "texto": "show router bgp neighbor 10.10.10.2 vpn-ipv4 received-routes"
+    },
+    {
+     "id": "D",
+     "texto": "show router 10 route-table protocol bgp-vpn 10.10.10.2"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se ven RD, prefijo, etiqueta VPN y comunidades. received-routes muestra lo contrario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Virtual Private Routed Networks 4A0-106",
+   "subtema": "VPRN Architecture and Operation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿Qué comando de SR OS verifica qué rutas VPN-IPv4 anuncia PE1 al vecino 10.10.10.2?"
+   }
+  },
+  {
+   "id": "4A0-C02-P-0136",
+   "numero": 136,
+   "tipo": "unica",
+   "enunciado": "Traffic in VPRN 20 works from PE1 to PE2 but not in the other direction. The BGP routes are correct on the two PEs. What is the most likely cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "PE2 has no working LSP toward PE1"
+    },
+    {
+     "id": "B",
+     "texto": "PE2 has a different VPRN service ID"
+    },
+    {
+     "id": "C",
+     "texto": "PE1 and PE2 have a different RD value"
+    },
+    {
+     "id": "D",
+     "texto": "PE1 has the wrong import route target"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los LSP son unidireccionales. Cada PE necesita su propio túnel hacia el otro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Virtual Private Routed Networks 4A0-106",
+   "subtema": "VPRN Architecture and Operation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "El tráfico del VPRN 20 funciona de PE1 a PE2, pero no en sentido contrario. Las rutas BGP son correctas en ambos. ¿Qué causa es la más probable?",
+    "opciones": {
+     "A": "PE2 no tiene un LSP que funcione hacia PE1",
+     "B": "PE2 tiene otro ID de servicio VPRN",
+     "C": "PE1 y PE2 tienen distinto RD",
+     "D": "PE1 tiene mal el route target de importación"
+    }
+   }
+  },
+  {
+   "id": "4A0-C02-P-0137",
+   "numero": 137,
+   "tipo": "unica",
+   "enunciado": "Which extended community stops a PE from advertising a route back to the site where it was learned?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Site of origin"
+    },
+    {
+     "id": "B",
+     "texto": "Color"
+    },
+    {
+     "id": "C",
+     "texto": "Route target"
+    },
+    {
+     "id": "D",
+     "texto": "Domain ID"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es necesaria sobre todo en sitios con dos conexiones que usan as-override, porque el AS path ya no protege.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Virtual Private Routed Networks 4A0-106",
+   "subtema": "Advanced VPRN Topologies",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿Qué extended community evita que un PE anuncie una ruta de vuelta al sitio donde se aprendió?"
+   }
+  },
+  {
+   "id": "4A0-C02-P-0138",
+   "numero": 138,
+   "tipo": "unica",
+   "enunciado": "In a hub-and-spoke VPRN with the hub site behind a CE, why does the hub PE often use two VRF interfaces?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To force spoke traffic through the hub CE"
+    },
+    {
+     "id": "B",
+     "texto": "To run OSPF and BGP on the same interface"
+    },
+    {
+     "id": "C",
+     "texto": "To give each spoke a separate Internet link"
+    },
+    {
+     "id": "D",
+     "texto": "To avoid the use of route targets in BGP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una interfaz entrega el tráfico de los spokes al CE hub y la otra lo recibe de vuelta. Así todo pasa por el sitio hub.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Virtual Private Routed Networks 4A0-106",
+   "subtema": "Advanced VPRN Topologies",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En un VPRN hub-and-spoke con el sitio hub detrás de un CE, ¿por qué el PE del hub suele usar dos interfaces?",
+    "opciones": {
+     "A": "Para forzar el tráfico de spokes por el CE hub",
+     "B": "Para usar OSPF y BGP en la misma interfaz",
+     "C": "Para dar a cada spoke un enlace a Internet",
+     "D": "Para no usar route targets en BGP"
+    }
+   }
+  },
+  {
+   "id": "4A0-C02-P-0139",
+   "numero": 139,
+   "tipo": "unica",
+   "enunciado": "In a VPRN, enable-grt is set under grt-lookup. What does the PE do with a packet that has no match in the VRF?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It looks up the global routing table"
+    },
+    {
+     "id": "B",
+     "texto": "It sends it to the route reflector"
+    },
+    {
+     "id": "C",
+     "texto": "It sends an ICMP redirect to the CE"
+    },
+    {
+     "id": "D",
+     "texto": "It floods the packet to all the PEs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se consulta primero la VRF y luego la tabla global. Para el retorno, las rutas del cliente se deben filtrar hacia la tabla global.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Virtual Private Routed Networks 4A0-106",
+   "subtema": "Advanced VPRN Topologies",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En un VPRN se activa enable-grt dentro de grt-lookup. ¿Qué hace el PE con un paquete sin coincidencia en la VRF?",
+    "opciones": {
+     "A": "Consulta la tabla de rutas global",
+     "B": "Lo envía al route reflector",
+     "C": "Envía un ICMP redirect al CE",
+     "D": "Inunda el paquete a todos los PE"
+    }
+   }
+  },
+  {
+   "id": "4A0-C02-P-0140",
+   "numero": 140,
+   "tipo": "unica",
+   "enunciado": "Two sites of a customer are in the same VPRN and one site also needs routes of a partner VPRN. What is changed on its PE?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The transport tunnel, shared with the partner"
+    },
+    {
+     "id": "B",
+     "texto": "A vrf-import policy that accepts the two targets"
+    },
+    {
+     "id": "C",
+     "texto": "The service ID, equal in the two of the VPRNs"
+    },
+    {
+     "id": "D",
+     "texto": "The route distinguisher, equal to the partner's"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con una política vrf-import se aceptan varios route targets. vrf-target solo permite un valor simple de importación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Virtual Private Routed Networks 4A0-106",
+   "subtema": "Advanced VPRN Topologies",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Dos sitios de un cliente están en el mismo VPRN y uno necesita además rutas de un VPRN socio. ¿Qué se cambia en su PE?",
+    "opciones": {
+     "A": "El túnel de transporte, compartido con el socio",
+     "B": "Una política vrf-import que acepte ambos targets",
+     "C": "El ID de servicio, igual en los dos VPRN",
+     "D": "El route distinguisher, igual al del socio"
+    }
+   }
+  },
+  {
+   "id": "4A0-C02-P-0141",
+   "numero": 141,
+   "tipo": "unica",
+   "enunciado": "In inter-AS model B, an ASBR does not have the customer VPRNs configured. What must it do to keep the VPN routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Create a VRF for each of the customers"
+    },
+    {
+     "id": "B",
+     "texto": "Enable the inter-AS VPN option in BGP"
+    },
+    {
+     "id": "C",
+     "texto": "Add static routes to every remote PE"
+    },
+    {
+     "id": "D",
+     "texto": "Run LDP with the CE of each customer"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un PE descarta por defecto rutas VPN sin route target de interés. enable-inter-as-vpn hace que las conserve y programe el swap de etiquetas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Virtual Private Routed Networks 4A0-106",
+   "subtema": "Inter-AS Models",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En el modelo B, un ASBR no tiene configurados los VPRN de los clientes. ¿Qué debe hacer para conservar las rutas VPN?",
+    "opciones": {
+     "A": "Crear una VRF para cada cliente",
+     "B": "Activar la opción inter-AS VPN en BGP",
+     "C": "Agregar rutas estáticas a cada PE remoto",
+     "D": "Usar LDP con el CE de cada cliente"
+    }
+   }
+  },
+  {
+   "id": "4A0-C02-P-0142",
+   "numero": 142,
+   "tipo": "unica",
+   "enunciado": "In model C with three labels, what does the middle label do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It identifies the remote PE, learned by BGP"
+    },
+    {
+     "id": "B",
+     "texto": "It identifies the customer VRF on the PE"
+    },
+    {
+     "id": "C",
+     "texto": "It takes the packet to the local ASBR"
+    },
+    {
+     "id": "D",
+     "texto": "It carries the QoS class of the packet"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La superior lleva al ASBR local, la del medio (BGP-LU) representa al PE remoto y la inferior es la de VPN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Virtual Private Routed Networks 4A0-106",
+   "subtema": "Inter-AS Models",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En el modelo C con tres etiquetas, ¿qué hace la etiqueta del medio?",
+    "opciones": {
+     "A": "Identifica al PE remoto, aprendida por BGP",
+     "B": "Identifica la VRF del cliente en el PE",
+     "C": "Lleva el paquete al ASBR local",
+     "D": "Lleva la clase de QoS del paquete"
+    }
+   }
+  },
+  {
+   "id": "4A0-C02-P-0143",
+   "numero": 143,
+   "tipo": "unica",
+   "enunciado": "Two providers do not trust each other and need filters and QoS per customer at the border. Which model fits best?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Model A"
+    },
+    {
+     "id": "B",
+     "texto": "Carrier supporting carrier"
+    },
+    {
+     "id": "C",
+     "texto": "Model C"
+    },
+    {
+     "id": "D",
+     "texto": "Model B"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Hay una interfaz IP por VPN sin etiquetas entre los AS, lo que da control por cliente a cambio de escalar peor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Virtual Private Routed Networks 4A0-106",
+   "subtema": "Inter-AS Models",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Dos proveedores no confían entre sí y necesitan filtros y QoS por cliente en el borde. ¿Qué modelo conviene?",
+    "opciones": {
+     "A": "Modelo A",
+     "C": "Modelo C",
+     "D": "Modelo B"
+    }
+   }
+  },
+  {
+   "id": "4A0-C02-P-0144",
+   "numero": 144,
+   "tipo": "unica",
+   "enunciado": "A customer carrier runs its own MPLS network and provides VPRNs. How many labels does a packet have, at least, inside the backbone carrier's core?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "1"
+    },
+    {
+     "id": "B",
+     "texto": "5"
+    },
+    {
+     "id": "C",
+     "texto": "2"
+    },
+    {
+     "id": "D",
+     "texto": "3"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Transporte del backbone, VPN del CSC VPRN (que representa al PE remoto del cliente) y VPN del cliente final.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Virtual Private Routed Networks 4A0-106",
+   "subtema": "Carrier Supporting Carrier",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Un customer carrier usa su propia red MPLS y ofrece VPRN. ¿Cuántas etiquetas tiene, como mínimo, un paquete dentro del core del backbone?"
+   }
+  },
+  {
+   "id": "4A0-C02-P-0145",
+   "numero": 145,
+   "tipo": "unica",
+   "enunciado": "The backbone carrier does not see the routes of end customers in CSC. Why is this good for scaling?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Its VRF holds only the carrier's infrastructure"
+    },
+    {
+     "id": "B",
+     "texto": "Its VRF is replaced by a single static route"
+    },
+    {
+     "id": "C",
+     "texto": "Its P routers can remove the transport labels"
+    },
+    {
+     "id": "D",
+     "texto": "Its PEs do not need any BGP session to work"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las rutas de los clientes finales van por iBGP entre los PE del customer carrier.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "Nokia Virtual Private Routed Networks 4A0-106",
+   "subtema": "Carrier Supporting Carrier",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En CSC, el backbone carrier no ve las rutas de los clientes finales. ¿Por qué ayuda a escalar?",
+    "opciones": {
+     "A": "Su VRF guarda solo la infraestructura del carrier",
+     "B": "Su VRF se reemplaza por una ruta estática",
+     "C": "Sus P pueden quitar las etiquetas de transporte",
+     "D": "Sus PE no necesitan ninguna sesión BGP"
+    }
+   }
+  },
+  {
+   "id": "4A0-C02-P-0146",
+   "numero": 146,
    "tipo": "unica",
    "enunciado": "Which three measurements normally describe the quality that an application receives from the network, besides throughput?",
    "imagenes": [],
@@ -5562,8 +6643,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0123",
-   "numero": 123,
+   "id": "4A0-C02-P-0147",
+   "numero": 147,
    "tipo": "unica",
    "enunciado": "What is jitter?",
    "imagenes": [],
@@ -5609,8 +6690,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0124",
-   "numero": 124,
+   "id": "4A0-C02-P-0148",
+   "numero": 148,
    "tipo": "unica",
    "enunciado": "How does DiffServ differ from IntServ?",
    "imagenes": [],
@@ -5656,8 +6737,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0125",
-   "numero": 125,
+   "id": "4A0-C02-P-0149",
+   "numero": 149,
    "tipo": "unica",
    "enunciado": "How many forwarding classes does SR OS use?",
    "imagenes": [],
@@ -5697,8 +6778,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0126",
-   "numero": 126,
+   "id": "4A0-C02-P-0150",
+   "numero": 150,
    "tipo": "unica",
    "enunciado": "Which list contains only the high-priority forwarding classes of SR OS?",
    "imagenes": [],
@@ -5744,8 +6825,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0127",
-   "numero": 127,
+   "id": "4A0-C02-P-0151",
+   "numero": 151,
    "tipo": "unica",
    "enunciado": "Inside an SR OS router, which two values travel with the packet to decide its queue and drop preference?",
    "imagenes": [],
@@ -5791,8 +6872,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0128",
-   "numero": 128,
+   "id": "4A0-C02-P-0152",
+   "numero": 152,
    "tipo": "unica",
    "enunciado": "How many bits does the DSCP field have, and how many values does it allow?",
    "imagenes": [],
@@ -5838,8 +6919,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0129",
-   "numero": 129,
+   "id": "4A0-C02-P-0153",
+   "numero": 153,
    "tipo": "unica",
    "enunciado": "Which MPLS field is used to classify packets on a network interface?",
    "imagenes": [],
@@ -5883,8 +6964,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0130",
-   "numero": 130,
+   "id": "4A0-C02-P-0154",
+   "numero": 154,
    "tipo": "unica",
    "enunciado": "A SAP uses the default SAP-ingress policy. To which forwarding class is all traffic assigned?",
    "imagenes": [],
@@ -5924,8 +7005,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0131",
-   "numero": 131,
+   "id": "4A0-C02-P-0155",
+   "numero": 155,
    "tipo": "unica",
    "enunciado": "In a SAP-ingress policy, a packet matches a dot1p rule (af), a DSCP rule (ef) and an IP criteria entry (h2). Which class is used?",
    "imagenes": [],
@@ -5971,8 +7052,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0132",
-   "numero": 132,
+   "id": "4A0-C02-P-0156",
+   "numero": 156,
    "tipo": "unica",
    "enunciado": "Which statement describes the default network policy compared with the default SAP-ingress policy?",
    "imagenes": [],
@@ -6018,8 +7099,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0133",
-   "numero": 133,
+   "id": "4A0-C02-P-0157",
+   "numero": 157,
    "tipo": "unica",
    "enunciado": "An IP phone and a PC share one SAP. The phone marks EF and the PC marks nothing. What is the simplest way to give voice its own class at ingress?",
    "imagenes": [],
@@ -6065,8 +7146,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0134",
-   "numero": 134,
+   "id": "4A0-C02-P-0158",
+   "numero": 158,
    "tipo": "unica",
    "enunciado": "Why might an operator reclassify traffic at SAP egress?",
    "imagenes": [],
@@ -6112,8 +7193,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0135",
-   "numero": 135,
+   "id": "4A0-C02-P-0159",
+   "numero": 159,
    "tipo": "unica",
    "enunciado": "What is the difference between shaping and policing when traffic exceeds the rate?",
    "imagenes": [],
@@ -6159,8 +7240,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0136",
-   "numero": 136,
+   "id": "4A0-C02-P-0160",
+   "numero": 160,
    "tipo": "unica",
    "enunciado": "A queue has CIR 10 Mb/s and PIR 30 Mb/s. What does PIR mean?",
    "imagenes": [],
@@ -6206,8 +7287,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0137",
-   "numero": 137,
+   "id": "4A0-C02-P-0161",
+   "numero": 161,
    "tipo": "unica",
    "enunciado": "Which queue parameter sets the maximum number of bytes that a queue can hold?",
    "imagenes": [],
@@ -6247,8 +7328,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0138",
-   "numero": 138,
+   "id": "4A0-C02-P-0162",
+   "numero": 162,
    "tipo": "unica",
    "enunciado": "A queue has less than its CBS in use. From which part of the buffer pool are its packets stored?",
    "imagenes": [],
@@ -6294,8 +7375,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0139",
-   "numero": 139,
+   "id": "4A0-C02-P-0163",
+   "numero": 163,
    "tipo": "unica",
    "enunciado": "With the default scheduler, which traffic is served first?",
    "imagenes": [],
@@ -6341,8 +7422,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0140",
-   "numero": 140,
+   "id": "4A0-C02-P-0164",
+   "numero": 164,
    "tipo": "unica",
    "enunciado": "A queue of type auto-expedite has the classes ef and be mapped to it. How is it scheduled?",
    "imagenes": [],
@@ -6388,8 +7469,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0141",
-   "numero": 141,
+   "id": "4A0-C02-P-0165",
+   "numero": 165,
    "tipo": "unica",
    "enunciado": "On a SAP ingress of a VPLS, which traffic uses the multipoint queue by default?",
    "imagenes": [],
@@ -6435,8 +7516,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0142",
-   "numero": 142,
+   "id": "4A0-C02-P-0166",
+   "numero": 166,
    "tipo": "unica",
    "enunciado": "A token bucket is filled at 8 Mb/s and has a depth of 10,000 bytes. What does the depth control?",
    "imagenes": [],
@@ -6482,8 +7563,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0143",
-   "numero": 143,
+   "id": "4A0-C02-P-0167",
+   "numero": 167,
    "tipo": "unica",
    "enunciado": "Why are policers preferred over queues for voice at the ingress of a SAP?",
    "imagenes": [],
@@ -6529,8 +7610,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0144",
-   "numero": 144,
+   "id": "4A0-C02-P-0168",
+   "numero": 168,
    "tipo": "unica",
    "enunciado": "A policer forwards packets above CIR but below PIR. How are they normally marked internally?",
    "imagenes": [],
@@ -6570,8 +7651,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0145",
-   "numero": 145,
+   "id": "4A0-C02-P-0169",
+   "numero": 169,
    "tipo": "unica",
    "enunciado": "What does WRED avoid, compared with tail drop?",
    "imagenes": [],
@@ -6617,8 +7698,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0146",
-   "numero": 146,
+   "id": "4A0-C02-P-0170",
+   "numero": 170,
    "tipo": "unica",
    "enunciado": "In a slope policy, why does the low slope start at a lower buffer use than the high slope?",
    "imagenes": [],
@@ -6664,8 +7745,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0147",
-   "numero": 147,
+   "id": "4A0-C02-P-0171",
+   "numero": 171,
    "tipo": "unica",
    "enunciado": "A slope has start-avg 60, max-avg 80 and max-prob 50. What happens when the average use is 90 %?",
    "imagenes": [],
@@ -6711,8 +7792,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0148",
-   "numero": 148,
+   "id": "4A0-C02-P-0172",
+   "numero": 172,
    "tipo": "unica",
    "enunciado": "On a network port, which policy defines the queues and their rates?",
    "imagenes": [],
@@ -6758,8 +7839,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0149",
-   "numero": 149,
+   "id": "4A0-C02-P-0173",
+   "numero": 173,
    "tipo": "unica",
    "enunciado": "What is the purpose of a queue group on a port?",
    "imagenes": [],
@@ -6805,8 +7886,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0150",
-   "numero": 150,
+   "id": "4A0-C02-P-0174",
+   "numero": 174,
    "tipo": "unica",
    "enunciado": "A customer has voice, video and data queues on one SAP and a total contract of 50 Mb/s. Which feature enforces the total and lets classes borrow bandwidth?",
    "imagenes": [],
@@ -6852,8 +7933,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0151",
-   "numero": 151,
+   "id": "4A0-C02-P-0175",
+   "numero": 175,
    "tipo": "unica",
    "enunciado": "Two child queues have the same parent scheduler. Queue A is at level 5 and queue B at level 2. Who receives bandwidth first?",
    "imagenes": [],
@@ -6899,8 +7980,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0152",
-   "numero": 152,
+   "id": "4A0-C02-P-0176",
+   "numero": 176,
    "tipo": "unica",
    "enunciado": "Two queues at the same level have weights 3 and 1. The parent has 40 Mb/s for them and they are congested. How is it shared?",
    "imagenes": [],
@@ -6946,8 +8027,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0153",
-   "numero": 153,
+   "id": "4A0-C02-P-0177",
+   "numero": 177,
    "tipo": "unica",
    "enunciado": "What does class fair hierarchical policing (CFHP) use to combine several policers under a common rate?",
    "imagenes": [],
@@ -6993,8 +8074,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0154",
-   "numero": 154,
+   "id": "4A0-C02-P-0178",
+   "numero": 178,
    "tipo": "unica",
    "enunciado": "A port of 10 Gb/s is sold for more bandwidth than it has. Which function assigns the port bandwidth to queues of all SAPs by priority?",
    "imagenes": [],
@@ -7040,8 +8121,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0155",
-   "numero": 155,
+   "id": "4A0-C02-P-0179",
+   "numero": 179,
    "tipo": "unica",
    "enunciado": "Why does a PE mark the EXP bits when it sends a customer packet into the core?",
    "imagenes": [],
@@ -7087,8 +8168,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0156",
-   "numero": 156,
+   "id": "4A0-C02-P-0180",
+   "numero": 180,
    "tipo": "unica",
    "enunciado": "A customer DSCP must arrive unchanged at the remote site, but the provider uses its own classes. How is this possible in an MPLS VPN?",
    "imagenes": [],
@@ -7134,8 +8215,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0157",
-   "numero": 157,
+   "id": "4A0-C02-P-0181",
+   "numero": 181,
    "tipo": "unica",
    "enunciado": "Where is the marking of outgoing packets by class configured for a network interface?",
    "imagenes": [],
@@ -7181,8 +8262,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0158",
-   "numero": 158,
+   "id": "4A0-C02-P-0182",
+   "numero": 182,
    "tipo": "unica",
    "enunciado": "On the core link, a packet arrives with EXP 5. The network policy maps EXP 5 to fc ef, profile in. What does the router do next?",
    "imagenes": [],
@@ -7228,8 +8309,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0159",
-   "numero": 159,
+   "id": "4A0-C02-P-0183",
+   "numero": 183,
    "tipo": "unica",
    "enunciado": "Which type of delay depends on the packet size and on the speed of the link?",
    "imagenes": [],
@@ -7275,8 +8356,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0160",
-   "numero": 160,
+   "id": "4A0-C02-P-0184",
+   "numero": 184,
    "tipo": "unica",
    "enunciado": "In which situation does the queue configuration of a port make a visible difference?",
    "imagenes": [],
@@ -7322,8 +8403,8 @@
    }
   },
   {
-   "id": "4A0-C02-P-0161",
-   "numero": 161,
+   "id": "4A0-C02-P-0185",
+   "numero": 185,
    "tipo": "unica",
    "enunciado": "Voice packets wait behind large data packets in the same queue. Which change reduces the voice delay the most?",
    "imagenes": [],

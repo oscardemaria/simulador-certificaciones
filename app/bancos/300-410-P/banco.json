@@ -584,7 +584,7 @@
    "id": "300-410-P-0013",
    "numero": 13,
    "tipo": "unica",
-   "enunciado": "EIGRP on R1 shows these paths to 10.9.0.0/16. Which path is a feasible successor?\n\nVia R2: FD 3072, RD 2816\nVia R3: FD 3584, RD 3000\nVia R4: FD 4096, RD 3072",
+   "enunciado": "EIGRP on R1 shows these paths to 10.9.0.0/16. R2 is the successor. Which of the other paths is a feasible successor (loop-free backup)?\n\nVia R2: metric 3072, RD 2816\nVia R3: metric 3584, RD 3000\nVia R4: metric 4096, RD 3072",
    "imagenes": [],
    "opciones": [
     {
@@ -608,7 +608,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El successor es R2, con FD 3072. La condición de factibilidad exige RD menor que esa FD: R3 cumple (3000 < 3072) y R4 no, porque 3072 no es menor que 3072.",
+   "explicacion": "El respaldo es R3. R2 no es la respuesta porque ya es el successor, la ruta que se usa: tiene la menor métrica y define la FD, 3072. Un feasible successor es otro camino cuya RD es menor que esa FD. R3 cumple (3000 < 3072) y R4 no, porque 3072 no es menor que 3072.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Layer 3 Technologies",
@@ -618,7 +618,7 @@
     "archivo": "Preguntas originales escritas a partir del temario público del examen Cisco 300-410 ENARSI"
    },
    "es": {
-    "enunciado": "EIGRP en R1 muestra estos caminos a 10.9.0.0/16. ¿Cuál es un feasible successor?\n\nVía R2: FD 3072, RD 2816\nVía R3: FD 3584, RD 3000\nVía R4: FD 4096, RD 3072",
+    "enunciado": "EIGRP en R1 muestra estos caminos a 10.9.0.0/16. R2 es el successor. ¿Cuál de los otros caminos es un feasible successor (respaldo sin bucles)?\n\nVía R2: métrica 3072, RD 2816\nVía R3: métrica 3584, RD 3000\nVía R4: métrica 4096, RD 3072",
     "opciones": {
      "A": "Vía R3",
      "B": "Vía R4",

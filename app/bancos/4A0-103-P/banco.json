@@ -15,23 +15,23 @@
    },
    {
     "tema": "2. MPLS Fundamentals",
-    "peso": 3
+    "peso": 4
    },
    {
     "tema": "3. LDP",
-    "peso": 9
+    "peso": 12
    },
    {
     "tema": "4. RSVP-TE",
-    "peso": 7
+    "peso": 9
    },
    {
     "tema": "5. Traffic Engineering",
-    "peso": 7
+    "peso": 10
    },
    {
     "tema": "6. Resiliency",
-    "peso": 8
+    "peso": 11
    }
   ]
  },
@@ -1877,6 +1877,576 @@
      "B": "Une los dos enlaces en un LAG",
      "C": "Reserva ancho de banda en los dos enlaces",
      "D": "Hace que CSPF evite el segundo enlace"
+    }
+   }
+  },
+  {
+   "id": "4A0-103-P-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "How many bits long is an MPLS label stack entry, and how many of them are the label value?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "32 bits, 24 for the label"
+    },
+    {
+     "id": "B",
+     "texto": "24 bits, 20 for the label"
+    },
+    {
+     "id": "C",
+     "texto": "32 bits, 20 for the label"
+    },
+    {
+     "id": "D",
+     "texto": "64 bits, 32 for the label"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "20 de etiqueta, 3 de EXP/TC, 1 de fondo de pila (S) y 8 de TTL.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. MPLS Fundamentals",
+   "subtema": "Fundamentos de MPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "¿Cuántos bits tiene una entrada de la pila MPLS y cuántos son el valor de la etiqueta?",
+    "opciones": {
+     "A": "32 bits, 24 de etiqueta",
+     "B": "24 bits, 20 de etiqueta",
+     "C": "32 bits, 20 de etiqueta",
+     "D": "64 bits, 32 de etiqueta"
+    }
+   }
+  },
+  {
+   "id": "4A0-103-P-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "R1 receives LDP labels for 10.10.10.6/32 from R2 and R3, but the prefix is not in its routing table. What is installed in the LFIB?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Nothing"
+    },
+    {
+     "id": "B",
+     "texto": "The label from R3"
+    },
+    {
+     "id": "C",
+     "texto": "The label from R2"
+    },
+    {
+     "id": "D",
+     "texto": "The two labels with ECMP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las etiquetas quedan en la LIB. Pasan a la LFIB solo si vienen del next hop del IGP para una ruta que coincide con la FEC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. LDP",
+   "subtema": "LDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "R1 recibe etiquetas LDP para 10.10.10.6/32 de R2 y R3, pero el prefijo no está en su tabla de rutas. ¿Qué se instala en la LFIB?",
+    "opciones": {
+     "A": "Nada",
+     "B": "La etiqueta de R3",
+     "C": "La etiqueta de R2",
+     "D": "Las dos etiquetas con ECMP"
+    }
+   }
+  },
+  {
+   "id": "4A0-103-P-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "An operator wants LDP to advertise labels for some static prefixes too. What is configured on SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A new RSVP path for each prefix"
+    },
+    {
+     "id": "B",
+     "texto": "A targeted session to each router"
+    },
+    {
+     "id": "C",
+     "texto": "An export policy applied to LDP"
+    },
+    {
+     "id": "D",
+     "texto": "An import policy applied to IS-IS"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por defecto solo se anuncia la dirección system. Una política de exportación agrega otras FEC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. LDP",
+   "subtema": "LDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "Un operador quiere que LDP anuncie etiquetas también para algunos prefijos estáticos. ¿Qué se configura en SR OS?",
+    "opciones": {
+     "A": "Un path RSVP nuevo por prefijo",
+     "B": "Una sesión targeted a cada router",
+     "C": "Una política de exportación en LDP",
+     "D": "Una política de importación en IS-IS"
+    }
+   }
+  },
+  {
+   "id": "4A0-103-P-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "An ABR summarizes system addresses between areas. LDP LSPs to the other area stop working. Why?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The summary uses a label that is reserved"
+    },
+    {
+     "id": "B",
+     "texto": "The ABR removes the labels of every packet"
+    },
+    {
+     "id": "C",
+     "texto": "LDP cannot run over more than one OSPF area"
+    },
+    {
+     "id": "D",
+     "texto": "The /32 FEC has no exact match in the RTM"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La FEC /32 no tiene ruta exacta en la tabla. aggregate-prefix-match permite usar la ruta más larga que coincide.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. LDP",
+   "subtema": "LDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "Un ABR resume las direcciones system entre áreas. Los LSP de LDP hacia la otra área dejan de funcionar. ¿Por qué?",
+    "opciones": {
+     "A": "El resumen usa una etiqueta reservada",
+     "B": "El ABR quita las etiquetas de cada paquete",
+     "C": "LDP no puede cruzar más de un área OSPF",
+     "D": "La FEC /32 no tiene coincidencia exacta en la RTM"
+    }
+   }
+  },
+  {
+   "id": "4A0-103-P-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "What are the default setup and hold priorities of an RSVP-TE LSP on SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Setup 4 and hold 4"
+    },
+    {
+     "id": "B",
+     "texto": "Setup 7 and hold 0"
+    },
+    {
+     "id": "C",
+     "texto": "Setup 7 and hold 7"
+    },
+    {
+     "id": "D",
+     "texto": "Setup 0 and hold 7"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El mejor valor es 0. Por defecto, un LSP nuevo no desplaza a nadie y uno establecido no puede ser desplazado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. RSVP-TE",
+   "subtema": "RSVP-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "¿Cuáles son las prioridades de setup y hold por defecto de un LSP RSVP-TE en SR OS?",
+    "opciones": {
+     "A": "Setup 4 y hold 4",
+     "B": "Setup 7 y hold 0",
+     "C": "Setup 7 y hold 7",
+     "D": "Setup 0 y hold 7"
+    }
+   }
+  },
+  {
+   "id": "4A0-103-P-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "An RSVP Path message meets a link without enough bandwidth, because the topology data was old. What does the head end receive?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A label withdraw message"
+    },
+    {
+     "id": "B",
+     "texto": "A PathErr message"
+    },
+    {
+     "id": "C",
+     "texto": "A Hello message with an error"
+    },
+    {
+     "id": "D",
+     "texto": "A ResvConf message"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PathErr informa la causa y no borra estado. El head end puede recalcular con CSPF excluyendo ese enlace.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. RSVP-TE",
+   "subtema": "RSVP-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "Un mensaje Path de RSVP encuentra un enlace sin ancho de banda, porque la topología estaba desactualizada. ¿Qué recibe el head end?",
+    "opciones": {
+     "A": "Un label withdraw",
+     "B": "Un mensaje PathErr",
+     "C": "Un Hello con error",
+     "D": "Un mensaje ResvConf"
+    }
+   }
+  },
+  {
+   "id": "4A0-103-P-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "CSPF finds several equal-cost paths that satisfy an LSP. What does the least-fill option change?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It takes the path with the most hops to go"
+    },
+    {
+     "id": "B",
+     "texto": "It prefers the path with more free bandwidth"
+    },
+    {
+     "id": "C",
+     "texto": "It splits the LSP over all the equal paths"
+    },
+    {
+     "id": "D",
+     "texto": "It ignores the bandwidth that is requested"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin la opción, la elección entre iguales es aleatoria. least-fill compara la proporción de ancho de banda libre.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Traffic Engineering",
+   "subtema": "Ingeniería de tráfico",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "CSPF encuentra varios caminos de igual costo que cumplen con un LSP. ¿Qué cambia la opción least-fill?",
+    "opciones": {
+     "A": "Toma el camino con mayor cantidad de saltos",
+     "B": "Prefiere el camino con más ancho de banda libre",
+     "C": "Divide el LSP entre todos los caminos iguales",
+     "D": "Ignora el ancho de banda solicitado"
+    }
+   }
+  },
+  {
+   "id": "4A0-103-P-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "What is the advantage of soft preemption over hard preemption?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The new LSP waits until the old one is deleted"
+    },
+    {
+     "id": "B",
+     "texto": "The preempted LSP keeps its bandwidth forever"
+    },
+    {
+     "id": "C",
+     "texto": "The priorities of the two LSPs are exchanged"
+    },
+    {
+     "id": "D",
+     "texto": "The preempted LSP moves before it is torn down"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se avisa al head end, que mueve el LSP con make-before-break. En hard preemption, el LSP cae en el momento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Traffic Engineering",
+   "subtema": "Ingeniería de tráfico",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "¿Qué ventaja tiene soft preemption sobre hard preemption?",
+    "opciones": {
+     "A": "El LSP nuevo espera que se borre el anterior",
+     "B": "El LSP desplazado conserva su ancho de banda",
+     "C": "Se intercambian las prioridades de los dos",
+     "D": "El LSP desplazado se mueve antes de caer"
+    }
+   }
+  },
+  {
+   "id": "4A0-103-P-0049",
+   "numero": 49,
+   "tipo": "multiple",
+   "enunciado": "Which two things does DiffServ-aware TE add to normal TE? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A separate IGP instance for each class"
+    },
+    {
+     "id": "B",
+     "texto": "Bandwidth constraints per class type"
+    },
+    {
+     "id": "C",
+     "texto": "A label range reserved for each class"
+    },
+    {
+     "id": "D",
+     "texto": "TE classes, made of a class type and a priority"
+    },
+    {
+     "id": "E",
+     "texto": "Automatic marking of customer packets"
+    }
+   ],
+   "correctas": [
+    "B",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Los modelos MAM y RDM definen cuánto puede reservar cada class type. El reenvío por colas sigue siendo tarea de QoS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Traffic Engineering",
+   "subtema": "Ingeniería de tráfico",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "¿Qué dos cosas agrega DiffServ-aware TE a la ingeniería de tráfico común? (Elige dos.)",
+    "opciones": {
+     "A": "Una instancia de IGP por clase",
+     "B": "Restricciones de ancho de banda por class type",
+     "C": "Un rango de etiquetas por clase",
+     "D": "TE classes, con class type y prioridad",
+     "E": "Marcado automático de paquetes del cliente"
+    }
+   }
+  },
+  {
+   "id": "4A0-103-P-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "In one-to-one fast reroute, what is a detour LSP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A standby path signaled by the head end"
+    },
+    {
+     "id": "B",
+     "texto": "A backup from the PLR for a single LSP"
+    },
+    {
+     "id": "C",
+     "texto": "A tunnel shared by all the LSPs of a link"
+    },
+    {
+     "id": "D",
+     "texto": "A static path set in every transit router"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada PLR crea su propio detour para cada LSP. No se comparte, por lo que genera más estado que facility backup.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Resiliency",
+   "subtema": "Resiliencia",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "En fast reroute one-to-one, ¿qué es un detour LSP?",
+    "opciones": {
+     "A": "Un path standby señalizado por el head end",
+     "B": "Un respaldo desde el PLR para un solo LSP",
+     "C": "Un túnel compartido por los LSP de un enlace",
+     "D": "Un path estático en cada router de tránsito"
+    }
+   }
+  },
+  {
+   "id": "4A0-103-P-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "After fast reroute repairs a failure, the traffic is on the bypass. What does the head end do next?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It makes the bypass tunnel the primary path"
+    },
+    {
+     "id": "B",
+     "texto": "It signals a new optimal path and moves to it"
+    },
+    {
+     "id": "C",
+     "texto": "It tears down the LSP and waits for a commit"
+    },
+    {
+     "id": "D",
+     "texto": "It removes the failed link from the IGP area"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La reparación local es temporal y puede no ser óptima. El PLR avisa con PathErr \"tunnel locally repaired\".",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Resiliency",
+   "subtema": "Resiliencia",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "Después de que fast reroute repara una falla, el tráfico va por el bypass. ¿Qué hace luego el head end?",
+    "opciones": {
+     "A": "Convierte el bypass en path primario",
+     "B": "Señaliza un nuevo camino óptimo y se mueve",
+     "C": "Baja el LSP y espera un commit",
+     "D": "Quita el enlace fallado del área del IGP"
+    }
+   }
+  },
+  {
+   "id": "4A0-103-P-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "An LSP has a primary path and two standby secondary paths. The primary fails and later recovers. What happens by default on SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The LSP is deleted and must be recreated"
+    },
+    {
+     "id": "B",
+     "texto": "The traffic is shared by the three paths"
+    },
+    {
+     "id": "C",
+     "texto": "The traffic stays on the secondary path"
+    },
+    {
+     "id": "D",
+     "texto": "The traffic goes back to the primary path"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El primario se vuelve a usar cuando está disponible. Un LSP solo con secundarios no tiene esta preferencia de retorno.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Resiliency",
+   "subtema": "Resiliencia",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-103"
+   },
+   "es": {
+    "enunciado": "Un LSP tiene un path primario y dos secundarios standby. El primario falla y luego se recupera. ¿Qué ocurre por defecto en SR OS?",
+    "opciones": {
+     "A": "El LSP se borra y hay que recrearlo",
+     "B": "El tráfico se reparte entre los tres",
+     "C": "El tráfico queda en el path secundario",
+     "D": "El tráfico vuelve al path primario"
     }
    }
   }

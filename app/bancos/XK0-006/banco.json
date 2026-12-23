@@ -1,0 +1,4688 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "XK0-006",
+  "titulo": "CompTIA Linux+ XK0-006 V8 (banco propio según el temario oficial)",
+  "fuente": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)",
+  "puntajeAprobacion": 80,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 90,
+  "nota": "El examen real tiene hasta 90 preguntas, incluidas algunas prácticas, en 90 minutos. Aprueba con 720 en una escala de 100 a 900, que CompTIA no convierte a porcentaje; se usa 80 % como referencia. Pesos por dominio del temario oficial. No contiene preguntas del examen real.",
+  "temas": [
+   {
+    "tema": "1.0 System Management",
+    "peso": 23
+   },
+   {
+    "tema": "2.0 Services and User Management",
+    "peso": 20
+   },
+   {
+    "tema": "3.0 Security",
+    "peso": 18
+   },
+   {
+    "tema": "4.0 Automation, Orchestration, and Scripting",
+    "peso": 17
+   },
+   {
+    "tema": "5.0 Troubleshooting",
+    "peso": 22
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "XK0-006-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "In which order do these boot components run on a BIOS or UEFI Linux server?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Firmware, kernel with initramfs, bootloader, systemd"
+    },
+    {
+     "id": "B",
+     "texto": "Bootloader, firmware, systemd, kernel with initramfs"
+    },
+    {
+     "id": "C",
+     "texto": "Firmware, bootloader, kernel with initramfs, systemd"
+    },
+    {
+     "id": "D",
+     "texto": "Kernel with initramfs, firmware, bootloader, systemd"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El firmware carga GRUB, este carga kernel e initramfs, y el kernel monta la raíz e inicia systemd (PID 1).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Conceptos básicos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿En qué orden actúan estos componentes en el arranque de un servidor Linux?",
+    "opciones": {
+     "A": "Firmware, kernel con initramfs, bootloader, systemd",
+     "B": "Bootloader, firmware, systemd, kernel con initramfs",
+     "C": "Firmware, bootloader, kernel con initramfs, systemd",
+     "D": "Kernel con initramfs, firmware, bootloader, systemd"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "Where are the options for a persistent kernel parameter in GRUB 2 normally edited before the configuration is regenerated?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/boot/grub2/grub.cfg"
+    },
+    {
+     "id": "B",
+     "texto": "/etc/default/grub"
+    },
+    {
+     "id": "C",
+     "texto": "/etc/sysctl.conf"
+    },
+    {
+     "id": "D",
+     "texto": "/proc/cmdline"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se cambia GRUB_CMDLINE_LINUX y se ejecuta grub2-mkconfig o update-grub. grub.cfg se genera, no se edita a mano.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Conceptos básicos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Dónde se edita normalmente un parámetro persistente del kernel en GRUB 2 antes de regenerar la configuración?"
+   }
+  },
+  {
+   "id": "XK0-006-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "Which directory exposes process and kernel information as virtual files that do not use disk space?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/usr"
+    },
+    {
+     "id": "B",
+     "texto": "/opt"
+    },
+    {
+     "id": "C",
+     "texto": "/proc"
+    },
+    {
+     "id": "D",
+     "texto": "/var"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El kernel lo genera en memoria. Por ejemplo /proc/cpuinfo o /proc/<PID>/status.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Conceptos básicos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué directorio muestra información de procesos y del kernel como archivos virtuales, sin ocupar disco?"
+   }
+  },
+  {
+   "id": "XK0-006-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "A program modifies code under a copyleft license such as the GPL and distributes the binary. What must the distributor do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Offer the source code under the same license"
+    },
+    {
+     "id": "B",
+     "texto": "Pay a fee to the original author of the code"
+    },
+    {
+     "id": "C",
+     "texto": "Publish the binary only for personal use"
+    },
+    {
+     "id": "D",
+     "texto": "Remove the names of the original authors"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El copyleft exige mantener la misma licencia en las obras derivadas. Licencias permisivas como MIT o BSD no lo piden.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Conceptos básicos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Se modifica código con licencia copyleft, como la GPL, y se distribuye el binario. ¿Qué debe hacer quien lo distribuye?",
+    "opciones": {
+     "A": "Ofrecer el código fuente con la misma licencia",
+     "B": "Pagar una tarifa al autor original",
+     "C": "Publicar el binario solo para uso personal",
+     "D": "Quitar los nombres de los autores originales"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "Which command loads a kernel module together with the modules on which it depends?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "modprobe"
+    },
+    {
+     "id": "B",
+     "texto": "insmod"
+    },
+    {
+     "id": "C",
+     "texto": "modinfo"
+    },
+    {
+     "id": "D",
+     "texto": "lsmod"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "insmod carga un archivo .ko sin resolver dependencias. modprobe usa el mapa que crea depmod.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Dispositivos y módulos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando carga un módulo del kernel junto con los módulos de los que depende?"
+   }
+  },
+  {
+   "id": "XK0-006-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "A storage driver must be available before the root filesystem is mounted. What must be rebuilt on a RHEL-based system?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The swap area, with mkswap"
+    },
+    {
+     "id": "B",
+     "texto": "The module list, with lsmod"
+    },
+    {
+     "id": "C",
+     "texto": "The initramfs, with dracut"
+    },
+    {
+     "id": "D",
+     "texto": "The partition table, with parted"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin el driver en el initramfs, el kernel no encuentra el disco raíz. En RHEL se usa dracut -f; en Debian, update-initramfs.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Dispositivos y módulos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un driver de almacenamiento debe estar disponible antes de montar la raíz. ¿Qué se debe regenerar en un sistema basado en RHEL?",
+    "opciones": {
+     "A": "El área de swap, con mkswap",
+     "B": "La lista de módulos, con lsmod",
+     "C": "El initramfs, con dracut",
+     "D": "La tabla de particiones, con parted"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "Which command shows the serial number and the BIOS version of a server from its firmware tables?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "dmidecode"
+    },
+    {
+     "id": "B",
+     "texto": "lsblk"
+    },
+    {
+     "id": "C",
+     "texto": "dmesg -C"
+    },
+    {
+     "id": "D",
+     "texto": "lsusb"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Lee las tablas SMBIOS/DMI. Sirve para inventario sin abrir el equipo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Dispositivos y módulos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra el número de serie y la versión de BIOS de un servidor a partir de las tablas del firmware?"
+   }
+  },
+  {
+   "id": "XK0-006-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "A volume group has free space. Which command grows logical volume /dev/vg0/data by 10 GiB and its filesystem in one step?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "pvresize -r -L +10G /dev/vg0/data"
+    },
+    {
+     "id": "B",
+     "texto": "lvextend -L 10G /dev/vg0/data"
+    },
+    {
+     "id": "C",
+     "texto": "vgextend vg0 +10G /dev/vg0/data"
+    },
+    {
+     "id": "D",
+     "texto": "lvextend -r -L +10G /dev/vg0/data"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "-r llama a la herramienta del sistema de archivos (resize2fs o xfs_growfs). Sin + el valor sería el tamaño final.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Almacenamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un volume group tiene espacio libre. ¿Qué comando agranda 10 GiB el volumen /dev/vg0/data y su sistema de archivos en un paso?"
+   }
+  },
+  {
+   "id": "XK0-006-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "In which order is storage created with LVM from a new disk?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "pvcreate, vgcreate, lvcreate, mkfs, mount"
+    },
+    {
+     "id": "B",
+     "texto": "lvcreate, vgcreate, pvcreate, mkfs, mount"
+    },
+    {
+     "id": "C",
+     "texto": "mkfs, pvcreate, vgcreate, lvcreate, mount"
+    },
+    {
+     "id": "D",
+     "texto": "vgcreate, pvcreate, lvcreate, mount, mkfs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El disco pasa a ser physical volume, se agrupa en un volume group y de él se cortan logical volumes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Almacenamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿En qué orden se crea almacenamiento con LVM desde un disco nuevo?"
+   }
+  },
+  {
+   "id": "XK0-006-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "An /etc/fstab entry points to an external disk that is often absent, and the server stops at boot. Which mount option avoids this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "nosuid"
+    },
+    {
+     "id": "B",
+     "texto": "nofail"
+    },
+    {
+     "id": "C",
+     "texto": "noexec"
+    },
+    {
+     "id": "D",
+     "texto": "noatime"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con nofail el arranque sigue aunque el dispositivo no exista.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Almacenamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Una línea de /etc/fstab apunta a un disco externo que suele faltar y el servidor se detiene al arrancar. ¿Qué opción de montaje lo evita?"
+   }
+  },
+  {
+   "id": "XK0-006-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "Which filesystem can be grown while mounted, but cannot be shrunk in the usual way?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Btrfs"
+    },
+    {
+     "id": "B",
+     "texto": "ext4"
+    },
+    {
+     "id": "C",
+     "texto": "ext3"
+    },
+    {
+     "id": "D",
+     "texto": "XFS"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "xfs_growfs agranda. ext4 admite reducción, pero desmontado. Para reducir XFS se copia y se recrea.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Almacenamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué sistema de archivos se puede agrandar montado, pero no reducir de forma habitual?"
+   }
+  },
+  {
+   "id": "XK0-006-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "/proc/mdstat shows the array below. What is its condition?\n\nmd0 : active raid1 sdb1[1] sda1[0](F)\n      1046528 blocks super 1.2 [2/1] [_U]",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Degraded, because sdb1 has failed"
+    },
+    {
+     "id": "B",
+     "texto": "Healthy, with one of them as spare"
+    },
+    {
+     "id": "C",
+     "texto": "Stopped, because two disks failed"
+    },
+    {
+     "id": "D",
+     "texto": "Degraded, because sda1 has failed"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "(F) marca el disco fallado y [_U] que falta el primero. Se quita con mdadm --remove y se agrega uno nuevo con --add.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Almacenamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "/proc/mdstat muestra este arreglo. ¿Cuál es su estado?\n\nmd0 : active raid1 sdb1[1] sda1[0](F)\n      1046528 blocks super 1.2 [2/1] [_U]",
+    "opciones": {
+     "A": "Degradado, porque falló sdb1",
+     "B": "Sano, con uno de reserva",
+     "C": "Detenido, porque fallaron dos discos",
+     "D": "Degradado, porque falló sda1"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "Which command adds a persistent static IPv4 address to the NetworkManager connection named lan0?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ip address add 192.0.2.10/24 dev lan0 permanent"
+    },
+    {
+     "id": "B",
+     "texto": "netplan set ethernets.lan0.addresses=192.0.2.10/24 --temporary"
+    },
+    {
+     "id": "C",
+     "texto": "nmcli con mod lan0 ipv4.addresses 192.0.2.10/24 ipv4.method manual"
+    },
+    {
+     "id": "D",
+     "texto": "nmcli dev show lan0 ipv4.addresses 192.0.2.10/24"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Después se activa con nmcli con up lan0. ip address add solo dura hasta el reinicio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando agrega una IPv4 estática persistente a la conexión lan0 de NetworkManager?"
+   }
+  },
+  {
+   "id": "XK0-006-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "An admin edits Netplan on a remote server and wants an automatic rollback if the connection is lost. Which command is used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "netplan generate"
+    },
+    {
+     "id": "B",
+     "texto": "netplan try"
+    },
+    {
+     "id": "C",
+     "texto": "netplan apply"
+    },
+    {
+     "id": "D",
+     "texto": "netplan status"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Aplica y espera una confirmación. Si no llega en 120 segundos, restaura la configuración anterior.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un administrador edita Netplan en un servidor remoto y quiere volver atrás solo si pierde la conexión. ¿Qué comando usa?"
+   }
+  },
+  {
+   "id": "XK0-006-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Which command lists the listening TCP sockets with port numbers and the process that owns each one?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ip -s link"
+    },
+    {
+     "id": "B",
+     "texto": "ss -tlnp"
+    },
+    {
+     "id": "C",
+     "texto": "ss -uan"
+    },
+    {
+     "id": "D",
+     "texto": "nc -zv"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "-t TCP, -l en escucha, -n números y -p proceso (requiere root para ver todos).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando lista los sockets TCP en escucha, con número de puerto y proceso dueño?"
+   }
+  },
+  {
+   "id": "XK0-006-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "In which file is the order between local files and DNS defined for host name resolution?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/etc/hostname"
+    },
+    {
+     "id": "B",
+     "texto": "/etc/resolv.conf"
+    },
+    {
+     "id": "C",
+     "texto": "/etc/services"
+    },
+    {
+     "id": "D",
+     "texto": "/etc/nsswitch.conf"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La línea hosts: files dns indica que se consulta primero /etc/hosts.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿En qué archivo se define el orden entre archivos locales y DNS para resolver nombres?"
+   }
+  },
+  {
+   "id": "XK0-006-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "Which command sends both the standard output and the errors of script.sh to run.log?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "./script.sh > run.log 2>&1"
+    },
+    {
+     "id": "B",
+     "texto": "./script.sh < run.log 2>&1"
+    },
+    {
+     "id": "C",
+     "texto": "./script.sh 2>&1 > run.log"
+    },
+    {
+     "id": "D",
+     "texto": "./script.sh 2> run.log"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El orden importa: primero se redirige la salida 1 al archivo y luego 2 al mismo destino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Shell",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando envía la salida estándar y los errores de script.sh a run.log?"
+   }
+  },
+  {
+   "id": "XK0-006-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Which command prints the five client addresses with the most requests in access.log, if the address is the first field?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "awk '{print $1}' access.log | uniq -c | head -5 | sort -rn"
+    },
+    {
+     "id": "B",
+     "texto": "awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -5"
+    },
+    {
+     "id": "C",
+     "texto": "cut -c1 access.log | sort -u | wc -l | head -5"
+    },
+    {
+     "id": "D",
+     "texto": "grep -c 5 access.log | sort -rn | uniq | tail -5"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "uniq -c solo cuenta líneas contiguas, por eso se ordena antes. sort -rn ordena por cantidad.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Shell",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra las cinco direcciones con más pedidos en access.log, si la dirección es el primer campo?"
+   }
+  },
+  {
+   "id": "XK0-006-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "Which sed command changes every occurrence of \"http:\" to \"https:\" in site.conf and saves the file?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "sed -n '/http:/p' site.conf"
+    },
+    {
+     "id": "B",
+     "texto": "sed -i 's/http:/https:/' site.conf"
+    },
+    {
+     "id": "C",
+     "texto": "sed -i 's/http:/https:/g' site.conf"
+    },
+    {
+     "id": "D",
+     "texto": "sed 's/http:/https:/g' site.conf"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "-i edita el archivo y g reemplaza todas las apariciones de cada línea, no solo la primera.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Shell",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando sed cambia todas las apariciones de \"http:\" por \"https:\" en site.conf y guarda el archivo?"
+   }
+  },
+  {
+   "id": "XK0-006-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "Which command creates a tar archive of /etc compressed with xz?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "tar -tjf etc.tar.xz /etc"
+    },
+    {
+     "id": "B",
+     "texto": "tar -czf etc.tar.xz /etc"
+    },
+    {
+     "id": "C",
+     "texto": "tar -cJf etc.tar.xz /etc"
+    },
+    {
+     "id": "D",
+     "texto": "tar -xJf etc.tar.xz /etc"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "-c crea, -J usa xz, -z usa gzip y -j usa bzip2. -x extrae.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Respaldo y compresión",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando crea un archivo tar de /etc comprimido con xz?"
+   }
+  },
+  {
+   "id": "XK0-006-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Which rsync command makes the destination an exact copy, also removing files that no longer exist at the source?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "rsync -a --ignore-existing /data/ backup:/data/"
+    },
+    {
+     "id": "B",
+     "texto": "rsync -r --update /data/ backup:/data/"
+    },
+    {
+     "id": "C",
+     "texto": "rsync -a --delete /data/ backup:/data/"
+    },
+    {
+     "id": "D",
+     "texto": "rsync -a --append /data/ backup:/data/"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "-a conserva permisos, dueños y fechas. Conviene probar antes con --dry-run.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Respaldo y compresión",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando rsync deja el destino como copia exacta, borrando también lo que ya no existe en el origen?"
+   }
+  },
+  {
+   "id": "XK0-006-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "A disk has read errors and its data must be copied before it fails. Which tool is best suited?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "cpio"
+    },
+    {
+     "id": "B",
+     "texto": "ddrescue"
+    },
+    {
+     "id": "C",
+     "texto": "fio"
+    },
+    {
+     "id": "D",
+     "texto": "gzip"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Copia primero lo sano, reintenta luego lo dañado y guarda un mapa para continuar. dd se detiene ante un error por defecto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Respaldo y compresión",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un disco tiene errores de lectura y hay que copiar sus datos antes de que falle. ¿Qué herramienta es la más adecuada?"
+   }
+  },
+  {
+   "id": "XK0-006-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "What does KVM provide in a Linux virtualization host that also uses QEMU?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The DHCP service of the virtual network"
+    },
+    {
+     "id": "B",
+     "texto": "The storage format of the disk images"
+    },
+    {
+     "id": "C",
+     "texto": "The graphical console of the machines"
+    },
+    {
+     "id": "D",
+     "texto": "Hardware-assisted CPU virtualization"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "KVM es un módulo del kernel que usa VT-x/AMD-V. QEMU emula los dispositivos y ejecuta la VM como proceso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Virtualización",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué aporta KVM en un host de virtualización Linux que también usa QEMU?",
+    "opciones": {
+     "A": "El servicio DHCP de la red virtual",
+     "B": "El formato de las imágenes de disco",
+     "C": "La consola gráfica de las máquinas",
+     "D": "Virtualización de CPU asistida por hardware"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "A VM must get an address from the same LAN as the physical host and be reachable by others. Which network type is used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "NAT"
+    },
+    {
+     "id": "B",
+     "texto": "Host-only"
+    },
+    {
+     "id": "C",
+     "texto": "Isolated"
+    },
+    {
+     "id": "D",
+     "texto": "Bridged"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NAT oculta la VM detrás del host y host-only la aísla de la red externa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Virtualización",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Una VM debe tener una dirección de la misma LAN que el host y ser accesible para otros. ¿Qué tipo de red se usa?"
+   }
+  },
+  {
+   "id": "XK0-006-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Which command converts a raw disk image into qcow2?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "virsh snapshot-create vm.img vm.qcow2"
+    },
+    {
+     "id": "B",
+     "texto": "virsh migrate --live vm.img vm.qcow2"
+    },
+    {
+     "id": "C",
+     "texto": "qemu-img resize vm.img vm.qcow2 +10G"
+    },
+    {
+     "id": "D",
+     "texto": "qemu-img convert -f raw -O qcow2 vm.img vm.qcow2"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "qcow2 permite snapshots y asignación bajo demanda. qemu-img info muestra las propiedades.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 System Management",
+   "subtema": "Virtualización",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando convierte una imagen de disco raw a qcow2?"
+   }
+  },
+  {
+   "id": "XK0-006-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "The original file of a hard link is deleted. What happens to the content?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It is still available through the other name"
+    },
+    {
+     "id": "B",
+     "texto": "It is lost and the link shows an error"
+    },
+    {
+     "id": "C",
+     "texto": "It is moved to the lost+found directory"
+    },
+    {
+     "id": "D",
+     "texto": "It is copied to a new inode by the kernel"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los dos nombres apuntan al mismo inodo. Los datos se liberan cuando el contador de enlaces llega a cero.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Archivos y directorios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Se borra el archivo original de un hard link. ¿Qué pasa con el contenido?",
+    "opciones": {
+     "A": "Sigue disponible con el otro nombre",
+     "B": "Se pierde y el enlace da error",
+     "C": "Se mueve al directorio lost+found",
+     "D": "El kernel lo copia a un inodo nuevo"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "Which command finds files larger than 500 MB under /var that were modified in the last 2 days?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "find /var -type f -size -500M -mtime +2"
+    },
+    {
+     "id": "B",
+     "texto": "locate /var -size 500M -mtime 2"
+    },
+    {
+     "id": "C",
+     "texto": "find /var -type d -size +500M -atime +2"
+    },
+    {
+     "id": "D",
+     "texto": "find /var -type f -size +500M -mtime -2"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "-mtime -2 es menos de 2 días y +2 más de 2 días. +500M significa mayor que 500 MiB.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Archivos y directorios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando encuentra archivos de más de 500 MB en /var modificados en los últimos 2 días?"
+   }
+  },
+  {
+   "id": "XK0-006-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "df reports a full /var, but du finds little data. Which command helps to find deleted files that are still open?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "stat /var"
+    },
+    {
+     "id": "B",
+     "texto": "diff /var /tmp"
+    },
+    {
+     "id": "C",
+     "texto": "lsof +L1"
+    },
+    {
+     "id": "D",
+     "texto": "ls -laR /var"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El espacio no se libera hasta que el proceso cierra el archivo. Se reinicia el servicio dueño.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Archivos y directorios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "df indica que /var está lleno, pero du encuentra pocos datos. ¿Qué comando ayuda a ver archivos borrados aún abiertos?"
+   }
+  },
+  {
+   "id": "XK0-006-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "Which command adds user ana to group docker without removing the user from other groups?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "usermod -aG docker ana"
+    },
+    {
+     "id": "B",
+     "texto": "groupadd docker ana"
+    },
+    {
+     "id": "C",
+     "texto": "usermod -G docker ana"
+    },
+    {
+     "id": "D",
+     "texto": "usermod -g docker ana"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin -a, usermod -G reemplaza la lista completa de grupos secundarios.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Cuentas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando agrega a la usuaria ana al grupo docker sin quitarla de otros grupos?"
+   }
+  },
+  {
+   "id": "XK0-006-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "New users must always get a standard .bashrc in their home directory. Where is the file placed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/etc/skel"
+    },
+    {
+     "id": "B",
+     "texto": "/etc/default"
+    },
+    {
+     "id": "C",
+     "texto": "/root"
+    },
+    {
+     "id": "D",
+     "texto": "/etc/profile.d"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "useradd -m copia el contenido de /etc/skel al crear el home. No afecta a los usuarios existentes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Cuentas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Los usuarios nuevos deben recibir siempre un .bashrc estándar en su home. ¿Dónde se coloca el archivo?"
+   }
+  },
+  {
+   "id": "XK0-006-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Which command forces user luis to change the password at the next login?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "usermod -L luis"
+    },
+    {
+     "id": "B",
+     "texto": "passwd -l luis"
+    },
+    {
+     "id": "C",
+     "texto": "chage -d 0 luis"
+    },
+    {
+     "id": "D",
+     "texto": "chage -E 0 luis"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Pone en 0 la fecha del último cambio. chage -l muestra los valores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Cuentas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando obliga al usuario luis a cambiar la contraseña en el próximo ingreso?"
+   }
+  },
+  {
+   "id": "XK0-006-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "What does the ! at the start of the second field of this /etc/shadow line mean?\n\nsvc:!$6$ab12$Qx...:19800:0:99999:7:::",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The password is empty"
+    },
+    {
+     "id": "B",
+     "texto": "The password is not hashed"
+    },
+    {
+     "id": "C",
+     "texto": "The password has expired"
+    },
+    {
+     "id": "D",
+     "texto": "The password is locked"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Lo agrega passwd -l o usermod -L. El usuario todavía puede entrar con una clave SSH si tiene una.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Cuentas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué significa el ! al comienzo del segundo campo de esta línea de /etc/shadow?\n\nsvc:!$6$ab12$Qx...:19800:0:99999:7:::",
+    "opciones": {
+     "A": "La contraseña está vacía",
+     "B": "La contraseña no tiene hash",
+     "C": "La contraseña venció",
+     "D": "La contraseña está bloqueada"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "Which signal lets a process close its files and finish in an orderly way, and is the default of kill?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SIGTERM (15)"
+    },
+    {
+     "id": "B",
+     "texto": "SIGSTOP (19)"
+    },
+    {
+     "id": "C",
+     "texto": "SIGKILL (9)"
+    },
+    {
+     "id": "D",
+     "texto": "SIGHUP (1)"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "SIGKILL (9) no se puede capturar y no permite limpieza. SIGHUP (1) se usa para releer la configuración.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Procesos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué señal permite que un proceso cierre sus archivos y termine en orden, y es la que kill usa por defecto?"
+   }
+  },
+  {
+   "id": "XK0-006-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "ps shows a process in state Z. What is it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A process that is waiting for the disk to reply"
+    },
+    {
+     "id": "B",
+     "texto": "A process that uses the CPU with low priority"
+    },
+    {
+     "id": "C",
+     "texto": "A process that is stopped by the user with Ctrl+Z"
+    },
+    {
+     "id": "D",
+     "texto": "A finished process that its parent did not reap"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Ya terminó, pero su padre no leyó el código de salida. No usa CPU ni memoria y desaparece si el padre lo recoge o termina.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Procesos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "ps muestra un proceso en estado Z. ¿Qué es?",
+    "opciones": {
+     "A": "Un proceso que espera respuesta del disco",
+     "B": "Un proceso que usa la CPU con baja prioridad",
+     "C": "Un proceso detenido por el usuario con Ctrl+Z",
+     "D": "Un proceso terminado que su padre no recogió"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "Which command starts a backup script with the lowest CPU priority?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "nice -n 19 ./backup.sh"
+    },
+    {
+     "id": "B",
+     "texto": "renice 19 ./backup.sh"
+    },
+    {
+     "id": "C",
+     "texto": "nohup -n 19 ./backup.sh"
+    },
+    {
+     "id": "D",
+     "texto": "nice -n -20 ./backup.sh"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El rango es de -20 (máxima) a 19 (mínima). renice cambia un proceso ya iniciado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Procesos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando inicia un script de respaldo con la prioridad de CPU más baja?"
+   }
+  },
+  {
+   "id": "XK0-006-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "When does this crontab entry run?\n\n30 2 * * 1 /usr/local/bin/report.sh",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Every Monday at 02:30"
+    },
+    {
+     "id": "B",
+     "texto": "Every 30 minutes on Mondays"
+    },
+    {
+     "id": "C",
+     "texto": "Every day at 02:30 in January"
+    },
+    {
+     "id": "D",
+     "texto": "On day 1 of each month at 02:30"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los campos son minuto, hora, día del mes, mes y día de la semana (1 = lunes).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Procesos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Cuándo se ejecuta esta entrada de crontab?\n\n30 2 * * 1 /usr/local/bin/report.sh",
+    "opciones": {
+     "A": "Todos los lunes a las 02:30",
+     "B": "Cada 30 minutos los lunes",
+     "C": "Todos los días de enero a las 02:30",
+     "D": "El día 1 de cada mes a las 02:30"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "A kernel package must not be updated on a RHEL-based server. What is the simplest persistent setting?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "kernel=hold in /etc/default/grub"
+    },
+    {
+     "id": "B",
+     "texto": "exclude=kernel* in /etc/dnf/dnf.conf"
+    },
+    {
+     "id": "C",
+     "texto": "gpgcheck=0 in /etc/dnf/dnf.conf"
+    },
+    {
+     "id": "D",
+     "texto": "enabled=0 in each repository file"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Debian y Ubuntu se usa apt-mark hold <paquete>.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Software",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un paquete del kernel no debe actualizarse en un servidor basado en RHEL. ¿Cuál es el ajuste persistente más simple?",
+    "opciones": {
+     "A": "kernel=hold en /etc/default/grub",
+     "B": "exclude=kernel* en /etc/dnf/dnf.conf",
+     "C": "gpgcheck=0 en /etc/dnf/dnf.conf",
+     "D": "enabled=0 en cada repositorio"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Two Java versions are installed. Which tool changes the one that the command java runs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "systemctl set-default java"
+    },
+    {
+     "id": "B",
+     "texto": "update-alternatives --config java"
+    },
+    {
+     "id": "C",
+     "texto": "ldconfig --config java"
+    },
+    {
+     "id": "D",
+     "texto": "apt-mark manual java"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Gestiona enlaces simbólicos en /etc/alternatives.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Software",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Hay dos versiones de Java instaladas. ¿Qué herramienta cambia cuál ejecuta el comando java?"
+   }
+  },
+  {
+   "id": "XK0-006-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "Which Nginx command checks the configuration before the service is reloaded?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "nginx -s stop"
+    },
+    {
+     "id": "B",
+     "texto": "nginx -g check"
+    },
+    {
+     "id": "C",
+     "texto": "nginx -v"
+    },
+    {
+     "id": "D",
+     "texto": "nginx -t"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Apache se usa apachectl configtest. Así un error de sintaxis no deja el sitio caído.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Software",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando de Nginx verifica la configuración antes de recargar el servicio?"
+   }
+  },
+  {
+   "id": "XK0-006-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "A service must start now and also at each boot. Which command does the two things?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "systemctl enable --now app.service"
+    },
+    {
+     "id": "B",
+     "texto": "systemctl start app.service"
+    },
+    {
+     "id": "C",
+     "texto": "systemctl enable app.service"
+    },
+    {
+     "id": "D",
+     "texto": "systemctl reload app.service"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "enable crea los enlaces para el arranque y --now lo inicia en el momento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "systemd",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un servicio debe iniciar ahora y también en cada arranque. ¿Qué comando hace las dos cosas?"
+   }
+  },
+  {
+   "id": "XK0-006-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "A unit file in /etc/systemd/system was edited by hand. What must be run so that systemd reads it again?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "systemctl daemon-reload"
+    },
+    {
+     "id": "B",
+     "texto": "systemctl reset-failed"
+    },
+    {
+     "id": "C",
+     "texto": "systemctl isolate rescue.target"
+    },
+    {
+     "id": "D",
+     "texto": "systemctl list-units"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Después se reinicia el servicio. systemctl edit lo hace solo al guardar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "systemd",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Se editó a mano una unidad en /etc/systemd/system. ¿Qué se ejecuta para que systemd la vuelva a leer?"
+   }
+  },
+  {
+   "id": "XK0-006-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "A service must not be started by anyone, not even as a dependency. Which command is used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "systemctl disable"
+    },
+    {
+     "id": "B",
+     "texto": "systemctl mask"
+    },
+    {
+     "id": "C",
+     "texto": "systemctl kill"
+    },
+    {
+     "id": "D",
+     "texto": "systemctl stop"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "mask enlaza la unidad a /dev/null. disable solo evita el arranque automático.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "systemd",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un servicio no debe poder iniciarse, ni siquiera como dependencia. ¿Qué comando se usa?"
+   }
+  },
+  {
+   "id": "XK0-006-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "Which tool shows the units that took the most time during the boot?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "journalctl --vacuum-time=1d"
+    },
+    {
+     "id": "B",
+     "texto": "hostnamectl status"
+    },
+    {
+     "id": "C",
+     "texto": "systemd-analyze blame"
+    },
+    {
+     "id": "D",
+     "texto": "timedatectl status"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "critical-chain muestra además la cadena de dependencias que define el tiempo total.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "systemd",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta muestra las unidades que más demoraron en el arranque?"
+   }
+  },
+  {
+   "id": "XK0-006-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "Which Podman command runs a web container in the background, with host port 8080 mapped to container port 80?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "podman run -d -p 8080:80 nginx"
+    },
+    {
+     "id": "B",
+     "texto": "podman build -p 8080:80 nginx"
+    },
+    {
+     "id": "C",
+     "texto": "podman run -d -p 80:8080 nginx"
+    },
+    {
+     "id": "D",
+     "texto": "podman exec -d -p 8080:80 nginx"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El formato es host:contenedor. -d lo deja en segundo plano.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Contenedores",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando de Podman ejecuta un contenedor web en segundo plano, con el puerto 8080 del host hacia el 80 del contenedor?"
+   }
+  },
+  {
+   "id": "XK0-006-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "In a Dockerfile, what is the difference between ENTRYPOINT and CMD?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ENTRYPOINT runs at build, CMD runs at start"
+    },
+    {
+     "id": "B",
+     "texto": "ENTRYPOINT is the program, CMD its default args"
+    },
+    {
+     "id": "C",
+     "texto": "ENTRYPOINT opens the ports, CMD the volumes"
+    },
+    {
+     "id": "D",
+     "texto": "ENTRYPOINT sets the user, CMD sets the folder"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si están los dos, CMD da los argumentos por defecto. Lo que se escribe después de la imagen reemplaza a CMD.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Contenedores",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "En un Dockerfile, ¿qué diferencia hay entre ENTRYPOINT y CMD?",
+    "opciones": {
+     "A": "ENTRYPOINT corre al construir, CMD al iniciar",
+     "B": "ENTRYPOINT es el programa, CMD sus argumentos",
+     "C": "ENTRYPOINT abre puertos, CMD los volúmenes",
+     "D": "ENTRYPOINT fija el usuario, CMD la carpeta"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "A container on a host with SELinux in enforcing mode gets \"permission denied\" on a mounted volume. Which option fixes the label?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "--restart always"
+    },
+    {
+     "id": "B",
+     "texto": "-v /srv/data:/data:ro"
+    },
+    {
+     "id": "C",
+     "texto": "--network host"
+    },
+    {
+     "id": "D",
+     "texto": "-v /srv/data:/data:Z"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": ":Z da una etiqueta privada para ese contenedor y :z una compartida. No hace falta desactivar SELinux.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Contenedores",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un contenedor en un host con SELinux en enforcing recibe \"permission denied\" en un volumen montado. ¿Qué opción corrige la etiqueta?"
+   }
+  },
+  {
+   "id": "XK0-006-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "Why is a rootless container safer than one that runs with --privileged?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A breakout gives only a normal user's rights"
+    },
+    {
+     "id": "B",
+     "texto": "It cannot use any network of the host at all"
+    },
+    {
+     "id": "C",
+     "texto": "It encrypts all of the image layers on disk"
+    },
+    {
+     "id": "D",
+     "texto": "It has its own kernel with other modules"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El root del contenedor se asocia a un usuario sin privilegios del host. --privileged da acceso casi completo a dispositivos y capacidades.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Services and User Management",
+   "subtema": "Contenedores",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Por qué un contenedor rootless es más seguro que uno con --privileged?",
+    "opciones": {
+     "A": "Un escape da solo permisos de usuario normal",
+     "B": "No puede usar ninguna red del host",
+     "C": "Cifra todas las capas de la imagen",
+     "D": "Tiene su propio kernel con otros módulos"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "What does PAM offer to Linux applications such as login or sshd?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A directory with all the user accounts"
+    },
+    {
+     "id": "B",
+     "texto": "Pluggable modules for authentication"
+    },
+    {
+     "id": "C",
+     "texto": "Encryption of the home directories"
+    },
+    {
+     "id": "D",
+     "texto": "A graphical tool to create the users"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los módulos se configuran en /etc/pam.d. Se puede agregar MFA o reglas de contraseña sin cambiar la aplicación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Autenticación y registro",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué ofrece PAM a aplicaciones de Linux como login o sshd?",
+    "opciones": {
+     "A": "Un directorio con todas las cuentas",
+     "B": "Módulos conectables de autenticación",
+     "C": "Cifrado de los directorios home",
+     "D": "Una herramienta gráfica para crear usuarios"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "A Linux server must use Active Directory accounts. Which command joins it to the domain example.com?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "kinit example.com"
+    },
+    {
+     "id": "B",
+     "texto": "ldapsearch example.com"
+    },
+    {
+     "id": "C",
+     "texto": "sssd --add example.com"
+    },
+    {
+     "id": "D",
+     "texto": "realm join example.com"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "realmd configura SSSD y Kerberos. SSSD además guarda credenciales en caché.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Autenticación y registro",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un servidor Linux debe usar cuentas de Active Directory. ¿Qué comando lo une al dominio example.com?"
+   }
+  },
+  {
+   "id": "XK0-006-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "Which command shows the messages of sshd since one hour ago?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "journalctl -k --since \"1 hour ago\""
+    },
+    {
+     "id": "B",
+     "texto": "journalctl -u sshd --vacuum-time=1h"
+    },
+    {
+     "id": "C",
+     "texto": "logrotate -u sshd --since \"1 hour ago\""
+    },
+    {
+     "id": "D",
+     "texto": "journalctl -u sshd --since \"1 hour ago\""
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "-u filtra por unidad. -f sigue la salida y -p por prioridad. En Debian y Ubuntu la unidad se llama ssh.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Autenticación y registro",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra los mensajes de sshd desde hace una hora?"
+   }
+  },
+  {
+   "id": "XK0-006-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "An auditor asks to record each write to /etc/passwd. Which audit rule does it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "-w /etc/passwd -p rx -k passwd_changes"
+    },
+    {
+     "id": "B",
+     "texto": "-D -k passwd_changes"
+    },
+    {
+     "id": "C",
+     "texto": "-a never,exit -F path=/etc/passwd"
+    },
+    {
+     "id": "D",
+     "texto": "-w /etc/passwd -p wa -k passwd_changes"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "-w vigila la ruta, -p wa escrituras y cambios de atributos y -k agrega una clave para buscar con ausearch.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Autenticación y registro",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un auditor pide registrar cada escritura en /etc/passwd. ¿Qué regla de auditoría lo hace?"
+   }
+  },
+  {
+   "id": "XK0-006-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "A firewalld rule was added without --permanent. What happens after firewall-cmd --reload?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The rule becomes permanent"
+    },
+    {
+     "id": "B",
+     "texto": "The rule moves to the drop zone"
+    },
+    {
+     "id": "C",
+     "texto": "The rule asks for confirmation"
+    },
+    {
+     "id": "D",
+     "texto": "The rule is lost"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La configuración runtime se reemplaza por la permanente. --runtime-to-permanent guarda lo que está activo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Se agregó una regla de firewalld sin --permanent. ¿Qué pasa después de firewall-cmd --reload?",
+    "opciones": {
+     "A": "La regla pasa a ser permanente",
+     "B": "La regla pasa a la zona drop",
+     "C": "La regla pide confirmación",
+     "D": "La regla se pierde"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "Which commands allow HTTPS permanently in the public zone with firewalld?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "firewall-cmd --permanent --zone=public --remove-service=https; firewall-cmd --reload"
+    },
+    {
+     "id": "B",
+     "texto": "firewall-cmd --permanent --zone=drop --add-port=443/udp; firewall-cmd --reload"
+    },
+    {
+     "id": "C",
+     "texto": "firewall-cmd --permanent --zone=public --add-service=https; firewall-cmd --reload"
+    },
+    {
+     "id": "D",
+     "texto": "firewall-cmd --zone=public --add-service=https; firewall-cmd --reload"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con --permanent el cambio se escribe en disco y necesita --reload para activarse.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comandos permiten HTTPS de forma permanente en la zona public con firewalld?"
+   }
+  },
+  {
+   "id": "XK0-006-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "A Linux server must route traffic between two interfaces. Which kernel parameter must be 1?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "net.ipv4.conf.all.rp_filter"
+    },
+    {
+     "id": "B",
+     "texto": "net.ipv4.icmp_echo_ignore_all"
+    },
+    {
+     "id": "C",
+     "texto": "net.ipv4.tcp_syncookies"
+    },
+    {
+     "id": "D",
+     "texto": "net.ipv4.ip_forward"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se aplica con sysctl -w y se deja en /etc/sysctl.d para que sea persistente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un servidor Linux debe enrutar tráfico entre dos interfaces. ¿Qué parámetro del kernel debe valer 1?"
+   }
+  },
+  {
+   "id": "XK0-006-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "What does a stateful firewall rule that accepts \"established,related\" achieve?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It translates the source address of the replies"
+    },
+    {
+     "id": "B",
+     "texto": "It admits all of the new inbound connections"
+    },
+    {
+     "id": "C",
+     "texto": "It blocks the packets that are fragmented"
+    },
+    {
+     "id": "D",
+     "texto": "It admits replies to connections already allowed"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El firewall recuerda las conexiones. No hace falta abrir los puertos altos para las respuestas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué logra una regla de firewall con estado que acepta \"established,related\"?",
+    "opciones": {
+     "A": "Traduce la dirección de origen de las respuestas",
+     "B": "Admite todas las conexiones entrantes nuevas",
+     "C": "Bloquea los paquetes fragmentados",
+     "D": "Admite respuestas a conexiones ya permitidas"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "User ops must restart only nginx with sudo and no password. Which sudoers line is correct?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ops ALL=(root) NOPASSWD: /usr/bin/systemctl * *.service"
+    },
+    {
+     "id": "B",
+     "texto": "ops NOPASSWD=(nginx) /usr/bin/restart"
+    },
+    {
+     "id": "C",
+     "texto": "ops ALL=(ALL) NOPASSWD: ALL"
+    },
+    {
+     "id": "D",
+     "texto": "ops ALL=(root) NOPASSWD: /usr/bin/systemctl restart nginx"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se edita con visudo, que revisa la sintaxis. La ruta completa evita que se ejecute otro programa con el mismo nombre.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Endurecimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "El usuario ops debe poder reiniciar solo nginx con sudo y sin contraseña. ¿Qué línea de sudoers es correcta?"
+   }
+  },
+  {
+   "id": "XK0-006-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "What do these permissions on a shared directory mean?\n\ndrwxrws--T 2 root devel 4096 Mar  3 10:00 /srv/devel",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The group cannot enter; only root can write"
+    },
+    {
+     "id": "B",
+     "texto": "New files get group devel; only owners delete"
+    },
+    {
+     "id": "C",
+     "texto": "Every user can write; the files cannot be run"
+    },
+    {
+     "id": "D",
+     "texto": "New files belong to root; the group can only read"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La s en el grupo es setgid y la T es el sticky bit sin permiso de ejecución para otros. En octal: 3770.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Endurecimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué significan estos permisos en un directorio compartido?\n\ndrwxrws--T 2 root devel 4096 Mar  3 10:00 /srv/devel",
+    "opciones": {
+     "A": "El grupo no puede entrar; solo root escribe",
+     "B": "Lo nuevo toma el grupo devel; solo borra el dueño",
+     "C": "Todos escriben; los archivos no se ejecutan",
+     "D": "Lo nuevo es de root; el grupo solo lee"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "With umask 027, which permissions does a new regular file get?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "027"
+    },
+    {
+     "id": "B",
+     "texto": "644"
+    },
+    {
+     "id": "C",
+     "texto": "750"
+    },
+    {
+     "id": "D",
+     "texto": "640"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "666 menos los bits de 027 da 640. Un directorio nuevo queda en 750.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Endurecimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Con umask 027, ¿qué permisos recibe un archivo regular nuevo?"
+   }
+  },
+  {
+   "id": "XK0-006-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "Web files were moved from a home directory to /var/www/html and SELinux blocks them. Which command restores the correct context?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "getsebool -a /var/www/html"
+    },
+    {
+     "id": "B",
+     "texto": "setenforce 0"
+    },
+    {
+     "id": "C",
+     "texto": "chmod -R 777 /var/www/html"
+    },
+    {
+     "id": "D",
+     "texto": "restorecon -Rv /var/www/html"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "mv conserva el contexto original. restorecon aplica el que define la política para esa ruta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Endurecimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Se movieron archivos web de un home a /var/www/html y SELinux los bloquea. ¿Qué comando restaura el contexto correcto?"
+   }
+  },
+  {
+   "id": "XK0-006-0060",
+   "numero": 60,
+   "tipo": "multiple",
+   "enunciado": "Which two settings in sshd_config reduce the risk of brute-force logins? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "X11Forwarding yes"
+    },
+    {
+     "id": "B",
+     "texto": "PermitEmptyPasswords yes"
+    },
+    {
+     "id": "C",
+     "texto": "PasswordAuthentication no"
+    },
+    {
+     "id": "D",
+     "texto": "PermitRootLogin no"
+    },
+    {
+     "id": "E",
+     "texto": "UseDNS yes"
+    }
+   ],
+   "correctas": [
+    "C",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Se usan claves en lugar de contraseñas y se evita root directo. fail2ban y AllowUsers son complementos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Endurecimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué dos ajustes de sshd_config reducen el riesgo de fuerza bruta? (Elige dos.)"
+   }
+  },
+  {
+   "id": "XK0-006-0061",
+   "numero": 61,
+   "tipo": "unica",
+   "enunciado": "Which command makes a log file append-only, even for root's normal writes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "chattr +i app.log"
+    },
+    {
+     "id": "B",
+     "texto": "chattr +a app.log"
+    },
+    {
+     "id": "C",
+     "texto": "setfacl -b app.log"
+    },
+    {
+     "id": "D",
+     "texto": "chmod +t app.log"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "+i lo hace inmutable por completo. lsattr muestra los atributos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Endurecimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando hace que un archivo de log solo admita agregar datos, incluso para root?"
+   }
+  },
+  {
+   "id": "XK0-006-0062",
+   "numero": 62,
+   "tipo": "unica",
+   "enunciado": "A service account must never open an interactive session. Which shell is assigned?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/bin/rbash"
+    },
+    {
+     "id": "B",
+     "texto": "/bin/sh"
+    },
+    {
+     "id": "C",
+     "texto": "/sbin/nologin"
+    },
+    {
+     "id": "D",
+     "texto": "/usr/bin/tmux"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Muestra un mensaje y termina. rbash da una sesión, aunque limitada.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Cuentas y criptografía",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Una cuenta de servicio nunca debe abrir una sesión interactiva. ¿Qué shell se asigna?"
+   }
+  },
+  {
+   "id": "XK0-006-0063",
+   "numero": 63,
+   "tipo": "unica",
+   "enunciado": "Which technology encrypts a complete block device and asks for a passphrase at boot?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "HMAC"
+    },
+    {
+     "id": "B",
+     "texto": "LUKS2"
+    },
+    {
+     "id": "C",
+     "texto": "WireGuard"
+    },
+    {
+     "id": "D",
+     "texto": "GPG"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "cryptsetup gestiona LUKS2, que usa Argon2 para derivar la clave. GPG cifra archivos individuales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Cuentas y criptografía",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué tecnología cifra un dispositivo de bloques completo y pide una frase de paso al arrancar?"
+   }
+  },
+  {
+   "id": "XK0-006-0064",
+   "numero": 64,
+   "tipo": "unica",
+   "enunciado": "How does an admin check with OpenSSL when the certificate of a web server expires?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "openssl dgst -sha256 web:443 -noout -dates"
+    },
+    {
+     "id": "B",
+     "texto": "openssl req -new -connect web:443 -noout -dates"
+    },
+    {
+     "id": "C",
+     "texto": "openssl s_client -connect web:443 </dev/null | openssl x509 -noout -dates"
+    },
+    {
+     "id": "D",
+     "texto": "openssl genrsa -connect web:443 | openssl x509 -noout -dates"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "s_client obtiene el certificado y x509 -dates muestra notBefore y notAfter.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Cuentas y criptografía",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Cómo se verifica con OpenSSL cuándo vence el certificado de un servidor web?"
+   }
+  },
+  {
+   "id": "XK0-006-0065",
+   "numero": 65,
+   "tipo": "unica",
+   "enunciado": "Which tool compares files with a stored database to detect unauthorized changes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "logrotate"
+    },
+    {
+     "id": "B",
+     "texto": "nmap"
+    },
+    {
+     "id": "C",
+     "texto": "AIDE"
+    },
+    {
+     "id": "D",
+     "texto": "fail2ban"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La base se crea en un sistema limpio y se guarda fuera de él. rkhunter busca rootkits conocidos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Cumplimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta compara archivos con una base guardada para detectar cambios no autorizados?"
+   }
+  },
+  {
+   "id": "XK0-006-0066",
+   "numero": 66,
+   "tipo": "unica",
+   "enunciado": "A distribution fixed a CVE, but the package keeps the old upstream version number. What explains this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The package is not signed"
+    },
+    {
+     "id": "B",
+     "texto": "The patch was not installed"
+    },
+    {
+     "id": "C",
+     "texto": "The patch was backported"
+    },
+    {
+     "id": "D",
+     "texto": "The CVE has no score yet"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El proveedor aplica el parche a la versión estable. Un escáner que solo mira la versión puede dar un falso positivo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Security",
+   "subtema": "Cumplimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Una distribución corrigió un CVE, pero el paquete conserva el número de versión anterior. ¿Qué lo explica?",
+    "opciones": {
+     "A": "El paquete no está firmado",
+     "B": "El parche no se instaló",
+     "C": "El parche se aplicó como backport",
+     "D": "El CVE aún no tiene puntaje"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0067",
+   "numero": 67,
+   "tipo": "unica",
+   "enunciado": "What is an Ansible inventory?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The list of managed hosts and their groups"
+    },
+    {
+     "id": "B",
+     "texto": "The list of tasks to run in a fixed order"
+    },
+    {
+     "id": "C",
+     "texto": "The list of packages on every managed host"
+    },
+    {
+     "id": "D",
+     "texto": "The list of the passwords in clear text"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Puede ser estático (INI o YAML) o dinámico. Las tareas van en los playbooks y las hacen los módulos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Infraestructura como código",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué es un inventario de Ansible?",
+    "opciones": {
+     "A": "La lista de equipos gestionados y sus grupos",
+     "B": "La lista de tareas que se ejecutan en orden",
+     "C": "La lista de paquetes de cada equipo",
+     "D": "La lista de contraseñas en texto claro"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0068",
+   "numero": 68,
+   "tipo": "unica",
+   "enunciado": "Which ad hoc command checks that Ansible can connect to all hosts of group web?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ansible-playbook web -m ping"
+    },
+    {
+     "id": "B",
+     "texto": "ansible web -m ping"
+    },
+    {
+     "id": "C",
+     "texto": "ansible-galaxy web -m ping"
+    },
+    {
+     "id": "D",
+     "texto": "ansible-vault web -m ping"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El módulo ping prueba la conexión y Python en el destino. No es un ping ICMP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Infraestructura como código",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando ad hoc verifica que Ansible puede conectarse a todos los equipos del grupo web?"
+   }
+  },
+  {
+   "id": "XK0-006-0069",
+   "numero": 69,
+   "tipo": "unica",
+   "enunciado": "In OpenTofu, which command shows the changes without applying them?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "tofu init"
+    },
+    {
+     "id": "B",
+     "texto": "tofu apply"
+    },
+    {
+     "id": "C",
+     "texto": "tofu plan"
+    },
+    {
+     "id": "D",
+     "texto": "tofu destroy"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Compara la configuración con el estado. apply ejecuta el plan y destroy elimina los recursos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Infraestructura como código",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "En OpenTofu, ¿qué comando muestra los cambios sin aplicarlos?"
+   }
+  },
+  {
+   "id": "XK0-006-0070",
+   "numero": 70,
+   "tipo": "unica",
+   "enunciado": "A cloud VM must create a user and install packages at its first boot. Which tool is made for this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Kickstart"
+    },
+    {
+     "id": "B",
+     "texto": "GitOps"
+    },
+    {
+     "id": "C",
+     "texto": "cloud-init"
+    },
+    {
+     "id": "D",
+     "texto": "Docker Swarm"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Lee los datos de usuario (user-data) que da la plataforma. Kickstart automatiza la instalación del sistema.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Infraestructura como código",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Una VM en la nube debe crear un usuario e instalar paquetes en su primer arranque. ¿Qué herramienta es para eso?"
+   }
+  },
+  {
+   "id": "XK0-006-0071",
+   "numero": 71,
+   "tipo": "unica",
+   "enunciado": "In Kubernetes, which object keeps a given number of pod replicas and performs rolling updates?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Service"
+    },
+    {
+     "id": "B",
+     "texto": "ConfigMap"
+    },
+    {
+     "id": "C",
+     "texto": "Secret"
+    },
+    {
+     "id": "D",
+     "texto": "Deployment"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un Service da una dirección estable a los pods y un ConfigMap guarda configuración que no es secreta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Orquestación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "En Kubernetes, ¿qué objeto mantiene una cantidad de réplicas de un pod y hace actualizaciones graduales?"
+   }
+  },
+  {
+   "id": "XK0-006-0072",
+   "numero": 72,
+   "tipo": "unica",
+   "enunciado": "Which command starts in the background all the services that are defined in a compose file?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "docker compose up -d"
+    },
+    {
+     "id": "B",
+     "texto": "docker compose logs -f"
+    },
+    {
+     "id": "C",
+     "texto": "docker compose down"
+    },
+    {
+     "id": "D",
+     "texto": "docker run compose -d"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "down detiene y elimina contenedores y redes. logs muestra la salida.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Orquestación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando inicia en segundo plano todos los servicios definidos en un archivo compose?"
+   }
+  },
+  {
+   "id": "XK0-006-0073",
+   "numero": 73,
+   "tipo": "unica",
+   "enunciado": "What does GitOps use as the source of truth for the environment?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The manual changes made on the servers"
+    },
+    {
+     "id": "B",
+     "texto": "The tickets of the operations team"
+    },
+    {
+     "id": "C",
+     "texto": "The declared state in a Git repository"
+    },
+    {
+     "id": "D",
+     "texto": "The last backup of the production site"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un agente compara el entorno con el repositorio y corrige las diferencias. Los cambios se revisan como código.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Orquestación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué usa GitOps como fuente de verdad del entorno?",
+    "opciones": {
+     "A": "Los cambios manuales en los servidores",
+     "B": "Los tickets del equipo de operaciones",
+     "C": "El estado declarado en un repositorio Git",
+     "D": "El último respaldo de producción"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0074",
+   "numero": 74,
+   "tipo": "unica",
+   "enunciado": "What does this script print when it is called as ./s.sh web db?\n\n#!/bin/bash\nfor s in \"$@\"; do\n  echo \"$#:$s\"\ndone",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "0:web and 1:db"
+    },
+    {
+     "id": "B",
+     "texto": "2:web db"
+    },
+    {
+     "id": "C",
+     "texto": "1:web and 2:db"
+    },
+    {
+     "id": "D",
+     "texto": "2:web and 2:db"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "$# es la cantidad de argumentos y \"$@\" los recorre de a uno.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Scripts de shell",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué imprime este script si se ejecuta como ./s.sh web db?\n\n#!/bin/bash\nfor s in \"$@\"; do\n  echo \"$#:$s\"\ndone",
+    "opciones": {
+     "A": "0:web y 1:db",
+     "B": "2:web db",
+     "C": "1:web y 2:db",
+     "D": "2:web y 2:db"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0075",
+   "numero": 75,
+   "tipo": "unica",
+   "enunciado": "Which test is true when /etc/app.conf exists and is a regular file?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "[ -d /etc/app.conf ]"
+    },
+    {
+     "id": "B",
+     "texto": "[ -f /etc/app.conf ]"
+    },
+    {
+     "id": "C",
+     "texto": "[ -n /etc/app.conf ]"
+    },
+    {
+     "id": "D",
+     "texto": "[ -z /etc/app.conf ]"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "-d prueba directorios, -z una cadena vacía y -n una cadena no vacía.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Scripts de shell",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué prueba es verdadera si /etc/app.conf existe y es un archivo regular?"
+   }
+  },
+  {
+   "id": "XK0-006-0076",
+   "numero": 76,
+   "tipo": "unica",
+   "enunciado": "A script must stop if the previous command failed. Which variable has the exit code of that command?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "$#"
+    },
+    {
+     "id": "B",
+     "texto": "$?"
+    },
+    {
+     "id": "C",
+     "texto": "$$"
+    },
+    {
+     "id": "D",
+     "texto": "$0"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "0 es éxito y cualquier otro valor es un error. $$ es el PID del shell.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Scripts de shell",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un script debe detenerse si falló el comando anterior. ¿Qué variable tiene su código de salida?"
+   }
+  },
+  {
+   "id": "XK0-006-0077",
+   "numero": 77,
+   "tipo": "unica",
+   "enunciado": "In Bash, which expression compares two numbers and is true if a is greater than or equal to 10?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "[[ $a -le 10 ]]"
+    },
+    {
+     "id": "B",
+     "texto": "[[ $a =~ 10 ]]"
+    },
+    {
+     "id": "C",
+     "texto": "[[ $a -ge 10 ]]"
+    },
+    {
+     "id": "D",
+     "texto": "[[ $a > 10 ]]"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Dentro de [[ ]], > y < comparan cadenas. Para números se usan -eq, -ne, -lt, -le, -gt y -ge.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Scripts de shell",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "En Bash, ¿qué expresión compara números y es verdadera si a es mayor o igual que 10?"
+   }
+  },
+  {
+   "id": "XK0-006-0078",
+   "numero": 78,
+   "tipo": "unica",
+   "enunciado": "What is the value of B after these lines?\n\nA=5\n(A=9)\nB=$A",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Empty"
+    },
+    {
+     "id": "B",
+     "texto": "14"
+    },
+    {
+     "id": "C",
+     "texto": "9"
+    },
+    {
+     "id": "D",
+     "texto": "5"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los paréntesis abren un subshell. Sus cambios de variables no vuelven al shell que lo llamó.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Scripts de shell",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el valor de B después de estas líneas?\n\nA=5\n(A=9)\nB=$A",
+    "opciones": {
+     "A": "Vacío"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0079",
+   "numero": 79,
+   "tipo": "unica",
+   "enunciado": "How is an isolated Python environment created and activated for an admin script?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "python3 -m pip env; source env/bin/pip"
+    },
+    {
+     "id": "B",
+     "texto": "pip install env; source /usr/bin/python3"
+    },
+    {
+     "id": "C",
+     "texto": "python3 --isolated env; export env/bin"
+    },
+    {
+     "id": "D",
+     "texto": "python3 -m venv env; source env/bin/activate"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los paquetes instalados con pip quedan en ese directorio y no afectan al sistema.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Python",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Cómo se crea y activa un entorno aislado de Python para un script de administración?"
+   }
+  },
+  {
+   "id": "XK0-006-0080",
+   "numero": 80,
+   "tipo": "unica",
+   "enunciado": "Which Python data type fits a set of settings where each name has one value?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "bool"
+    },
+    {
+     "id": "B",
+     "texto": "dict"
+    },
+    {
+     "id": "C",
+     "texto": "list"
+    },
+    {
+     "id": "D",
+     "texto": "float"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se escribe {\"port\": 22} y se lee con cfg[\"port\"]. Una lista se recorre por posición.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Python",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de datos de Python sirve para ajustes donde cada nombre tiene un valor?"
+   }
+  },
+  {
+   "id": "XK0-006-0081",
+   "numero": 81,
+   "tipo": "unica",
+   "enunciado": "Changes in the working directory are not ready, but another branch must be fixed now. Which command saves them for later?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "git reset --hard"
+    },
+    {
+     "id": "B",
+     "texto": "git stash"
+    },
+    {
+     "id": "C",
+     "texto": "git clone"
+    },
+    {
+     "id": "D",
+     "texto": "git tag"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "git stash pop los recupera. reset --hard los perdería.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Git",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Los cambios del directorio de trabajo no están listos, pero hay que corregir otra rama ya. ¿Qué comando los guarda para después?"
+   }
+  },
+  {
+   "id": "XK0-006-0082",
+   "numero": 82,
+   "tipo": "unica",
+   "enunciado": "What is the difference between git fetch and git pull?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "fetch downloads only, pull also integrates"
+    },
+    {
+     "id": "B",
+     "texto": "fetch sends commits, pull downloads them"
+    },
+    {
+     "id": "C",
+     "texto": "fetch is for tags, pull is for the files"
+    },
+    {
+     "id": "D",
+     "texto": "fetch creates a branch, pull deletes it"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "pull equivale a fetch más merge (o rebase). Con fetch se puede revisar antes de integrar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Git",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la diferencia entre git fetch y git pull?",
+    "opciones": {
+     "A": "fetch solo descarga, pull además integra",
+     "B": "fetch envía commits, pull los descarga",
+     "C": "fetch es para tags, pull para archivos",
+     "D": "fetch crea una rama, pull la borra"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0083",
+   "numero": 83,
+   "tipo": "unica",
+   "enunciado": "An admin wants a public AI assistant to explain a production log that has customer data. What is the right action?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Paste the complete log to get better answers"
+    },
+    {
+     "id": "B",
+     "texto": "Send it in several parts to hide the source"
+    },
+    {
+     "id": "C",
+     "texto": "Ask the assistant to forget the data later"
+    },
+    {
+     "id": "D",
+     "texto": "Remove the sensitive data and follow the policy"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Lo enviado puede guardarse o usarse para entrenar. Se sigue la política de la empresa o se usa un modelo local.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Uso responsable de IA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un administrador quiere que un asistente de IA público explique un log de producción con datos de clientes. ¿Qué corresponde?",
+    "opciones": {
+     "A": "Pegar el log completo para una mejor respuesta",
+     "B": "Enviarlo en partes para ocultar el origen",
+     "C": "Pedirle luego que olvide los datos",
+     "D": "Quitar los datos sensibles y seguir la política"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0084",
+   "numero": 84,
+   "tipo": "unica",
+   "enunciado": "An AI tool generated a cleanup script. What should be done before it runs in production?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Run it at night without a review"
+    },
+    {
+     "id": "B",
+     "texto": "Ask the same tool if it is safe"
+    },
+    {
+     "id": "C",
+     "texto": "Review it and test it in a lab"
+    },
+    {
+     "id": "D",
+     "texto": "Run it as root to avoid errors"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El código generado puede tener errores o comandos destructivos. La responsabilidad sigue siendo de quien lo ejecuta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Automation, Orchestration, and Scripting",
+   "subtema": "Uso responsable de IA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Una herramienta de IA generó un script de limpieza. ¿Qué se hace antes de ejecutarlo en producción?",
+    "opciones": {
+     "A": "Ejecutarlo de noche sin revisión",
+     "B": "Preguntar a la misma herramienta si es seguro",
+     "C": "Revisarlo y probarlo en un laboratorio",
+     "D": "Ejecutarlo como root para evitar errores"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0085",
+   "numero": 85,
+   "tipo": "unica",
+   "enunciado": "A provider promises customers 99.9 % availability with penalties. What is this promise called?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SLA"
+    },
+    {
+     "id": "B",
+     "texto": "SLI"
+    },
+    {
+     "id": "C",
+     "texto": "MIB"
+    },
+    {
+     "id": "D",
+     "texto": "SLO"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El SLI es la medición y el SLO el objetivo interno. El SLA es el contrato.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Monitoreo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un proveedor promete a sus clientes 99,9 % de disponibilidad, con penalidades. ¿Cómo se llama ese compromiso?"
+   }
+  },
+  {
+   "id": "XK0-006-0086",
+   "numero": 86,
+   "tipo": "unica",
+   "enunciado": "What is the difference between an SNMP trap and polling?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The device sends a trap on its own"
+    },
+    {
+     "id": "B",
+     "texto": "The trap needs an agent on the manager"
+    },
+    {
+     "id": "C",
+     "texto": "The trap contains the complete MIB file"
+    },
+    {
+     "id": "D",
+     "texto": "The manager asks for a trap each minute"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El trap avisa cuando ocurre el evento. El polling consulta los OID cada cierto tiempo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Monitoreo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué diferencia hay entre un trap SNMP y el polling?",
+    "opciones": {
+     "A": "El equipo envía el trap por su cuenta",
+     "B": "El trap necesita un agente en el gestor",
+     "C": "El trap contiene la MIB completa",
+     "D": "El gestor pide el trap cada minuto"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0087",
+   "numero": 87,
+   "tipo": "unica",
+   "enunciado": "\"No space left on device\" appears, but df -h shows 40 % used. Which command confirms the likely cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "lsblk -f"
+    },
+    {
+     "id": "B",
+     "texto": "du -sh"
+    },
+    {
+     "id": "C",
+     "texto": "df -i"
+    },
+    {
+     "id": "D",
+     "texto": "free -m"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Muchos archivos pequeños agotan los inodos. En ext4 la cantidad se fija al crear el sistema de archivos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Hardware, almacenamiento y sistema",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Aparece \"No space left on device\", pero df -h muestra 40 % de uso. ¿Qué comando confirma la causa probable?"
+   }
+  },
+  {
+   "id": "XK0-006-0088",
+   "numero": 88,
+   "tipo": "unica",
+   "enunciado": "After an edit of /etc/fstab, the server boots into emergency mode. What is the first step?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Reinstall GRUB on the first disk drive"
+    },
+    {
+     "id": "B",
+     "texto": "Remount / read-write and correct the entry"
+    },
+    {
+     "id": "C",
+     "texto": "Remove the kernel that was installed last"
+    },
+    {
+     "id": "D",
+     "texto": "Create the filesystem again with mkfs"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En emergencia la raíz puede estar en solo lectura. Después se prueba con mount -a antes de reiniciar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Hardware, almacenamiento y sistema",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Después de editar /etc/fstab, el servidor arranca en modo de emergencia. ¿Cuál es el primer paso?",
+    "opciones": {
+     "A": "Reinstalar GRUB en el primer disco",
+     "B": "Remontar / en lectura y escritura y corregir",
+     "C": "Quitar el último kernel instalado",
+     "D": "Crear otra vez el sistema de archivos con mkfs"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0089",
+   "numero": 89,
+   "tipo": "unica",
+   "enunciado": "A user gets \"command not found\" for /opt/tool/bin/run, but the full path works. What is the fix?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "export PATH=\"/opt/tool/bin/run\""
+    },
+    {
+     "id": "B",
+     "texto": "chmod 777 /opt/tool/bin/run"
+    },
+    {
+     "id": "C",
+     "texto": "export HOME=\"/opt/tool/bin\""
+    },
+    {
+     "id": "D",
+     "texto": "export PATH=\"$PATH:/opt/tool/bin\""
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se agrega en ~/.bashrc o en /etc/profile.d para que sea persistente. Hay que conservar el valor anterior de PATH.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Hardware, almacenamiento y sistema",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un usuario recibe \"command not found\" para run, que está en /opt/tool/bin, pero con la ruta completa funciona. ¿Cómo se corrige?"
+   }
+  },
+  {
+   "id": "XK0-006-0090",
+   "numero": 90,
+   "tipo": "unica",
+   "enunciado": "A filesystem suddenly becomes read-only and dmesg shows I/O errors on sdb. What is the most likely reason?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The swap area is too small"
+    },
+    {
+     "id": "B",
+     "texto": "The disk sdb is failing"
+    },
+    {
+     "id": "C",
+     "texto": "The mount point was deleted"
+    },
+    {
+     "id": "D",
+     "texto": "The user has no quota left"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "ext4 se remonta en ro ante errores para proteger los datos. Se revisa con smartctl, se respalda y se reemplaza el disco.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Hardware, almacenamiento y sistema",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un sistema de archivos pasa de golpe a solo lectura y dmesg muestra errores de E/S en sdb. ¿Cuál es la razón más probable?",
+    "opciones": {
+     "A": "El área de swap es pequeña",
+     "B": "El disco sdb está fallando",
+     "C": "Se borró el punto de montaje",
+     "D": "El usuario agotó su cuota"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0091",
+   "numero": 91,
+   "tipo": "unica",
+   "enunciado": "Which command checks an unmounted XFS filesystem and repairs it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "xfs_growfs"
+    },
+    {
+     "id": "B",
+     "texto": "xfs_repair"
+    },
+    {
+     "id": "C",
+     "texto": "e2label"
+    },
+    {
+     "id": "D",
+     "texto": "resize2fs"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "fsck.xfs no hace nada. Con -n solo informa sin modificar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Hardware, almacenamiento y sistema",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando revisa y repara un sistema XFS desmontado?"
+   }
+  },
+  {
+   "id": "XK0-006-0092",
+   "numero": 92,
+   "tipo": "unica",
+   "enunciado": "A systemd service fails at start. Which command gives its state and the last log lines together?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "systemctl status app.service"
+    },
+    {
+     "id": "B",
+     "texto": "systemctl is-enabled app.service"
+    },
+    {
+     "id": "C",
+     "texto": "systemctl list-timers app.service"
+    },
+    {
+     "id": "D",
+     "texto": "systemctl cat app.service"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Indica el código de salida y el proceso que falló. journalctl -xeu <unidad> da más detalle.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Hardware, almacenamiento y sistema",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un servicio de systemd falla al iniciar. ¿Qué comando muestra juntos su estado y las últimas líneas del log?"
+   }
+  },
+  {
+   "id": "XK0-006-0093",
+   "numero": 93,
+   "tipo": "unica",
+   "enunciado": "A server shows a kernel panic \"unable to mount root fs\" after a kernel update. How can it be started quickly?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Format the root filesystem and restore it"
+    },
+    {
+     "id": "B",
+     "texto": "Remove the network card of the server"
+    },
+    {
+     "id": "C",
+     "texto": "Change the password of root in GRUB"
+    },
+    {
+     "id": "D",
+     "texto": "Choose the previous kernel in the GRUB menu"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las distribuciones conservan kernels anteriores. Luego se regenera el initramfs del kernel nuevo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Hardware, almacenamiento y sistema",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un servidor muestra kernel panic \"unable to mount root fs\" después de actualizar el kernel. ¿Cómo se inicia rápido?",
+    "opciones": {
+     "A": "Formatear la raíz y restaurarla",
+     "B": "Quitar la placa de red del servidor",
+     "C": "Cambiar la contraseña de root en GRUB",
+     "D": "Elegir el kernel anterior en el menú de GRUB"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0094",
+   "numero": 94,
+   "tipo": "unica",
+   "enunciado": "A server can ping 8.8.8.8 but not www.example.com. Where is the problem?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In name resolution"
+    },
+    {
+     "id": "B",
+     "texto": "In the network cable"
+    },
+    {
+     "id": "C",
+     "texto": "In the subnet mask"
+    },
+    {
+     "id": "D",
+     "texto": "In the default gateway"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La conectividad IP funciona. Se prueba con dig y se revisa /etc/resolv.conf o resolvectl.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un servidor responde a ping 8.8.8.8, pero no puede hacer ping a www.example.com. ¿Dónde está el problema?",
+    "opciones": {
+     "A": "En la resolución de nombres",
+     "B": "En el cable de red",
+     "C": "En la máscara de subred",
+     "D": "En la puerta de enlace"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0095",
+   "numero": 95,
+   "tipo": "unica",
+   "enunciado": "SSH logins work, but large file copies hang through a VPN. Which cause is the most likely?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A missing default route"
+    },
+    {
+     "id": "B",
+     "texto": "A wrong DNS server in use"
+    },
+    {
+     "id": "C",
+     "texto": "An MTU mismatch on the path"
+    },
+    {
+     "id": "D",
+     "texto": "An expired user password"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los paquetes chicos pasan y los grandes se pierden si falla PMTUD. Se prueba con ping -M do -s 1472.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "El login por SSH funciona, pero las copias grandes se cuelgan a través de una VPN. ¿Qué causa es la más probable?",
+    "opciones": {
+     "A": "Falta de ruta por defecto",
+     "B": "Un servidor DNS incorrecto",
+     "C": "Una diferencia de MTU en el camino",
+     "D": "Una contraseña vencida"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0096",
+   "numero": 96,
+   "tipo": "unica",
+   "enunciado": "ip link shows this line for an interface. What should be checked?\n\n2: ens192: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 state DOWN",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The DNS name of the server"
+    },
+    {
+     "id": "B",
+     "texto": "The IP address of the interface"
+    },
+    {
+     "id": "C",
+     "texto": "The cable or the switch port"
+    },
+    {
+     "id": "D",
+     "texto": "The firewall zone of ens192"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "UP indica que está habilitada, pero NO-CARRIER que no hay señal física. ethtool confirma \"Link detected: no\".",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "ip link muestra esta línea para una interfaz. ¿Qué se revisa?\n\n2: ens192: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 state DOWN",
+    "opciones": {
+     "A": "El nombre DNS del servidor",
+     "B": "La dirección IP de la interfaz",
+     "C": "El cable o el puerto del switch",
+     "D": "La zona de firewall de ens192"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0097",
+   "numero": 97,
+   "tipo": "unica",
+   "enunciado": "Which command shows the route and the source address that the kernel would use to reach 203.0.113.7?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ip neigh show 203.0.113.7"
+    },
+    {
+     "id": "B",
+     "texto": "ip addr show 203.0.113.7"
+    },
+    {
+     "id": "C",
+     "texto": "ip route add 203.0.113.7"
+    },
+    {
+     "id": "D",
+     "texto": "ip route get 203.0.113.7"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es útil con varias interfaces o tablas de rutas. Muestra via, dev y src.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra la ruta y la dirección de origen que usaría el kernel para llegar a 203.0.113.7?"
+   }
+  },
+  {
+   "id": "XK0-006-0098",
+   "numero": 98,
+   "tipo": "unica",
+   "enunciado": "A web service is blocked and the audit log shows \"avc: denied\". Which system produced the denial?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "fail2ban"
+    },
+    {
+     "id": "B",
+     "texto": "SELinux"
+    },
+    {
+     "id": "C",
+     "texto": "firewalld"
+    },
+    {
+     "id": "D",
+     "texto": "PAM"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se analiza con sealert o audit2why. Suele resolverse con el contexto correcto o un booleano.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un servicio web está bloqueado y el log de auditoría muestra \"avc: denied\". ¿Qué sistema lo bloqueó?"
+   }
+  },
+  {
+   "id": "XK0-006-0099",
+   "numero": 99,
+   "tipo": "unica",
+   "enunciado": "Apache on RHEL must connect to a remote database, and SELinux denies it. Which is the proper fix?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "setenforce permissive"
+    },
+    {
+     "id": "B",
+     "texto": "chcon -R -t user_home_t /etc/httpd/conf.d"
+    },
+    {
+     "id": "C",
+     "texto": "systemctl disable auditd"
+    },
+    {
+     "id": "D",
+     "texto": "setsebool -P httpd_can_network_connect_db on"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "-P lo hace persistente. Pasar a permissive quitaría la protección de todo el sistema.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Apache en RHEL debe conectarse a una base remota y SELinux lo impide. ¿Cuál es la solución adecuada?"
+   }
+  },
+  {
+   "id": "XK0-006-0100",
+   "numero": 100,
+   "tipo": "unica",
+   "enunciado": "SSH with a key fails and the server log says \"bad ownership or modes\". What is the fix?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "rm ~/.ssh/known_hosts; ssh-keygen -A"
+    },
+    {
+     "id": "B",
+     "texto": "chmod 777 ~/.ssh; chmod 666 ~/.ssh/authorized_keys"
+    },
+    {
+     "id": "C",
+     "texto": "chown root ~/.ssh; chmod 000 ~/.ssh/authorized_keys"
+    },
+    {
+     "id": "D",
+     "texto": "chmod 700 ~/.ssh; chmod 600 ~/.ssh/authorized_keys"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "sshd rechaza claves si otros pueden escribir en el home, en ~/.ssh o en el archivo. Se usan 700 y 600.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "SSH con clave falla y el log del servidor dice \"bad ownership or modes\". ¿Cómo se corrige?"
+   }
+  },
+  {
+   "id": "XK0-006-0101",
+   "numero": 101,
+   "tipo": "unica",
+   "enunciado": "A file has mode 644 and root cannot delete it: \"Operation not permitted\". Which command explains why?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "umask"
+    },
+    {
+     "id": "B",
+     "texto": "ls -Z"
+    },
+    {
+     "id": "C",
+     "texto": "lsattr"
+    },
+    {
+     "id": "D",
+     "texto": "getfacl"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si aparece la i, es inmutable. Se quita con chattr -i.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un archivo tiene modo 644 y root no puede borrarlo: \"Operation not permitted\". ¿Qué comando explica el motivo?"
+   }
+  },
+  {
+   "id": "XK0-006-0102",
+   "numero": 102,
+   "tipo": "unica",
+   "enunciado": "The load average is 24 on a server with 8 CPUs, the CPU is 90 % idle and iowait is high. Where is the bottleneck?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In the shell"
+    },
+    {
+     "id": "B",
+     "texto": "In the storage"
+    },
+    {
+     "id": "C",
+     "texto": "In the DNS server"
+    },
+    {
+     "id": "D",
+     "texto": "In the CPU"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La carga cuenta también procesos en espera no interrumpible (D). iostat -x e iotop ayudan a ver qué disco y proceso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "La carga promedio es 24 en un servidor de 8 CPU, la CPU está 90 % libre y el iowait es alto. ¿Dónde está el cuello de botella?",
+    "opciones": {
+     "A": "En el shell",
+     "B": "En el almacenamiento",
+     "C": "En el servidor DNS",
+     "D": "En la CPU"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0103",
+   "numero": 103,
+   "tipo": "unica",
+   "enunciado": "dmesg shows \"Out of memory: Killed process 2211 (java)\". What happened?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Java closed after an error in the disk"
+    },
+    {
+     "id": "B",
+     "texto": "The OOM killer ended it to free memory"
+    },
+    {
+     "id": "C",
+     "texto": "systemd restarted it for its timer"
+    },
+    {
+     "id": "D",
+     "texto": "The user root ended it with signal 15"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El kernel elige un proceso con puntaje alto (oom_score). Se revisa el consumo y los límites de memoria.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "dmesg muestra \"Out of memory: Killed process 2211 (java)\". ¿Qué ocurrió?",
+    "opciones": {
+     "A": "Java se cerró por un error en el disco",
+     "B": "El OOM killer lo terminó para liberar memoria",
+     "C": "systemd lo reinició por su timer",
+     "D": "El usuario root lo terminó con la señal 15"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0104",
+   "numero": 104,
+   "tipo": "unica",
+   "enunciado": "In vmstat, the columns si and so are high all the time. What does this mean?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The CPU is slow because of the heat"
+    },
+    {
+     "id": "B",
+     "texto": "The network sends and receives a lot"
+    },
+    {
+     "id": "C",
+     "texto": "The system swaps because RAM is short"
+    },
+    {
+     "id": "D",
+     "texto": "The disks are idle most of the time"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se mueven páginas entre RAM y disco. Se busca el proceso que más memoria usa o se agrega RAM.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "En vmstat, las columnas si y so están altas todo el tiempo. ¿Qué significa?",
+    "opciones": {
+     "A": "La CPU está lenta por la temperatura",
+     "B": "La red envía y recibe mucho",
+     "C": "El sistema hace swapping por falta de RAM",
+     "D": "Los discos están libres casi siempre"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0105",
+   "numero": 105,
+   "tipo": "unica",
+   "enunciado": "A process grows in memory every day until the service is restarted. What is the most probable cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A full inode table on the disk"
+    },
+    {
+     "id": "B",
+     "texto": "A missing kernel driver"
+    },
+    {
+     "id": "C",
+     "texto": "A memory leak in the application"
+    },
+    {
+     "id": "D",
+     "texto": "A wrong time zone on the server"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se confirma con el RSS en el tiempo. Limitar con MemoryMax en la unidad contiene el daño hasta corregir la aplicación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "Un proceso ocupa más memoria cada día hasta que se reinicia el servicio. ¿Cuál es la causa más probable?",
+    "opciones": {
+     "A": "Una tabla de inodos llena en el disco",
+     "B": "Falta de un driver del kernel",
+     "C": "Una fuga de memoria en la aplicación",
+     "D": "Una zona horaria incorrecta"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0106",
+   "numero": 106,
+   "tipo": "unica",
+   "enunciado": "top shows one process at 100 % on a server with 8 CPUs, and the others are idle. Which statement is right?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The process fills one CPU, not the server"
+    },
+    {
+     "id": "B",
+     "texto": "The process uses all of the 8 CPUs"
+    },
+    {
+     "id": "C",
+     "texto": "The process is blocked by the disk"
+    },
+    {
+     "id": "D",
+     "texto": "The process is a zombie to be killed"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En top, 100 % es una CPU completa. Un programa de un solo hilo no aprovecha las otras.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "top muestra un proceso al 100 % en un servidor de 8 CPU, con las demás libres. ¿Qué afirmación es correcta?",
+    "opciones": {
+     "A": "El proceso llena una CPU, no el servidor",
+     "B": "El proceso usa las 8 CPU",
+     "C": "El proceso está bloqueado por el disco",
+     "D": "El proceso es un zombie"
+    }
+   }
+  },
+  {
+   "id": "XK0-006-0107",
+   "numero": 107,
+   "tipo": "unica",
+   "enunciado": "Which command follows the disk latency and the utilization of each device every 2 seconds?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "vmstat -s 2"
+    },
+    {
+     "id": "B",
+     "texto": "df -h 2"
+    },
+    {
+     "id": "C",
+     "texto": "mpstat -P ALL 2"
+    },
+    {
+     "id": "D",
+     "texto": "iostat -x 2"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "await es la latencia media y %util el tiempo ocupado del dispositivo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra la latencia y la utilización de cada disco cada 2 segundos?"
+   }
+  },
+  {
+   "id": "XK0-006-0108",
+   "numero": 108,
+   "tipo": "unica",
+   "enunciado": "ip -s link shows that RX dropped grows on an interface during traffic peaks. What does it indicate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The host cannot process the packets in time"
+    },
+    {
+     "id": "B",
+     "texto": "The remote server has no default gateway"
+    },
+    {
+     "id": "C",
+     "texto": "The interface has a duplicate IP address"
+    },
+    {
+     "id": "D",
+     "texto": "The DNS server answers with old records"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se revisa ethtool -S y -g para ampliar los búferes de recepción, y la CPU que atiende las interrupciones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Troubleshooting",
+   "subtema": "Rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del examen CompTIA Linux+ XK0-006 (versión 1.3)"
+   },
+   "es": {
+    "enunciado": "ip -s link muestra que RX dropped crece en una interfaz durante los picos de tráfico. ¿Qué indica?",
+    "opciones": {
+     "A": "El equipo no procesa a tiempo los paquetes",
+     "B": "El servidor remoto no tiene gateway",
+     "C": "La interfaz tiene una IP duplicada",
+     "D": "El servidor DNS responde registros viejos"
+    }
+   }
+  }
+ ]
+}

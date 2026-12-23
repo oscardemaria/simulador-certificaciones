@@ -10,7 +10,7 @@
   "id": "350-401-v1.2",
   "ruta": "bancos/350-401-v1.2/",
   "titulo": "ENCOR 350-401 v1.2 (banco propio según el temario oficial)",
-  "preguntas": 231,
+  "preguntas": 259,
   "laboratorios": 4
  },
  {
@@ -24,7 +24,7 @@
   "id": "350-501-v1.1",
   "ruta": "bancos/350-501-v1.1/",
   "titulo": "Cisco 350-501 SPCOR (banco propio según el temario oficial)",
-  "preguntas": 78,
+  "preguntas": 215,
   "laboratorios": 3
  },
  {
@@ -80,19 +80,19 @@
   "id": "4A0-102-P",
   "ruta": "bancos/4A0-102-P/",
   "titulo": "Nokia Border Gateway Protocol for Internet Routing 4A0-102 (banco propio según el temario)",
-  "preguntas": 41
+  "preguntas": 53
  },
  {
   "id": "4A0-103-P",
   "ruta": "bancos/4A0-103-P/",
   "titulo": "Nokia Multiprotocol Label Switching 4A0-103 (banco propio según el temario)",
-  "preguntas": 40
+  "preguntas": 52
  },
  {
   "id": "4A0-104-P",
   "ruta": "bancos/4A0-104-P/",
   "titulo": "Nokia Services Architecture 4A0-104 (banco propio según el temario)",
-  "preguntas": 40
+  "preguntas": 52
  },
  {
   "id": "4A0-105-P",
@@ -104,7 +104,7 @@
   "id": "4A0-106-P",
   "ruta": "bancos/4A0-106-P/",
   "titulo": "Nokia Virtual Private Routed Networks 4A0-106 (banco propio según el temario)",
-  "preguntas": 40
+  "preguntas": 52
  },
  {
   "id": "4A0-107-P",
@@ -116,13 +116,13 @@
   "id": "4A0-112-P",
   "ruta": "bancos/4A0-112-P/",
   "titulo": "Nokia IS-IS Routing Protocol 4A0-112 (banco propio según el temario)",
-  "preguntas": 40
+  "preguntas": 52
  },
  {
   "id": "4A0-113-P",
   "ruta": "bancos/4A0-113-P/",
   "titulo": "Nokia OSPF Routing Protocol 4A0-113 (banco propio según el temario)",
-  "preguntas": 40
+  "preguntas": 52
  },
  {
   "id": "4A0-114-P",
@@ -146,19 +146,19 @@
   "id": "4A0-C02-P",
   "ruta": "bancos/4A0-C02-P/",
   "titulo": "Nokia SRA Composite Exam 4A0-C02 (banco propio según el temario)",
-  "preguntas": 161
+  "preguntas": 185
  },
  {
   "id": "4A0-C03-P",
   "ruta": "bancos/4A0-C03-P/",
   "titulo": "Nokia NRS II Composite Exam, IS-IS 4A0-C03 (banco propio según el temario)",
-  "preguntas": 145
+  "preguntas": 181
  },
  {
   "id": "4A0-C04-P",
   "ruta": "bancos/4A0-C04-P/",
   "titulo": "Nokia NRS II Composite Exam, OSPF 4A0-C04 (banco propio según el temario)",
-  "preguntas": 145
+  "preguntas": 181
  },
  {
   "id": "4A0-D01-P",
@@ -261,5 +261,11 @@
   "ruta": "bancos/GCP-PCNE/",
   "titulo": "Google Cloud Professional Cloud Network Engineer (banco propio según el temario oficial)",
   "preguntas": 64
+ },
+ {
+  "id": "XK0-006",
+  "ruta": "bancos/XK0-006/",
+  "titulo": "CompTIA Linux+ XK0-006 V8 (banco propio según el temario oficial)",
+  "preguntas": 108
  }
 ]
