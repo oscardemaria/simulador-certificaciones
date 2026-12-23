@@ -351,7 +351,7 @@ const mo=new MutationObserver(()=>hydrate(document.body));mo.observe(document.bo
 
 /* ---------- bancos e inicio ---------- */
 /* banks = fichas {key,codigo,titulo,prov,n,own}; el contenido se descarga al elegir el examen */
-const PROV=[[/^(200|300|350|400)-\d/,'Cisco'],[/^(NSE|FCP|FCSS|FCX)/i,'Fortinet'],[/^JN0/i,'Juniper'],[/^4A0/i,'Nokia'],[/^H\d\d-/i,'Huawei'],[/^MTC/i,'MikroTik'],[/^UI-/i,'Ubiquiti'],[/^Cambium/i,'Cambium']];
+const PROV=[[/^(200|300|350|400)-\d/,'Cisco'],[/^(NSE|FCP|FCSS|FCX)/i,'Fortinet'],[/^JN0/i,'Juniper'],[/^4A0/i,'Nokia'],[/^H\d\d-/i,'Huawei'],[/^MTC/i,'MikroTik'],[/^UI-/i,'Ubiquiti'],[/^Cambium/i,'Cambium'],[/^GCP-/i,'Google Cloud'],[/^AZ-\d/i,'Azure'],[/^(CLF|SAA)-C\d/i,'AWS']];
 const MIOS='Mis bancos',provDe=c=>(PROV.find(([re])=>re.test(c))||[0,'Otros'])[1];
 let provF='',selKey=null,selN=0;
 /* bancos propios en IndexedDB: entran imágenes, que no caben en localStorage */

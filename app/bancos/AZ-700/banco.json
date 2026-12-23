@@ -1,0 +1,2762 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "AZ-700",
+  "titulo": "Azure Network Engineer Associate AZ-700 (banco propio según el temario oficial)",
+  "fuente": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)",
+  "puntajeAprobacion": 70,
+  "tiempoMinutos": 100,
+  "preguntasExamen": 50,
+  "nota": "Microsoft publica 700 puntos para aprobar y 100 minutos (120 si el examen trae laboratorios), y dice que la mayoría de sus exámenes tiene entre 40 y 60 preguntas; se usan 50 y 70 % como referencia. Los pesos salen de los rangos oficiales. No contiene preguntas del examen real.",
+  "temas": [
+   {
+    "tema": "1. Core networking infrastructure",
+    "peso": 28
+   },
+   {
+    "tema": "2. Connectivity services",
+    "peso": 23
+   },
+   {
+    "tema": "3. Application delivery services",
+    "peso": 18
+   },
+   {
+    "tema": "4. Private access to Azure services",
+    "peso": 13
+   },
+   {
+    "tema": "5. Network security services",
+    "peso": 18
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "AZ-700-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "How many IP addresses can virtual machines use in a /27 subnet of an Azure virtual network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "32"
+    },
+    {
+     "id": "B",
+     "texto": "27"
+    },
+    {
+     "id": "C",
+     "texto": "30"
+    },
+    {
+     "id": "D",
+     "texto": "29"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Azure reserva cinco direcciones por subred: red, puerta de enlace, dos para DNS y difusión. 32 - 5 = 27.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Direccionamiento IP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Cuántas direcciones IP pueden usar las máquinas virtuales en una subred /27 de una red virtual de Azure?"
+   }
+  },
+  {
+   "id": "AZ-700-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "Which exact name must the subnet have to host a VPN gateway or an ExpressRoute gateway?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AzureGatewaySubnet"
+    },
+    {
+     "id": "B",
+     "texto": "GatewaySubnet"
+    },
+    {
+     "id": "C",
+     "texto": "HubSubnet"
+    },
+    {
+     "id": "D",
+     "texto": "VpnSubnet"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Azure exige el nombre GatewaySubnet. Se recomienda /27 o mayor, sin otras máquinas dentro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Direccionamiento IP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué nombre exacto debe tener la subred que aloja una puerta de enlace VPN o ExpressRoute?"
+   }
+  },
+  {
+   "id": "AZ-700-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "What does the delegation of a subnet to a service do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It lets a PaaS service deploy its resources into the subnet"
+    },
+    {
+     "id": "B",
+     "texto": "It advertises the subnet to the internet with its own ASN"
+    },
+    {
+     "id": "C",
+     "texto": "It gives a user permission to assign roles in the subnet"
+    },
+    {
+     "id": "D",
+     "texto": "It transfers the billing of the subnet to another tenant"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Autoriza a un servicio PaaS (por ejemplo, Azure SQL Managed Instance) a inyectar sus recursos y reglas en la subred.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Direccionamiento IP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace la delegación de una subred a un servicio?",
+    "opciones": {
+     "A": "Permite que un servicio PaaS despliegue sus recursos en la subred",
+     "B": "Anuncia la subred a Internet con su propio ASN",
+     "C": "Da permiso a un usuario para asignar roles en la subred",
+     "D": "Transfiere la facturación de la subred a otro inquilino"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "A partner must allow the outbound addresses of 12 public services in its firewall, with a single rule. What should the company use?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Twelve dynamic public addresses"
+    },
+    {
+     "id": "B",
+     "texto": "A private DNS zone with 12 records"
+    },
+    {
+     "id": "C",
+     "texto": "An application security group"
+    },
+    {
+     "id": "D",
+     "texto": "A public IP address prefix"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un prefijo reserva un bloque contiguo de direcciones públicas, que el socio permite como un único rango.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Direccionamiento IP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Un socio debe permitir en su firewall las direcciones de salida de 12 servicios públicos con una sola regla. ¿Qué debe usar la empresa?",
+    "opciones": {
+     "A": "Doce direcciones públicas dinámicas",
+     "B": "Una zona DNS privada con 12 registros",
+     "C": "Un grupo de seguridad de aplicaciones",
+     "D": "Un prefijo de direcciones IP públicas"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "A company wants to keep using its own registered public range for services in Azure. Which feature allows this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure Extended Network"
+    },
+    {
+     "id": "B",
+     "texto": "Azure NAT Gateway"
+    },
+    {
+     "id": "C",
+     "texto": "Service endpoint policy"
+    },
+    {
+     "id": "D",
+     "texto": "Custom IP address prefix"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El prefijo de IP personalizado (BYOIP) valida la propiedad del rango y Microsoft lo anuncia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Direccionamiento IP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una empresa quiere seguir usando su propio rango público registrado para servicios en Azure. ¿Qué función lo permite?",
+    "opciones": {
+     "C": "Directiva de punto de conexión de servicio",
+     "D": "Prefijo de direcciones IP personalizado"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "VMs in a VNet must register their names automatically in a private DNS zone. What is required?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A public DNS zone with the same name"
+    },
+    {
+     "id": "B",
+     "texto": "A VNet link with auto-registration enabled"
+    },
+    {
+     "id": "C",
+     "texto": "An NSG rule that allows UDP port 53"
+    },
+    {
+     "id": "D",
+     "texto": "An outbound endpoint for each VM"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El registro automático se activa en el vínculo entre la zona y la VNet. Cada VNet admite una sola zona con registro automático.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Resolución de nombres",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Las VM de una VNet deben registrar sus nombres automáticamente en una zona DNS privada. ¿Qué se necesita?",
+    "opciones": {
+     "A": "Una zona DNS pública con el mismo nombre",
+     "B": "Un vínculo de VNet con registro automático",
+     "C": "Una regla de NSG que permita el puerto UDP 53",
+     "D": "Un punto de conexión de salida por cada VM"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "On-premises servers must resolve names in Azure private DNS zones, and no DNS VM may be deployed. What should be configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An outbound endpoint of Azure DNS Private Resolver"
+    },
+    {
+     "id": "B",
+     "texto": "An inbound endpoint of Azure DNS Private Resolver"
+    },
+    {
+     "id": "C",
+     "texto": "A delegation from the public zone to the private zone"
+    },
+    {
+     "id": "D",
+     "texto": "Conditional forwarding straight to 168.63.129.16"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El punto de conexión de entrada recibe consultas desde la red local. El de salida, con un conjunto de reglas, reenvía desde Azure hacia fuera.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Resolución de nombres",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Los servidores locales deben resolver nombres de zonas DNS privadas de Azure sin desplegar una VM de DNS. ¿Qué hay que configurar?",
+    "opciones": {
+     "A": "Un punto de salida de Azure DNS Private Resolver",
+     "B": "Un punto de entrada de Azure DNS Private Resolver",
+     "C": "Una delegación de la zona pública a la zona privada",
+     "D": "Un reenvío condicional directo a 168.63.129.16"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "Which IP address represents the DNS service that Azure provides inside each virtual network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "168.63.129.16"
+    },
+    {
+     "id": "B",
+     "texto": "100.64.0.10"
+    },
+    {
+     "id": "C",
+     "texto": "169.254.169.254"
+    },
+    {
+     "id": "D",
+     "texto": "192.168.100.1"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "168.63.129.16 es una IP virtual de plataforma. También es el origen de los sondeos de Load Balancer. No es accesible desde la red local.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Resolución de nombres",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué dirección IP representa el servicio DNS que Azure ofrece dentro de cada red virtual?"
+   }
+  },
+  {
+   "id": "AZ-700-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "VNet A is peered with VNet B, and VNet B is peered with VNet C. Can A reach C with only this configuration?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "No, because a VNet admits only one peering"
+    },
+    {
+     "id": "B",
+     "texto": "Yes, because Azure adds the routes by itself"
+    },
+    {
+     "id": "C",
+     "texto": "Yes, if the three VNets are in one region"
+    },
+    {
+     "id": "D",
+     "texto": "No, because VNet peering is not transitive"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El emparejamiento no es transitivo. Hace falta emparejar A con C, usar un NVA o Azure Firewall con rutas, o Virtual WAN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Conectividad y enrutamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "La VNet A está emparejada con la B y la B con la C. ¿A puede llegar a C solo con esta configuración?",
+    "opciones": {
+     "A": "No, porque una VNet admite un solo emparejamiento",
+     "B": "Sí, porque Azure agrega las rutas por su cuenta",
+     "C": "Sí, si las tres VNet están en una región",
+     "D": "No, porque el emparejamiento no es transitivo"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "Spoke VNets must use the VPN gateway of the hub. Which peering settings are needed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Allow gateway transit in the hub and use remote gateways in the spoke"
+    },
+    {
+     "id": "B",
+     "texto": "Block virtual network access in the hub and use BGP in each spoke"
+    },
+    {
+     "id": "C",
+     "texto": "Allow forwarded traffic in the hub and deploy one gateway per spoke"
+    },
+    {
+     "id": "D",
+     "texto": "Use remote gateways in the hub and allow gateway transit in the spoke"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En el lado del hub se permite el tránsito de puerta de enlace y en el lado del spoke se usan las puertas de enlace remotas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Conectividad y enrutamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Las VNet radiales deben usar la puerta de enlace VPN del concentrador. ¿Qué opciones del emparejamiento se necesitan?",
+    "opciones": {
+     "A": "Permitir tránsito de puerta de enlace en el hub y usar puertas remotas en el spoke",
+     "B": "Bloquear el acceso a la red virtual en el hub y usar BGP en cada spoke",
+     "C": "Permitir tráfico reenviado en el hub y desplegar una puerta por spoke",
+     "D": "Usar puertas de enlace remotas en el hub y permitir tránsito en el spoke"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "A subnet has these routes. Where does a packet to 10.20.5.9 go?\n\n10.20.0.0/16   Virtual network gateway   (BGP)\n10.20.5.0/24   Virtual network gateway   (BGP)\n10.20.0.0/16   Virtual appliance 10.0.1.4 (User)\n0.0.0.0/0      Internet                  (Default)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To the virtual network gateway"
+    },
+    {
+     "id": "B",
+     "texto": "To the virtual appliance 10.0.1.4"
+    },
+    {
+     "id": "C",
+     "texto": "Nowhere, because the routes conflict"
+    },
+    {
+     "id": "D",
+     "texto": "To the internet by default route"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Primero gana el prefijo más largo: /24 por BGP. La preferencia usuario, BGP, sistema solo decide entre prefijos iguales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Conectividad y enrutamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una subred tiene estas rutas. ¿A dónde va un paquete con destino 10.20.5.9?\n\n10.20.0.0/16   Virtual network gateway   (BGP)\n10.20.5.0/24   Virtual network gateway   (BGP)\n10.20.0.0/16   Virtual appliance 10.0.1.4 (User)\n0.0.0.0/0      Internet                  (Default)",
+    "opciones": {
+     "A": "A la puerta de enlace de red virtual",
+     "B": "Al dispositivo virtual 10.0.1.4",
+     "C": "A ningún lado, porque las rutas chocan",
+     "D": "A Internet por la ruta predeterminada"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "Which route does Azure prefer when a user-defined route, a BGP route, and a system route have the same prefix?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The BGP route"
+    },
+    {
+     "id": "B",
+     "texto": "The most recent route"
+    },
+    {
+     "id": "C",
+     "texto": "The user-defined route"
+    },
+    {
+     "id": "D",
+     "texto": "The system route"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con prefijos iguales el orden es: definida por el usuario, BGP y sistema.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Conectividad y enrutamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué ruta prefiere Azure cuando una ruta definida por el usuario, una de BGP y una del sistema tienen el mismo prefijo?",
+    "opciones": {
+     "A": "La ruta de BGP",
+     "B": "La ruta más reciente",
+     "C": "La ruta definida por el usuario",
+     "D": "La ruta del sistema"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "An SD-WAN appliance in a VNet must exchange routes dynamically with Azure, without manual route tables. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure Route Server"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Network Watcher"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Private Link"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Traffic Manager"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Azure Route Server habla BGP con el NVA y programa las rutas aprendidas en la VNet. No reenvía tráfico de datos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Conectividad y enrutamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Un equipo SD-WAN en una VNet debe intercambiar rutas con Azure de forma dinámica, sin tablas de rutas manuales. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "AZ-700-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "A route table sends 0.0.0.0/0 to the on-premises network through the VPN gateway. What is this design called?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Gateway transit"
+    },
+    {
+     "id": "B",
+     "texto": "Service chaining"
+    },
+    {
+     "id": "C",
+     "texto": "Forced tunneling"
+    },
+    {
+     "id": "D",
+     "texto": "Split tunneling"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La tunelización forzada obliga a que el tráfico a Internet pase por la red local para su inspección.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Conectividad y enrutamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una tabla de rutas envía 0.0.0.0/0 a la red local por la puerta de enlace VPN. ¿Cómo se llama este diseño?",
+    "opciones": {
+     "A": "Tránsito de puerta de enlace",
+     "B": "Encadenamiento de servicios",
+     "C": "Tunelización forzada",
+     "D": "Tunelización dividida"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "VMs without public addresses open thousands of connections to one API and exhaust SNAT ports. What is the recommended solution?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Associate a NAT gateway with the subnet"
+    },
+    {
+     "id": "B",
+     "texto": "Rely on the default outbound access"
+    },
+    {
+     "id": "C",
+     "texto": "Associate a second NSG with the subnet"
+    },
+    {
+     "id": "D",
+     "texto": "Add a DNS server in the same subnet"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NAT Gateway asigna puertos dinámicamente entre toda la subred, con hasta 16 IP públicas, y tiene prioridad sobre las reglas de salida del balanceador.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Conectividad y enrutamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Unas VM sin IP pública abren miles de conexiones a una misma API y agotan los puertos SNAT. ¿Cuál es la solución recomendada?",
+    "opciones": {
+     "A": "Asociar una puerta NAT a la subred",
+     "B": "Confiar en el acceso de salida predeterminado",
+     "C": "Asociar un segundo NSG a la subred",
+     "D": "Agregar un servidor DNS en la misma subred"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "Which NAT gateway SKU survives the failure of one availability zone without extra gateways?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "StandardV2"
+    },
+    {
+     "id": "B",
+     "texto": "Standard"
+    },
+    {
+     "id": "C",
+     "texto": "Basic"
+    },
+    {
+     "id": "D",
+     "texto": "Premium"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "StandardV2 tiene redundancia de zona y admite IPv6. Standard es zonal o sin zona. No se puede actualizar en el lugar: hay que crear una nueva.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Conectividad y enrutamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué SKU de NAT Gateway sobrevive a la falla de una zona de disponibilidad sin puertas adicionales?"
+   }
+  },
+  {
+   "id": "AZ-700-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "A company must connect 80 VNets in a mesh and keep new VNets connected automatically. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure Network Watcher"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Route Server"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Virtual Network Manager"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Traffic Manager"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Virtual Network Manager aplica la topología a grupos de red, cuya pertenencia puede ser dinámica con Azure Policy. La malla no aparece como emparejamientos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Conectividad y enrutamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una empresa debe conectar 80 VNet en malla y que las nuevas se conecten solas. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "AZ-700-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "A connection from a VM is being blocked, and the administrator needs to know which NSG rule blocks it. Which Network Watcher tool gives the answer?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Packet capture"
+    },
+    {
+     "id": "B",
+     "texto": "Next hop"
+    },
+    {
+     "id": "C",
+     "texto": "VPN troubleshoot"
+    },
+    {
+     "id": "D",
+     "texto": "IP flow verify"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IP flow verify prueba una tupla de cinco elementos y devuelve la regla que permite o deniega. Next hop muestra la ruta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Monitoreo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Se bloquea una conexión desde una VM y el administrador necesita saber qué regla de NSG la bloquea. ¿Qué herramienta de Network Watcher lo responde?",
+    "opciones": {
+     "A": "Captura de paquetes",
+     "B": "Próximo salto",
+     "C": "Solución de problemas de VPN",
+     "D": "Comprobación del flujo de IP"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "Which tool tests latency and reachability continuously from Azure VMs and on-premises hosts?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Connection monitor"
+    },
+    {
+     "id": "B",
+     "texto": "IP flow verify"
+    },
+    {
+     "id": "C",
+     "texto": "Topology"
+    },
+    {
+     "id": "D",
+     "texto": "Effective security rules"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Connection monitor hace pruebas continuas y genera alertas. IP flow verify es una prueba puntual.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Core networking infrastructure",
+   "subtema": "Monitoreo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta prueba de forma continua la latencia y el alcance desde VM de Azure y equipos locales?",
+    "opciones": {
+     "A": "Monitor de conexión",
+     "B": "Comprobación del flujo de IP",
+     "C": "Topología",
+     "D": "Reglas de seguridad vigentes"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "Which gateway type is needed to use BGP and several site-to-site tunnels?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Zone-based"
+    },
+    {
+     "id": "B",
+     "texto": "Policy-based"
+    },
+    {
+     "id": "C",
+     "texto": "Route-based"
+    },
+    {
+     "id": "D",
+     "texto": "Certificate-based"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las VPN basadas en rutas usan IKEv2, selectores de cualquiera a cualquiera y admiten BGP. Las basadas en directivas son muy limitadas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Connectivity services",
+   "subtema": "VPN de sitio a sitio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de puerta de enlace se necesita para usar BGP y varios túneles de sitio a sitio?",
+    "opciones": {
+     "A": "Basada en zonas",
+     "B": "Basada en directivas",
+     "C": "Basada en rutas",
+     "D": "Basada en certificados"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "What does a local network gateway represent?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The on-premises VPN device and its prefixes"
+    },
+    {
+     "id": "B",
+     "texto": "The default gateway of each virtual subnet"
+    },
+    {
+     "id": "C",
+     "texto": "The Azure gateway and its public addresses"
+    },
+    {
+     "id": "D",
+     "texto": "The first router of the ExpressRoute provider"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es el objeto de Azure con la IP pública (o FQDN) y los prefijos del sitio remoto, o su par BGP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Connectivity services",
+   "subtema": "VPN de sitio a sitio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué representa una puerta de enlace de red local?",
+    "opciones": {
+     "A": "El equipo VPN local y sus prefijos",
+     "B": "La puerta predeterminada de cada subred virtual",
+     "C": "La puerta de enlace de Azure y sus IP públicas",
+     "D": "El primer router del proveedor de ExpressRoute"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "Which design keeps both gateway instances forwarding traffic at the same time?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Active-standby gateway"
+    },
+    {
+     "id": "B",
+     "texto": "Active-active gateway"
+    },
+    {
+     "id": "C",
+     "texto": "Basic SKU gateway"
+    },
+    {
+     "id": "D",
+     "texto": "Policy-based gateway"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En activo-activo cada instancia tiene su IP pública y su túnel. En activo-en espera, una instancia toma el control si falla la otra.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Connectivity services",
+   "subtema": "VPN de sitio a sitio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué diseño mantiene las dos instancias de la puerta de enlace reenviando tráfico a la vez?",
+    "opciones": {
+     "A": "Puerta de enlace activo-en espera",
+     "B": "Puerta de enlace activo-activo",
+     "C": "Puerta de enlace con SKU Basic",
+     "D": "Puerta de enlace basada en directivas"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "A tunnel does not come up, and the on-premises device reports \"no proposal chosen\". What should be checked first?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The DNS suffix of the virtual machines"
+    },
+    {
+     "id": "B",
+     "texto": "The BGP communities on each side"
+    },
+    {
+     "id": "C",
+     "texto": "The size of the application subnet"
+    },
+    {
+     "id": "D",
+     "texto": "The IPsec/IKE parameters on each side"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El mensaje indica que las propuestas de cifrado, integridad o grupo DH no coinciden. Se corrige con una directiva IPsec/IKE personalizada o ajustando el equipo local.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Connectivity services",
+   "subtema": "VPN de sitio a sitio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Un túnel no se establece y el equipo local informa \"no proposal chosen\". ¿Qué se debe revisar primero?",
+    "opciones": {
+     "A": "El sufijo DNS de las máquinas virtuales",
+     "B": "Las comunidades BGP de cada lado",
+     "C": "El tamaño de la subred de la aplicación",
+     "D": "Los parámetros IPsec/IKE de cada lado"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "Which feature stretches an on-premises subnet into Azure so that VMs keep their IP addresses?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure Extended Network"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Private Link"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Route Server"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Virtual WAN"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Azure Extended Network usa un túnel VXLAN entre dos VM Windows Server que actúan como dispositivos virtuales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Connectivity services",
+   "subtema": "VPN de sitio a sitio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué función extiende una subred local a Azure para que las VM conserven sus direcciones IP?"
+   }
+  },
+  {
+   "id": "AZ-700-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Remote users must sign in to the point-to-site VPN with Microsoft Entra ID. Which tunnel type is required?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SSTP"
+    },
+    {
+     "id": "B",
+     "texto": "OpenVPN"
+    },
+    {
+     "id": "C",
+     "texto": "IKEv2"
+    },
+    {
+     "id": "D",
+     "texto": "L2TP/IPsec"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La autenticación con Entra ID solo funciona con OpenVPN y el Azure VPN Client.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Connectivity services",
+   "subtema": "VPN de punto a sitio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Los usuarios remotos deben iniciar sesión en la VPN de punto a sitio con Microsoft Entra ID. ¿Qué tipo de túnel se requiere?"
+   }
+  },
+  {
+   "id": "AZ-700-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "After a new VNet peering is added, connected VPN clients cannot reach the new VNet. What should the administrator do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Add a public address to each machine in the VNet"
+    },
+    {
+     "id": "B",
+     "texto": "Delete the GatewaySubnet and create it once more"
+    },
+    {
+     "id": "C",
+     "texto": "Change the shared key of the local network gateway"
+    },
+    {
+     "id": "D",
+     "texto": "Reinstall the VPN client configuration package"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las rutas del cliente se generan con el paquete de configuración. Tras un cambio de topología hay que descargarlo e instalarlo de nuevo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Connectivity services",
+   "subtema": "VPN de punto a sitio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Tras agregar un emparejamiento de VNet, los clientes VPN no llegan a la VNet nueva. ¿Qué debe hacer el administrador?",
+    "opciones": {
+     "A": "Agregar una IP pública a cada máquina de la VNet",
+     "B": "Eliminar la GatewaySubnet y crearla otra vez",
+     "C": "Cambiar la clave compartida de la puerta de red local",
+     "D": "Reinstalar el paquete de configuración del cliente VPN"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "Which ExpressRoute peering gives access to VMs in virtual networks?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Microsoft peering"
+    },
+    {
+     "id": "B",
+     "texto": "Virtual network peering"
+    },
+    {
+     "id": "C",
+     "texto": "Azure private peering"
+    },
+    {
+     "id": "D",
+     "texto": "Azure public peering"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El emparejamiento privado llega a las VNet. El de Microsoft llega a servicios públicos, como Azure Storage.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Connectivity services",
+   "subtema": "ExpressRoute",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué emparejamiento de ExpressRoute da acceso a las VM de las redes virtuales?",
+    "opciones": {
+     "A": "Emparejamiento de Microsoft",
+     "B": "Emparejamiento de redes virtuales",
+     "C": "Emparejamiento privado de Azure",
+     "D": "Emparejamiento público de Azure"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "Two offices in different countries each have an ExpressRoute circuit, and they must talk to each other over the Microsoft network. What should be enabled?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ExpressRoute Direct"
+    },
+    {
+     "id": "B",
+     "texto": "ExpressRoute Global Reach"
+    },
+    {
+     "id": "C",
+     "texto": "ExpressRoute FastPath"
+    },
+    {
+     "id": "D",
+     "texto": "ExpressRoute Local"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Global Reach enlaza circuitos entre sí, de red local a red local. FastPath mejora la ruta de datos hacia la VNet.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Connectivity services",
+   "subtema": "ExpressRoute",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Dos oficinas en países distintos tienen cada una su circuito ExpressRoute y deben comunicarse por la red de Microsoft. ¿Qué hay que activar?"
+   }
+  },
+  {
+   "id": "AZ-700-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "What does ExpressRoute FastPath do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The backup VPN tunnel is created automatically"
+    },
+    {
+     "id": "B",
+     "texto": "Inbound data bypasses the virtual network gateway"
+    },
+    {
+     "id": "C",
+     "texto": "The circuit is provisioned without a provider"
+    },
+    {
+     "id": "D",
+     "texto": "Data is compressed before it enters the circuit"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El tráfico de la red local va directo a las VM y evita la puerta de enlace en la ruta de datos. La puerta sigue haciendo falta para intercambiar rutas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Connectivity services",
+   "subtema": "ExpressRoute",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace ExpressRoute FastPath?",
+    "opciones": {
+     "A": "El túnel VPN de respaldo se crea automáticamente",
+     "B": "Los datos entrantes evitan la puerta de enlace de red virtual",
+     "C": "El circuito se aprovisiona sin un proveedor",
+     "D": "Los datos se comprimen antes de entrar en el circuito"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "A company requires layer 2 encryption on its own ports at the Microsoft edge. Which option supports it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Private peering with longer BGP keys"
+    },
+    {
+     "id": "B",
+     "texto": "ExpressRoute Direct with MACsec"
+    },
+    {
+     "id": "C",
+     "texto": "Microsoft peering with route filters"
+    },
+    {
+     "id": "D",
+     "texto": "ExpressRoute Local with FastPath"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "MACsec está disponible con ExpressRoute Direct, donde el cliente se conecta a puertos dedicados. Con IPsec sobre ExpressRoute el cifrado es de capa 3.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Connectivity services",
+   "subtema": "ExpressRoute",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una empresa exige cifrado de capa 2 en sus propios puertos en el borde de Microsoft. ¿Qué opción lo admite?",
+    "opciones": {
+     "A": "Emparejamiento privado con claves BGP más largas",
+     "B": "ExpressRoute Direct con MACsec",
+     "C": "Emparejamiento de Microsoft con filtros de ruta",
+     "D": "ExpressRoute Local con FastPath"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "The failover between two ExpressRoute links takes up to three minutes. What makes the failure detection faster?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Bidirectional Forwarding Detection"
+    },
+    {
+     "id": "B",
+     "texto": "A larger ExpressRoute gateway SKU"
+    },
+    {
+     "id": "C",
+     "texto": "A longer AS path on the backup link"
+    },
+    {
+     "id": "D",
+     "texto": "A second Microsoft peering"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BFD detecta la pérdida del enlace en menos de un segundo, sin esperar el temporizador hold de BGP (180 segundos).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Connectivity services",
+   "subtema": "ExpressRoute",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "La conmutación entre dos enlaces ExpressRoute tarda hasta tres minutos. ¿Qué acelera la detección de la falla?",
+    "opciones": {
+     "B": "Un SKU mayor de puerta de enlace",
+     "C": "Un AS path más largo en el enlace de respaldo",
+     "D": "Un segundo emparejamiento de Microsoft"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "Which Virtual WAN type supports ExpressRoute, point-to-site users, and transit between VNets through the hub?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Premium"
+    },
+    {
+     "id": "B",
+     "texto": "Developer"
+    },
+    {
+     "id": "C",
+     "texto": "Basic"
+    },
+    {
+     "id": "D",
+     "texto": "Standard"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El tipo Basic solo admite VPN de sitio a sitio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Connectivity services",
+   "subtema": "Virtual WAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de Virtual WAN admite ExpressRoute, usuarios de punto a sitio y tránsito entre VNet a través del concentrador?"
+   }
+  },
+  {
+   "id": "AZ-700-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "A game uses UDP and needs layer 4 distribution among VMs in one region. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure Application Gateway"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Front Door"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Traffic Manager"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Load Balancer"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Load Balancer trabaja en capa 4 con TCP y UDP. Application Gateway y Front Door son de capa 7.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Application delivery services",
+   "subtema": "Load Balancer y Traffic Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Un juego usa UDP y necesita distribución de capa 4 entre VM de una región. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "AZ-700-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "How does Azure Traffic Manager direct users to an endpoint?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With BGP communities"
+    },
+    {
+     "id": "B",
+     "texto": "With source NAT rules"
+    },
+    {
+     "id": "C",
+     "texto": "With DNS answers"
+    },
+    {
+     "id": "D",
+     "texto": "With HTTP redirects"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Responde consultas DNS. El tráfico va directo del cliente al punto de conexión, sin pasar por Traffic Manager.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Application delivery services",
+   "subtema": "Load Balancer y Traffic Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Cómo dirige Azure Traffic Manager a los usuarios hacia un punto de conexión?",
+    "opciones": {
+     "A": "Con comunidades BGP",
+     "B": "Con reglas de NAT de origen",
+     "C": "Con respuestas DNS",
+     "D": "Con redirecciones HTTP"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "Users in the European Union must always be sent to the European endpoint for legal reasons. Which Traffic Manager method fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Priority"
+    },
+    {
+     "id": "B",
+     "texto": "Performance"
+    },
+    {
+     "id": "C",
+     "texto": "Weighted"
+    },
+    {
+     "id": "D",
+     "texto": "Geographic"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El método geográfico decide por la ubicación del origen de la consulta DNS. Performance elige el de menor latencia, que podría estar en otra zona.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Application delivery services",
+   "subtema": "Load Balancer y Traffic Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Por motivos legales, los usuarios de la Unión Europea deben ir siempre al punto de conexión europeo. ¿Qué método de Traffic Manager corresponde?",
+    "opciones": {
+     "A": "Prioridad",
+     "B": "Rendimiento",
+     "C": "Ponderado",
+     "D": "Geográfico"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "Traffic to a public load balancer must pass through third-party firewall appliances transparently. Which component fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Gateway Load Balancer"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Route Server"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Traffic Manager"
+    },
+    {
+     "id": "D",
+     "texto": "Cross-region Load Balancer"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Gateway Load Balancer inserta los NVA en la ruta con encapsulado VXLAN, sin cambiar rutas ni direcciones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Application delivery services",
+   "subtema": "Load Balancer y Traffic Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "El tráfico hacia un balanceador público debe pasar por firewalls de terceros de forma transparente. ¿Qué componente corresponde?"
+   }
+  },
+  {
+   "id": "AZ-700-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "Requests to /images/* must go to one pool and requests to /video/* to another. Which feature of Application Gateway does this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A multi-site listener"
+    },
+    {
+     "id": "B",
+     "texto": "A custom health probe"
+    },
+    {
+     "id": "C",
+     "texto": "A path-based routing rule"
+    },
+    {
+     "id": "D",
+     "texto": "A connection draining setting"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una regla basada en rutas elige el grupo de back-end según la URL. Un listener multisitio decide por nombre de host.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Application delivery services",
+   "subtema": "Application Gateway",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Las solicitudes a /images/* deben ir a un grupo y las de /video/* a otro. ¿Qué función de Application Gateway lo hace?",
+    "opciones": {
+     "A": "Un listener de varios sitios",
+     "B": "Un sondeo de estado personalizado",
+     "C": "Una regla de enrutamiento basada en ruta",
+     "D": "Una opción de purga de conexiones"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Application Gateway returns error 502, and the backend health shows \"Unhealthy\". The app answers 401 on \"/\". What fixes the problem?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A listener on port 443 with a new certificate"
+    },
+    {
+     "id": "B",
+     "texto": "A bigger subnet for the application gateway"
+    },
+    {
+     "id": "C",
+     "texto": "Cookie-based affinity in the backend settings"
+    },
+    {
+     "id": "D",
+     "texto": "A custom probe to a path that answers 200"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El sondeo predeterminado espera códigos 200 a 399. Se crea un sondeo hacia una ruta que responda bien o se amplían los códigos aceptados.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Application delivery services",
+   "subtema": "Application Gateway",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Application Gateway devuelve error 502 y el estado del back-end es \"Unhealthy\". La app responde 401 en \"/\". ¿Qué lo soluciona?",
+    "opciones": {
+     "A": "Un listener en el puerto 443 con un certificado nuevo",
+     "B": "Una subred más grande para la puerta de enlace",
+     "C": "Afinidad basada en cookies en el back-end",
+     "D": "Un sondeo personalizado a una ruta que responda 200"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "Traffic must stay encrypted from the client to the backend server and be inspected in Application Gateway. What should be configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TLS termination only"
+    },
+    {
+     "id": "B",
+     "texto": "End-to-end TLS"
+    },
+    {
+     "id": "C",
+     "texto": "HTTP to HTTPS redirection"
+    },
+    {
+     "id": "D",
+     "texto": "TLS passthrough"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En TLS de extremo a extremo la puerta descifra, aplica las reglas y vuelve a cifrar hacia el back-end (configuración HTTPS).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Application delivery services",
+   "subtema": "Application Gateway",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "El tráfico debe ir cifrado del cliente al servidor de back-end y ser inspeccionado en Application Gateway. ¿Qué hay que configurar?",
+    "opciones": {
+     "A": "Solo terminación TLS",
+     "B": "TLS de extremo a extremo",
+     "C": "Redirección de HTTP a HTTPS",
+     "D": "Paso directo de TLS"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "A global web application needs layer 7 balancing among regions, caching at the edge, and WAF. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure Front Door"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Load Balancer"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Traffic Manager"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Application Gateway"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Front Door es global y de capa 7. Application Gateway es regional.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Application delivery services",
+   "subtema": "Azure Front Door",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una aplicación web global necesita balanceo de capa 7 entre regiones, caché en el borde y WAF. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "AZ-700-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "Azure Front Door must reach an origin that has no public access. What is needed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The Standard tier with rule sets"
+    },
+    {
+     "id": "B",
+     "texto": "A service endpoint in the profile"
+    },
+    {
+     "id": "C",
+     "texto": "A VPN gateway in each edge location"
+    },
+    {
+     "id": "D",
+     "texto": "The Premium tier with Private Link"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La conexión al origen con Private Link requiere el nivel Premium, y hay que aprobar el punto de conexión privado en el origen.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Application delivery services",
+   "subtema": "Azure Front Door",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Azure Front Door debe llegar a un origen sin acceso público. ¿Qué se necesita?",
+    "opciones": {
+     "A": "El nivel Standard con conjuntos de reglas",
+     "B": "Un punto de conexión de servicio en el perfil",
+     "C": "Una puerta VPN en cada ubicación de borde",
+     "D": "El nivel Premium con Private Link"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "After a new version of a logo is published, Azure Front Door still serves the old file. What is the fastest solution?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Disable the health probe"
+    },
+    {
+     "id": "B",
+     "texto": "Purge the cached path"
+    },
+    {
+     "id": "C",
+     "texto": "Renew the TLS certificate"
+    },
+    {
+     "id": "D",
+     "texto": "Change the origin group"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La purga elimina el contenido en caché de las ubicaciones de borde antes de que venza.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Application delivery services",
+   "subtema": "Azure Front Door",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Tras publicar una versión nueva de un logo, Azure Front Door sigue entregando el archivo viejo. ¿Cuál es la solución más rápida?",
+    "opciones": {
+     "A": "Desactivar el sondeo de estado",
+     "B": "Purgar la ruta en caché",
+     "C": "Renovar el certificado TLS",
+     "D": "Cambiar el grupo de orígenes"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "A VM resolves mystorage.blob.core.windows.net to a public address, although a private endpoint exists. What is missing?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A link from the privatelink DNS zone to the VNet"
+    },
+    {
+     "id": "B",
+     "texto": "A user-defined route to the storage account"
+    },
+    {
+     "id": "C",
+     "texto": "A public IP prefix associated with the VM"
+    },
+    {
+     "id": "D",
+     "texto": "A service endpoint for storage in the subnet"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La zona privatelink.blob.core.windows.net debe tener el registro A y estar vinculada a la VNet que hace la consulta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Private access to Azure services",
+   "subtema": "Private Link y puntos de conexión privados",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una VM resuelve mystorage.blob.core.windows.net a una IP pública, aunque existe un punto de conexión privado. ¿Qué falta?",
+    "opciones": {
+     "A": "El vínculo de la zona DNS privatelink con la VNet",
+     "B": "Una ruta de usuario hacia la cuenta de almacenamiento",
+     "C": "Un prefijo de IP pública asociado a la VM",
+     "D": "Un punto de conexión de servicio en la subred"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "On-premises clients connected by ExpressRoute private peering must use Azure SQL without public addresses. Which option works?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A service endpoint"
+    },
+    {
+     "id": "B",
+     "texto": "A route filter"
+    },
+    {
+     "id": "C",
+     "texto": "A NAT gateway"
+    },
+    {
+     "id": "D",
+     "texto": "A private endpoint"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El punto de conexión privado tiene una IP de la VNet, accesible desde la red local. Un service endpoint solo sirve para subredes de Azure.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Private access to Azure services",
+   "subtema": "Private Link y puntos de conexión privados",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Clientes locales conectados por el emparejamiento privado de ExpressRoute deben usar Azure SQL sin IP públicas. ¿Qué opción sirve?",
+    "opciones": {
+     "A": "Un punto de conexión de servicio",
+     "B": "Un filtro de rutas",
+     "C": "Una puerta de enlace NAT",
+     "D": "Un punto de conexión privado"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "A software company wants its customers to reach its service privately from their own VNets. What must the company create?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A service endpoint policy for each customer"
+    },
+    {
+     "id": "B",
+     "texto": "A Private Link service behind a Standard Load Balancer"
+    },
+    {
+     "id": "C",
+     "texto": "A VNet peering with the network of each customer"
+    },
+    {
+     "id": "D",
+     "texto": "A public endpoint with a list of allowed addresses"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El proveedor crea un servicio de Private Link delante de un Standard Load Balancer. Cada cliente crea su punto de conexión privado, que el proveedor aprueba.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Private access to Azure services",
+   "subtema": "Private Link y puntos de conexión privados",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una empresa de software quiere que sus clientes lleguen a su servicio de forma privada desde sus propias VNet. ¿Qué debe crear?",
+    "opciones": {
+     "A": "Una directiva de service endpoint por cada cliente",
+     "B": "Un servicio Private Link tras un Standard Load Balancer",
+     "C": "Un emparejamiento con la red de cada cliente",
+     "D": "Un punto público con una lista de IP permitidas"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "By default, does an NSG on the subnet filter the traffic to a private endpoint?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Yes, the NSG always applies to each private endpoint"
+    },
+    {
+     "id": "B",
+     "texto": "Yes, but only for traffic that comes from the internet"
+    },
+    {
+     "id": "C",
+     "texto": "No, network policies must be enabled in the subnet"
+    },
+    {
+     "id": "D",
+     "texto": "No, and there is no way to filter that traffic"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las directivas de red para puntos de conexión privados vienen desactivadas en la subred. Hay que activarlas para que se apliquen NSG y rutas de usuario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Private access to Azure services",
+   "subtema": "Private Link y puntos de conexión privados",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "De forma predeterminada, ¿un NSG en la subred filtra el tráfico hacia un punto de conexión privado?",
+    "opciones": {
+     "A": "Sí, el NSG se aplica siempre a cada punto privado",
+     "B": "Sí, pero solo para el tráfico que viene de Internet",
+     "C": "No, hay que activar las directivas de red en la subred",
+     "D": "No, y no hay forma de filtrar ese tráfico"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "Which statement compares private endpoints with service endpoints correctly?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only the private endpoint uses an IP address of the VNet"
+    },
+    {
+     "id": "B",
+     "texto": "Only the private endpoint is free and has no hourly charge"
+    },
+    {
+     "id": "C",
+     "texto": "Only the service endpoint uses an IP address of the VNet"
+    },
+    {
+     "id": "D",
+     "texto": "Only the service endpoint works from on-premises networks"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El privado pone una IP de la VNet para un recurso concreto. El de servicio mantiene la IP pública del destino y extiende la identidad de la subred.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Private access to Azure services",
+   "subtema": "Private Link y puntos de conexión privados",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación compara correctamente los puntos de conexión privados con los de servicio?",
+    "opciones": {
+     "A": "Solo el privado usa una dirección IP de la VNet",
+     "B": "Solo el privado es gratuito y sin cargo por hora",
+     "C": "Solo el de servicio usa una dirección IP de la VNet",
+     "D": "Solo el de servicio funciona desde redes locales"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "A subnet with a service endpoint must reach only the company's own storage accounts. What should be added?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An application security group"
+    },
+    {
+     "id": "B",
+     "texto": "A service endpoint policy"
+    },
+    {
+     "id": "C",
+     "texto": "A private DNS zone"
+    },
+    {
+     "id": "D",
+     "texto": "A second service endpoint"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La directiva de punto de conexión de servicio limita qué cuentas de Azure Storage se alcanzan y reduce el riesgo de fuga de datos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Private access to Azure services",
+   "subtema": "Puntos de conexión de servicio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una subred con service endpoint debe llegar solo a las cuentas de almacenamiento de la empresa. ¿Qué hay que agregar?",
+    "opciones": {
+     "A": "Un grupo de seguridad de aplicaciones",
+     "B": "Una directiva de punto de conexión de servicio",
+     "C": "Una zona DNS privada",
+     "D": "Un segundo punto de conexión de servicio"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "After enabling a service endpoint in a subnet, which additional step restricts a storage account to that subnet?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Add a virtual network rule in the storage firewall"
+    },
+    {
+     "id": "B",
+     "texto": "Assign a static public address to each virtual machine"
+    },
+    {
+     "id": "C",
+     "texto": "Create an A record for the account in a public zone"
+    },
+    {
+     "id": "D",
+     "texto": "Move the storage account to the same resource group"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El endpoint identifica el origen, pero la restricción se hace en el firewall de la cuenta con una regla de red virtual.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Private access to Azure services",
+   "subtema": "Puntos de conexión de servicio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Tras activar un service endpoint en una subred, ¿qué paso adicional limita una cuenta de almacenamiento a esa subred?",
+    "opciones": {
+     "A": "Agregar una regla de red virtual en el firewall de la cuenta",
+     "B": "Asignar una IP pública estática a cada máquina virtual",
+     "C": "Crear un registro A de la cuenta en una zona pública",
+     "D": "Mover la cuenta al mismo grupo de recursos"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "What is a reason to choose a service endpoint instead of a private endpoint?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It has no additional charge"
+    },
+    {
+     "id": "B",
+     "texto": "It hides the public endpoint"
+    },
+    {
+     "id": "C",
+     "texto": "It connects to one single resource"
+    },
+    {
+     "id": "D",
+     "texto": "It works through a VPN tunnel"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El service endpoint no tiene costo adicional y no requiere DNS privado. A cambio, no sirve desde la red local.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Private access to Azure services",
+   "subtema": "Puntos de conexión de servicio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es una razón para elegir un service endpoint en lugar de un punto de conexión privado?",
+    "opciones": {
+     "A": "No tiene cargo adicional",
+     "B": "Oculta el punto de conexión público",
+     "C": "Conecta con un único recurso",
+     "D": "Funciona a través de un túnel VPN"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "An NSG has these inbound rules. What happens to TCP traffic from 10.1.1.5 to port 443?\n\n200   Deny    10.1.0.0/16   *     443\n300   Allow   10.1.1.0/24   *     443\n65000 Allow   VirtualNetwork  VirtualNetwork  *",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It is allowed by rule 65000"
+    },
+    {
+     "id": "B",
+     "texto": "It is denied by rule 200"
+    },
+    {
+     "id": "C",
+     "texto": "It is denied by a default rule"
+    },
+    {
+     "id": "D",
+     "texto": "It is allowed by rule 300"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se evalúa desde el número de prioridad más bajo y se detiene en la primera coincidencia. No importa qué rango es más específico.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Network security services",
+   "subtema": "Grupos de seguridad de red",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Un NSG tiene estas reglas de entrada. ¿Qué pasa con el tráfico TCP de 10.1.1.5 al puerto 443?\n\n200   Deny    10.1.0.0/16   *     443\n300   Allow   10.1.1.0/24   *     443\n65000 Allow   VirtualNetwork  VirtualNetwork  *",
+    "opciones": {
+     "A": "Lo permite la regla 65000",
+     "B": "Lo deniega la regla 200",
+     "C": "Lo deniega una regla predeterminada",
+     "D": "Lo permite la regla 300"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "Rules must refer to \"web servers\" and \"database servers\" without listing IP addresses. What should be used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Service tags"
+    },
+    {
+     "id": "B",
+     "texto": "Application security groups"
+    },
+    {
+     "id": "C",
+     "texto": "Management groups"
+    },
+    {
+     "id": "D",
+     "texto": "Public IP prefixes"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un ASG agrupa interfaces de red por función y se usa como origen o destino en las reglas de NSG.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Network security services",
+   "subtema": "Grupos de seguridad de red",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Las reglas deben referirse a \"servidores web\" y \"servidores de base\" sin listar direcciones IP. ¿Qué se debe usar?",
+    "opciones": {
+     "A": "Etiquetas de servicio",
+     "B": "Grupos de seguridad de aplicaciones",
+     "C": "Grupos de administración",
+     "D": "Prefijos de IP pública"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "The security team must block RDP from the internet in all VNets, even if a team opens it in its NSG. Which feature fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Default security rules in each of the NSGs"
+    },
+    {
+     "id": "B",
+     "texto": "Application security groups in each of the VNets"
+    },
+    {
+     "id": "C",
+     "texto": "User-defined routes with next hop type None"
+    },
+    {
+     "id": "D",
+     "texto": "Security admin rules in Virtual Network Manager"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las reglas de administración de seguridad se evalúan antes que los NSG. Con Deny, el tráfico se corta ahí.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Network security services",
+   "subtema": "Grupos de seguridad de red",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "El equipo de seguridad debe bloquear RDP desde Internet en todas las VNet, aunque un equipo lo abra en su NSG. ¿Qué función corresponde?",
+    "opciones": {
+     "A": "Reglas de seguridad predeterminadas en cada NSG",
+     "B": "Grupos de seguridad de aplicaciones en cada VNet",
+     "C": "Rutas de usuario con próximo salto de tipo None",
+     "D": "Reglas de administración en Virtual Network Manager"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "Administrators must connect to VMs by RDP and SSH from the portal, without public IP addresses on the VMs. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure Firewall"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Front Door"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Bastion"
+    },
+    {
+     "id": "D",
+     "texto": "Azure NAT Gateway"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Azure Bastion se despliega en AzureBastionSubnet y publica RDP y SSH sobre TLS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Network security services",
+   "subtema": "Grupos de seguridad de red",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Los administradores deben conectarse a VM por RDP y SSH desde el portal, sin IP públicas en las VM. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "AZ-700-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "Which log type replaces NSG flow logs and records traffic at the virtual network level?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Resource Health events"
+    },
+    {
+     "id": "B",
+     "texto": "Connection monitor tests"
+    },
+    {
+     "id": "C",
+     "texto": "Virtual network flow logs"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Activity Log"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los registros de flujo de red virtual no dependen de tener un NSG en cada subred o interfaz. Se analizan con Traffic Analytics.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Network security services",
+   "subtema": "Grupos de seguridad de red",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de registro reemplaza a los registros de flujo de NSG y anota el tráfico a nivel de red virtual?",
+    "opciones": {
+     "A": "Eventos de Resource Health",
+     "B": "Pruebas del monitor de conexión",
+     "C": "Registros de flujo de red virtual",
+     "D": "Registro de actividad de Azure"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "In which order does Azure Firewall process rule types?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "DNAT, network, application"
+    },
+    {
+     "id": "B",
+     "texto": "Network, application, DNAT"
+    },
+    {
+     "id": "C",
+     "texto": "Application, network, DNAT"
+    },
+    {
+     "id": "D",
+     "texto": "Network, DNAT, application"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Primero DNAT, luego red y por último aplicación. Si una regla de red permite el tráfico, no se evalúan las de aplicación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Network security services",
+   "subtema": "Azure Firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿En qué orden procesa Azure Firewall los tipos de reglas?",
+    "opciones": {
+     "A": "DNAT, red, aplicación",
+     "B": "Red, aplicación, DNAT",
+     "C": "Aplicación, red, DNAT",
+     "D": "Red, DNAT, aplicación"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "A company needs TLS inspection and signature-based intrusion prevention in Azure Firewall. Which SKU is required?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Premium"
+    },
+    {
+     "id": "B",
+     "texto": "Basic"
+    },
+    {
+     "id": "C",
+     "texto": "Enterprise"
+    },
+    {
+     "id": "D",
+     "texto": "Standard"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Premium agrega inspección TLS, IDPS, filtrado por URL completa y categorías web avanzadas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Network security services",
+   "subtema": "Azure Firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una empresa necesita inspección TLS y prevención de intrusiones por firmas en Azure Firewall. ¿Qué SKU se requiere?"
+   }
+  },
+  {
+   "id": "AZ-700-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "What is a secured virtual hub?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A Virtual WAN hub with Azure Firewall inside"
+    },
+    {
+     "id": "B",
+     "texto": "A VNet in which each subnet has its own NSG"
+    },
+    {
+     "id": "C",
+     "texto": "An ExpressRoute circuit with MACsec enabled"
+    },
+    {
+     "id": "D",
+     "texto": "A Bastion host shared by several networks"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es un concentrador de Virtual WAN con directivas de seguridad y enrutamiento de Azure Firewall Manager.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Network security services",
+   "subtema": "Azure Firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué es un centro virtual protegido?",
+    "opciones": {
+     "A": "Un concentrador de Virtual WAN con Azure Firewall",
+     "B": "Una VNet en la que cada subred tiene su NSG",
+     "C": "Un circuito ExpressRoute con MACsec activado",
+     "D": "Un host de Bastion compartido por varias redes"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "A new WAF policy must record suspicious requests without blocking real users. Which mode should be used first?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Detection"
+    },
+    {
+     "id": "B",
+     "texto": "Prevention"
+    },
+    {
+     "id": "C",
+     "texto": "Learning"
+    },
+    {
+     "id": "D",
+     "texto": "Passthrough"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Detection registra y no bloquea, útil para ajustar exclusiones. Luego se pasa a Prevention.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Network security services",
+   "subtema": "Web Application Firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una directiva de WAF nueva debe registrar solicitudes sospechosas sin bloquear a usuarios reales. ¿Qué modo se usa primero?",
+    "opciones": {
+     "A": "Detección",
+     "B": "Prevención",
+     "C": "Aprendizaje",
+     "D": "Paso directo"
+    }
+   }
+  },
+  {
+   "id": "AZ-700-0060",
+   "numero": 60,
+   "tipo": "multiple",
+   "enunciado": "With which services can an Azure WAF policy be associated? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure Application Gateway"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Load Balancer"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Front Door"
+    },
+    {
+     "id": "D",
+     "texto": "Azure NAT Gateway"
+    },
+    {
+     "id": "E",
+     "texto": "Azure VPN Gateway"
+    }
+   ],
+   "correctas": [
+    "A",
+    "C"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "WAF protege HTTP y HTTPS, por eso se asocia a servicios de capa 7.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Network security services",
+   "subtema": "Web Application Firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-700 (27 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Con qué servicios se puede asociar una directiva de Azure WAF? (Elige dos.)"
+   }
+  }
+ ]
+}

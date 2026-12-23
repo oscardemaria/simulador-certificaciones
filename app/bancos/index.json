@@ -117,5 +117,41 @@
   "titulo": "Ubiquiti UniFi Routing, Switching and Cybersecurity Admin (URSCA) (banco propio según el temario oficial del curso)",
   "preguntas": 63,
   "laboratorios": 3
+ },
+ {
+  "id": "CLF-C02",
+  "ruta": "bancos/CLF-C02/",
+  "titulo": "AWS Certified Cloud Practitioner CLF-C02 (banco propio según el temario oficial)",
+  "preguntas": 67
+ },
+ {
+  "id": "SAA-C03",
+  "ruta": "bancos/SAA-C03/",
+  "titulo": "AWS Certified Solutions Architect - Associate SAA-C03 (banco propio según el temario oficial)",
+  "preguntas": 65
+ },
+ {
+  "id": "AZ-900",
+  "ruta": "bancos/AZ-900/",
+  "titulo": "Microsoft Azure Fundamentals AZ-900 (banco propio según el temario oficial)",
+  "preguntas": 57
+ },
+ {
+  "id": "AZ-700",
+  "ruta": "bancos/AZ-700/",
+  "titulo": "Azure Network Engineer Associate AZ-700 (banco propio según el temario oficial)",
+  "preguntas": 60
+ },
+ {
+  "id": "GCP-CDL",
+  "ruta": "bancos/GCP-CDL/",
+  "titulo": "Google Cloud Digital Leader (banco propio según el temario oficial)",
+  "preguntas": 58
+ },
+ {
+  "id": "GCP-PCNE",
+  "ruta": "bancos/GCP-PCNE/",
+  "titulo": "Google Cloud Professional Cloud Network Engineer (banco propio según el temario oficial)",
+  "preguntas": 64
  }
 ]

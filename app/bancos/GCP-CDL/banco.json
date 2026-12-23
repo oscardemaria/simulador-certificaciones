@@ -1,0 +1,2637 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "GCP-CDL",
+  "titulo": "Google Cloud Digital Leader (banco propio según el temario oficial)",
+  "fuente": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud",
+  "puntajeAprobacion": 70,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 55,
+  "nota": "Formato oficial: 50 a 60 preguntas en 90 minutos. Google no publica el corte; se usan 55 preguntas y 70 % como referencia. Pesos por sección de la guía oficial. GCP-CDL es un código del simulador: Google no asigna uno. No contiene preguntas del examen real.",
+  "temas": [
+   {
+    "tema": "1. Digital transformation with Google Cloud",
+    "peso": 18
+   },
+   {
+    "tema": "2. Exploring data transformation with Google Cloud",
+    "peso": 18
+   },
+   {
+    "tema": "3. Innovating with Google Cloud artificial intelligence",
+    "peso": 18
+   },
+   {
+    "tema": "4. Modernize infrastructure and applications with Google Cloud",
+    "peso": 18
+   },
+   {
+    "tema": "5. Trust and security with Google Cloud",
+    "peso": 18
+   },
+   {
+    "tema": "6. Scaling with Google Cloud operations",
+    "peso": 10
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "GCP-CDL-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "What is digital transformation?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Outsourcing the help desk to an external provider"
+    },
+    {
+     "id": "B",
+     "texto": "Buying new servers for the company's data center"
+    },
+    {
+     "id": "C",
+     "texto": "Using modern technology to change how a business works"
+    },
+    {
+     "id": "D",
+     "texto": "Replacing paper invoices with scanned copies of them"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "No es solo mover servidores: la organización usa tecnología moderna para cambiar cómo trabaja y qué ofrece.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Digital transformation with Google Cloud",
+   "subtema": "Transformación digital",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué es la transformación digital?",
+    "opciones": {
+     "A": "Tercerizar la mesa de ayuda con un proveedor externo",
+     "B": "Comprar servidores nuevos para el centro de datos propio",
+     "C": "Usar tecnología moderna para cambiar cómo funciona un negocio",
+     "D": "Reemplazar las facturas en papel por copias escaneadas"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "A retailer can test a new idea in days, because it no longer waits months for hardware. Which cloud benefit is this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Compliance"
+    },
+    {
+     "id": "B",
+     "texto": "Data residency"
+    },
+    {
+     "id": "C",
+     "texto": "Encryption"
+    },
+    {
+     "id": "D",
+     "texto": "Agility"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La agilidad es la capacidad de probar, cambiar y lanzar rápido.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Digital transformation with Google Cloud",
+   "subtema": "Transformación digital",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Un comercio puede probar una idea en días porque ya no espera meses por el hardware. ¿Qué beneficio de la nube es?",
+    "opciones": {
+     "A": "Cumplimiento",
+     "B": "Residencia de datos",
+     "C": "Cifrado",
+     "D": "Agilidad"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "Which is a risk for an organization that decides not to adopt cloud technology?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Losing ownership of its brand"
+    },
+    {
+     "id": "B",
+     "texto": "Falling behind faster competitors"
+    },
+    {
+     "id": "C",
+     "texto": "Having too much elastic capacity"
+    },
+    {
+     "id": "D",
+     "texto": "Paying only for what it uses"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Quedarse con infraestructura rígida hace más difícil innovar al ritmo de los competidores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Digital transformation with Google Cloud",
+   "subtema": "Transformación digital",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Cuál es un riesgo para una organización que decide no adoptar tecnología de nube?",
+    "opciones": {
+     "A": "Perder la propiedad de su marca",
+     "B": "Quedar atrás de competidores más rápidos",
+     "C": "Tener demasiada capacidad elástica",
+     "D": "Pagar solo por lo que usa"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "What is the difference between open source and an open standard?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Open source is a specification, and an open standard is software"
+    },
+    {
+     "id": "B",
+     "texto": "Open source is software, and an open standard is a specification"
+    },
+    {
+     "id": "C",
+     "texto": "Open source is for hardware, and an open standard is for data centers"
+    },
+    {
+     "id": "D",
+     "texto": "Open source is always paid, and an open standard is always secret"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El código abierto es software cuyo código se puede ver y modificar. El estándar abierto es una especificación pública que permite la interoperabilidad.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Digital transformation with Google Cloud",
+   "subtema": "Transformación digital",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué diferencia hay entre código abierto y un estándar abierto?",
+    "opciones": {
+     "A": "El código abierto es una especificación y el estándar abierto, software",
+     "B": "El código abierto es software y el estándar abierto, una especificación",
+     "C": "El código abierto es para hardware y el estándar, para centros de datos",
+     "D": "El código abierto siempre se paga y el estándar abierto es secreto"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "What distinguishes agentic AI from a simple chatbot?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It requires one physical robot per user"
+    },
+    {
+     "id": "B",
+     "texto": "It works only without access to any data"
+    },
+    {
+     "id": "C",
+     "texto": "It answers only with prewritten sentences"
+    },
+    {
+     "id": "D",
+     "texto": "It plans and takes actions to reach a goal"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un agente planifica y usa herramientas para cumplir un objetivo, con supervisión de personas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Digital transformation with Google Cloud",
+   "subtema": "Transformación digital",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué distingue a la IA agéntica de un chatbot simple?",
+    "opciones": {
+     "A": "Requiere un robot físico por cada usuario",
+     "B": "Funciona solo sin acceso a ningún dato",
+     "C": "Responde solo con frases escritas de antemano",
+     "D": "Planifica y ejecuta acciones para lograr un objetivo"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "A company runs workloads in Google Cloud and in another public cloud at the same time. Which architecture is this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Single tenant"
+    },
+    {
+     "id": "B",
+     "texto": "Private cloud"
+    },
+    {
+     "id": "C",
+     "texto": "Multicloud"
+    },
+    {
+     "id": "D",
+     "texto": "On-premises"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Multinube usa más de un proveedor de nube pública. Híbrida combina nube con infraestructura privada o local.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Digital transformation with Google Cloud",
+   "subtema": "Conceptos de nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una empresa ejecuta cargas en Google Cloud y en otra nube pública a la vez. ¿Qué arquitectura es?",
+    "opciones": {
+     "A": "Inquilino único",
+     "B": "Nube privada",
+     "C": "Multinube",
+     "D": "Local (on-premises)"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "What is the relationship between regions and zones in Google Cloud?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A region and a zone are the same"
+    },
+    {
+     "id": "B",
+     "texto": "A zone contains several regions"
+    },
+    {
+     "id": "C",
+     "texto": "A zone covers a whole continent"
+    },
+    {
+     "id": "D",
+     "texto": "A region contains several zones"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una zona es un área de despliegue dentro de una región. Repartir recursos entre zonas mejora la disponibilidad.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Digital transformation with Google Cloud",
+   "subtema": "Conceptos de nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué relación hay entre regiones y zonas en Google Cloud?",
+    "opciones": {
+     "A": "Una región y una zona son lo mismo",
+     "B": "Una zona contiene varias regiones",
+     "C": "Una zona cubre un continente entero",
+     "D": "Una región contiene varias zonas"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "Users complain about the delay between a click and the response. Which network concept describes this delay?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Latency"
+    },
+    {
+     "id": "B",
+     "texto": "Subnet mask"
+    },
+    {
+     "id": "C",
+     "texto": "Bandwidth"
+    },
+    {
+     "id": "D",
+     "texto": "Domain name"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Latencia es el tiempo de viaje de los datos. Ancho de banda es la cantidad que se puede transferir por segundo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Digital transformation with Google Cloud",
+   "subtema": "Conceptos de nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Los usuarios se quejan de la demora entre un clic y la respuesta. ¿Qué concepto de red describe esa demora?",
+    "opciones": {
+     "A": "Latencia",
+     "B": "Máscara de subred",
+     "C": "Ancho de banda",
+     "D": "Nombre de dominio"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "What does DNS do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It divides a network into zones"
+    },
+    {
+     "id": "B",
+     "texto": "It translates names into IP addresses"
+    },
+    {
+     "id": "C",
+     "texto": "It measures the speed of a link"
+    },
+    {
+     "id": "D",
+     "texto": "It encrypts the files in a bucket"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "DNS resuelve nombres legibles a direcciones IP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Digital transformation with Google Cloud",
+   "subtema": "Conceptos de nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué hace el DNS?",
+    "opciones": {
+     "A": "Divide una red en zonas",
+     "B": "Traduce nombres a direcciones IP",
+     "C": "Mide la velocidad de un enlace",
+     "D": "Cifra los archivos de un bucket"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "In which model does the customer have the most control and also the most maintenance work?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "PaaS"
+    },
+    {
+     "id": "B",
+     "texto": "API"
+    },
+    {
+     "id": "C",
+     "texto": "SaaS"
+    },
+    {
+     "id": "D",
+     "texto": "IaaS"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En IaaS el cliente administra el sistema operativo y lo que corre sobre él. En PaaS y SaaS cede control y mantenimiento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Digital transformation with Google Cloud",
+   "subtema": "Conceptos de nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿En qué modelo el cliente tiene más control y también más trabajo de mantenimiento?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "Which is an example of unstructured data?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A ledger of bank transfers"
+    },
+    {
+     "id": "B",
+     "texto": "Recordings of support calls"
+    },
+    {
+     "id": "C",
+     "texto": "A table of product prices"
+    },
+    {
+     "id": "D",
+     "texto": "A spreadsheet of employees"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Audio, video, imágenes y texto libre no siguen un esquema de filas y columnas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Exploring data transformation with Google Cloud",
+   "subtema": "El valor de los datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Cuál es un ejemplo de datos no estructurados?",
+    "opciones": {
+     "A": "Un libro de transferencias bancarias",
+     "B": "Grabaciones de llamadas de soporte",
+     "C": "Una tabla de precios de productos",
+     "D": "Una planilla de empleados"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "What does a data warehouse store?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Passwords and keys of the applications"
+    },
+    {
+     "id": "B",
+     "texto": "Only the current state of one application"
+    },
+    {
+     "id": "C",
+     "texto": "Raw files of any type and any format"
+    },
+    {
+     "id": "D",
+     "texto": "Structured data that is ready for analysis"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El almacén guarda datos estructurados listos para analizar. El data lake guarda datos sin procesar de cualquier tipo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Exploring data transformation with Google Cloud",
+   "subtema": "El valor de los datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué guarda un almacén de datos (data warehouse)?",
+    "opciones": {
+     "A": "Contraseñas y claves de las aplicaciones",
+     "B": "Solo el estado actual de una aplicación",
+     "C": "Archivos sin procesar de cualquier tipo",
+     "D": "Datos estructurados listos para el análisis"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "A shop analyzes the purchases that its own customers make on its site. Which type of data is this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "First-party data"
+    },
+    {
+     "id": "B",
+     "texto": "Second-party data"
+    },
+    {
+     "id": "C",
+     "texto": "Third-party data"
+    },
+    {
+     "id": "D",
+     "texto": "Synthetic data"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los datos propios (first-party) se obtienen de la relación directa con el cliente. Los de terceros se compran a quien no tiene esa relación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Exploring data transformation with Google Cloud",
+   "subtema": "El valor de los datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una tienda analiza las compras que sus propios clientes hacen en su sitio. ¿Qué tipo de datos son?",
+    "opciones": {
+     "A": "Datos propios (first-party)",
+     "B": "Datos de un socio (second-party)",
+     "C": "Datos de terceros (third-party)",
+     "D": "Datos sintéticos"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "Why does an organization need data governance?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To give each employee access to all the data"
+    },
+    {
+     "id": "B",
+     "texto": "To keep data secure, reliable, and well used"
+    },
+    {
+     "id": "C",
+     "texto": "To avoid the use of data in decisions"
+    },
+    {
+     "id": "D",
+     "texto": "To store each data set in as many copies as possible"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Define quién usa los datos, con qué calidad y con qué reglas, durante todo su ciclo de vida.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Exploring data transformation with Google Cloud",
+   "subtema": "El valor de los datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Por qué una organización necesita gobierno de datos?",
+    "opciones": {
+     "A": "Para dar a cada empleado acceso a todos los datos",
+     "B": "Para que los datos sean seguros, confiables y bien usados",
+     "C": "Para evitar el uso de datos en las decisiones",
+     "D": "Para guardar cada conjunto en la mayor cantidad de copias"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Which product is a serverless data warehouse that analyzes petabytes with SQL?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Firestore"
+    },
+    {
+     "id": "B",
+     "texto": "Cloud Storage"
+    },
+    {
+     "id": "C",
+     "texto": "Cloud SQL"
+    },
+    {
+     "id": "D",
+     "texto": "BigQuery"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BigQuery es la plataforma de análisis. Cloud SQL es para bases transaccionales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Exploring data transformation with Google Cloud",
+   "subtema": "Productos de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué producto es un almacén de datos sin servidor que analiza petabytes con SQL?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "A bank needs a relational database with strong consistency that scales horizontally around the world. Which product fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Spanner"
+    },
+    {
+     "id": "B",
+     "texto": "Firestore"
+    },
+    {
+     "id": "C",
+     "texto": "Cloud SQL"
+    },
+    {
+     "id": "D",
+     "texto": "Bigtable"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Spanner combina modelo relacional y escala global. Cloud SQL escala sobre todo verticalmente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Exploring data transformation with Google Cloud",
+   "subtema": "Productos de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Un banco necesita una base relacional con consistencia fuerte que escale horizontalmente en todo el mundo. ¿Qué producto corresponde?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "A company wants to move a regular MySQL database to a managed service with few changes. Which product fits best?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Firestore"
+    },
+    {
+     "id": "B",
+     "texto": "BigQuery"
+    },
+    {
+     "id": "C",
+     "texto": "Bigtable"
+    },
+    {
+     "id": "D",
+     "texto": "Cloud SQL"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cloud SQL administra MySQL, PostgreSQL y SQL Server.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Exploring data transformation with Google Cloud",
+   "subtema": "Productos de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una empresa quiere pasar una base MySQL común a un servicio administrado con pocos cambios. ¿Qué producto corresponde mejor?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Which database suits very large volumes of time-series or sensor data with low latency?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AlloyDB"
+    },
+    {
+     "id": "B",
+     "texto": "Bigtable"
+    },
+    {
+     "id": "C",
+     "texto": "Cloud SQL"
+    },
+    {
+     "id": "D",
+     "texto": "Looker"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Bigtable es NoSQL de columnas anchas, para lecturas y escrituras masivas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Exploring data transformation with Google Cloud",
+   "subtema": "Productos de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué base de datos conviene para volúmenes muy grandes de series temporales o sensores con baja latencia?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "Files are read less than once a year and are kept for legal reasons. Which Cloud Storage class costs the least to store them?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Standard"
+    },
+    {
+     "id": "B",
+     "texto": "Archive"
+    },
+    {
+     "id": "C",
+     "texto": "Coldline"
+    },
+    {
+     "id": "D",
+     "texto": "Nearline"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Archive es para accesos de menos de una vez al año. Coldline es trimestral y Nearline, mensual.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Exploring data transformation with Google Cloud",
+   "subtema": "Productos de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Unos archivos se leen menos de una vez al año y se guardan por motivos legales. ¿Qué clase de Cloud Storage cuesta menos para guardarlos?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "Which product helps business users explore data and share dashboards?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Cloud Trace"
+    },
+    {
+     "id": "B",
+     "texto": "Pub/Sub"
+    },
+    {
+     "id": "C",
+     "texto": "Looker"
+    },
+    {
+     "id": "D",
+     "texto": "Spanner"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Looker es la plataforma de inteligencia de negocios y se conecta con BigQuery.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Exploring data transformation with Google Cloud",
+   "subtema": "Análisis y streaming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué producto ayuda a los usuarios de negocio a explorar datos y compartir tableros?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Which product receives event messages from many sources in real time and delivers them to other systems?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Apigee"
+    },
+    {
+     "id": "B",
+     "texto": "Cloud SQL"
+    },
+    {
+     "id": "C",
+     "texto": "Looker"
+    },
+    {
+     "id": "D",
+     "texto": "Pub/Sub"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Pub/Sub ingiere y distribuye los mensajes. Dataflow los procesa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Exploring data transformation with Google Cloud",
+   "subtema": "Análisis y streaming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué producto recibe mensajes de eventos de muchas fuentes en tiempo real y los entrega a otros sistemas?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "Which statement describes the relationship between AI and machine learning?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The two terms have no relationship"
+    },
+    {
+     "id": "B",
+     "texto": "Machine learning works without data"
+    },
+    {
+     "id": "C",
+     "texto": "AI is a part of machine learning"
+    },
+    {
+     "id": "D",
+     "texto": "Machine learning is a part of AI"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El aprendizaje automático es una rama de la IA en la que el sistema aprende de los datos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Innovating with Google Cloud artificial intelligence",
+   "subtema": "Fundamentos de IA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación describe la relación entre IA y aprendizaje automático?",
+    "opciones": {
+     "A": "Los dos términos no tienen relación",
+     "B": "El aprendizaje automático funciona sin datos",
+     "C": "La IA es una parte del aprendizaje automático",
+     "D": "El aprendizaje automático es una parte de la IA"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "Which task is an example of generative AI?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Showing the monthly revenue in a chart"
+    },
+    {
+     "id": "B",
+     "texto": "Adding up the sales of the last quarter"
+    },
+    {
+     "id": "C",
+     "texto": "Writing a first draft of a product description"
+    },
+    {
+     "id": "D",
+     "texto": "Sorting a customer list by last name"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La IA generativa crea contenido nuevo. Las demás opciones analizan o clasifican datos existentes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Innovating with Google Cloud artificial intelligence",
+   "subtema": "Fundamentos de IA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué tarea es un ejemplo de IA generativa?",
+    "opciones": {
+     "A": "Mostrar los ingresos mensuales en un gráfico",
+     "B": "Sumar las ventas del último trimestre",
+     "C": "Redactar un borrador de la descripción de un producto",
+     "D": "Ordenar una lista de clientes por apellido"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "A customer table has many empty phone numbers. Which dimension of data quality is affected?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Completeness"
+    },
+    {
+     "id": "B",
+     "texto": "Timeliness"
+    },
+    {
+     "id": "C",
+     "texto": "Uniqueness"
+    },
+    {
+     "id": "D",
+     "texto": "Consistency"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La completitud indica si están todos los valores necesarios. La unicidad se refiere a los duplicados.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Innovating with Google Cloud artificial intelligence",
+   "subtema": "Fundamentos de IA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una tabla de clientes tiene muchos teléfonos vacíos. ¿Qué dimensión de la calidad de datos se ve afectada?",
+    "opciones": {
+     "A": "Completitud",
+     "B": "Actualidad",
+     "C": "Unicidad",
+     "D": "Consistencia"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "A model trained with 2019 prices gives poor forecasts today. Which dimension of data quality is the problem?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Timeliness"
+    },
+    {
+     "id": "B",
+     "texto": "Validity"
+    },
+    {
+     "id": "C",
+     "texto": "Uniqueness"
+    },
+    {
+     "id": "D",
+     "texto": "Completeness"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La actualidad (timeliness) indica si los datos reflejan la situación vigente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Innovating with Google Cloud artificial intelligence",
+   "subtema": "Fundamentos de IA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Un modelo entrenado con precios de 2019 hace malos pronósticos hoy. ¿Qué dimensión de la calidad de datos es el problema?",
+    "opciones": {
+     "A": "Actualidad",
+     "B": "Validez",
+     "C": "Unicidad",
+     "D": "Completitud"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "Why is explainable AI important for a bank that uses a model to approve loans?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It shows which factors led to a decision"
+    },
+    {
+     "id": "B",
+     "texto": "It removes the need for training data"
+    },
+    {
+     "id": "C",
+     "texto": "It makes the model approve more loans"
+    },
+    {
+     "id": "D",
+     "texto": "It guarantees that no loan is unpaid"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Entender qué factores pesaron en la decisión permite detectar sesgos y responder a clientes y reguladores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Innovating with Google Cloud artificial intelligence",
+   "subtema": "Fundamentos de IA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Por qué la IA explicable es importante para un banco que usa un modelo para aprobar préstamos?",
+    "opciones": {
+     "A": "Muestra qué factores llevaron a una decisión",
+     "B": "Elimina la necesidad de datos de entrenamiento",
+     "C": "Hace que el modelo apruebe más préstamos",
+     "D": "Garantiza que ningún préstamo quede impago"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "Which business problem suits machine learning best?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Storing the contracts of the employees"
+    },
+    {
+     "id": "B",
+     "texto": "Detecting fraud among millions of payments"
+    },
+    {
+     "id": "C",
+     "texto": "Showing the office address on a website"
+    },
+    {
+     "id": "D",
+     "texto": "Calculating the tax on a single invoice"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El aprendizaje automático sirve cuando hay muchos datos y patrones difíciles de escribir como reglas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Innovating with Google Cloud artificial intelligence",
+   "subtema": "Fundamentos de IA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué problema de negocio se adapta mejor al aprendizaje automático?",
+    "opciones": {
+     "A": "Guardar los contratos de los empleados",
+     "B": "Detectar fraude entre millones de pagos",
+     "C": "Mostrar la dirección de la oficina en un sitio",
+     "D": "Calcular el impuesto de una sola factura"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "A company wants to detect objects in photos, and it has no machine learning experts. What is the fastest option?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Use the pre-trained Vision API"
+    },
+    {
+     "id": "B",
+     "texto": "Train a custom model from zero"
+    },
+    {
+     "id": "C",
+     "texto": "Build a cluster with its own TPUs"
+    },
+    {
+     "id": "D",
+     "texto": "Write one rule for each object"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las API preentrenadas se usan sin entrenar nada. Un modelo propio da más diferenciación, pero exige datos, tiempo y conocimiento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Innovating with Google Cloud artificial intelligence",
+   "subtema": "Soluciones de IA de Google Cloud",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una empresa quiere detectar objetos en fotos y no tiene expertos en aprendizaje automático. ¿Cuál es la opción más rápida?",
+    "opciones": {
+     "A": "Usar la Vision API preentrenada",
+     "B": "Entrenar un modelo propio desde cero",
+     "C": "Armar un clúster con TPU propias",
+     "D": "Escribir una regla por cada objeto"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "Data analysts know SQL and want to build a prediction model where the data already is. Which option fits best?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Speech-to-Text API"
+    },
+    {
+     "id": "B",
+     "texto": "Security Command Center"
+    },
+    {
+     "id": "C",
+     "texto": "BigQuery ML"
+    },
+    {
+     "id": "D",
+     "texto": "Cloud Translation API"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BigQuery ML crea y ejecuta modelos con SQL estándar, sin mover los datos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Innovating with Google Cloud artificial intelligence",
+   "subtema": "Soluciones de IA de Google Cloud",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Los analistas saben SQL y quieren crear un modelo de predicción donde ya están los datos. ¿Qué opción corresponde mejor?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "A company has its own labeled data and little ML code experience, and it needs a model for its own categories. Which option fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Dataflow"
+    },
+    {
+     "id": "B",
+     "texto": "Cloud Profiler"
+    },
+    {
+     "id": "C",
+     "texto": "Cloud Translation API"
+    },
+    {
+     "id": "D",
+     "texto": "AutoML"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "AutoML entrena un modelo a medida con los datos del cliente y con poco código.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Innovating with Google Cloud artificial intelligence",
+   "subtema": "Soluciones de IA de Google Cloud",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una empresa tiene datos propios etiquetados y poca experiencia en código de ML, y necesita un modelo para sus categorías. ¿Qué opción corresponde?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "What are TPUs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Units that measure network usage"
+    },
+    {
+     "id": "B",
+     "texto": "Templates for processing user tickets"
+    },
+    {
+     "id": "C",
+     "texto": "Disks designed for long-term archives"
+    },
+    {
+     "id": "D",
+     "texto": "Google chips designed for AI workloads"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las Tensor Processing Units son chips de Google para aprendizaje automático. Forman parte de AI Hypercomputer junto con las GPU.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Innovating with Google Cloud artificial intelligence",
+   "subtema": "Soluciones de IA de Google Cloud",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué son las TPU?",
+    "opciones": {
+     "A": "Unidades que miden el uso de la red",
+     "B": "Plantillas para procesar tickets de usuarios",
+     "C": "Discos diseñados para archivos a largo plazo",
+     "D": "Chips de Google diseñados para cargas de IA"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "A call center needs to turn recorded conversations into text. Which API fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Text-to-Speech API"
+    },
+    {
+     "id": "B",
+     "texto": "Vision API"
+    },
+    {
+     "id": "C",
+     "texto": "Speech-to-Text API"
+    },
+    {
+     "id": "D",
+     "texto": "Cloud Translation API"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Speech-to-Text transcribe audio. Translation cambia de idioma un texto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Innovating with Google Cloud artificial intelligence",
+   "subtema": "Soluciones de IA de Google Cloud",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Un centro de llamadas necesita convertir conversaciones grabadas en texto. ¿Qué API corresponde?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "A company moves an application to VMs in the cloud without changing it. Which strategy is this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Reimagine"
+    },
+    {
+     "id": "B",
+     "texto": "Refactor"
+    },
+    {
+     "id": "C",
+     "texto": "Rehost"
+    },
+    {
+     "id": "D",
+     "texto": "Retire"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Rehost es lift and shift. Replatform hace mejoras parciales durante el traslado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Modernize infrastructure and applications with Google Cloud",
+   "subtema": "Migración y conceptos de cómputo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una empresa mueve una aplicación a VM en la nube sin cambiarla. ¿Qué estrategia es?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "A company moves its application and replaces its own database server with a managed database along the way. Which strategy is this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Rehost"
+    },
+    {
+     "id": "B",
+     "texto": "Retire"
+    },
+    {
+     "id": "C",
+     "texto": "Replatform"
+    },
+    {
+     "id": "D",
+     "texto": "Retain"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Replatform (move and improve) aprovecha algunos servicios administrados sin rediseñar la aplicación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Modernize infrastructure and applications with Google Cloud",
+   "subtema": "Migración y conceptos de cómputo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una empresa traslada su aplicación y en el camino reemplaza su servidor de base de datos por una administrada. ¿Qué estrategia es?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "What is an advantage of containers over virtual machines?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They include a full guest system"
+    },
+    {
+     "id": "B",
+     "texto": "They cannot move between clouds"
+    },
+    {
+     "id": "C",
+     "texto": "They run only on physical servers"
+    },
+    {
+     "id": "D",
+     "texto": "They are lighter and start faster"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Comparten el kernel del host, por eso ocupan menos y arrancan en segundos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Modernize infrastructure and applications with Google Cloud",
+   "subtema": "Migración y conceptos de cómputo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Cuál es una ventaja de los contenedores frente a las máquinas virtuales?",
+    "opciones": {
+     "A": "Incluyen un sistema invitado completo",
+     "B": "No pueden moverse entre nubes",
+     "C": "Se ejecutan solo en servidores físicos",
+     "D": "Son más livianos y arrancan más rápido"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "Which workload fits Spot VMs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A payment system that is always active"
+    },
+    {
+     "id": "B",
+     "texto": "A batch process that tolerates interruptions"
+    },
+    {
+     "id": "C",
+     "texto": "The only server of a medical service"
+    },
+    {
+     "id": "D",
+     "texto": "The main database of an online store"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las Spot VM son mucho más baratas, pero Google puede detenerlas en cualquier momento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Modernize infrastructure and applications with Google Cloud",
+   "subtema": "Migración y conceptos de cómputo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué carga es adecuada para las Spot VM?",
+    "opciones": {
+     "A": "Un sistema de pagos siempre activo",
+     "B": "Un proceso por lotes que tolera interrupciones",
+     "C": "El único servidor de un servicio médico",
+     "D": "La base de datos principal de una tienda en línea"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "Which product runs containers in response to requests, with no cluster to manage and with scaling to zero?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Cloud Run"
+    },
+    {
+     "id": "B",
+     "texto": "Google Kubernetes Engine"
+    },
+    {
+     "id": "C",
+     "texto": "Bigtable"
+    },
+    {
+     "id": "D",
+     "texto": "Compute Engine"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cloud Run es sin servidor. GKE da más control, con un clúster de Kubernetes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Modernize infrastructure and applications with Google Cloud",
+   "subtema": "Infraestructura y aplicaciones",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué producto ejecuta contenedores ante solicitudes, sin clúster que administrar y con escalado a cero?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "A company has many containers and needs control over how they are orchestrated. Which product fits best?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Cloud Storage"
+    },
+    {
+     "id": "B",
+     "texto": "Google Kubernetes Engine"
+    },
+    {
+     "id": "C",
+     "texto": "Cloud Run functions"
+    },
+    {
+     "id": "D",
+     "texto": "Looker"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "GKE es Kubernetes administrado por Google.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Modernize infrastructure and applications with Google Cloud",
+   "subtema": "Infraestructura y aplicaciones",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una empresa tiene muchos contenedores y necesita control sobre su orquestación. ¿Qué producto corresponde mejor?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "An old application needs a specific operating system and full access to the machine. Which product fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Compute Engine"
+    },
+    {
+     "id": "B",
+     "texto": "BigQuery"
+    },
+    {
+     "id": "C",
+     "texto": "Cloud Run"
+    },
+    {
+     "id": "D",
+     "texto": "Cloud Run functions"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Compute Engine ofrece máquinas virtuales con control del sistema operativo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Modernize infrastructure and applications with Google Cloud",
+   "subtema": "Infraestructura y aplicaciones",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una aplicación antigua necesita un sistema operativo específico y acceso total a la máquina. ¿Qué producto corresponde?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "What is a benefit of a microservices architecture?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A failure always stops all functions"
+    },
+    {
+     "id": "B",
+     "texto": "Each part can be updated on its own"
+    },
+    {
+     "id": "C",
+     "texto": "The whole system is a single program"
+    },
+    {
+     "id": "D",
+     "texto": "The parts do not use the network"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada servicio se actualiza y escala por separado. A cambio, hay más componentes que coordinar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Modernize infrastructure and applications with Google Cloud",
+   "subtema": "Infraestructura y aplicaciones",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Cuál es un beneficio de una arquitectura de microservicios?",
+    "opciones": {
+     "A": "Una falla siempre detiene todas las funciones",
+     "B": "Cada parte se puede actualizar por separado",
+     "C": "Todo el sistema es un único programa",
+     "D": "Las partes no usan la red"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "What does an API do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It protects a building from intruders"
+    },
+    {
+     "id": "B",
+     "texto": "It stores the backups of a database"
+    },
+    {
+     "id": "C",
+     "texto": "It lets two software systems communicate"
+    },
+    {
+     "id": "D",
+     "texto": "It assigns public addresses to users"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La API define cómo un sistema pide datos o funciones a otro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Modernize infrastructure and applications with Google Cloud",
+   "subtema": "API",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué hace una API?",
+    "opciones": {
+     "A": "Protege un edificio de intrusos",
+     "B": "Guarda los respaldos de una base de datos",
+     "C": "Permite que dos sistemas de software se comuniquen",
+     "D": "Asigna direcciones públicas a los usuarios"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "A logistics company wants to offer its tracking data to partners, charge for it, and control its use. Which product fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Dataflow"
+    },
+    {
+     "id": "B",
+     "texto": "Cloud Profiler"
+    },
+    {
+     "id": "C",
+     "texto": "Apigee"
+    },
+    {
+     "id": "D",
+     "texto": "Cloud Armor"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Apigee administra API: seguridad, cuotas, análisis y monetización.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Modernize infrastructure and applications with Google Cloud",
+   "subtema": "API",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una empresa de logística quiere ofrecer sus datos de seguimiento a socios, cobrarlos y controlar su uso. ¿Qué producto corresponde?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "Employees receive a fake email that asks for their password. Which type of attack is this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "DDoS"
+    },
+    {
+     "id": "B",
+     "texto": "Phishing"
+    },
+    {
+     "id": "C",
+     "texto": "Cryptomining"
+    },
+    {
+     "id": "D",
+     "texto": "Ransomware"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El phishing engaña a las personas para robar datos. El ransomware cifra los datos y exige un pago.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Trust and security with Google Cloud",
+   "subtema": "Conceptos de seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Los empleados reciben un correo falso que les pide la contraseña. ¿Qué tipo de ataque es?",
+    "opciones": {
+     "C": "Criptominería"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "Which part of the CIA triad is affected when an attacker changes the amounts of some invoices?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Authentication"
+    },
+    {
+     "id": "B",
+     "texto": "Availability"
+    },
+    {
+     "id": "C",
+     "texto": "Confidentiality"
+    },
+    {
+     "id": "D",
+     "texto": "Integrity"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Integridad es que los datos sean correctos y no se alteren sin autorización.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Trust and security with Google Cloud",
+   "subtema": "Conceptos de seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué parte de la tríada CIA se ve afectada cuando un atacante cambia los importes de unas facturas?",
+    "opciones": {
+     "A": "Autenticación",
+     "B": "Disponibilidad",
+     "C": "Confidencialidad",
+     "D": "Integridad"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "What is the difference between authentication and authorization?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Authentication encrypts the data, and authorization decrypts the data"
+    },
+    {
+     "id": "B",
+     "texto": "Authentication defines permissions, and authorization verifies identity"
+    },
+    {
+     "id": "C",
+     "texto": "Authentication is for servers, and authorization is only for people"
+    },
+    {
+     "id": "D",
+     "texto": "Authentication verifies identity, and authorization defines permissions"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Autenticación responde quién eres. Autorización responde qué puedes hacer.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Trust and security with Google Cloud",
+   "subtema": "Conceptos de seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué diferencia hay entre autenticación y autorización?",
+    "opciones": {
+     "A": "La autenticación cifra los datos y la autorización los descifra",
+     "B": "La autenticación define los permisos y la autorización verifica la identidad",
+     "C": "La autenticación es para servidores y la autorización, solo para personas",
+     "D": "La autenticación verifica la identidad y la autorización define los permisos"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "Which idea is the basis of a zero-trust architecture?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Passwords are no longer necessary"
+    },
+    {
+     "id": "B",
+     "texto": "Only external users must be verified"
+    },
+    {
+     "id": "C",
+     "texto": "The internal network is always trusted"
+    },
+    {
+     "id": "D",
+     "texto": "Each access request must be verified"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Ningún usuario o dispositivo es confiable por su ubicación. Cada acceso se verifica.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Trust and security with Google Cloud",
+   "subtema": "Conceptos de seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué idea es la base de una arquitectura de confianza cero?",
+    "opciones": {
+     "A": "Las contraseñas ya no son necesarias",
+     "B": "Solo deben verificarse los usuarios externos",
+     "C": "La red interna siempre es confiable",
+     "D": "Cada solicitud de acceso debe verificarse"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "Which state of data does Confidential Computing protect?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Data at rest"
+    },
+    {
+     "id": "B",
+     "texto": "Deleted data"
+    },
+    {
+     "id": "C",
+     "texto": "Data in use"
+    },
+    {
+     "id": "D",
+     "texto": "Printed data"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cifra los datos en memoria mientras se procesan. Google Cloud ya cifra por defecto los datos en reposo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Trust and security with Google Cloud",
+   "subtema": "Conceptos de seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué estado de los datos protege Confidential Computing?",
+    "opciones": {
+     "A": "Datos en reposo",
+     "B": "Datos eliminados",
+     "C": "Datos en uso",
+     "D": "Datos impresos"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "Which product helps protect a public website against DDoS and web attacks?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Cloud Armor"
+    },
+    {
+     "id": "B",
+     "texto": "Cloud Trace"
+    },
+    {
+     "id": "C",
+     "texto": "Certificate Manager"
+    },
+    {
+     "id": "D",
+     "texto": "Cloud Storage"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cloud Armor filtra tráfico en el borde de la red, junto con el balanceador de carga.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Trust and security with Google Cloud",
+   "subtema": "Seguridad de Google Cloud",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué producto ayuda a proteger un sitio público contra ataques DDoS y web?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "Which product gives a central view of misconfigurations, vulnerabilities, and threats in Google Cloud?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Cloud Monitoring"
+    },
+    {
+     "id": "B",
+     "texto": "Cloud Billing reports"
+    },
+    {
+     "id": "C",
+     "texto": "Identity-Aware Proxy"
+    },
+    {
+     "id": "D",
+     "texto": "Security Command Center"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Security Command Center descubre, prioriza y ayuda a corregir riesgos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Trust and security with Google Cloud",
+   "subtema": "Seguridad de Google Cloud",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué producto da una vista central de errores de configuración, vulnerabilidades y amenazas en Google Cloud?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "Which product finds and masks credit card numbers inside text and tables?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Sensitive Data Protection"
+    },
+    {
+     "id": "B",
+     "texto": "Cloud Interconnect"
+    },
+    {
+     "id": "C",
+     "texto": "Cloud VPN"
+    },
+    {
+     "id": "D",
+     "texto": "Google Security Operations"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sensitive Data Protection descubre, clasifica y desidentifica datos sensibles.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Trust and security with Google Cloud",
+   "subtema": "Seguridad de Google Cloud",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué producto encuentra y enmascara números de tarjeta dentro de textos y tablas?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "Which service controls who can do what on each Google Cloud resource?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Virtual Private Cloud"
+    },
+    {
+     "id": "B",
+     "texto": "Cloud Logging"
+    },
+    {
+     "id": "C",
+     "texto": "Identity and Access Management"
+    },
+    {
+     "id": "D",
+     "texto": "Google Threat Intelligence"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IAM asigna roles a identidades sobre recursos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Trust and security with Google Cloud",
+   "subtema": "Seguridad de Google Cloud",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio controla quién puede hacer qué en cada recurso de Google Cloud?"
+   }
+  },
+  {
+   "id": "GCP-CDL-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "What does Model Armor protect?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The passwords of Google Workspace users"
+    },
+    {
+     "id": "B",
+     "texto": "The physical doors of the data centers"
+    },
+    {
+     "id": "C",
+     "texto": "The cables between two Google regions"
+    },
+    {
+     "id": "D",
+     "texto": "The prompts and responses of AI models"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Revisa las instrucciones y respuestas de los modelos de lenguaje para frenar inyecciones de instrucciones y fugas de datos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Trust and security with Google Cloud",
+   "subtema": "Seguridad de Google Cloud",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué protege Model Armor?",
+    "opciones": {
+     "A": "Las contraseñas de usuarios de Google Workspace",
+     "B": "Las puertas físicas de los centros de datos",
+     "C": "Los cables entre dos regiones de Google",
+     "D": "Las instrucciones y respuestas de modelos de IA"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "What happens to IT spending when a company moves from its own data center to the cloud?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It disappears from the budget"
+    },
+    {
+     "id": "B",
+     "texto": "It shifts from OpEx to CapEx"
+    },
+    {
+     "id": "C",
+     "texto": "It shifts from CapEx to OpEx"
+    },
+    {
+     "id": "D",
+     "texto": "It becomes a one-time payment"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se reduce la inversión inicial (CapEx) y crece el gasto operativo (OpEx) según el uso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Scaling with Google Cloud operations",
+   "subtema": "Costos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué pasa con el gasto de TI cuando una empresa pasa de su centro de datos a la nube?",
+    "opciones": {
+     "A": "Desaparece del presupuesto",
+     "B": "Pasa de OpEx a CapEx",
+     "C": "Pasa de CapEx a OpEx",
+     "D": "Se vuelve un pago único"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "Which is the correct order of the Google Cloud resource hierarchy, from top to bottom?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Projects, organization, folders, resources"
+    },
+    {
+     "id": "B",
+     "texto": "Organization, projects, folders, resources"
+    },
+    {
+     "id": "C",
+     "texto": "Folders, organization, resources, projects"
+    },
+    {
+     "id": "D",
+     "texto": "Organization, folders, projects, resources"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las políticas se heredan desde la organización hacia los recursos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Scaling with Google Cloud operations",
+   "subtema": "Costos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el orden correcto de la jerarquía de recursos de Google Cloud, de arriba hacia abajo?",
+    "opciones": {
+     "A": "Proyectos, organización, carpetas, recursos",
+     "B": "Organización, proyectos, carpetas, recursos",
+     "C": "Carpetas, organización, recursos, proyectos",
+     "D": "Organización, carpetas, proyectos, recursos"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "Which option limits how many resources a project can create?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Billing reports"
+    },
+    {
+     "id": "B",
+     "texto": "Resource quotas"
+    },
+    {
+     "id": "C",
+     "texto": "Budget alerts"
+    },
+    {
+     "id": "D",
+     "texto": "Resource labels"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las cuotas ponen un tope al uso. Las alertas de presupuesto solo avisan.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Scaling with Google Cloud operations",
+   "subtema": "Costos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué opción limita cuántos recursos puede crear un proyecto?",
+    "opciones": {
+     "A": "Informes de facturación",
+     "B": "Cuotas de recursos",
+     "C": "Alertas de presupuesto",
+     "D": "Etiquetas de recursos"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "What is a service level objective (SLO)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A target for the reliability of a service"
+    },
+    {
+     "id": "B",
+     "texto": "A contract with penalties for the provider"
+    },
+    {
+     "id": "C",
+     "texto": "A list of the people who are on call"
+    },
+    {
+     "id": "D",
+     "texto": "A measurement taken at one point in time"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El SLI es la medición, el SLO es la meta interna y el SLA es el compromiso con el cliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Scaling with Google Cloud operations",
+   "subtema": "Operaciones y confiabilidad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué es un objetivo de nivel de servicio (SLO)?",
+    "opciones": {
+     "A": "Una meta para la confiabilidad de un servicio",
+     "B": "Un contrato con penalidades para el proveedor",
+     "C": "Una lista de las personas de guardia",
+     "D": "Una medición tomada en un momento puntual"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0057",
+   "numero": 57,
+   "tipo": "multiple",
+   "enunciado": "Which are among the four golden signals of monitoring? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Popularity"
+    },
+    {
+     "id": "B",
+     "texto": "Saturation"
+    },
+    {
+     "id": "C",
+     "texto": "Price"
+    },
+    {
+     "id": "D",
+     "texto": "Ownership"
+    },
+    {
+     "id": "E",
+     "texto": "Latency"
+    }
+   ],
+   "correctas": [
+    "B",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Las cuatro son latencia, tráfico, saturación y errores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Scaling with Google Cloud operations",
+   "subtema": "Operaciones y confiabilidad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Cuáles están entre las cuatro señales de oro del monitoreo? (Elige dos.)",
+    "opciones": {
+     "A": "Popularidad",
+     "B": "Saturación",
+     "C": "Precio",
+     "D": "Propiedad",
+     "E": "Latencia"
+    }
+   }
+  },
+  {
+   "id": "GCP-CDL-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "Which tool shows how much time a request spends in each service of an application?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Cloud Armor"
+    },
+    {
+     "id": "B",
+     "texto": "Cloud Storage"
+    },
+    {
+     "id": "C",
+     "texto": "Cloud Trace"
+    },
+    {
+     "id": "D",
+     "texto": "Cloud Billing"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cloud Trace sigue la solicitud entre servicios. Cloud Profiler analiza el uso de CPU y memoria del código.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Scaling with Google Cloud operations",
+   "subtema": "Operaciones y confiabilidad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Cloud Digital Leader de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta muestra cuánto tiempo pasa una solicitud en cada servicio de una aplicación?"
+   }
+  }
+ ]
+}

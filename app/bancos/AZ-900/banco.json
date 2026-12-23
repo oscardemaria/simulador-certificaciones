@@ -1,0 +1,2592 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "AZ-900",
+  "titulo": "Microsoft Azure Fundamentals AZ-900 (banco propio según el temario oficial)",
+  "fuente": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)",
+  "puntajeAprobacion": 70,
+  "tiempoMinutos": 45,
+  "preguntasExamen": 45,
+  "nota": "Microsoft publica 45 minutos y 700 puntos para aprobar, y dice que la mayoría de sus exámenes tiene entre 40 y 60 preguntas; se usan 45 y 70 % como referencia. Los pesos son el punto medio de los rangos oficiales. No contiene preguntas del examen real.",
+  "temas": [
+   {
+    "tema": "1. Describe cloud concepts",
+    "peso": 28
+   },
+   {
+    "tema": "2. Describe Azure architecture and services",
+    "peso": 38
+   },
+   {
+    "tema": "3. Describe Azure management and governance",
+    "peso": 34
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "AZ-900-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "In which service model does the customer still patch the guest operating system?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Software as a service (SaaS)"
+    },
+    {
+     "id": "B",
+     "texto": "Platform as a service (PaaS)"
+    },
+    {
+     "id": "C",
+     "texto": "Infrastructure as a service (IaaS)"
+    },
+    {
+     "id": "D",
+     "texto": "Serverless functions"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En IaaS el cliente administra el sistema operativo. En PaaS, SaaS y serverless lo hace el proveedor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Describe cloud concepts",
+   "subtema": "Computación en la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿En qué modelo de servicio el cliente sigue aplicando parches al sistema operativo invitado?",
+    "opciones": {
+     "A": "Software como servicio (SaaS)",
+     "B": "Plataforma como servicio (PaaS)",
+     "C": "Infraestructura como servicio (IaaS)",
+     "D": "Funciones sin servidor"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "Which responsibility always stays with the customer, in every cloud service model?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The host operating system"
+    },
+    {
+     "id": "B",
+     "texto": "The physical hosts"
+    },
+    {
+     "id": "C",
+     "texto": "Its information and data"
+    },
+    {
+     "id": "D",
+     "texto": "The data center network"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los datos, las cuentas e identidades y los dispositivos son siempre del cliente. El centro de datos físico es siempre del proveedor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Describe cloud concepts",
+   "subtema": "Computación en la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué responsabilidad conserva siempre el cliente, en cualquier modelo de servicio en la nube?",
+    "opciones": {
+     "A": "El sistema operativo del host",
+     "B": "Los hosts físicos",
+     "C": "Su información y sus datos",
+     "D": "La red del centro de datos"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "A hospital keeps patient records in its own data center and runs its public site in Azure, with both connected. Which cloud model is this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Community cloud"
+    },
+    {
+     "id": "B",
+     "texto": "Hybrid cloud"
+    },
+    {
+     "id": "C",
+     "texto": "Private cloud"
+    },
+    {
+     "id": "D",
+     "texto": "Public cloud"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La nube híbrida combina recursos privados y públicos conectados entre sí.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Describe cloud concepts",
+   "subtema": "Computación en la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Un hospital guarda las historias clínicas en su centro de datos y ejecuta su sitio público en Azure, con ambos conectados. ¿Qué modelo de nube es?",
+    "opciones": {
+     "A": "Nube comunitaria",
+     "B": "Nube híbrida",
+     "C": "Nube privada",
+     "D": "Nube pública"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Which statement describes the public cloud?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A provider owns the hardware and rents it to many customers"
+    },
+    {
+     "id": "B",
+     "texto": "One organization owns the hardware and uses it exclusively"
+    },
+    {
+     "id": "C",
+     "texto": "The hardware must be installed in the customer's building"
+    },
+    {
+     "id": "D",
+     "texto": "The resources are open to anyone without authentication"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El proveedor es dueño del hardware y lo comparte entre clientes. Cada cliente paga por lo que usa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Describe cloud concepts",
+   "subtema": "Computación en la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación describe la nube pública?",
+    "opciones": {
+     "A": "Un proveedor es dueño del hardware y lo alquila a muchos clientes",
+     "B": "Una organización es dueña del hardware y lo usa en exclusiva",
+     "C": "El hardware debe instalarse en el edificio del cliente",
+     "D": "Los recursos están abiertos a cualquiera sin autenticación"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "What characterizes the consumption-based model?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Payment in advance for the hardware"
+    },
+    {
+     "id": "B",
+     "texto": "The same fixed payment each month"
+    },
+    {
+     "id": "C",
+     "texto": "Payment only for the resources used"
+    },
+    {
+     "id": "D",
+     "texto": "Payment based on the number of offices"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se paga por los recursos usados y se deja de pagar al liberarlos. Es gasto operativo, sin inversión inicial.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Describe cloud concepts",
+   "subtema": "Computación en la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué caracteriza al modelo basado en consumo?",
+    "opciones": {
+     "A": "Pago por adelantado del hardware",
+     "B": "El mismo pago fijo cada mes",
+     "C": "Pago solo por los recursos usados",
+     "D": "Pago según la cantidad de oficinas"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "Which is a characteristic of serverless computing?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The code runs without servers in the provider's data center"
+    },
+    {
+     "id": "B",
+     "texto": "The application must run on the customer's own computers"
+    },
+    {
+     "id": "C",
+     "texto": "The provider manages the servers and scales them automatically"
+    },
+    {
+     "id": "D",
+     "texto": "The customer reserves the virtual machines for one or three years"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Hay servidores, pero los administra el proveedor. El escalado es automático y se cobra por la ejecución.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Describe cloud concepts",
+   "subtema": "Computación en la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es una característica de la computación sin servidor?",
+    "opciones": {
+     "A": "El código se ejecuta sin servidores en el centro de datos del proveedor",
+     "B": "La aplicación debe ejecutarse en las computadoras del cliente",
+     "C": "El proveedor administra los servidores y los escala automáticamente",
+     "D": "El cliente reserva las máquinas virtuales por uno o tres años"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "A store adds more web server instances in December and removes them in January. Which type of scaling is this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Manual failover"
+    },
+    {
+     "id": "B",
+     "texto": "Geographic scaling"
+    },
+    {
+     "id": "C",
+     "texto": "Horizontal scaling"
+    },
+    {
+     "id": "D",
+     "texto": "Vertical scaling"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Horizontal cambia la cantidad de instancias. Vertical cambia el tamaño de cada una.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Describe cloud concepts",
+   "subtema": "Beneficios de la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una tienda agrega más instancias de servidor web en diciembre y las quita en enero. ¿Qué tipo de escalado es?",
+    "opciones": {
+     "A": "Conmutación manual",
+     "B": "Escalado geográfico",
+     "C": "Escalado horizontal",
+     "D": "Escalado vertical"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "Which action is an example of vertical scaling?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Adding virtual machines to a scale set"
+    },
+    {
+     "id": "B",
+     "texto": "Adding CPU and memory to a virtual machine"
+    },
+    {
+     "id": "C",
+     "texto": "Copying the application to another region"
+    },
+    {
+     "id": "D",
+     "texto": "Placing a load balancer before the servers"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Subir CPU o memoria a la misma máquina es escalado vertical.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Describe cloud concepts",
+   "subtema": "Beneficios de la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué acción es un ejemplo de escalado vertical?",
+    "opciones": {
+     "A": "Agregar máquinas virtuales a un conjunto de escalado",
+     "B": "Agregar CPU y memoria a una máquina virtual",
+     "C": "Copiar la aplicación a otra región",
+     "D": "Poner un balanceador delante de los servidores"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0009",
+   "numero": 9,
+   "tipo": "multiple",
+   "enunciado": "Which two forms of predictability does the cloud offer? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Performance"
+    },
+    {
+     "id": "B",
+     "texto": "Staffing"
+    },
+    {
+     "id": "C",
+     "texto": "Latency of zero"
+    },
+    {
+     "id": "D",
+     "texto": "Ownership"
+    },
+    {
+     "id": "E",
+     "texto": "Cost"
+    }
+   ],
+   "correctas": [
+    "A",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "La previsibilidad se refiere al rendimiento (autoescalado, balanceo) y al costo (calculadora, seguimiento del gasto).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Describe cloud concepts",
+   "subtema": "Beneficios de la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué dos formas de previsibilidad ofrece la nube? (Elige dos.)",
+    "opciones": {
+     "A": "Rendimiento",
+     "B": "Personal",
+     "C": "Latencia cero",
+     "D": "Propiedad",
+     "E": "Costo"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "What helps an organization apply the same corporate standards to each new deployment?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "More public IP addresses"
+    },
+    {
+     "id": "B",
+     "texto": "Larger virtual machines"
+    },
+    {
+     "id": "C",
+     "texto": "Templates and policies"
+    },
+    {
+     "id": "D",
+     "texto": "A faster internet connection"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las plantillas y las directivas hacen que cada recurso nuevo cumpla los estándares. Es un beneficio de gobierno.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Describe cloud concepts",
+   "subtema": "Beneficios de la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué ayuda a una organización a aplicar los mismos estándares corporativos a cada despliegue nuevo?",
+    "opciones": {
+     "A": "Más direcciones IP públicas",
+     "B": "Máquinas virtuales más grandes",
+     "C": "Plantillas y directivas",
+     "D": "Una conexión a Internet más rápida"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "Which option describes the management \"in the cloud\" rather than \"of the cloud\"?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Receiving alerts based on metrics"
+    },
+    {
+     "id": "B",
+     "texto": "Scaling a deployment automatically"
+    },
+    {
+     "id": "C",
+     "texto": "Using a web portal or a command line"
+    },
+    {
+     "id": "D",
+     "texto": "Replacing resources that have failed"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "\"En la nube\" se refiere a cómo se interactúa con ella: portal, CLI, API. \"De la nube\" es escalado, plantillas, monitoreo y alertas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Describe cloud concepts",
+   "subtema": "Beneficios de la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué opción describe la administración \"en la nube\", y no \"de la nube\"?",
+    "opciones": {
+     "A": "Recibir alertas basadas en métricas",
+     "B": "Escalar un despliegue automáticamente",
+     "C": "Usar un portal web o una línea de comandos",
+     "D": "Reemplazar los recursos que fallaron"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "Developers want to deploy code without managing the operating system or the web server. Which model fits best?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IaaS"
+    },
+    {
+     "id": "B",
+     "texto": "PaaS"
+    },
+    {
+     "id": "C",
+     "texto": "SaaS"
+    },
+    {
+     "id": "D",
+     "texto": "On-premises"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En PaaS el proveedor mantiene la plataforma y el cliente pone la aplicación y los datos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Describe cloud concepts",
+   "subtema": "Tipos de servicio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Los desarrolladores quieren desplegar código sin administrar el sistema operativo ni el servidor web. ¿Qué modelo corresponde mejor?",
+    "opciones": {
+     "D": "Local (on-premises)"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "Which product is an example of SaaS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Microsoft 365"
+    },
+    {
+     "id": "B",
+     "texto": "Azure App Service"
+    },
+    {
+     "id": "C",
+     "texto": "Azure SQL Database"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Virtual Machines"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Microsoft 365 se usa como aplicación terminada. App Service y SQL Database son PaaS, y las máquinas virtuales son IaaS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Describe cloud concepts",
+   "subtema": "Tipos de servicio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué producto es un ejemplo de SaaS?"
+   }
+  },
+  {
+   "id": "AZ-900-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "A company wants to move its servers to the cloud quickly, with full control of the operating system. Which model fits best?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IaaS"
+    },
+    {
+     "id": "B",
+     "texto": "SaaS"
+    },
+    {
+     "id": "C",
+     "texto": "PaaS"
+    },
+    {
+     "id": "D",
+     "texto": "FaaS"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IaaS da el mayor control y es el destino habitual de una migración lift and shift.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Describe cloud concepts",
+   "subtema": "Tipos de servicio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una empresa quiere mover sus servidores a la nube rápido y con control total del sistema operativo. ¿Qué modelo corresponde mejor?"
+   }
+  },
+  {
+   "id": "AZ-900-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Which use case fits SaaS best?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A custom kernel module for a Linux server"
+    },
+    {
+     "id": "B",
+     "texto": "Company email with no servers to maintain"
+    },
+    {
+     "id": "C",
+     "texto": "A web API written by the internal team"
+    },
+    {
+     "id": "D",
+     "texto": "A lab of virtual machines for testing"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En SaaS se consume una aplicación completa y el cliente configura poco.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Describe cloud concepts",
+   "subtema": "Tipos de servicio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué caso de uso corresponde mejor a SaaS?",
+    "opciones": {
+     "A": "Un módulo de kernel propio para un servidor Linux",
+     "B": "Correo de la empresa sin servidores que mantener",
+     "C": "Una API web escrita por el equipo interno",
+     "D": "Un laboratorio de máquinas virtuales para pruebas"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "What does an availability zone consist of?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A group of subscriptions with the same policies"
+    },
+    {
+     "id": "B",
+     "texto": "One or more data centers with independent power and network"
+    },
+    {
+     "id": "C",
+     "texto": "A rack of servers with one shared power supply"
+    },
+    {
+     "id": "D",
+     "texto": "Two regions that are at least 300 miles from each other"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada zona tiene uno o más centros de datos con energía, refrigeración y red independientes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Componentes de la arquitectura",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿De qué se compone una zona de disponibilidad?",
+    "opciones": {
+     "A": "Un grupo de suscripciones con las mismas directivas",
+     "B": "Uno o más centros de datos con energía y red independientes",
+     "C": "Un rack de servidores con una fuente de energía compartida",
+     "D": "Dos regiones separadas por al menos 300 millas (480 km)"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of region pairs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To double the CPU of each virtual machine"
+    },
+    {
+     "id": "B",
+     "texto": "To join two subscriptions in a single bill"
+    },
+    {
+     "id": "C",
+     "texto": "To connect branch offices with each other"
+    },
+    {
+     "id": "D",
+     "texto": "To support replication if a whole region fails"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Algunas regiones están emparejadas en la misma geografía para replicación y para escalonar actualizaciones. No todas las regiones nuevas tienen par.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Componentes de la arquitectura",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirven los pares de regiones?",
+    "opciones": {
+     "A": "Duplicar la CPU de cada máquina virtual",
+     "B": "Unir dos suscripciones en una sola factura",
+     "C": "Conectar sucursales entre sí",
+     "D": "Permitir la replicación si falla una región entera"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Which is an example of a sovereign region?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure Government"
+    },
+    {
+     "id": "B",
+     "texto": "East US 2"
+    },
+    {
+     "id": "C",
+     "texto": "West Europe"
+    },
+    {
+     "id": "D",
+     "texto": "Brazil South"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Azure Government y Azure en China (operado por 21Vianet) están aisladas de la nube pública por requisitos legales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Componentes de la arquitectura",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es un ejemplo de región soberana?"
+   }
+  },
+  {
+   "id": "AZ-900-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "Which statement about resource groups is correct?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A resource can be in several groups at once"
+    },
+    {
+     "id": "B",
+     "texto": "A group only holds resources of one region"
+    },
+    {
+     "id": "C",
+     "texto": "A group can be nested in another group"
+    },
+    {
+     "id": "D",
+     "texto": "Deleting a group deletes the resources in it"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un recurso está en un solo grupo, los grupos no se anidan, y borrar el grupo borra lo que contiene.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Componentes de la arquitectura",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre los grupos de recursos es correcta?",
+    "opciones": {
+     "A": "Un recurso puede estar en varios grupos a la vez",
+     "B": "Un grupo solo admite recursos de una región",
+     "C": "Un grupo puede anidarse dentro de otro",
+     "D": "Eliminar un grupo elimina sus recursos"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "Which is the correct order of the Azure hierarchy, from the highest level to the lowest?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Management groups, resource groups, subscriptions, resources"
+    },
+    {
+     "id": "B",
+     "texto": "Management groups, subscriptions, resource groups, resources"
+    },
+    {
+     "id": "C",
+     "texto": "Resource groups, subscriptions, management groups, resources"
+    },
+    {
+     "id": "D",
+     "texto": "Subscriptions, management groups, resource groups, resources"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las directivas y los permisos se heredan de arriba hacia abajo en ese orden.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Componentes de la arquitectura",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el orden correcto de la jerarquía de Azure, del nivel más alto al más bajo?",
+    "opciones": {
+     "A": "Grupos de administración, grupos de recursos, suscripciones, recursos",
+     "B": "Grupos de administración, suscripciones, grupos de recursos, recursos",
+     "C": "Grupos de recursos, suscripciones, grupos de administración, recursos",
+     "D": "Suscripciones, grupos de administración, grupos de recursos, recursos"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "A company wants separate invoices for development and production. What should it create?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Two subscriptions"
+    },
+    {
+     "id": "B",
+     "texto": "Two resource groups"
+    },
+    {
+     "id": "C",
+     "texto": "Two availability sets"
+    },
+    {
+     "id": "D",
+     "texto": "Two virtual networks"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La suscripción es un límite de facturación y de control de acceso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Componentes de la arquitectura",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una empresa quiere facturas separadas para desarrollo y producción. ¿Qué debe crear?",
+    "opciones": {
+     "A": "Dos suscripciones",
+     "B": "Dos grupos de recursos",
+     "C": "Dos conjuntos de disponibilidad",
+     "D": "Dos redes virtuales"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "Which service creates and manages a group of identical, load-balanced virtual machines that grows with demand?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Virtual Machine Scale Sets"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Virtual Desktop"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Container Instances"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Data Box"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los conjuntos de escalado agregan o quitan instancias según reglas o métricas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Cómputo y redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio crea y administra un grupo de máquinas virtuales idénticas y balanceadas que crece con la demanda?"
+   }
+  },
+  {
+   "id": "AZ-900-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "What do availability sets protect against?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The outage of a complete region"
+    },
+    {
+     "id": "B",
+     "texto": "A stolen administrator password"
+    },
+    {
+     "id": "C",
+     "texto": "The accidental deletion of a disk"
+    },
+    {
+     "id": "D",
+     "texto": "A rack failure inside a data center"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Reparten las VM en dominios de error (rack, energía) y de actualización dentro de un centro de datos. No protegen de la caída de una región.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Cómputo y redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿De qué protegen los conjuntos de disponibilidad?",
+    "opciones": {
+     "A": "La caída de una región completa",
+     "B": "El robo de una contraseña de administrador",
+     "C": "El borrado accidental de un disco",
+     "D": "La falla de un rack en un centro de datos"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "Which service delivers Windows desktops and apps from Azure to remote users?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure Arc"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Bastion"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Virtual Desktop"
+    },
+    {
+     "id": "D",
+     "texto": "Azure File Sync"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Azure Virtual Desktop virtualiza escritorios y aplicaciones, con sesiones múltiples de Windows.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Cómputo y redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio entrega escritorios y aplicaciones de Windows desde Azure a usuarios remotos?"
+   }
+  },
+  {
+   "id": "AZ-900-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "A small piece of code must run each time a message arrives and must cost nothing while idle. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure Kubernetes Service"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Functions"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Virtual Desktop"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Virtual Machines"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En el plan de consumo, Functions se activa con eventos y cobra por ejecución.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Cómputo y redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Un código pequeño debe ejecutarse cada vez que llega un mensaje y no debe costar mientras está inactivo. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "AZ-900-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "Two virtual networks must exchange traffic privately over the Microsoft backbone. What should be configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Virtual network peering"
+    },
+    {
+     "id": "B",
+     "texto": "A network security group"
+    },
+    {
+     "id": "C",
+     "texto": "A public DNS zone"
+    },
+    {
+     "id": "D",
+     "texto": "A public endpoint"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El emparejamiento conecta dos VNet con baja latencia y sin pasar por Internet.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Cómputo y redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Dos redes virtuales deben intercambiar tráfico de forma privada por la red troncal de Microsoft. ¿Qué hay que configurar?",
+    "opciones": {
+     "A": "Emparejamiento de redes virtuales",
+     "B": "Un grupo de seguridad de red",
+     "C": "Una zona DNS pública",
+     "D": "Un punto de conexión público"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "Which service connects an office to Azure over a private circuit that does not cross the internet?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure ExpressRoute"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Front Door"
+    },
+    {
+     "id": "C",
+     "texto": "Azure VPN Gateway"
+    },
+    {
+     "id": "D",
+     "texto": "Azure DNS"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "ExpressRoute usa un circuito de un proveedor de conectividad. VPN Gateway cifra el tráfico, pero sobre Internet.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Cómputo y redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio conecta una oficina con Azure por un circuito privado que no cruza Internet?"
+   }
+  },
+  {
+   "id": "AZ-900-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "What does a private endpoint give to a storage account?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An IP address from the virtual network"
+    },
+    {
+     "id": "B",
+     "texto": "A new public IP address for each user"
+    },
+    {
+     "id": "C",
+     "texto": "A certificate for the custom domain"
+    },
+    {
+     "id": "D",
+     "texto": "A copy of the data in another region"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El servicio se alcanza con una IP privada de la red virtual, por Private Link.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Cómputo y redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué le da un punto de conexión privado a una cuenta de almacenamiento?",
+    "opciones": {
+     "A": "Una dirección IP de la red virtual",
+     "B": "Una IP pública nueva para cada usuario",
+     "C": "Un certificado para el dominio propio",
+     "D": "Una copia de los datos en otra región"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "Which redundancy option keeps three copies in three availability zones of the primary region?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "LRS"
+    },
+    {
+     "id": "B",
+     "texto": "GRS"
+    },
+    {
+     "id": "C",
+     "texto": "RA-GRS"
+    },
+    {
+     "id": "D",
+     "texto": "ZRS"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "ZRS reparte las copias entre zonas. LRS usa un solo centro de datos y GRS agrega una región secundaria.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Almacenamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué opción de redundancia guarda tres copias en tres zonas de disponibilidad de la región primaria?"
+   }
+  },
+  {
+   "id": "AZ-900-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "Which blob access tier is offline and can take hours to make data readable?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Cool"
+    },
+    {
+     "id": "B",
+     "texto": "Archive"
+    },
+    {
+     "id": "C",
+     "texto": "Cold"
+    },
+    {
+     "id": "D",
+     "texto": "Hot"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En el nivel de archivo hay que rehidratar el blob antes de leerlo. Tiene el menor costo de almacenamiento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Almacenamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué nivel de acceso de blobs está sin conexión y puede tardar horas en dejar legibles los datos?"
+   }
+  },
+  {
+   "id": "AZ-900-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Which service offers file shares that Windows computers mount with SMB?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure Table Storage"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Queue Storage"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Disk Storage"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Files"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Azure Files admite SMB y NFS. Blob guarda objetos y Queue guarda mensajes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Almacenamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio ofrece recursos compartidos de archivos que los equipos Windows montan por SMB?"
+   }
+  },
+  {
+   "id": "AZ-900-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "A company must send 60 TB to Azure from a site with a slow internet link. Which option fits best?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AzCopy"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Data Box"
+    },
+    {
+     "id": "C",
+     "texto": "Azure File Sync"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Storage Explorer"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Data Box es un dispositivo físico que se llena en el sitio y se devuelve a Microsoft.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Almacenamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una empresa debe enviar 60 TB a Azure desde un sitio con un enlace a Internet lento. ¿Qué opción corresponde mejor?"
+   }
+  },
+  {
+   "id": "AZ-900-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "Which service manages the identities and sign-ins for Azure and Microsoft 365?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Microsoft Purview"
+    },
+    {
+     "id": "B",
+     "texto": "Microsoft Entra ID"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Key Vault"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Policy"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Microsoft Entra ID es el servicio de identidad en la nube (antes, Azure Active Directory).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Identidad y seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio administra las identidades y los inicios de sesión de Azure y Microsoft 365?"
+   }
+  },
+  {
+   "id": "AZ-900-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "An application needs domain join, LDAP, and Kerberos, and the company does not want to run domain controllers. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Microsoft Entra External ID"
+    },
+    {
+     "id": "B",
+     "texto": "Microsoft Entra Domain Services"
+    },
+    {
+     "id": "C",
+     "texto": "Microsoft Defender for Cloud"
+    },
+    {
+     "id": "D",
+     "texto": "Microsoft Entra Conditional Access"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Entra Domain Services ofrece un dominio administrado con esos protocolos heredados.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Identidad y seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una aplicación necesita unión a dominio, LDAP y Kerberos, y la empresa no quiere operar controladores de dominio. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "AZ-900-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "Users must complete MFA only when they connect from outside the office. Which feature does this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Single sign-on"
+    },
+    {
+     "id": "B",
+     "texto": "Conditional Access"
+    },
+    {
+     "id": "C",
+     "texto": "Role-based access control"
+    },
+    {
+     "id": "D",
+     "texto": "Resource locks"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El acceso condicional evalúa señales, como ubicación y dispositivo, y decide si permite, bloquea o pide MFA.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Identidad y seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Los usuarios deben completar MFA solo cuando se conectan desde fuera de la oficina. ¿Qué función lo permite?",
+    "opciones": {
+     "A": "Inicio de sesión único",
+     "B": "Acceso condicional",
+     "C": "Control de acceso basado en roles",
+     "D": "Bloqueos de recursos"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "A user has the Reader role on a subscription. What can the user do in its resource groups?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Create resources but not delete them"
+    },
+    {
+     "id": "B",
+     "texto": "View the resources without changing them"
+    },
+    {
+     "id": "C",
+     "texto": "See only the resources that the user created"
+    },
+    {
+     "id": "D",
+     "texto": "Assign roles to the other users"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los permisos de RBAC se heredan a los niveles inferiores. Lector ve los recursos y no los cambia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Identidad y seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Un usuario tiene el rol Lector en una suscripción. ¿Qué puede hacer en sus grupos de recursos?",
+    "opciones": {
+     "A": "Crear recursos, pero no eliminarlos",
+     "B": "Ver los recursos sin modificarlos",
+     "C": "Ver solo los recursos que creó el usuario",
+     "D": "Asignar roles a los demás usuarios"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0037",
+   "numero": 37,
+   "tipo": "multiple",
+   "enunciado": "Which principles are part of Zero Trust? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Share administrator accounts"
+    },
+    {
+     "id": "B",
+     "texto": "Disable all encryption"
+    },
+    {
+     "id": "C",
+     "texto": "Assume breach"
+    },
+    {
+     "id": "D",
+     "texto": "Trust the internal network"
+    },
+    {
+     "id": "E",
+     "texto": "Verify explicitly"
+    }
+   ],
+   "correctas": [
+    "C",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Los tres principios son verificar explícitamente, usar el mínimo privilegio y asumir la brecha.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Identidad y seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué principios forman parte de Zero Trust? (Elige dos.)",
+    "opciones": {
+     "A": "Compartir cuentas de administrador",
+     "B": "Desactivar todo el cifrado",
+     "C": "Asumir que hay una brecha",
+     "D": "Confiar en la red interna",
+     "E": "Verificar explícitamente"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Which service gives a secure score and recommendations to strengthen resources in Azure and other clouds?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Microsoft Purview"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Service Health"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Monitor"
+    },
+    {
+     "id": "D",
+     "texto": "Microsoft Defender for Cloud"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Defender for Cloud evalúa la postura de seguridad y protege cargas en Azure, locales y en otras nubes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Describe Azure architecture and services",
+   "subtema": "Identidad y seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio da una puntuación de seguridad y recomendaciones para reforzar recursos en Azure y en otras nubes?"
+   }
+  },
+  {
+   "id": "AZ-900-0039",
+   "numero": 39,
+   "tipo": "multiple",
+   "enunciado": "Which factors affect the cost of a virtual machine? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The length of its name"
+    },
+    {
+     "id": "B",
+     "texto": "The number of its tags"
+    },
+    {
+     "id": "C",
+     "texto": "The browser of the administrator"
+    },
+    {
+     "id": "D",
+     "texto": "The region where it runs"
+    },
+    {
+     "id": "E",
+     "texto": "The size of the machine"
+    }
+   ],
+   "correctas": [
+    "D",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "El precio depende del tamaño, la región, el tiempo encendida, el disco y las licencias, entre otros.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Costos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué factores afectan el costo de una máquina virtual? (Elige dos.)",
+    "opciones": {
+     "A": "El largo de su nombre",
+     "B": "La cantidad de etiquetas",
+     "C": "El navegador del administrador",
+     "D": "La región donde se ejecuta",
+     "E": "El tamaño de la máquina"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "Which tool estimates the monthly cost of a solution before it is deployed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Pricing calculator"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Service Health"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Advisor"
+    },
+    {
+     "id": "D",
+     "texto": "Microsoft Cost Management"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La calculadora de precios estima costos futuros. Cost Management analiza el gasto real.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Costos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta estima el costo mensual de una solución antes de desplegarla?",
+    "opciones": {
+     "A": "Calculadora de precios"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "A team wants an email when spending reaches 80% of the monthly limit. What should it create?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A budget in Microsoft Cost Management"
+    },
+    {
+     "id": "B",
+     "texto": "A role assignment for the finance team"
+    },
+    {
+     "id": "C",
+     "texto": "A management group for the invoices"
+    },
+    {
+     "id": "D",
+     "texto": "A resource lock on the subscription"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los presupuestos de Cost Management envían avisos al llegar a los umbrales. No detienen los recursos por sí solos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Costos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Un equipo quiere un correo cuando el gasto llegue al 80 % del límite mensual. ¿Qué debe crear?",
+    "opciones": {
+     "A": "Un presupuesto en Microsoft Cost Management",
+     "B": "Una asignación de rol para el equipo de finanzas",
+     "C": "Un grupo de administración para las facturas",
+     "D": "Un bloqueo de recursos en la suscripción"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "Finance wants to see the cost of each department, and the departments share the same subscription. What helps?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Private endpoints"
+    },
+    {
+     "id": "B",
+     "texto": "Tags on the resources"
+    },
+    {
+     "id": "C",
+     "texto": "Network security groups"
+    },
+    {
+     "id": "D",
+     "texto": "Availability zones"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las etiquetas son pares nombre-valor que permiten agrupar recursos y costos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Costos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Finanzas quiere ver el costo de cada departamento, y los departamentos comparten la suscripción. ¿Qué ayuda?",
+    "opciones": {
+     "A": "Puntos de conexión privados",
+     "B": "Etiquetas en los recursos",
+     "C": "Grupos de seguridad de red",
+     "D": "Zonas de disponibilidad"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "A virtual machine will run continuously for three years. How can the company reduce its cost?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Add a second network interface"
+    },
+    {
+     "id": "B",
+     "texto": "Move it to another resource group"
+    },
+    {
+     "id": "C",
+     "texto": "Assign it a static public address"
+    },
+    {
+     "id": "D",
+     "texto": "Buy a three-year reservation"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una reserva de uno o tres años da descuento frente al pago por uso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Costos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una máquina virtual funcionará de forma continua durante tres años. ¿Cómo puede la empresa reducir su costo?",
+    "opciones": {
+     "A": "Agregar una segunda interfaz de red",
+     "B": "Moverla a otro grupo de recursos",
+     "C": "Asignarle una dirección pública estática",
+     "D": "Comprar una reserva de tres años"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "A company must prevent the creation of resources outside two approved regions. Which service enforces this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure Policy"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Monitor"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Advisor"
+    },
+    {
+     "id": "D",
+     "texto": "Azure RBAC"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Azure Policy evalúa las propiedades de los recursos y puede denegar los que no cumplen. RBAC controla quién actúa, no qué propiedades se usan.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Gobierno y cumplimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Una empresa debe impedir que se creen recursos fuera de dos regiones aprobadas. ¿Qué servicio lo hace cumplir?"
+   }
+  },
+  {
+   "id": "AZ-900-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "An owner tries to delete a database that has a CanNotDelete lock. What happens?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The deletion works because an owner has full access"
+    },
+    {
+     "id": "B",
+     "texto": "The deletion fails until the lock is removed"
+    },
+    {
+     "id": "C",
+     "texto": "The database is copied to another region first"
+    },
+    {
+     "id": "D",
+     "texto": "The deletion works after 24 hours have passed"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El bloqueo se aplica sin importar el rol. Primero hay que quitarlo y después eliminar el recurso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Gobierno y cumplimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Un propietario intenta eliminar una base de datos con un bloqueo CanNotDelete. ¿Qué sucede?",
+    "opciones": {
+     "A": "La eliminación funciona porque tiene acceso total",
+     "B": "La eliminación falla hasta que se quite el bloqueo",
+     "C": "La base se copia antes a otra región",
+     "D": "La eliminación funciona después de 24 horas"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "Which resource lock allows authorized users to read a resource but not to change or delete it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "CanNotDelete"
+    },
+    {
+     "id": "B",
+     "texto": "AuditIfNotExists"
+    },
+    {
+     "id": "C",
+     "texto": "DenyAssignment"
+    },
+    {
+     "id": "D",
+     "texto": "ReadOnly"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "ReadOnly impide cambios y borrado. CanNotDelete solo impide el borrado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Gobierno y cumplimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué bloqueo permite que los usuarios autorizados lean un recurso, pero no lo modifiquen ni lo eliminen?"
+   }
+  },
+  {
+   "id": "AZ-900-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of Microsoft Purview?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To balance traffic between regions"
+    },
+    {
+     "id": "B",
+     "texto": "To deploy virtual machines from code"
+    },
+    {
+     "id": "C",
+     "texto": "To discover, classify, and govern data"
+    },
+    {
+     "id": "D",
+     "texto": "To estimate the price of a migration"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Purview reúne gobierno, protección y cumplimiento de los datos, con mapa, clasificación y linaje.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Gobierno y cumplimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirve Microsoft Purview?",
+    "opciones": {
+     "A": "Balancear el tráfico entre regiones",
+     "B": "Desplegar máquinas virtuales desde código",
+     "C": "Descubrir, clasificar y gobernar los datos",
+     "D": "Estimar el precio de una migración"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "Where does Azure Cloud Shell run?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Inside a management group"
+    },
+    {
+     "id": "B",
+     "texto": "In a web browser"
+    },
+    {
+     "id": "C",
+     "texto": "On an ExpressRoute circuit"
+    },
+    {
+     "id": "D",
+     "texto": "Only on Windows Server"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cloud Shell es un intérprete autenticado que se abre desde el navegador, con Bash o PowerShell.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Administración y despliegue",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Dónde se ejecuta Azure Cloud Shell?",
+    "opciones": {
+     "A": "Dentro de un grupo de administración",
+     "B": "En un navegador web",
+     "C": "En un circuito ExpressRoute",
+     "D": "Solo en Windows Server"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "Which service lets a company manage servers in its own data center and in other clouds from Azure?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure Arc"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Batch"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Boards"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Migrate"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Azure Arc proyecta recursos externos en Azure Resource Manager para aplicarles directivas, etiquetas y monitoreo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Administración y despliegue",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio permite administrar desde Azure servidores del centro de datos propio y de otras nubes?"
+   }
+  },
+  {
+   "id": "AZ-900-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "What is an advantage of ARM templates?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They remove the need for permissions"
+    },
+    {
+     "id": "B",
+     "texto": "The resources they create have no cost"
+    },
+    {
+     "id": "C",
+     "texto": "The same file gives consistent deployments"
+    },
+    {
+     "id": "D",
+     "texto": "They run only on local computers"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La sintaxis es declarativa: se describe el estado deseado, y repetir el despliegue da el mismo resultado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Administración y despliegue",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Cuál es una ventaja de las plantillas de ARM?",
+    "opciones": {
+     "A": "Eliminan la necesidad de permisos",
+     "B": "Los recursos que crean no tienen costo",
+     "C": "El mismo archivo da despliegues consistentes",
+     "D": "Se ejecutan solo en equipos locales"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "What does Azure Resource Manager do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It copies on-premises databases into the Azure cloud"
+    },
+    {
+     "id": "B",
+     "texto": "It handles the requests to create and change resources"
+    },
+    {
+     "id": "C",
+     "texto": "It stores the backups of the virtual machines"
+    },
+    {
+     "id": "D",
+     "texto": "It distributes web traffic among several regions"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "ARM recibe las solicitudes del portal, la CLI, PowerShell y los SDK, las autentica y las envía al servicio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Administración y despliegue",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué hace Azure Resource Manager?",
+    "opciones": {
+     "A": "Copia bases de datos locales en la nube de Azure",
+     "B": "Procesa las solicitudes para crear y cambiar recursos",
+     "C": "Guarda los respaldos de las máquinas virtuales",
+     "D": "Distribuye el tráfico web entre varias regiones"
+    }
+   }
+  },
+  {
+   "id": "AZ-900-0052",
+   "numero": 52,
+   "tipo": "multiple",
+   "enunciado": "Which tools can create a virtual machine from a script? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure PowerShell"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Advisor"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Service Health"
+    },
+    {
+     "id": "D",
+     "texto": "Azure CLI"
+    },
+    {
+     "id": "E",
+     "texto": "Microsoft Purview"
+    }
+   ],
+   "correctas": [
+    "A",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "La CLI de Azure y Azure PowerShell están pensadas para automatizar. El portal es gráfico.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Administración y despliegue",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué herramientas pueden crear una máquina virtual desde un script? (Elige dos.)"
+   }
+  },
+  {
+   "id": "AZ-900-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "Which service recommends how to improve cost, security, reliability, performance, and operational excellence?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure Advisor"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Policy"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Arc"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Monitor"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Advisor analiza los recursos desplegados y da recomendaciones en esas cinco categorías.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Monitoreo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio recomienda cómo mejorar costo, seguridad, confiabilidad, rendimiento y excelencia operativa?"
+   }
+  },
+  {
+   "id": "AZ-900-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "Where can an administrator see whether an Azure outage affects the company's own resources?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Microsoft Purview"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Advisor"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Service Health"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Pricing Calculator"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Service Health da una vista personalizada de incidentes y mantenimientos. Azure Status muestra el estado general.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Monitoreo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Dónde puede ver un administrador si una interrupción de Azure afecta a los recursos de su empresa?"
+   }
+  },
+  {
+   "id": "AZ-900-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "Which tool runs queries on the logs collected by Azure Monitor?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Log Analytics"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Data Box"
+    },
+    {
+     "id": "C",
+     "texto": "Azure Cloud Shell"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Policy"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Log Analytics consulta los registros con el lenguaje KQL.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Monitoreo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta ejecuta consultas sobre los registros que reúne Azure Monitor?"
+   }
+  },
+  {
+   "id": "AZ-900-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "Developers need to follow request times and failures inside a web application. Which feature fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Azure Resource Manager"
+    },
+    {
+     "id": "B",
+     "texto": "Azure Service Health"
+    },
+    {
+     "id": "C",
+     "texto": "Application Insights"
+    },
+    {
+     "id": "D",
+     "texto": "Azure Advisor"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Application Insights, parte de Azure Monitor, supervisa el rendimiento de las aplicaciones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Monitoreo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Los desarrolladores necesitan seguir tiempos de solicitud y errores dentro de una aplicación web. ¿Qué función corresponde?"
+   }
+  },
+  {
+   "id": "AZ-900-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "CPU usage above 90% must send a text message to the operator. What should be configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An Azure Policy with the audit effect"
+    },
+    {
+     "id": "B",
+     "texto": "A lock on the virtual machine's group"
+    },
+    {
+     "id": "C",
+     "texto": "An Azure Monitor alert with an action group"
+    },
+    {
+     "id": "D",
+     "texto": "A tag with the operator's phone number"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La alerta evalúa la métrica y el grupo de acciones define a quién y cómo avisar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Describe Azure management and governance",
+   "subtema": "Monitoreo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía de estudio pública de Microsoft AZ-900 (20 de julio de 2026)"
+   },
+   "es": {
+    "enunciado": "Un uso de CPU superior al 90 % debe enviar un mensaje de texto al operador. ¿Qué hay que configurar?",
+    "opciones": {
+     "A": "Una directiva de Azure Policy con efecto de auditoría",
+     "B": "Un bloqueo en el grupo de la máquina virtual",
+     "C": "Una alerta de Azure Monitor con un grupo de acciones",
+     "D": "Una etiqueta con el teléfono del operador"
+    }
+   }
+  }
+ ]
+}

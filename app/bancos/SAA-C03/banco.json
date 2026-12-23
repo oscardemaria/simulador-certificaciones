@@ -1,0 +1,2920 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "SAA-C03",
+  "titulo": "AWS Certified Solutions Architect - Associate SAA-C03 (banco propio según el temario oficial)",
+  "fuente": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03",
+  "puntajeAprobacion": 72,
+  "tiempoMinutos": 130,
+  "preguntasExamen": 65,
+  "nota": "Formato oficial: 65 preguntas (50 con puntaje), 130 minutos y 720 puntos en una escala de 100 a 1000; 72 % es una referencia, porque la escala no es un porcentaje directo. Pesos por dominio de la guía oficial. No contiene preguntas del examen real.",
+  "temas": [
+   {
+    "tema": "1. Design Secure Architectures",
+    "peso": 30
+   },
+   {
+    "tema": "2. Design Resilient Architectures",
+    "peso": 26
+   },
+   {
+    "tema": "3. Design High-Performing Architectures",
+    "peso": 24
+   },
+   {
+    "tema": "4. Design Cost-Optimized Architectures",
+    "peso": 20
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "SAA-C03-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "An application in account A must read an S3 bucket in account B without permanent credentials. Which solution is the most secure?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Copy the root user keys of account B to account A"
+    },
+    {
+     "id": "B",
+     "texto": "Make the bucket public and hide its name"
+    },
+    {
+     "id": "C",
+     "texto": "Create an IAM user in account B and share its keys"
+    },
+    {
+     "id": "D",
+     "texto": "Assume a role in account B through AWS STS"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La cuenta B crea un rol que confía en la cuenta A. La aplicación lo asume con STS y recibe credenciales temporales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Acceso seguro a recursos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una aplicación de la cuenta A debe leer un bucket de S3 de la cuenta B sin credenciales permanentes. ¿Qué solución es la más segura?",
+    "opciones": {
+     "A": "Copiar las claves raíz de la cuenta B a la cuenta A",
+     "B": "Hacer público el bucket y ocultar su nombre",
+     "C": "Crear un usuario de IAM en B y compartir sus claves",
+     "D": "Asumir un rol de la cuenta B con AWS STS"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "A company with 40 accounts must prevent anyone, including administrators, from disabling CloudTrail. What should it use?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A service control policy in AWS Organizations"
+    },
+    {
+     "id": "B",
+     "texto": "A security group in each VPC of the accounts"
+    },
+    {
+     "id": "C",
+     "texto": "An IAM policy attached to each of the developers"
+    },
+    {
+     "id": "D",
+     "texto": "An AWS Budgets alert in the management account"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una SCP limita los permisos máximos de las cuentas miembro de AWS Organizations, también para sus administradores y su usuario raíz.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Acceso seguro a recursos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una empresa con 40 cuentas debe impedir que cualquiera, incluso los administradores, desactive CloudTrail. ¿Qué debe usar?",
+    "opciones": {
+     "A": "Una política de control de servicios en AWS Organizations",
+     "B": "Un grupo de seguridad en cada VPC de las cuentas",
+     "C": "Una política de IAM asociada a cada desarrollador",
+     "D": "Una alerta de AWS Budgets en la cuenta de administración"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "An IAM policy allows s3:DeleteObject, and the bucket policy has an explicit deny for the same user. What is the result?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The most recent policy decides"
+    },
+    {
+     "id": "B",
+     "texto": "The user is asked for MFA"
+    },
+    {
+     "id": "C",
+     "texto": "The request is denied"
+    },
+    {
+     "id": "D",
+     "texto": "The request is allowed"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una denegación explícita siempre prevalece sobre cualquier permiso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Acceso seguro a recursos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una política de IAM permite s3:DeleteObject y la política del bucket tiene una denegación explícita para el mismo usuario. ¿Cuál es el resultado?",
+    "opciones": {
+     "A": "Decide la política más reciente",
+     "B": "Se le pide MFA al usuario",
+     "C": "La solicitud se deniega",
+     "D": "La solicitud se permite"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "A company wants a landing zone with multiple accounts, central logging, and guardrails, with little manual work. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Service Catalog"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Systems Manager"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Control Tower"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Resource Access Manager"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Control Tower configura cuentas y controles sobre Organizations, IAM Identity Center y otros servicios.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Acceso seguro a recursos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una empresa quiere una landing zone con varias cuentas, registro central y controles, con poco trabajo manual. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "A team needs to share one Transit Gateway with other accounts in the organization. Which service does this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS IAM Identity Center"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Resource Access Manager"
+    },
+    {
+     "id": "C",
+     "texto": "AWS PrivateLink"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Control Tower"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "AWS RAM comparte recursos como transit gateways y subredes entre cuentas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Acceso seguro a recursos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Un equipo necesita compartir un Transit Gateway con otras cuentas de la organización. ¿Qué servicio lo hace?"
+   }
+  },
+  {
+   "id": "SAA-C03-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "EC2 instances in a private subnet must reach Amazon S3 without using the internet and at no extra charge. What should be created?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An interface VPC endpoint"
+    },
+    {
+     "id": "B",
+     "texto": "A NAT gateway"
+    },
+    {
+     "id": "C",
+     "texto": "A gateway VPC endpoint"
+    },
+    {
+     "id": "D",
+     "texto": "An internet gateway"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El endpoint de tipo gateway para S3 y DynamoDB no se cobra y se agrega en la tabla de rutas. El de interfaz se cobra por hora y por GB.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Cargas y redes seguras",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Unas instancias EC2 en una subred privada deben llegar a Amazon S3 sin usar Internet y sin costo adicional. ¿Qué hay que crear?",
+    "opciones": {
+     "A": "Un VPC endpoint de tipo interfaz",
+     "B": "Una puerta de enlace NAT",
+     "C": "Un VPC endpoint de tipo gateway",
+     "D": "Una puerta de enlace de Internet"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "The database tier must accept connections only from the application tier, and the application instances change their IP addresses often. What is the best rule?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Allow each instance address and update it by hand"
+    },
+    {
+     "id": "B",
+     "texto": "Allow 0.0.0.0/0 and protect the database with a password"
+    },
+    {
+     "id": "C",
+     "texto": "Allow the CIDR range of the complete VPC as the source"
+    },
+    {
+     "id": "D",
+     "texto": "Allow the application security group as the source"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un grupo de seguridad puede usar otro grupo como origen, y así no depende de las IP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Cargas y redes seguras",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "La capa de base de datos debe aceptar conexiones solo de la capa de aplicación, cuyas instancias cambian de IP a menudo. ¿Cuál es la mejor regla?",
+    "opciones": {
+     "A": "Permitir la IP de cada instancia y actualizarla a mano",
+     "B": "Permitir 0.0.0.0/0 y proteger la base con contraseña",
+     "C": "Permitir como origen el rango CIDR de toda la VPC",
+     "D": "Permitir como origen el grupo de seguridad de la aplicación"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "A network ACL allows inbound TCP 443, but clients receive no answer. The security group is correct. What is missing?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An outbound rule in the security group"
+    },
+    {
+     "id": "B",
+     "texto": "An outbound rule for the ephemeral ports"
+    },
+    {
+     "id": "C",
+     "texto": "An inbound rule for the ephemeral ports"
+    },
+    {
+     "id": "D",
+     "texto": "A second internet gateway in the VPC"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La ACL no guarda estado: hay que permitir la respuesta hacia los puertos efímeros.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Cargas y redes seguras",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una ACL de red permite TCP 443 de entrada, pero los clientes no reciben respuesta. El grupo de seguridad está bien. ¿Qué falta?",
+    "opciones": {
+     "A": "Una regla de salida en el grupo de seguridad",
+     "B": "Una regla de salida para los puertos efímeros",
+     "C": "Una regla de entrada para los puertos efímeros",
+     "D": "Una segunda puerta de Internet en la VPC"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "Database credentials must be rotated automatically every 30 days without changing the application code. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon Cognito"
+    },
+    {
+     "id": "B",
+     "texto": "AWS CloudHSM"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Secrets Manager"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Certificate Manager"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Secrets Manager tiene rotación integrada para RDS y otras bases. La aplicación lee el secreto en cada uso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Cargas y redes seguras",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Las credenciales de la base deben rotarse cada 30 días sin cambiar el código de la aplicación. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "A public site behind an Application Load Balancer suffers SQL injection and cross-site scripting. What should be added?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon Macie with alerts"
+    },
+    {
+     "id": "B",
+     "texto": "AWS WAF with managed rules"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Shield Standard"
+    },
+    {
+     "id": "D",
+     "texto": "A stricter network ACL"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "AWS WAF se asocia al ALB, a CloudFront o a API Gateway y filtra ataques de capa 7.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Cargas y redes seguras",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Un sitio público detrás de un Application Load Balancer sufre inyección SQL y cross-site scripting. ¿Qué hay que agregar?",
+    "opciones": {
+     "A": "Amazon Macie con alertas",
+     "B": "AWS WAF con reglas administradas",
+     "C": "AWS Shield Standard en el balanceador",
+     "D": "Una ACL de red más estricta"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "A service in one VPC must be offered to hundreds of customer VPCs that have overlapping ranges. Which solution fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Site-to-Site VPN"
+    },
+    {
+     "id": "B",
+     "texto": "VPC peering"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Transit Gateway"
+    },
+    {
+     "id": "D",
+     "texto": "AWS PrivateLink"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PrivateLink expone el servicio, detrás de un NLB, por endpoints de interfaz. No depende del enrutamiento entre las redes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Cargas y redes seguras",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Un servicio de una VPC debe ofrecerse a cientos de VPC de clientes con rangos superpuestos. ¿Qué solución corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "Which VPC component gives private IPv4 instances outbound internet access but blocks connections started from outside?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Egress-only internet gateway"
+    },
+    {
+     "id": "B",
+     "texto": "Internet gateway"
+    },
+    {
+     "id": "C",
+     "texto": "NAT gateway"
+    },
+    {
+     "id": "D",
+     "texto": "Virtual private gateway"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NAT gateway traduce las direcciones de salida. El egress-only internet gateway hace algo similar, pero solo para IPv6.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Cargas y redes seguras",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "¿Qué componente de la VPC da salida a Internet a instancias con IPv4 privada, pero bloquea conexiones iniciadas desde afuera?"
+   }
+  },
+  {
+   "id": "SAA-C03-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "A Direct Connect link must carry encrypted traffic with IPsec. Which design meets the requirement?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A public virtual interface with a longer AS path"
+    },
+    {
+     "id": "B",
+     "texto": "A gateway endpoint in the on-premises router"
+    },
+    {
+     "id": "C",
+     "texto": "A Site-to-Site VPN over the Direct Connect link"
+    },
+    {
+     "id": "D",
+     "texto": "A VPC peering over the Direct Connect link"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Direct Connect no cifra por sí mismo. Se puede establecer una Site-to-Site VPN sobre el enlace, o usar MACsec en los puertos que lo admiten (capa 2).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Cargas y redes seguras",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Un enlace Direct Connect debe llevar tráfico cifrado con IPsec. ¿Qué diseño cumple el requisito?",
+    "opciones": {
+     "A": "Una interfaz virtual pública con un AS path más largo",
+     "B": "Un gateway endpoint en el router local",
+     "C": "Una Site-to-Site VPN sobre el enlace Direct Connect",
+     "D": "Un VPC peering sobre el enlace Direct Connect"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "Compliance requires that some objects in S3 cannot be deleted or changed by anyone for five years. Which feature fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "S3 Object Lock in compliance mode"
+    },
+    {
+     "id": "B",
+     "texto": "S3 Versioning with a lifecycle rule"
+    },
+    {
+     "id": "C",
+     "texto": "S3 Object Lock in governance mode"
+    },
+    {
+     "id": "D",
+     "texto": "S3 Block Public Access in the account"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En modo compliance ni siquiera el usuario raíz puede quitar la retención. En governance, ciertos permisos permiten saltearla.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Seguridad de los datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una norma exige que nadie pueda borrar ni modificar ciertos objetos de S3 durante cinco años. ¿Qué función corresponde?",
+    "opciones": {
+     "A": "S3 Object Lock en modo compliance",
+     "B": "S3 Versioning con una regla de ciclo de vida",
+     "C": "S3 Object Lock en modo governance",
+     "D": "S3 Block Public Access en la cuenta"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "A company must control the key policy, enable rotation, and audit the use of the key that encrypts its EBS volumes. Which key type fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An EC2 key pair in the account"
+    },
+    {
+     "id": "B",
+     "texto": "An AWS owned key of the service"
+    },
+    {
+     "id": "C",
+     "texto": "A customer managed key in AWS KMS"
+    },
+    {
+     "id": "D",
+     "texto": "An AWS managed key in AWS KMS"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con una clave administrada por el cliente se definen la política y la rotación. Con una administrada por AWS no se puede cambiar la política.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Seguridad de los datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una empresa debe controlar la política, activar la rotación y auditar el uso de la clave que cifra sus volúmenes EBS. ¿Qué tipo de clave corresponde?",
+    "opciones": {
+     "A": "Un par de claves de EC2 en la cuenta",
+     "B": "Una clave propiedad de AWS del servicio",
+     "C": "Una clave administrada por el cliente en KMS",
+     "D": "Una clave administrada por AWS en KMS"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "An existing Amazon RDS instance is not encrypted. How can the company obtain an encrypted database?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Attach an encrypted EBS volume to the instance"
+    },
+    {
+     "id": "B",
+     "texto": "Create an encrypted read replica directly"
+    },
+    {
+     "id": "C",
+     "texto": "Copy a snapshot with encryption and restore it"
+    },
+    {
+     "id": "D",
+     "texto": "Turn on the encryption option and reboot"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El cifrado no se activa en una instancia ya creada. Se copia la instantánea con una clave de KMS y se restaura.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Seguridad de los datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una instancia de Amazon RDS existente no está cifrada. ¿Cómo puede la empresa obtener una base cifrada?",
+    "opciones": {
+     "A": "Conectar un volumen EBS cifrado a la instancia",
+     "B": "Crear directamente una réplica de lectura cifrada",
+     "C": "Copiar una instantánea con cifrado y restaurarla",
+     "D": "Activar la opción de cifrado y reiniciar"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "A web application needs a public TLS certificate for its load balancer, renewed automatically and at no charge. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Certificate Manager"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Artifact"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Key Management Service"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Secrets Manager"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "ACM emite y renueva certificados públicos para servicios integrados como ELB y CloudFront.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Seguridad de los datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una aplicación web necesita un certificado TLS público para su balanceador, con renovación automática y sin cargo. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Only CloudFront must be able to read the files in an S3 bucket. Which configuration is recommended?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Static website hosting in the bucket"
+    },
+    {
+     "id": "B",
+     "texto": "A security group attached to the bucket"
+    },
+    {
+     "id": "C",
+     "texto": "A public bucket with a secret file prefix"
+    },
+    {
+     "id": "D",
+     "texto": "Origin access control and a bucket policy"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Origin access control firma las solicitudes de CloudFront y la política del bucket solo admite esa distribución. Reemplaza a origin access identity.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Seguridad de los datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Solo CloudFront debe poder leer los archivos de un bucket de S3. ¿Qué configuración se recomienda?",
+    "opciones": {
+     "A": "Alojamiento web estático en el bucket",
+     "B": "Un grupo de seguridad asociado al bucket",
+     "C": "Un bucket público con un prefijo secreto",
+     "D": "Origin access control y una política de bucket"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "Which service finds S3 buckets and roles that are shared with an entity outside the organization?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Trusted Advisor"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon Inspector"
+    },
+    {
+     "id": "C",
+     "texto": "IAM Access Analyzer"
+    },
+    {
+     "id": "D",
+     "texto": "AWS X-Ray"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IAM Access Analyzer evalúa políticas basadas en recursos y avisa sobre accesos externos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Seguridad de los datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio encuentra buckets de S3 y roles compartidos con una entidad externa a la organización?"
+   }
+  },
+  {
+   "id": "SAA-C03-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "Copies of backups must be stored in another Region, with one central policy for EBS, RDS, and EFS. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Backup"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Storage Gateway"
+    },
+    {
+     "id": "C",
+     "texto": "AWS DataSync"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon Data Lifecycle Manager"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "AWS Backup centraliza planes, retención y copias entre regiones y cuentas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Design Secure Architectures",
+   "subtema": "Seguridad de los datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Se deben guardar copias de los respaldos en otra región, con una política central para EBS, RDS y EFS. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Orders arrive in bursts, and the processing servers lose some of them when they are saturated. Which change solves the problem?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Put an Amazon CloudFront cache before the servers"
+    },
+    {
+     "id": "B",
+     "texto": "Put an Amazon SQS queue before the servers"
+    },
+    {
+     "id": "C",
+     "texto": "Replace the servers with a larger instance"
+    },
+    {
+     "id": "D",
+     "texto": "Move the servers to a placement group"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La cola guarda los mensajes hasta que un servidor los procesa, y su longitud sirve como métrica para escalar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Design Resilient Architectures",
+   "subtema": "Bajo acoplamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Los pedidos llegan en ráfagas y los servidores de proceso pierden algunos cuando se saturan. ¿Qué cambio resuelve el problema?",
+    "opciones": {
+     "A": "Poner una caché de CloudFront antes de los servidores",
+     "B": "Poner una cola de Amazon SQS antes de los servidores",
+     "C": "Reemplazar los servidores por una instancia mayor",
+     "D": "Mover los servidores a un placement group"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "One event must reach a billing queue, an inventory queue, and an email address at once. Which pattern fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A DynamoDB table with three indexes"
+    },
+    {
+     "id": "B",
+     "texto": "A Lambda function with three versions"
+    },
+    {
+     "id": "C",
+     "texto": "An SNS topic with three subscriptions"
+    },
+    {
+     "id": "D",
+     "texto": "One SQS queue with three consumers"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es el patrón fan-out: un tema de SNS entrega una copia a cada suscriptor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Design Resilient Architectures",
+   "subtema": "Bajo acoplamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Un evento debe llegar a la vez a una cola de facturación, a otra de inventario y a un correo. ¿Qué patrón corresponde?",
+    "opciones": {
+     "A": "Una tabla de DynamoDB con tres índices",
+     "B": "Una función Lambda con tres versiones",
+     "C": "Un tema de SNS con tres suscripciones",
+     "D": "Una cola de SQS con tres consumidores"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "Bank transactions must be processed in exact order and without duplicates. Which queue type is needed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon SQS FIFO"
+    },
+    {
+     "id": "B",
+     "texto": "An SQS delay queue"
+    },
+    {
+     "id": "C",
+     "texto": "An SQS dead-letter queue"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon SQS Standard"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "FIFO conserva el orden por grupo de mensajes y evita duplicados. Standard entrega al menos una vez, con orden aproximado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Design Resilient Architectures",
+   "subtema": "Bajo acoplamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Unas transacciones bancarias deben procesarse en orden exacto y sin duplicados. ¿Qué tipo de cola se necesita?",
+    "opciones": {
+     "B": "Una cola de retraso de SQS",
+     "C": "Una cola de mensajes fallidos de SQS"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "Some messages are processed twice, because the job takes 90 seconds and the visibility timeout is 30 seconds. What should be changed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Increase the visibility timeout"
+    },
+    {
+     "id": "B",
+     "texto": "Enable short polling in the queue"
+    },
+    {
+     "id": "C",
+     "texto": "Shorten the message retention"
+    },
+    {
+     "id": "D",
+     "texto": "Reduce the maximum message size"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El mensaje vuelve a ser visible antes de que termine el proceso. El tiempo debe superar la duración del trabajo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Design Resilient Architectures",
+   "subtema": "Bajo acoplamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Algunos mensajes se procesan dos veces, porque el trabajo tarda 90 segundos y el visibility timeout es de 30. ¿Qué hay que cambiar?",
+    "opciones": {
+     "A": "Aumentar el visibility timeout",
+     "B": "Activar el sondeo corto en la cola",
+     "C": "Acortar la retención de los mensajes",
+     "D": "Reducir el tamaño máximo de mensaje"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "A process has 12 steps with retries, waits, and a manual approval. Which service coordinates it with the least code?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Batch"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Step Functions"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon SQS"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon Kinesis Data Streams"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Step Functions define el flujo como máquina de estados, con reintentos y espera de respuestas externas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Design Resilient Architectures",
+   "subtema": "Bajo acoplamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Un proceso tiene 12 pasos con reintentos, esperas y una aprobación manual. ¿Qué servicio lo coordina con menos código?"
+   }
+  },
+  {
+   "id": "SAA-C03-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "A web application stores user sessions on each instance, and users are logged out when Auto Scaling removes one. What is the best solution?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Store the sessions in Amazon ElastiCache"
+    },
+    {
+     "id": "B",
+     "texto": "Set the minimum of instances to one"
+    },
+    {
+     "id": "C",
+     "texto": "Store the sessions in the instance store"
+    },
+    {
+     "id": "D",
+     "texto": "Enable sticky sessions on the balancer"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los servidores sin estado escalan sin afectar a los usuarios. La sesión se guarda en un almacén compartido y rápido.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Design Resilient Architectures",
+   "subtema": "Bajo acoplamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una aplicación web guarda las sesiones en cada instancia y los usuarios pierden la sesión cuando Auto Scaling quita una. ¿Cuál es la mejor solución?",
+    "opciones": {
+     "A": "Guardar las sesiones en Amazon ElastiCache",
+     "B": "Fijar en uno el mínimo de instancias",
+     "C": "Guardar las sesiones en el instance store",
+     "D": "Activar sesiones persistentes en el balanceador"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "An RDS database must fail over automatically if its Availability Zone goes down. What should be enabled?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A larger instance class"
+    },
+    {
+     "id": "B",
+     "texto": "A Multi-AZ deployment"
+    },
+    {
+     "id": "C",
+     "texto": "A read replica in the same zone"
+    },
+    {
+     "id": "D",
+     "texto": "Automated backups every day"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Multi-AZ mantiene una copia en espera sincrónica y cambia el DNS al fallar. Una réplica de lectura es asincrónica y su promoción es manual.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Design Resilient Architectures",
+   "subtema": "Alta disponibilidad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una base RDS debe conmutar automáticamente si cae su zona de disponibilidad. ¿Qué hay que activar?",
+    "opciones": {
+     "A": "Una clase de instancia mayor",
+     "B": "Un despliegue Multi-AZ",
+     "C": "Una réplica de lectura en la misma zona",
+     "D": "Respaldos automáticos cada día"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "A workload behind an ALB needs four instances even after the loss of one Availability Zone. Which design uses the fewest instances?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Four instances in each of two zones"
+    },
+    {
+     "id": "B",
+     "texto": "Two instances in each of two zones"
+    },
+    {
+     "id": "C",
+     "texto": "Two instances in each of three zones"
+    },
+    {
+     "id": "D",
+     "texto": "Four instances in each of three zones"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con dos por zona en tres zonas quedan cuatro al perder una, con seis en total. Con dos zonas hacen falta ocho.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Design Resilient Architectures",
+   "subtema": "Alta disponibilidad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una carga detrás de un ALB necesita cuatro instancias incluso si se pierde una zona de disponibilidad. ¿Qué diseño usa menos instancias?",
+    "opciones": {
+     "A": "Cuatro instancias en cada una de dos zonas",
+     "B": "Dos instancias en cada una de dos zonas",
+     "C": "Dos instancias en cada una de tres zonas",
+     "D": "Cuatro instancias en cada una de tres zonas"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "DR requirements are an RTO of minutes and a reduced copy of the full system always running in a second Region. Which strategy is this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Warm standby"
+    },
+    {
+     "id": "B",
+     "texto": "Pilot light"
+    },
+    {
+     "id": "C",
+     "texto": "Multi-site active-active"
+    },
+    {
+     "id": "D",
+     "texto": "Backup and restore"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En warm standby funciona todo a menor escala. En pilot light solo está activo lo esencial, como los datos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Design Resilient Architectures",
+   "subtema": "Alta disponibilidad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Un plan de DR pide un RTO de minutos y una copia reducida del sistema completo siempre activa en otra región. ¿Qué estrategia es?",
+    "opciones": {
+     "C": "Multisitio activo-activo",
+     "D": "Respaldo y restauración"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "Which DR strategy has the lowest cost when an RTO of 24 hours is acceptable?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Pilot light"
+    },
+    {
+     "id": "B",
+     "texto": "Backup and restore"
+    },
+    {
+     "id": "C",
+     "texto": "Warm standby"
+    },
+    {
+     "id": "D",
+     "texto": "Multi-site active-active"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Solo se paga el almacenamiento de los respaldos. A cambio, es la recuperación más lenta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Design Resilient Architectures",
+   "subtema": "Alta disponibilidad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "¿Qué estrategia de DR tiene el menor costo si se acepta un RTO de 24 horas?",
+    "opciones": {
+     "B": "Respaldo y restauración",
+     "D": "Multisitio activo-activo"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Route 53 must send users to a static site in S3 only when the main site fails. Which policy is needed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Failover routing with a health check"
+    },
+    {
+     "id": "B",
+     "texto": "Weighted routing with equal weights"
+    },
+    {
+     "id": "C",
+     "texto": "Simple routing with two values"
+    },
+    {
+     "id": "D",
+     "texto": "Latency routing in two Regions"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La política failover usa un registro primario con chequeo de salud y uno secundario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Design Resilient Architectures",
+   "subtema": "Alta disponibilidad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Route 53 debe enviar a los usuarios a un sitio estático en S3 solo cuando falla el principal. ¿Qué política se necesita?",
+    "opciones": {
+     "A": "Enrutamiento failover con chequeo de salud",
+     "B": "Enrutamiento ponderado con pesos iguales",
+     "C": "Enrutamiento simple con dos valores",
+     "D": "Enrutamiento por latencia en dos regiones"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "A relational database must have a secondary Region with replication lag of about one second. Which option fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon Aurora Global Database"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon ElastiCache Multi-AZ"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon Redshift snapshots"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon RDS Multi-AZ"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Aurora Global Database replica en la capa de almacenamiento, con una demora típica menor a un segundo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Design Resilient Architectures",
+   "subtema": "Alta disponibilidad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una base relacional debe tener una región secundaria con una demora de réplica de alrededor de un segundo. ¿Qué opción corresponde?",
+    "opciones": {
+     "C": "Instantáneas de Amazon Redshift"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "Thousands of Lambda executions exhaust the connections of an RDS database. Which service solves this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon RDS Multi-AZ"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Global Accelerator"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon API Gateway"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon RDS Proxy"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RDS Proxy mantiene un grupo de conexiones compartidas y acelera la conmutación por error.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Design Resilient Architectures",
+   "subtema": "Alta disponibilidad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Miles de ejecuciones de Lambda agotan las conexiones de una base RDS. ¿Qué servicio lo resuelve?"
+   }
+  },
+  {
+   "id": "SAA-C03-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "An instance in an Auto Scaling group is running, but its application returns errors to the load balancer. How can the group replace it automatically?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Change the policy to scheduled scaling"
+    },
+    {
+     "id": "B",
+     "texto": "Raise the maximum capacity of the group"
+    },
+    {
+     "id": "C",
+     "texto": "Enable detailed monitoring in the instance"
+    },
+    {
+     "id": "D",
+     "texto": "Enable the ELB health checks in the group"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por defecto se usan solo los chequeos de EC2. Con los de ELB también cuenta la salud de la aplicación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Design Resilient Architectures",
+   "subtema": "Alta disponibilidad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una instancia de un grupo de Auto Scaling está encendida, pero su aplicación devuelve errores al balanceador. ¿Cómo la reemplaza el grupo automáticamente?",
+    "opciones": {
+     "A": "Cambiar la política a escalado programado",
+     "B": "Subir la capacidad máxima del grupo",
+     "C": "Activar el monitoreo detallado en la instancia",
+     "D": "Activar los chequeos de salud de ELB en el grupo"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "A team needs to find which microservice adds latency to a request. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Config"
+    },
+    {
+     "id": "B",
+     "texto": "AWS CloudTrail"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon Inspector"
+    },
+    {
+     "id": "D",
+     "texto": "AWS X-Ray"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "X-Ray traza la solicitud de extremo a extremo y muestra el mapa de servicios.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Design Resilient Architectures",
+   "subtema": "Alta disponibilidad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Un equipo necesita encontrar qué microservicio agrega latencia a una solicitud. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0036",
+   "numero": 36,
+   "tipo": "multiple",
+   "enunciado": "An S3 bucket must protect against accidental deletion and keep a copy in another Region. Which features are needed? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "S3 Select"
+    },
+    {
+     "id": "B",
+     "texto": "S3 Versioning"
+    },
+    {
+     "id": "C",
+     "texto": "Cross-Region Replication"
+    },
+    {
+     "id": "D",
+     "texto": "S3 Transfer Acceleration"
+    },
+    {
+     "id": "E",
+     "texto": "Requester Pays"
+    }
+   ],
+   "correctas": [
+    "B",
+    "C"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "El versionado permite recuperar objetos borrados y es requisito para la replicación entre regiones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Design Resilient Architectures",
+   "subtema": "Alta disponibilidad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Un bucket de S3 debe protegerse del borrado accidental y tener una copia en otra región. ¿Qué funciones se necesitan? (Elige dos.)",
+    "opciones": {
+     "C": "Replicación entre regiones"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "A database on EC2 needs 100,000 sustained IOPS with very low latency. Which EBS volume type fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Cold HDD (sc1)"
+    },
+    {
+     "id": "B",
+     "texto": "General Purpose SSD (gp2)"
+    },
+    {
+     "id": "C",
+     "texto": "Throughput Optimized HDD (st1)"
+    },
+    {
+     "id": "D",
+     "texto": "Provisioned IOPS SSD (io2 Block Express)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "io2 Block Express admite hasta 256 000 IOPS por volumen, con latencia inferior al milisegundo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Design High-Performing Architectures",
+   "subtema": "Almacenamiento de alto rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una base en EC2 necesita 100 000 IOPS sostenidas con latencia muy baja. ¿Qué tipo de volumen EBS corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Windows servers need a shared file system with SMB and Active Directory integration. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon FSx for Windows File Server"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon S3"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon EFS"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon FSx for Lustre"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "FSx for Windows File Server es SMB nativo. EFS usa NFS para Linux.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Design High-Performing Architectures",
+   "subtema": "Almacenamiento de alto rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Unos servidores Windows necesitan un sistema de archivos compartido con SMB e integración con Active Directory. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "A high performance computing cluster processes data from S3 and needs a parallel file system. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Storage Gateway"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon FSx for Lustre"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon EBS Cold HDD"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon FSx for Windows File Server"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "FSx for Lustre ofrece cientos de GB/s y se vincula con buckets de S3.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Design High-Performing Architectures",
+   "subtema": "Almacenamiento de alto rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Un clúster de cómputo de alto rendimiento procesa datos de S3 y necesita un sistema de archivos paralelo. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0040",
+   "numero": 40,
+   "tipo": "multiple",
+   "enunciado": "Users on other continents upload large files to a bucket in Virginia, and it takes too long. Which options speed up the uploads? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "S3 Inventory"
+    },
+    {
+     "id": "B",
+     "texto": "S3 Intelligent-Tiering"
+    },
+    {
+     "id": "C",
+     "texto": "S3 Object Lock"
+    },
+    {
+     "id": "D",
+     "texto": "S3 Transfer Acceleration"
+    },
+    {
+     "id": "E",
+     "texto": "Multipart upload"
+    }
+   ],
+   "correctas": [
+    "D",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Transfer Acceleration entra por la ubicación de borde más cercana, y la carga multiparte envía partes en paralelo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Design High-Performing Architectures",
+   "subtema": "Almacenamiento de alto rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Usuarios de otros continentes suben archivos grandes a un bucket en Virginia y tardan demasiado. ¿Qué opciones aceleran las subidas? (Elige dos.)",
+    "opciones": {
+     "E": "Carga multiparte"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "CPU usage of an Auto Scaling group should stay near 50%. Which policy does this with the least configuration?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Target tracking scaling"
+    },
+    {
+     "id": "B",
+     "texto": "Simple scaling"
+    },
+    {
+     "id": "C",
+     "texto": "Scheduled scaling"
+    },
+    {
+     "id": "D",
+     "texto": "Manual scaling"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Target tracking ajusta la capacidad para mantener el valor objetivo y crea las alarmas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Design High-Performing Architectures",
+   "subtema": "Cómputo elástico",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "El uso de CPU de un grupo de Auto Scaling debe mantenerse cerca del 50 %. ¿Qué política lo logra con menos configuración?",
+    "opciones": {
+     "A": "Escalado por seguimiento de objetivo",
+     "B": "Escalado simple",
+     "C": "Escalado programado",
+     "D": "Escalado manual"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "Instances of a tightly coupled HPC workload need the lowest network latency between them. Which placement group fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Host"
+    },
+    {
+     "id": "B",
+     "texto": "Cluster"
+    },
+    {
+     "id": "C",
+     "texto": "Partition"
+    },
+    {
+     "id": "D",
+     "texto": "Spread"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cluster ubica las instancias muy cerca, dentro de una AZ. Spread y partition reducen fallas correlacionadas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Design High-Performing Architectures",
+   "subtema": "Cómputo elástico",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Las instancias de una carga HPC muy acoplada necesitan la menor latencia de red entre ellas. ¿Qué placement group corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "A Lambda function is limited by CPU and takes too long. How is more CPU assigned to it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By increasing its timeout"
+    },
+    {
+     "id": "B",
+     "texto": "By choosing an instance type"
+    },
+    {
+     "id": "C",
+     "texto": "By adding more environment variables"
+    },
+    {
+     "id": "D",
+     "texto": "By increasing its memory"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Lambda asigna CPU en proporción a la memoria configurada.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Design High-Performing Architectures",
+   "subtema": "Cómputo elástico",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una función Lambda está limitada por CPU y tarda demasiado. ¿Cómo se le asigna más CPU?",
+    "opciones": {
+     "A": "Aumentando su tiempo máximo",
+     "B": "Eligiendo un tipo de instancia",
+     "C": "Agregando variables de entorno",
+     "D": "Aumentando su memoria"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "Reports overload the main RDS database with read queries. Which change helps the most with little effort?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Send the reports to a read replica"
+    },
+    {
+     "id": "B",
+     "texto": "Shorten the backup retention period"
+    },
+    {
+     "id": "C",
+     "texto": "Change the storage to magnetic volumes"
+    },
+    {
+     "id": "D",
+     "texto": "Send the reports to the Multi-AZ standby"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las réplicas de lectura atienden consultas de solo lectura. La copia en espera de Multi-AZ (una instancia) no atiende lecturas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Design High-Performing Architectures",
+   "subtema": "Bases de datos de alto rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Unos informes sobrecargan la base RDS principal con consultas de lectura. ¿Qué cambio ayuda más con poco esfuerzo?",
+    "opciones": {
+     "A": "Enviar los informes a una réplica de lectura",
+     "B": "Acortar el período de retención de respaldos",
+     "C": "Cambiar el almacenamiento a volúmenes magnéticos",
+     "D": "Enviar los informes a la copia en espera Multi-AZ"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "A DynamoDB table needs microsecond reads without major changes in the application. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon RDS Proxy"
+    },
+    {
+     "id": "B",
+     "texto": "DynamoDB global tables"
+    },
+    {
+     "id": "C",
+     "texto": "DynamoDB Accelerator (DAX)"
+    },
+    {
+     "id": "D",
+     "texto": "DynamoDB Streams"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "DAX es una caché en memoria compatible con la API de DynamoDB.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Design High-Performing Architectures",
+   "subtema": "Bases de datos de alto rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una tabla de DynamoDB necesita lecturas en microsegundos sin grandes cambios en la aplicación. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "A game uses UDP, needs two static anycast IP addresses, and serves players in several Regions. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon API Gateway"
+    },
+    {
+     "id": "B",
+     "texto": "Application Load Balancer"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon CloudFront"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Global Accelerator"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Global Accelerator lleva TCP y UDP por la red de AWS hasta el endpoint sano más cercano. CloudFront es para HTTP y contenido en caché.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Design High-Performing Architectures",
+   "subtema": "Redes de alto rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Un juego usa UDP, necesita dos IP anycast estáticas y atiende jugadores en varias regiones. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "Thirty VPCs and two data centers must connect with each other with simple central routing. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS PrivateLink"
+    },
+    {
+     "id": "B",
+     "texto": "VPC peering"
+    },
+    {
+     "id": "C",
+     "texto": "NAT gateway"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Transit Gateway"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Transit Gateway es un concentrador regional. El peering no es transitivo y exigiría una malla de 435 conexiones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Design High-Performing Architectures",
+   "subtema": "Redes de alto rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Treinta VPC y dos centros de datos deben conectarse entre sí con un enrutamiento central y simple. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "A TCP service needs millions of requests per second and one static IP address per Availability Zone. Which load balancer fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Classic Load Balancer"
+    },
+    {
+     "id": "B",
+     "texto": "Network Load Balancer"
+    },
+    {
+     "id": "C",
+     "texto": "Gateway Load Balancer"
+    },
+    {
+     "id": "D",
+     "texto": "Application Load Balancer"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NLB trabaja en capa 4, con latencia muy baja y una IP fija o elástica por zona.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Design High-Performing Architectures",
+   "subtema": "Redes de alto rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Un servicio TCP necesita millones de solicitudes por segundo y una IP estática por zona de disponibilidad. ¿Qué balanceador corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "Traffic of several VPCs must pass through third-party firewall appliances that scale out. Which load balancer fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Application Load Balancer"
+    },
+    {
+     "id": "B",
+     "texto": "Network Load Balancer"
+    },
+    {
+     "id": "C",
+     "texto": "Classic Load Balancer"
+    },
+    {
+     "id": "D",
+     "texto": "Gateway Load Balancer"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Gateway Load Balancer reparte el tráfico entre appliances de forma transparente, con el protocolo GENEVE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Design High-Performing Architectures",
+   "subtema": "Redes de alto rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "El tráfico de varias VPC debe pasar por firewalls de terceros que escalan horizontalmente. ¿Qué balanceador corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "A company needs 10 Gbps with consistent latency to AWS for the next five years. Which connection fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Client VPN"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Site-to-Site VPN"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Direct Connect"
+    },
+    {
+     "id": "D",
+     "texto": "VPC peering"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Direct Connect ofrece puertos dedicados de alta capacidad. Una VPN depende de Internet y cada túnel estándar llega a 1,25 Gbps.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Design High-Performing Architectures",
+   "subtema": "Redes de alto rendimiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una empresa necesita 10 Gbps con latencia estable hacia AWS para los próximos cinco años. ¿Qué conexión corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "Clickstream events must be read in real time by several independent applications and replayed later. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS DataSync"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon Kinesis Data Streams"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon SQS Standard"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon SNS"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Kinesis Data Streams conserva los registros y permite varios consumidores. En SQS el mensaje se borra al procesarse.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Design High-Performing Architectures",
+   "subtema": "Ingesta y transformación de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Unos eventos de clics deben ser leídos en tiempo real por varias aplicaciones independientes y poder releerse. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "Files in CSV must be converted to Parquet every night with a serverless service. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Transfer Family"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon Athena"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Glue"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon Quick"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Glue ejecuta trabajos de ETL sin servidor. Parquet es columnar y reduce lo que lee Athena.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Design High-Performing Architectures",
+   "subtema": "Ingesta y transformación de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Unos archivos CSV deben convertirse a Parquet cada noche con un servicio sin servidor. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "Objects have an unpredictable access pattern, and the team does not want to manage tiers. Which S3 class fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "S3 Standard"
+    },
+    {
+     "id": "B",
+     "texto": "S3 Glacier Flexible Retrieval"
+    },
+    {
+     "id": "C",
+     "texto": "S3 Intelligent-Tiering"
+    },
+    {
+     "id": "D",
+     "texto": "S3 One Zone-Infrequent Access"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Intelligent-Tiering mueve los objetos entre niveles según el uso, sin cargos de recuperación, con una tarifa pequeña de monitoreo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Design Cost-Optimized Architectures",
+   "subtema": "Almacenamiento con costo optimizado",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Unos objetos tienen un patrón de acceso impredecible y el equipo no quiere administrar niveles. ¿Qué clase de S3 corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "Logs are read often for 30 days, rarely until day 90, and must be deleted after one year. What is the most economical solution?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An EBS snapshot of the logs at the end of every month"
+    },
+    {
+     "id": "B",
+     "texto": "An S3 bucket in the Standard class with versioning on"
+    },
+    {
+     "id": "C",
+     "texto": "An S3 lifecycle policy with transitions and expiration"
+    },
+    {
+     "id": "D",
+     "texto": "An EFS file system with replication to a second Region"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las reglas de ciclo de vida cambian la clase y eliminan los objetos sin trabajo manual.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Design Cost-Optimized Architectures",
+   "subtema": "Almacenamiento con costo optimizado",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Unos registros se leen mucho durante 30 días, poco hasta el día 90 y deben borrarse al año. ¿Cuál es la solución más económica?",
+    "opciones": {
+     "A": "Una instantánea de EBS de los registros al final de cada mes",
+     "B": "Un bucket de S3 en clase Standard con versionado activado",
+     "C": "Una política de ciclo de vida de S3 con transiciones y vencimiento",
+     "D": "Un sistema de archivos EFS con réplica en otra región"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "Thumbnails can be generated again if they are lost, and they are read once a month. Which class costs less than S3 Standard-IA?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "S3 One Zone-IA"
+    },
+    {
+     "id": "B",
+     "texto": "S3 Intelligent-Tiering"
+    },
+    {
+     "id": "C",
+     "texto": "S3 Express One Zone"
+    },
+    {
+     "id": "D",
+     "texto": "S3 Standard"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "One Zone-IA guarda los datos en una sola AZ, por eso es más barata y sirve para datos recreables.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Design Cost-Optimized Architectures",
+   "subtema": "Almacenamiento con costo optimizado",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Unas miniaturas se pueden volver a generar si se pierden y se leen una vez al mes. ¿Qué clase cuesta menos que S3 Standard-IA?"
+   }
+  },
+  {
+   "id": "SAA-C03-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "A company shares a large data set in S3 and does not want to pay for the downloads of other companies. Which option fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "S3 Block Public Access"
+    },
+    {
+     "id": "B",
+     "texto": "Requester Pays"
+    },
+    {
+     "id": "C",
+     "texto": "S3 Storage Lens"
+    },
+    {
+     "id": "D",
+     "texto": "S3 Transfer Acceleration"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con Requester Pays, quien descarga paga las solicitudes y la transferencia. El dueño paga el almacenamiento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Design Cost-Optimized Architectures",
+   "subtema": "Almacenamiento con costo optimizado",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una empresa comparte un gran conjunto de datos en S3 y no quiere pagar las descargas de otras empresas. ¿Qué opción corresponde?"
+   }
+  },
+  {
+   "id": "SAA-C03-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "A rendering job saves its progress every minute and can restart at any time. Which purchase option is the cheapest?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Dedicated Instances"
+    },
+    {
+     "id": "B",
+     "texto": "Reserved Instances"
+    },
+    {
+     "id": "C",
+     "texto": "Spot Instances"
+    },
+    {
+     "id": "D",
+     "texto": "On-Demand Instances"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Spot ofrece hasta 90 % de descuento, y el trabajo tolera interrupciones con aviso de dos minutos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Design Cost-Optimized Architectures",
+   "subtema": "Cómputo con costo optimizado",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Un trabajo de renderizado guarda su avance cada minuto y puede reiniciarse en cualquier momento. ¿Qué opción de compra es la más barata?",
+    "opciones": {
+     "A": "Instancias dedicadas",
+     "B": "Instancias reservadas",
+     "C": "Instancias Spot",
+     "D": "Instancias bajo demanda"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "A workload has a constant base of 10 instances and peaks of 30 that cannot be interrupted. What is the most economical combination?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Dedicated Hosts for the base and for the peaks"
+    },
+    {
+     "id": "B",
+     "texto": "Savings Plans for all the 30 instances of the peaks"
+    },
+    {
+     "id": "C",
+     "texto": "On-Demand for the base and Spot for the peaks"
+    },
+    {
+     "id": "D",
+     "texto": "Savings Plans for the base and On-Demand for the peaks"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La base estable se cubre con compromiso y los picos se pagan bajo demanda. Comprometer 30 pagaría capacidad ociosa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Design Cost-Optimized Architectures",
+   "subtema": "Cómputo con costo optimizado",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una carga tiene una base constante de 10 instancias y picos de 30 que no se pueden interrumpir. ¿Cuál es la combinación más económica?",
+    "opciones": {
+     "A": "Hosts dedicados para la base y para los picos",
+     "B": "Savings Plans para las 30 instancias de los picos",
+     "C": "Bajo demanda para la base y Spot para los picos",
+     "D": "Savings Plans para la base y bajo demanda para los picos"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "Which service analyzes metrics and recommends a better instance size to reduce cost?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Pricing Calculator"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Budgets"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Compute Optimizer"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Config"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Compute Optimizer recomienda tamaños para EC2, EBS, Lambda y otros recursos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Design Cost-Optimized Architectures",
+   "subtema": "Cómputo con costo optimizado",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio analiza métricas y recomienda un mejor tamaño de instancia para reducir el costo?"
+   }
+  },
+  {
+   "id": "SAA-C03-0060",
+   "numero": 60,
+   "tipo": "unica",
+   "enunciado": "A test database is used a few hours per week with unpredictable load. Which option avoids paying for idle capacity?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon Aurora Serverless v2"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon Aurora Global Database"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon RDS Multi-AZ"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon RDS with Reserved Instances"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Aurora Serverless v2 ajusta la capacidad a la carga y puede pausarse en versiones compatibles.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Design Cost-Optimized Architectures",
+   "subtema": "Bases de datos con costo optimizado",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una base de pruebas se usa pocas horas por semana con carga impredecible. ¿Qué opción evita pagar capacidad ociosa?",
+    "opciones": {
+     "D": "Amazon RDS con instancias reservadas"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0061",
+   "numero": 61,
+   "tipo": "unica",
+   "enunciado": "A new DynamoDB table will have unknown traffic with sudden peaks. Which capacity mode fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Provisioned without auto scaling"
+    },
+    {
+     "id": "B",
+     "texto": "Reserved capacity"
+    },
+    {
+     "id": "C",
+     "texto": "Provisioned at the peak value"
+    },
+    {
+     "id": "D",
+     "texto": "On-demand"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "On-demand cobra por solicitud y no requiere planificar. Aprovisionado conviene con tráfico estable y conocido.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Design Cost-Optimized Architectures",
+   "subtema": "Bases de datos con costo optimizado",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una tabla nueva de DynamoDB tendrá tráfico desconocido con picos repentinos. ¿Qué modo de capacidad corresponde?",
+    "opciones": {
+     "A": "Aprovisionado sin autoescalado",
+     "B": "Capacidad reservada",
+     "C": "Aprovisionado al valor pico",
+     "D": "Bajo demanda"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0062",
+   "numero": 62,
+   "tipo": "unica",
+   "enunciado": "Instances in private subnets send many terabytes to S3 through a NAT gateway, and the bill is high. Which change reduces it the most?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Add a VPC peering with S3"
+    },
+    {
+     "id": "B",
+     "texto": "Add an interface endpoint for S3"
+    },
+    {
+     "id": "C",
+     "texto": "Add a gateway endpoint for S3"
+    },
+    {
+     "id": "D",
+     "texto": "Add a second NAT gateway"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El gateway endpoint de S3 no cobra por hora ni por GB, y evita el cargo de procesamiento del NAT gateway.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Design Cost-Optimized Architectures",
+   "subtema": "Redes con costo optimizado",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Unas instancias en subredes privadas envían muchos terabytes a S3 por un NAT gateway y la factura es alta. ¿Qué cambio la reduce más?",
+    "opciones": {
+     "A": "Agregar un VPC peering con S3",
+     "B": "Agregar un interface endpoint para S3",
+     "C": "Agregar un gateway endpoint para S3",
+     "D": "Agregar un segundo NAT gateway"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0063",
+   "numero": 63,
+   "tipo": "multiple",
+   "enunciado": "Instances in three zones use one zonal NAT gateway in zone A. What are the effects of this design? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "There are charges for traffic between zones"
+    },
+    {
+     "id": "B",
+     "texto": "The traffic to S3 becomes free of charge"
+    },
+    {
+     "id": "C",
+     "texto": "The exit fails if zone A fails"
+    },
+    {
+     "id": "D",
+     "texto": "The NAT gateway moves to a healthy zone"
+    },
+    {
+     "id": "E",
+     "texto": "The instances obtain public IPv4 addresses"
+    }
+   ],
+   "correctas": [
+    "A",
+    "C"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Es más barato por hora, pero si cae la zona A las demás pierden la salida, y hay cargos por tráfico entre zonas. Un NAT gateway regional o uno por zona lo evita.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Design Cost-Optimized Architectures",
+   "subtema": "Redes con costo optimizado",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Unas instancias en tres zonas usan un solo NAT gateway zonal en la zona A. ¿Qué efectos tiene este diseño? (Elige dos.)",
+    "opciones": {
+     "A": "Hay cargos por el tráfico entre zonas",
+     "B": "El tráfico hacia S3 pasa a ser gratuito",
+     "C": "La salida falla si cae la zona A",
+     "D": "El NAT gateway se muda a una zona sana",
+     "E": "Las instancias obtienen IPv4 públicas"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0064",
+   "numero": 64,
+   "tipo": "unica",
+   "enunciado": "A site serves the same images to users worldwide from S3. Which change reduces both the latency and the load on the origin?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Direct Connect for each of the users"
+    },
+    {
+     "id": "B",
+     "texto": "A larger NAT gateway in front of the bucket"
+    },
+    {
+     "id": "C",
+     "texto": "A copy of the bucket in each AWS Region"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon CloudFront in front of the bucket"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "CloudFront guarda las imágenes en el borde. La transferencia de S3 a CloudFront no se cobra.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Design Cost-Optimized Architectures",
+   "subtema": "Redes con costo optimizado",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Un sitio entrega las mismas imágenes a usuarios de todo el mundo desde S3. ¿Qué cambio reduce la latencia y la carga del origen?",
+    "opciones": {
+     "A": "AWS Direct Connect para cada usuario",
+     "B": "Un NAT gateway más grande delante del bucket",
+     "C": "Una copia del bucket en cada región de AWS",
+     "D": "Amazon CloudFront delante del bucket"
+    }
+   }
+  },
+  {
+   "id": "SAA-C03-0065",
+   "numero": 65,
+   "tipo": "unica",
+   "enunciado": "A small office needs an encrypted connection to its VPC this week, with low traffic and a low budget. Which option fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Direct Connect"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Transit Gateway with Direct Connect"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Site-to-Site VPN"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Global Accelerator"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La VPN se configura en minutos sobre la conexión a Internet existente. Direct Connect tarda semanas y cuesta más.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Design Cost-Optimized Architectures",
+   "subtema": "Redes con costo optimizado",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS SAA-C03"
+   },
+   "es": {
+    "enunciado": "Una oficina pequeña necesita esta semana una conexión cifrada a su VPC, con poco tráfico y bajo presupuesto. ¿Qué opción corresponde?",
+    "opciones": {
+     "B": "AWS Transit Gateway con Direct Connect"
+    }
+   }
+  }
+ ]
+}
