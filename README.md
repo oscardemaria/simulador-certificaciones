@@ -1,6 +1,6 @@
 # Simulador de exámenes
 
-Simulador de exámenes de certificación que se usa en el navegador. Trae 23 bancos con 3000 preguntas y 65 laboratorios originales sobre temarios de Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik, Ubiquiti, AWS, Azure y Google Cloud, todas con explicación y versión en español. También permite cargar los tuyos desde un PDF o un JSON.
+Simulador de exámenes de certificación que se usa en el navegador. Trae 41 bancos con 3571 preguntas y 65 laboratorios originales sobre temarios de Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik, Ubiquiti, AWS, Azure y Google Cloud, todas con explicación y versión en español. También permite cargar los tuyos desde un PDF o un JSON.
 
 **Úsalo en el navegador o instálalo en el celular: [oscardemaria.github.io/simulador-certificaciones](https://oscardemaria.github.io/simulador-certificaciones/)**
 
@@ -192,7 +192,9 @@ En un JSON que se carga desde la página, las imágenes tienen que estar incrust
 | Cisco | CCNA 200-301 v2.0, ENCOR 350-401, ENARSI 300-410, SPCOR 350-501, SPRI 300-510 |
 | Fortinet | NSE 4 FortiOS 8.0, NSE 7 Secure Networking 7.6, FortiManager 7.6 |
 | Juniper | JNCIA-Junos JN0-106, JNCIS-ENT JN0-352 |
-| Nokia | IP Networks and Services Fundamentals 4A0-100 |
+| Nokia, rutas y servicios | Fundamentals 4A0-100, BGP 4A0-102, MPLS 4A0-103, Services Architecture 4A0-104, VPLS 4A0-105, VPRN 4A0-106, QoS 4A0-107, IS-IS 4A0-112, OSPF 4A0-113, BGP Fundamentals for Services 4A0-114, EVPN 4A0-115, Segment Routing 4A0-116 |
+| Nokia, centro de datos y automatización | Data Center Fabric 4A0-D01, SR Linux EVPN y DCI 4A0-D03, Event-Driven Automation 4A0-D04, NSP IP Network Automation 4A0-AI1 |
+| Nokia, exámenes compuestos | 4A0-C02, 4A0-C03 y 4A0-C04. Reúnen las preguntas de los exámenes sueltos, que no se cuentan dos veces en el total |
 | Huawei | HCIA-Datacom H12-811 V2.0 |
 | MikroTik | MTCNA, MTCRE, MTCINE |
 | Ubiquiti | UWA, URSCA |

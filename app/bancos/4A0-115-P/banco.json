@@ -1,0 +1,1904 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "4A0-115-P",
+  "titulo": "Nokia Ethernet Virtual Private Network Services 4A0-115 (banco propio según el temario)",
+  "fuente": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115",
+  "puntajeAprobacion": 80,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 40,
+  "nota": "El examen real tiene 40 preguntas y 90 minutos. Nokia no publica el puntaje de corte; se usa 80 % como referencia. No contiene preguntas de la práctica oficial.",
+  "temas": [
+   {
+    "tema": "1. Introduction to EVPN",
+    "peso": 8
+   },
+   {
+    "tema": "2. EVPN for ELAN Services",
+    "peso": 11
+   },
+   {
+    "tema": "3. EVPN for Layer 3 Services",
+    "peso": 7
+   },
+   {
+    "tema": "4. Multi-homing",
+    "peso": 10
+   },
+   {
+    "tema": "5. EVPN VPWS",
+    "peso": 4
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "4A0-115-P-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "What is the main difference between EVPN and a traditional VPLS regarding MAC addresses?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "EVPN floods them more often than a VPLS"
+    },
+    {
+     "id": "B",
+     "texto": "EVPN replaces them with IPv6 addresses"
+    },
+    {
+     "id": "C",
+     "texto": "EVPN distributes them in the control plane"
+    },
+    {
+     "id": "D",
+     "texto": "EVPN keeps them only on the CE switches"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En EVPN cada PE aprende localmente y anuncia las MAC por BGP. En VPLS los PE remotos las aprenden por inundación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to EVPN",
+   "subtema": "Conceptos de EVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la principal diferencia entre EVPN y una VPLS tradicional respecto de las MAC?",
+    "opciones": {
+     "A": "EVPN las inunda más seguido que una VPLS",
+     "B": "EVPN las reemplaza por direcciones IPv6",
+     "C": "EVPN las distribuye por el plano de control",
+     "D": "EVPN las guarda solo en los switches CE"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "Which BGP address family carries EVPN routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AFI 2, SAFI 4"
+    },
+    {
+     "id": "B",
+     "texto": "AFI 1, SAFI 128"
+    },
+    {
+     "id": "C",
+     "texto": "AFI 25, SAFI 70"
+    },
+    {
+     "id": "D",
+     "texto": "AFI 25, SAFI 65"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EVPN usa AFI 25 (L2VPN) y SAFI 70. En SR OS se activa con family evpn.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to EVPN",
+   "subtema": "Conceptos de EVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Qué familia de direcciones BGP lleva las rutas EVPN?"
+   }
+  },
+  {
+   "id": "4A0-115-P-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "What is an EVPN instance (EVI)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A link that connects one CE with several PEs"
+    },
+    {
+     "id": "B",
+     "texto": "A tunnel that connects two route reflectors"
+    },
+    {
+     "id": "C",
+     "texto": "A label that identifies a MAC in the core"
+    },
+    {
+     "id": "D",
+     "texto": "An EVPN service that spans the participating PEs"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Suele tener un RD por PE y un route target común, que SR OS puede derivar del número de EVI.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to EVPN",
+   "subtema": "Conceptos de EVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Qué es una instancia EVPN (EVI)?",
+    "opciones": {
+     "A": "Un enlace que une un CE con varios PE",
+     "B": "Un túnel que une dos route reflectors",
+     "C": "Una etiqueta que identifica una MAC en el núcleo",
+     "D": "Un servicio EVPN que abarca los PE participantes"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Which two data planes are commonly used with EVPN services on SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "PPP and GRE"
+    },
+    {
+     "id": "B",
+     "texto": "ATM and Frame Relay"
+    },
+    {
+     "id": "C",
+     "texto": "IPsec and L2TP"
+    },
+    {
+     "id": "D",
+     "texto": "MPLS and VXLAN"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El plano de control EVPN es el mismo. VXLAN es común en el centro de datos y MPLS (incluido SR) en la WAN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to EVPN",
+   "subtema": "Conceptos de EVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Qué dos planos de datos se usan habitualmente con servicios EVPN en SR OS?",
+    "opciones": {
+     "A": "PPP y GRE",
+     "B": "ATM y Frame Relay",
+     "C": "IPsec y L2TP",
+     "D": "MPLS y VXLAN"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "Which transport does VXLAN use, and how large is its network identifier?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "UDP, with a 12-bit VNI"
+    },
+    {
+     "id": "B",
+     "texto": "GRE, with a 32-bit VNI"
+    },
+    {
+     "id": "C",
+     "texto": "TCP, with a 24-bit VNI"
+    },
+    {
+     "id": "D",
+     "texto": "UDP, with a 24-bit VNI"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El VNI de 24 bits admite unos 16 millones de segmentos. El puerto UDP destino es 4789.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to EVPN",
+   "subtema": "Conceptos de EVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Qué transporte usa VXLAN y qué tamaño tiene su identificador de red?",
+    "opciones": {
+     "A": "UDP, con un VNI de 12 bits",
+     "B": "GRE, con un VNI de 32 bits",
+     "C": "TCP, con un VNI de 24 bits",
+     "D": "UDP, con un VNI de 24 bits"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "How many bytes does VXLAN over IPv4 add to an Ethernet frame without an outer VLAN tag?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "100"
+    },
+    {
+     "id": "B",
+     "texto": "50"
+    },
+    {
+     "id": "C",
+     "texto": "24"
+    },
+    {
+     "id": "D",
+     "texto": "8"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Ethernet 14 + IPv4 20 + UDP 8 + VXLAN 8 = 50. El MTU del fabric debe contemplarlo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to EVPN",
+   "subtema": "Conceptos de EVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Cuántos bytes agrega VXLAN sobre IPv4 a una trama Ethernet sin VLAN externa?"
+   }
+  },
+  {
+   "id": "4A0-115-P-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "Which EVPN route type advertises a MAC address, optionally together with its IP address?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type 5"
+    },
+    {
+     "id": "B",
+     "texto": "Type 1"
+    },
+    {
+     "id": "C",
+     "texto": "Type 3"
+    },
+    {
+     "id": "D",
+     "texto": "Type 2"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La IP permite proxy ARP y, en IRB simétrico, instalar rutas de host.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. EVPN for ELAN Services",
+   "subtema": "Rutas EVPN para ELAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de ruta EVPN anuncia una MAC, opcionalmente junto con su IP?",
+    "opciones": {
+     "A": "Tipo 5",
+     "B": "Tipo 1",
+     "C": "Tipo 3",
+     "D": "Tipo 2"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "PE1 receives IMET (type 3) routes from PE2 and PE3 for a VPLS. What does it use them for?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To install IP prefixes in the VPRN table"
+    },
+    {
+     "id": "B",
+     "texto": "To build the flooding list for BUM traffic"
+    },
+    {
+     "id": "C",
+     "texto": "To elect the designated forwarder of a site"
+    },
+    {
+     "id": "D",
+     "texto": "To balance unicast traffic between two PEs"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La ruta tipo 3 anuncia que el PE participa en el servicio y cómo enviarle tráfico BUM, por ejemplo con ingress replication.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. EVPN for ELAN Services",
+   "subtema": "Rutas EVPN para ELAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "PE1 recibe rutas IMET (tipo 3) de PE2 y PE3 para una VPLS. ¿Para qué las usa?",
+    "opciones": {
+     "A": "Para instalar prefijos IP en la tabla de la VPRN",
+     "B": "Para armar la lista de inundación de tráfico BUM",
+     "C": "Para elegir el designated forwarder de un sitio",
+     "D": "Para repartir tráfico unicast entre dos PE"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "With ingress replication, how does a PE send a broadcast frame to four remote PEs of the same EVI?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It sends one copy to the route reflector"
+    },
+    {
+     "id": "B",
+     "texto": "It sends four unicast copies through the core"
+    },
+    {
+     "id": "C",
+     "texto": "It sends one copy that each P router repeats"
+    },
+    {
+     "id": "D",
+     "texto": "It sends one copy to a PIM rendezvous point"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El PE de entrada hace una copia por cada PE remoto. El núcleo no necesita multicast.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. EVPN for ELAN Services",
+   "subtema": "Rutas EVPN para ELAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "Con ingress replication, ¿cómo envía un PE una trama broadcast a cuatro PE remotos de la misma EVI?",
+    "opciones": {
+     "A": "Envía una copia al route reflector",
+     "B": "Envía cuatro copias unicast por el núcleo",
+     "C": "Envía una copia que cada router P repite",
+     "D": "Envía una copia a un rendezvous point PIM"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "PE1 learns MAC A on a local SAP. What does it do in an EVPN VPLS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It floods a frame with MAC A as destination"
+    },
+    {
+     "id": "B",
+     "texto": "It sends an LDP MAC withdraw to the other PEs"
+    },
+    {
+     "id": "C",
+     "texto": "It advertises a type 2 route to the other PEs"
+    },
+    {
+     "id": "D",
+     "texto": "It advertises a type 4 route to the other PEs"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los PE remotos la instalan en la FDB con PE1 como destino, sin esperar tráfico de esa MAC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. EVPN for ELAN Services",
+   "subtema": "Rutas EVPN para ELAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "PE1 aprende la MAC A en un SAP local. ¿Qué hace en una VPLS EVPN?",
+    "opciones": {
+     "A": "Inunda una trama con la MAC A como destino",
+     "B": "Envía un LDP MAC withdraw a los demás PE",
+     "C": "Anuncia una ruta tipo 2 a los demás PE",
+     "D": "Anuncia una ruta tipo 4 a los demás PE"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "A virtual machine moves from PE1 to PE3. How do the PEs know which MAC route is the most recent?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By the higher local preference of PE1"
+    },
+    {
+     "id": "B",
+     "texto": "By the lower VNI value of the new PE"
+    },
+    {
+     "id": "C",
+     "texto": "By the time stamp in the type 3 route"
+    },
+    {
+     "id": "D",
+     "texto": "By the sequence number in MAC mobility"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PE3 anuncia la MAC con un número de secuencia mayor en la community MAC mobility, y PE1 retira la suya.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. EVPN for ELAN Services",
+   "subtema": "Rutas EVPN para ELAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "Una máquina virtual pasa de PE1 a PE3. ¿Cómo saben los PE cuál es la ruta MAC más reciente?",
+    "opciones": {
+     "A": "Por el mayor local preference de PE1",
+     "B": "Por el menor valor de VNI del nuevo PE",
+     "C": "Por la marca de tiempo de la ruta tipo 3",
+     "D": "Por el número de secuencia de MAC mobility"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "A MAC is advertised in turn by two PEs again and again. Which EVPN mechanism detects the condition and stops the updates?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Interface-less forwarding"
+    },
+    {
+     "id": "B",
+     "texto": "Mass withdrawal"
+    },
+    {
+     "id": "C",
+     "texto": "MAC duplication detection"
+    },
+    {
+     "id": "D",
+     "texto": "Ingress replication"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cuenta los movimientos en una ventana de tiempo. Al superar el límite marca la MAC como duplicada y deja de anunciarla.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. EVPN for ELAN Services",
+   "subtema": "Rutas EVPN para ELAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "Dos PE anuncian una y otra vez, por turnos, la misma MAC. ¿Qué mecanismo de EVPN lo detecta y frena los updates?",
+    "opciones": {
+     "A": "Reenvío interface-less",
+     "B": "Retiro masivo",
+     "C": "Detección de MAC duplicadas",
+     "D": "Ingress replication"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "What is the benefit of proxy-ARP in an EVPN VPLS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The local PE answers and ARP flooding is reduced"
+    },
+    {
+     "id": "B",
+     "texto": "The VPLS can use overlapping MAC addresses"
+    },
+    {
+     "id": "C",
+     "texto": "The core learns the IP addresses of the P routers"
+    },
+    {
+     "id": "D",
+     "texto": "The CE no longer needs an IP default gateway"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El PE conoce las parejas IP-MAC por las rutas tipo 2 y contesta por el equipo remoto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. EVPN for ELAN Services",
+   "subtema": "Rutas EVPN para ELAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Qué beneficio da proxy-ARP en una VPLS EVPN?",
+    "opciones": {
+     "A": "El PE local responde y baja la inundación de ARP",
+     "B": "La VPLS puede usar MAC superpuestas",
+     "C": "El núcleo aprende las IP de los routers P",
+     "D": "El CE ya no necesita puerta de enlace IP"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "A gateway MAC must never be learned from another PE. How is it advertised?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With the sticky (static) bit set"
+    },
+    {
+     "id": "B",
+     "texto": "With an empty route target"
+    },
+    {
+     "id": "C",
+     "texto": "With an Ethernet tag of zero"
+    },
+    {
+     "id": "D",
+     "texto": "With a MED value of zero"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El bit sticky de MAC mobility la marca como estática. Los demás PE no aceptan que se mueva.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. EVPN for ELAN Services",
+   "subtema": "Rutas EVPN para ELAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "La MAC de una puerta de enlace nunca debe aprenderse desde otro PE. ¿Cómo se anuncia?",
+    "opciones": {
+     "A": "Con el bit sticky (estático) activo",
+     "B": "Con un route target vacío",
+     "C": "Con un Ethernet tag en cero",
+     "D": "Con un MED en cero"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "In SR OS, which service context holds the evi, the RD and the route target of an EVPN VPLS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The router ldp context of the base router"
+    },
+    {
+     "id": "B",
+     "texto": "The mesh-sdp context of the VPLS"
+    },
+    {
+     "id": "C",
+     "texto": "The stp context of the management VPLS"
+    },
+    {
+     "id": "D",
+     "texto": "The bgp and bgp-evpn contexts of the VPLS"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En vpls existe bgp (RD y RT) y bgp-evpn (evi, mpls o vxlan). Con el evi se pueden derivar automáticamente RD y RT.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. EVPN for ELAN Services",
+   "subtema": "Rutas EVPN para ELAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "En SR OS, ¿qué contexto del servicio contiene evi, RD y route target de una VPLS EVPN?",
+    "opciones": {
+     "A": "El contexto router ldp del router base",
+     "B": "El contexto mesh-sdp de la VPLS",
+     "C": "El contexto stp de la VPLS de gestión",
+     "D": "Los contextos bgp y bgp-evpn de la VPLS"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "A data center uses EVPN-VXLAN and the WAN uses EVPN-MPLS. What must the gateway do for a stretched VPLS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Copy the VXLAN header into the MPLS label"
+    },
+    {
+     "id": "B",
+     "texto": "Forward the frames without looking at the service"
+    },
+    {
+     "id": "C",
+     "texto": "Turn off BGP and learn all MACs by flooding"
+    },
+    {
+     "id": "D",
+     "texto": "Terminate and re-advertise between the two sides"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El gateway termina los dos planos de datos en el mismo servicio y vuelve a anunciar las rutas con su propio next hop.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. EVPN for ELAN Services",
+   "subtema": "Rutas EVPN para ELAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "Un centro de datos usa EVPN-VXLAN y la WAN, EVPN-MPLS. ¿Qué debe hacer el gateway para una VPLS extendida?",
+    "opciones": {
+     "A": "Copiar el encabezado VXLAN en la etiqueta MPLS",
+     "B": "Reenviar las tramas sin mirar el servicio",
+     "C": "Apagar BGP y aprender las MAC por inundación",
+     "D": "Terminar y volver a anunciar entre los dos lados"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "Which EVPN route type advertises an IP prefix that is not tied to one MAC address?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type 2"
+    },
+    {
+     "id": "B",
+     "texto": "Type 4"
+    },
+    {
+     "id": "C",
+     "texto": "Type 3"
+    },
+    {
+     "id": "D",
+     "texto": "Type 5"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La tipo 5 sirve para subredes y rutas externas. Las rutas de host pueden llegar en la tipo 2 con IP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. EVPN for Layer 3 Services",
+   "subtema": "EVPN de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de ruta EVPN anuncia un prefijo IP que no está atado a una MAC?",
+    "opciones": {
+     "A": "Tipo 2",
+     "B": "Tipo 4",
+     "C": "Tipo 3",
+     "D": "Tipo 5"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "In the asymmetric IRB model, what must each PE have configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only one subnet to connect to the VPRN"
+    },
+    {
+     "id": "B",
+     "texto": "Only the subnets that have local hosts"
+    },
+    {
+     "id": "C",
+     "texto": "All the subnets (bridge domains) of the tenant"
+    },
+    {
+     "id": "D",
+     "texto": "No subnet, because only the CE routes"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El PE de entrada enruta y entrega directamente en el dominio de bridge de destino. Por eso todos necesitan todos los dominios, lo que limita la escala.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. EVPN for Layer 3 Services",
+   "subtema": "EVPN de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "En el modelo IRB asimétrico, ¿qué debe tener configurado cada PE?",
+    "opciones": {
+     "A": "Solo una subred para unirse a la VPRN",
+     "B": "Solo las subredes con equipos locales",
+     "C": "Todas las subredes (bridge domains) del cliente",
+     "D": "Ninguna subred, porque solo enruta el CE"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "In the symmetric IRB model, which PEs perform a routing lookup?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The ingress and the egress PE"
+    },
+    {
+     "id": "B",
+     "texto": "The egress PE only"
+    },
+    {
+     "id": "C",
+     "texto": "The route reflector only"
+    },
+    {
+     "id": "D",
+     "texto": "The ingress PE only"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El PE de entrada enruta hacia el PE de salida, y este enruta hacia la subred final. Cada PE tiene solo sus subredes locales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. EVPN for Layer 3 Services",
+   "subtema": "EVPN de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "En el modelo IRB simétrico, ¿qué PE hacen una búsqueda de enrutamiento?",
+    "opciones": {
+     "A": "El PE de entrada y el de salida",
+     "B": "Solo el PE de salida",
+     "C": "Solo el route reflector",
+     "D": "Solo el PE de entrada"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "In which model do the VPRNs connect directly by the VPRN label or VNI, without a supplementary bridge domain?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Interface-ful numbered"
+    },
+    {
+     "id": "B",
+     "texto": "Asymmetric"
+    },
+    {
+     "id": "C",
+     "texto": "Interface-ful unnumbered"
+    },
+    {
+     "id": "D",
+     "texto": "Interface-less"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La ruta tipo 5 lleva la información necesaria (y la MAC del router en VXLAN). Los modelos interface-ful usan un SBD.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. EVPN for Layer 3 Services",
+   "subtema": "EVPN de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿En qué modelo las VPRN se conectan directamente por la etiqueta o VNI de la VPRN, sin un bridge domain suplementario?",
+    "opciones": {
+     "A": "Interface-ful numerado",
+     "B": "Asimétrico",
+     "C": "Interface-ful no numerado",
+     "D": "Interface-less"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "What is a supplementary broadcast domain (SBD) used for?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To keep a copy of all the MAC addresses"
+    },
+    {
+     "id": "B",
+     "texto": "To connect one CE with two or more PEs"
+    },
+    {
+     "id": "C",
+     "texto": "To connect the tenant VPRNs of all PEs"
+    },
+    {
+     "id": "D",
+     "texto": "To carry the IGP of the provider core"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En los modelos interface-ful, las rutas tipo 5 se resuelven con una ruta tipo 2 recibida en el SBD.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. EVPN for Layer 3 Services",
+   "subtema": "EVPN de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa un supplementary broadcast domain (SBD)?",
+    "opciones": {
+     "A": "Para guardar una copia de todas las MAC",
+     "B": "Para unir un CE con dos o más PE",
+     "C": "Para unir las VPRN del cliente en todos los PE",
+     "D": "Para llevar el IGP del núcleo"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "A host in subnet A must keep the same default gateway after it moves to another PE. Which design is used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A different gateway IP per PE"
+    },
+    {
+     "id": "B",
+     "texto": "A gateway on the first PE only"
+    },
+    {
+     "id": "C",
+     "texto": "An anycast gateway on every PE"
+    },
+    {
+     "id": "D",
+     "texto": "A gateway on the route reflector"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Todos los PE tienen la misma IP y MAC de gateway en la interfaz IRB. En SR OS puede hacerse con VRRP pasivo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. EVPN for Layer 3 Services",
+   "subtema": "EVPN de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "Un equipo de la subred A debe conservar su puerta de enlace al pasar a otro PE. ¿Qué diseño se usa?",
+    "opciones": {
+     "A": "Una IP de gateway distinta por PE",
+     "B": "Un gateway solo en el primer PE",
+     "C": "Un gateway anycast en cada PE",
+     "D": "Un gateway en el route reflector"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "In SR OS, how is a routed interface added to an EVPN VPLS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By binding a VPRN interface to the VPLS"
+    },
+    {
+     "id": "B",
+     "texto": "By changing the VPLS into an Epipe"
+    },
+    {
+     "id": "C",
+     "texto": "By adding a SAP of type null to the VPLS"
+    },
+    {
+     "id": "D",
+     "texto": "By adding a mesh SDP to the VPRN"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se crea la interfaz en la VPRN y se la asocia al nombre de la VPLS. Es una R-VPLS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. EVPN for Layer 3 Services",
+   "subtema": "EVPN de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "En SR OS, ¿cómo se agrega una interfaz enrutada a una VPLS EVPN?",
+    "opciones": {
+     "A": "Asociando una interfaz de la VPRN a la VPLS",
+     "B": "Convirtiendo la VPLS en un Epipe",
+     "C": "Agregando un SAP de tipo null a la VPLS",
+     "D": "Agregando un mesh SDP a la VPRN"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "What identifies the group of links that connect one CE to two or more PEs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The Ethernet segment identifier"
+    },
+    {
+     "id": "B",
+     "texto": "The route distinguisher of the EVI"
+    },
+    {
+     "id": "C",
+     "texto": "The virtual network identifier"
+    },
+    {
+     "id": "D",
+     "texto": "The Ethernet tag of the service"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El ESI tiene 10 bytes y debe ser igual en todos los PE conectados al mismo sitio y único en la red.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Qué identifica al grupo de enlaces que unen un CE con dos o más PE?",
+    "opciones": {
+     "A": "El identificador de Ethernet segment (ESI)",
+     "B": "El route distinguisher de la EVI",
+     "C": "El identificador de red virtual (VNI)",
+     "D": "El Ethernet tag del servicio"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Which route type do PEs use to discover each other as members of the same Ethernet segment?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type 2"
+    },
+    {
+     "id": "B",
+     "texto": "Type 1"
+    },
+    {
+     "id": "C",
+     "texto": "Type 4"
+    },
+    {
+     "id": "D",
+     "texto": "Type 3"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La ruta tipo 4 (ES) lleva el route target ES-import, así que solo la importan los PE con ese segmento. Sirve para elegir el DF.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de ruta usan los PE para descubrirse como miembros de un mismo Ethernet segment?",
+    "opciones": {
+     "A": "Tipo 2",
+     "B": "Tipo 1",
+     "C": "Tipo 4",
+     "D": "Tipo 3"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "What is the task of the designated forwarder (DF) in all-active multihoming?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It sends BUM traffic from the core to the CE"
+    },
+    {
+     "id": "B",
+     "texto": "It sends all the unicast traffic to the CE"
+    },
+    {
+     "id": "C",
+     "texto": "It reflects the EVPN routes to the other PEs"
+    },
+    {
+     "id": "D",
+     "texto": "It learns the MACs for the rest of the PEs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin DF, el CE recibiría copias duplicadas. El tráfico unicast lo pueden entregar todos los PE del segmento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Qué tarea cumple el designated forwarder (DF) en multihoming all-active?",
+    "opciones": {
+     "A": "Envía al CE el tráfico BUM que viene del núcleo",
+     "B": "Envía al CE todo el tráfico unicast",
+     "C": "Refleja las rutas EVPN a los demás PE",
+     "D": "Aprende las MAC para los demás PE"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "Two PEs (10.0.0.1 and 10.0.0.2) share an Ethernet segment and use the default DF algorithm. Which PE is DF for Ethernet tag 101?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "10.0.0.1, because it has the lowest IP"
+    },
+    {
+     "id": "B",
+     "texto": "10.0.0.2, because 101 mod 2 is 1"
+    },
+    {
+     "id": "C",
+     "texto": "10.0.0.1, because 101 mod 2 is 1"
+    },
+    {
+     "id": "D",
+     "texto": "The two PEs, because the segment is active"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se ordenan los PE por IP desde la posición 0. 101 mod 2 = 1, que corresponde a 10.0.0.2.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "Dos PE (10.0.0.1 y 10.0.0.2) comparten un Ethernet segment con el algoritmo DF por defecto. ¿Qué PE es DF para el Ethernet tag 101?",
+    "opciones": {
+     "A": "10.0.0.1, porque tiene la IP más baja",
+     "B": "10.0.0.2, porque 101 mod 2 es 1",
+     "C": "10.0.0.1, porque 101 mod 2 es 1",
+     "D": "Los dos PE, porque el segmento está activo"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "What does the preference-based DF algorithm allow that the default one does not?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The election works without BGP"
+    },
+    {
+     "id": "B",
+     "texto": "The segment has more than one DF"
+    },
+    {
+     "id": "C",
+     "texto": "The operator chooses the DF"
+    },
+    {
+     "id": "D",
+     "texto": "The CE takes part in the election"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El operador fija una preferencia en cada PE. La opción non-revertive evita otro cambio cuando el PE anterior vuelve.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Qué permite el algoritmo DF por preferencia que no permite el algoritmo por defecto?",
+    "opciones": {
+     "A": "Que la elección funcione sin BGP",
+     "B": "Que el segmento tenga más de un DF",
+     "C": "Que el operador elija el DF",
+     "D": "Que el CE participe de la elección"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "A CE sends a broadcast to PE1, which floods it to PE2. The two PEs share the CE's Ethernet segment. What stops PE2 from returning the frame to the CE?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The ESI label (split horizon)"
+    },
+    {
+     "id": "B",
+     "texto": "The MAC mobility sequence"
+    },
+    {
+     "id": "C",
+     "texto": "The TTL of the transport label"
+    },
+    {
+     "id": "D",
+     "texto": "The aliasing label of PE1"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En EVPN-MPLS PE1 agrega la etiqueta ESI que PE2 le anunció. PE2 la reconoce y no envía la trama a ese segmento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "Un CE envía un broadcast a PE1, que lo inunda a PE2. Los dos PE comparten el Ethernet segment del CE. ¿Qué evita que PE2 devuelva la trama al CE?",
+    "opciones": {
+     "A": "La etiqueta ESI (split horizon)",
+     "B": "La secuencia de MAC mobility",
+     "C": "El TTL de la etiqueta de transporte",
+     "D": "La etiqueta de aliasing de PE1"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "PE3 receives MAC A only from PE1, but the site is all-active on PE1 and PE2. Why can PE3 send traffic to the two PEs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Flooding, based on the type 3 routes of the EVI"
+    },
+    {
+     "id": "B",
+     "texto": "Aliasing, based on the type 1 routes of the ESI"
+    },
+    {
+     "id": "C",
+     "texto": "Mobility, based on the sequence of MAC A"
+    },
+    {
+     "id": "D",
+     "texto": "Mass withdrawal, based on the type 4 routes"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PE2 anuncia una ruta tipo 1 por EVI para el mismo ESI. PE3 asocia la MAC al ESI y balancea. Es el aliasing.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "PE3 recibe la MAC A solo de PE1, pero el sitio es all-active en PE1 y PE2. ¿Por qué puede enviar tráfico a los dos?",
+    "opciones": {
+     "A": "Por inundación, con las rutas tipo 3 de la EVI",
+     "B": "Por aliasing, con las rutas tipo 1 del ESI",
+     "C": "Por movilidad, con la secuencia de la MAC A",
+     "D": "Por retiro masivo, con las rutas tipo 4"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "The link between PE1 and a multihomed CE with 5000 MACs fails. What makes remote PEs react quickly?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The withdrawal of the type 3 route"
+    },
+    {
+     "id": "B",
+     "texto": "The aging of the 5000 type 2 routes"
+    },
+    {
+     "id": "C",
+     "texto": "The restart of the BGP session of PE1"
+    },
+    {
+     "id": "D",
+     "texto": "The withdrawal of the type 1 route per ES"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con un solo mensaje, los PE remotos dejan de usar PE1 para todas las MAC de ese ESI, sin esperar 5000 retiros.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "Falla el enlace entre PE1 y un CE multihomed con 5000 MAC. ¿Qué hace que los PE remotos reaccionen rápido?",
+    "opciones": {
+     "A": "El retiro de la ruta tipo 3",
+     "B": "El vencimiento de las 5000 rutas tipo 2",
+     "C": "El reinicio de la sesión BGP de PE1",
+     "D": "El retiro de la ruta tipo 1 por ES"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "How does a CE normally connect to PEs in all-active mode?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With one BGP session to each PE"
+    },
+    {
+     "id": "B",
+     "texto": "With STP blocking one of the links"
+    },
+    {
+     "id": "C",
+     "texto": "With one LAG that spans the PEs"
+    },
+    {
+     "id": "D",
+     "texto": "With one link and a floating IP"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El CE ve un único equipo LACP y reparte flujos por los dos enlaces. Los PE usan la misma clave y system ID en el LAG.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Cómo se conecta normalmente un CE a los PE en modo all-active?",
+    "opciones": {
+     "A": "Con una sesión BGP a cada PE",
+     "B": "Con STP bloqueando uno de los enlaces",
+     "C": "Con un LAG que abarca los PE",
+     "D": "Con un enlace y una IP flotante"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "In single-active multihoming, how is unicast traffic to the CE delivered?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only the DF of the EVI forwards it"
+    },
+    {
+     "id": "B",
+     "texto": "All PEs forward it, by flow hash"
+    },
+    {
+     "id": "C",
+     "texto": "The CE receives a copy from each PE"
+    },
+    {
+     "id": "D",
+     "texto": "Only the PE with the highest ESI"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los demás PE quedan de respaldo para ese servicio. Se puede repartir por EVI, con distinto DF para cada una.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "En multihoming single-active, ¿cómo se entrega al CE el tráfico unicast?",
+    "opciones": {
+     "A": "Solo lo reenvía el DF de la EVI",
+     "B": "Lo reenvían todos los PE, según un hash",
+     "C": "El CE recibe una copia de cada PE",
+     "D": "Solo el PE con el ESI más alto"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "Which route type establishes an EVPN VPWS (Epipe) between two PEs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type 5, with a default prefix"
+    },
+    {
+     "id": "B",
+     "texto": "Type 1, auto-discovery per EVI"
+    },
+    {
+     "id": "C",
+     "texto": "Type 3, inclusive multicast"
+    },
+    {
+     "id": "D",
+     "texto": "Type 2, with a MAC of all zeros"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "No se anuncian MAC: el servicio es punto a punto. Cada PE anuncia su attachment circuit en el Ethernet tag.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. EVPN VPWS",
+   "subtema": "EVPN VPWS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de ruta establece un EVPN VPWS (Epipe) entre dos PE?",
+    "opciones": {
+     "A": "Tipo 5, con un prefijo por defecto",
+     "B": "Tipo 1, auto-discovery por EVI",
+     "C": "Tipo 3, inclusive multicast",
+     "D": "Tipo 2, con una MAC en cero"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "PE1 of an EVPN VPWS has local attachment circuit tag 1 and remote tag 2. What must PE2 have?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Local tag 2 and remote tag 2"
+    },
+    {
+     "id": "B",
+     "texto": "Local tag 1 and remote tag 2"
+    },
+    {
+     "id": "C",
+     "texto": "Local tag 2 and remote tag 1"
+    },
+    {
+     "id": "D",
+     "texto": "Local tag 1 and remote tag 1"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los valores se cruzan: el tag local de un lado es el remoto del otro. Si no coinciden, el servicio queda caído.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. EVPN VPWS",
+   "subtema": "EVPN VPWS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "PE1 de un EVPN VPWS tiene tag local 1 y tag remoto 2. ¿Qué debe tener PE2?",
+    "opciones": {
+     "A": "Tag local 2 y tag remoto 2",
+     "B": "Tag local 1 y tag remoto 2",
+     "C": "Tag local 2 y tag remoto 1",
+     "D": "Tag local 1 y tag remoto 1"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "In a multihomed single-active EVPN VPWS, how does a remote PE know which PE is primary?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By the P and B flags in the type 1 routes"
+    },
+    {
+     "id": "B",
+     "texto": "By the metric of the inclusive tunnel"
+    },
+    {
+     "id": "C",
+     "texto": "By the lowest VC ID signaled in T-LDP"
+    },
+    {
+     "id": "D",
+     "texto": "By the sequence number of the MAC route"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La community extendida Layer 2 attributes lleva los flags P (primario) y B (respaldo), y también el MTU.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. EVPN VPWS",
+   "subtema": "EVPN VPWS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "En un EVPN VPWS multihomed single-active, ¿cómo sabe el PE remoto cuál es el PE primario?",
+    "opciones": {
+     "A": "Por los flags P y B de las rutas tipo 1",
+     "B": "Por la métrica del túnel inclusivo",
+     "C": "Por el menor VC ID señalizado en T-LDP",
+     "D": "Por el número de secuencia de la ruta MAC"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "Why is a route reflector used with EVPN in a network with 60 PEs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To avoid a full mesh of iBGP sessions"
+    },
+    {
+     "id": "B",
+     "texto": "To replicate BUM traffic for the PEs"
+    },
+    {
+     "id": "C",
+     "texto": "To terminate the VXLAN tunnels of the PEs"
+    },
+    {
+     "id": "D",
+     "texto": "To choose the DF of each Ethernet segment"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las rutas EVPN viajan por iBGP, que exigiría malla completa. El reflector debe tener activa la familia evpn.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to EVPN",
+   "subtema": "Conceptos de EVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "¿Por qué se usa un route reflector con EVPN en una red de 60 PE?",
+    "opciones": {
+     "A": "Para evitar una malla completa de sesiones iBGP",
+     "B": "Para replicar el tráfico BUM de los PE",
+     "C": "Para terminar los túneles VXLAN de los PE",
+     "D": "Para elegir el DF de cada Ethernet segment"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "One technology must offer E-LAN, E-Line and Layer 3 services with multihoming. Why does EVPN fit?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "One LDP session replaces BGP in the services"
+    },
+    {
+     "id": "B",
+     "texto": "One PE keeps the state of the whole network"
+    },
+    {
+     "id": "C",
+     "texto": "One VLAN carries every service of a customer"
+    },
+    {
+     "id": "D",
+     "texto": "One BGP family signals all of these services"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Antes hacían falta VPLS y VPWS con T-LDP, más VPRN con MP-BGP. EVPN unifica la señalización.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to EVPN",
+   "subtema": "Conceptos de EVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "Una sola tecnología debe dar servicios E-LAN, E-Line y de capa 3 con multihoming. ¿Por qué sirve EVPN?",
+    "opciones": {
+     "A": "Una sesión LDP reemplaza a BGP en los servicios",
+     "B": "Un PE guarda el estado de toda la red",
+     "C": "Una VLAN lleva todos los servicios de un cliente",
+     "D": "Una sola familia BGP señaliza todos esos servicios"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "PE1 and PE2 are in the same EVI, but PE2 does not install the MACs of PE1. The BGP session is up and PE1 sends the routes. What is the most likely cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The route targets do not match"
+    },
+    {
+     "id": "B",
+     "texto": "The PEs use different system addresses"
+    },
+    {
+     "id": "C",
+     "texto": "The route distinguishers are different"
+    },
+    {
+     "id": "D",
+     "texto": "The SAP VLANs are different on the PEs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La importación depende del route target. El RD puede y suele ser distinto en cada PE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. EVPN for ELAN Services",
+   "subtema": "Rutas EVPN para ELAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "PE1 y PE2 están en la misma EVI, pero PE2 no instala las MAC de PE1. La sesión BGP está activa y PE1 envía las rutas. ¿Cuál es la causa más probable?",
+    "opciones": {
+     "A": "Los route targets no coinciden",
+     "B": "Los PE usan direcciones system distintas",
+     "C": "Los route distinguishers son distintos",
+     "D": "Las VLAN de los SAP son distintas en los PE"
+    }
+   }
+  },
+  {
+   "id": "4A0-115-P-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "Which two attributes must match for the two ends of an EVPN VPWS to come up, besides the crossed Ethernet tags?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The system address and the VLAN tag"
+    },
+    {
+     "id": "B",
+     "texto": "The route distinguisher and the SAP ID"
+    },
+    {
+     "id": "C",
+     "texto": "The route target and the service MTU"
+    },
+    {
+     "id": "D",
+     "texto": "The IGP metric and the port speed"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El MTU de capa 2 viaja en la community Layer 2 attributes y se compara. La encapsulación indica MPLS o VXLAN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. EVPN VPWS",
+   "subtema": "EVPN VPWS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-115"
+   },
+   "es": {
+    "enunciado": "Además de los Ethernet tags cruzados, ¿qué dos atributos deben ser compatibles para que se active un EVPN VPWS?",
+    "opciones": {
+     "A": "La dirección system y la VLAN",
+     "B": "El route distinguisher y el SAP ID",
+     "C": "El route target y el MTU de servicio",
+     "D": "La métrica IGP y la velocidad del puerto"
+    }
+   }
+  }
+ ]
+}

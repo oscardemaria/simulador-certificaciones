@@ -77,6 +77,114 @@
   "laboratorios": 4
  },
  {
+  "id": "4A0-102-P",
+  "ruta": "bancos/4A0-102-P/",
+  "titulo": "Nokia Border Gateway Protocol for Internet Routing 4A0-102 (banco propio según el temario)",
+  "preguntas": 41
+ },
+ {
+  "id": "4A0-103-P",
+  "ruta": "bancos/4A0-103-P/",
+  "titulo": "Nokia Multiprotocol Label Switching 4A0-103 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-104-P",
+  "ruta": "bancos/4A0-104-P/",
+  "titulo": "Nokia Services Architecture 4A0-104 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-105-P",
+  "ruta": "bancos/4A0-105-P/",
+  "titulo": "Nokia Virtual Private LAN Services 4A0-105 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-106-P",
+  "ruta": "bancos/4A0-106-P/",
+  "titulo": "Nokia Virtual Private Routed Networks 4A0-106 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-107-P",
+  "ruta": "bancos/4A0-107-P/",
+  "titulo": "Nokia Quality of Service 4A0-107 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-112-P",
+  "ruta": "bancos/4A0-112-P/",
+  "titulo": "Nokia IS-IS Routing Protocol 4A0-112 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-113-P",
+  "ruta": "bancos/4A0-113-P/",
+  "titulo": "Nokia OSPF Routing Protocol 4A0-113 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-114-P",
+  "ruta": "bancos/4A0-114-P/",
+  "titulo": "Nokia Border Gateway Protocol Fundamentals for Services 4A0-114 (banco propio según el temario)",
+  "preguntas": 25
+ },
+ {
+  "id": "4A0-115-P",
+  "ruta": "bancos/4A0-115-P/",
+  "titulo": "Nokia Ethernet Virtual Private Network Services 4A0-115 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-116-P",
+  "ruta": "bancos/4A0-116-P/",
+  "titulo": "Nokia Segment Routing 4A0-116 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-C02-P",
+  "ruta": "bancos/4A0-C02-P/",
+  "titulo": "Nokia SRA Composite Exam 4A0-C02 (banco propio según el temario)",
+  "preguntas": 161
+ },
+ {
+  "id": "4A0-C03-P",
+  "ruta": "bancos/4A0-C03-P/",
+  "titulo": "Nokia NRS II Composite Exam, IS-IS 4A0-C03 (banco propio según el temario)",
+  "preguntas": 145
+ },
+ {
+  "id": "4A0-C04-P",
+  "ruta": "bancos/4A0-C04-P/",
+  "titulo": "Nokia NRS II Composite Exam, OSPF 4A0-C04 (banco propio según el temario)",
+  "preguntas": 145
+ },
+ {
+  "id": "4A0-D01-P",
+  "ruta": "bancos/4A0-D01-P/",
+  "titulo": "Nokia Data Center Fabric Fundamentals 4A0-D01 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-D03-P",
+  "ruta": "bancos/4A0-D03-P/",
+  "titulo": "Nokia SR Linux EVPN and DCI 4A0-D03 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-D04-P",
+  "ruta": "bancos/4A0-D04-P/",
+  "titulo": "Nokia Event-Driven Automation Fundamentals 4A0-D04 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-AI1-P",
+  "ruta": "bancos/4A0-AI1-P/",
+  "titulo": "Nokia NSP IP Network Automation Professional 4A0-AI1 (banco propio según el temario)",
+  "preguntas": 25
+ },
+ {
   "id": "H12-811_V2.0",
   "ruta": "bancos/H12-811_V2.0/",
   "titulo": "HCIA-Datacom V2.0 (banco propio según el temario)",

@@ -1,0 +1,1844 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "4A0-D04-P",
+  "titulo": "Nokia Event-Driven Automation Fundamentals 4A0-D04 (banco propio según el temario)",
+  "fuente": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04",
+  "puntajeAprobacion": 80,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 40,
+  "nota": "El examen real tiene 40 preguntas y 90 minutos. Nokia no publica el puntaje de corte; se usa 80 % como referencia. No contiene preguntas de la práctica oficial.",
+  "temas": [
+   {
+    "tema": "1. Intent-Based Automation",
+    "peso": 12
+   },
+   {
+    "tema": "2. Node Onboarding",
+    "peso": 7
+   },
+   {
+    "tema": "3. Fabric Intent and Transactions",
+    "peso": 10
+   },
+   {
+    "tema": "4. Workload Intent",
+    "peso": 5
+   },
+   {
+    "tema": "5. Continuous Operations",
+    "peso": 6
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "4A0-D04-P-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "What is the difference between an imperative and a declarative method of configuring a network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Declarative uses the CLI; imperative uses only APIs"
+    },
+    {
+     "id": "B",
+     "texto": "Declarative states the result; imperative the steps"
+    },
+    {
+     "id": "C",
+     "texto": "Declarative has no rollback; imperative always has it"
+    },
+    {
+     "id": "D",
+     "texto": "Declarative changes one node; imperative changes many"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EDA es declarativo: el operador indica qué quiere y la plataforma decide cómo llegar y mantenerlo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intent-Based Automation",
+   "subtema": "Automatización por intención",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿En qué se diferencian un método imperativo y uno declarativo para configurar una red?",
+    "opciones": {
+     "A": "El declarativo usa CLI; el imperativo solo API",
+     "B": "El declarativo indica el resultado; el imperativo, los pasos",
+     "C": "El declarativo no tiene rollback; el imperativo siempre",
+     "D": "El declarativo cambia un nodo; el imperativo, muchos"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "What does \"event-driven\" mean in EDA?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The nodes send only an e-mail when an interface is down"
+    },
+    {
+     "id": "B",
+     "texto": "All the changes are applied once a day at a fixed time"
+    },
+    {
+     "id": "C",
+     "texto": "Any change in state or configuration can trigger logic"
+    },
+    {
+     "id": "D",
+     "texto": "The operator must confirm each packet that is received"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un cambio de configuración, de estado o una alarma son eventos. El controlador reconcilia sin importar su origen.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intent-Based Automation",
+   "subtema": "Automatización por intención",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué significa \"event-driven\" en EDA?",
+    "opciones": {
+     "A": "Los nodos solo envían un correo si cae una interfaz",
+     "B": "Todos los cambios se aplican una vez al día a hora fija",
+     "C": "Todo cambio de estado o configuración puede activar lógica",
+     "D": "El operador debe confirmar cada paquete recibido"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "How are the objects that a user creates in EDA represented?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "As Kubernetes-style custom resources"
+    },
+    {
+     "id": "B",
+     "texto": "As text files with CLI commands inside"
+    },
+    {
+     "id": "C",
+     "texto": "As SNMP tables on each network node"
+    },
+    {
+     "id": "D",
+     "texto": "As rows in a relational SQL database"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Tienen apiVersion, kind, metadata y spec. Una aplicación instala sus propias definiciones (CRD).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intent-Based Automation",
+   "subtema": "Automatización por intención",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Cómo se representan los objetos que crea un usuario en EDA?",
+    "opciones": {
+     "A": "Como recursos personalizados al estilo Kubernetes",
+     "B": "Como archivos de texto con comandos CLI",
+     "C": "Como tablas SNMP en cada nodo",
+     "D": "Como filas de una base de datos SQL"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "In a resource, what is the difference between spec and status?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "spec is the desired state; status is the observed one"
+    },
+    {
+     "id": "B",
+     "texto": "spec is for the nodes; status is for the user accounts"
+    },
+    {
+     "id": "C",
+     "texto": "spec is stored in Git; status is stored on the switch"
+    },
+    {
+     "id": "D",
+     "texto": "spec is the observed state; status is the desired one"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El usuario escribe spec. La aplicación actualiza status con lo que observa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intent-Based Automation",
+   "subtema": "Automatización por intención",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "En un recurso, ¿qué diferencia hay entre spec y status?",
+    "opciones": {
+     "A": "spec es el estado deseado; status, el observado",
+     "B": "spec es para nodos; status, para cuentas de usuario",
+     "C": "spec se guarda en Git; status, en el switch",
+     "D": "spec es el estado observado; status, el deseado"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "Which EDA component calculates the configuration of all affected nodes when a resource changes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "StateAggregator"
+    },
+    {
+     "id": "B",
+     "texto": "ConfigEngine"
+    },
+    {
+     "id": "C",
+     "texto": "APIServer"
+    },
+    {
+     "id": "D",
+     "texto": "ArtifactServer"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Ejecuta la lógica de las aplicaciones y sigue un árbol de dependencias. Los NPP llevan luego la configuración a los nodos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intent-Based Automation",
+   "subtema": "Automatización por intención",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué componente de EDA calcula la configuración de todos los nodos afectados cuando cambia un recurso?"
+   }
+  },
+  {
+   "id": "4A0-D04-P-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "Which component is the entry point for the UI and for external clients?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "APIServer"
+    },
+    {
+     "id": "B",
+     "texto": "ConfigEngine"
+    },
+    {
+     "id": "C",
+     "texto": "Bootstrap server"
+    },
+    {
+     "id": "D",
+     "texto": "EDA Store"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "También aplica la autorización por roles. La autenticación se apoya en Keycloak.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intent-Based Automation",
+   "subtema": "Automatización por intención",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué componente es el punto de entrada para la interfaz web y los clientes externos?"
+   }
+  },
+  {
+   "id": "4A0-D04-P-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "Where does EDA store the input resources after a successful transaction, as its persistent database?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In a spreadsheet of the user"
+    },
+    {
+     "id": "B",
+     "texto": "In the flash of the switches"
+    },
+    {
+     "id": "C",
+     "texto": "In the BGP table of a spine"
+    },
+    {
+     "id": "D",
+     "texto": "In a Git repository"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Permite control de versiones, respaldo y redundancia geográfica con el mismo repositorio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intent-Based Automation",
+   "subtema": "Automatización por intención",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Dónde guarda EDA los recursos de entrada tras una transacción exitosa, como base persistente?",
+    "opciones": {
+     "A": "En una planilla del usuario",
+     "B": "En la memoria flash de los switches",
+     "C": "En la tabla BGP de un spine",
+     "D": "En un repositorio Git"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "How is new functionality, such as fabrics or services, added to EDA?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By updating the software of every switch"
+    },
+    {
+     "id": "B",
+     "texto": "By installing apps from the EDA Store"
+    },
+    {
+     "id": "C",
+     "texto": "By editing the kernel of the controller"
+    },
+    {
+     "id": "D",
+     "texto": "By adding a second Kubernetes cluster"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EDA Store muestra catálogos y permite instalar, actualizar o quitar aplicaciones sin cambiar el núcleo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intent-Based Automation",
+   "subtema": "Automatización por intención",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Cómo se agregan funciones nuevas a EDA, como fabrics o servicios?",
+    "opciones": {
+     "A": "Actualizando el software de cada switch",
+     "B": "Instalando aplicaciones desde EDA Store",
+     "C": "Editando el kernel del controlador",
+     "D": "Agregando un segundo cluster de Kubernetes"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "Which phase covers monitoring, changes and corrections after the network is in service?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Day 2+"
+    },
+    {
+     "id": "B",
+     "texto": "Day 1"
+    },
+    {
+     "id": "C",
+     "texto": "Day -1"
+    },
+    {
+     "id": "D",
+     "texto": "Day 0"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Día 0 es diseño y día 1, despliegue inicial.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intent-Based Automation",
+   "subtema": "Automatización por intención",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué fase cubre monitoreo, cambios y correcciones con la red en servicio?",
+    "opciones": {
+     "A": "Día 2+",
+     "B": "Día 1",
+     "C": "Día -1",
+     "D": "Día 0"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "What is a namespace used for in EDA?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To compress the telemetry of the nodes"
+    },
+    {
+     "id": "B",
+     "texto": "To separate resources and access to them"
+    },
+    {
+     "id": "C",
+     "texto": "To translate the names of DNS servers"
+    },
+    {
+     "id": "D",
+     "texto": "To assign IP addresses to the leafs"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los permisos, consultas y alarmas se limitan a los namespaces a los que tiene acceso el usuario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intent-Based Automation",
+   "subtema": "Automatización por intención",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa un namespace en EDA?",
+    "opciones": {
+     "A": "Para comprimir la telemetría de los nodos",
+     "B": "Para separar recursos y el acceso a ellos",
+     "C": "Para traducir nombres de servidores DNS",
+     "D": "Para asignar direcciones IP a los leafs"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "What is the Digital Twin of EDA?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A second controller that is always on"
+    },
+    {
+     "id": "B",
+     "texto": "A backup link between two spines"
+    },
+    {
+     "id": "C",
+     "texto": "A report of the network in PDF format"
+    },
+    {
+     "id": "D",
+     "texto": "A virtual copy of the network for tests"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Usa instancias en contenedores de los sistemas de red y los mismos recursos que definen la red física.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intent-Based Automation",
+   "subtema": "Automatización por intención",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué es el Digital Twin de EDA?",
+    "opciones": {
+     "A": "Un segundo controlador siempre activo",
+     "B": "Un enlace de respaldo entre dos spines",
+     "C": "Un informe de la red en formato PDF",
+     "D": "Una copia virtual de la red para pruebas"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "Which resource represents a network node, with its platform, version and profile?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "BridgeDomain"
+    },
+    {
+     "id": "B",
+     "texto": "TopoNode"
+    },
+    {
+     "id": "C",
+     "texto": "Fabric"
+    },
+    {
+     "id": "D",
+     "texto": "TopoLink"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los enlaces entre nodos se describen con TopoLink. Los dos forman la topología.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Node Onboarding",
+   "subtema": "Alta de nodos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué recurso representa un nodo de red, con su plataforma, versión y perfil?"
+   }
+  },
+  {
+   "id": "4A0-D04-P-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "Which resource describes the connection between ports of two nodes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "NodeProfile"
+    },
+    {
+     "id": "B",
+     "texto": "TopoLink"
+    },
+    {
+     "id": "C",
+     "texto": "TopoNode"
+    },
+    {
+     "id": "D",
+     "texto": "Router"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con sus etiquetas (labels), el fabric puede elegir los enlaces entre switches.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Node Onboarding",
+   "subtema": "Alta de nodos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué recurso describe la conexión entre puertos de dos nodos?"
+   }
+  },
+  {
+   "id": "4A0-D04-P-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "What does a NodeProfile contain?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The results of the last EQL query"
+    },
+    {
+     "id": "B",
+     "texto": "The list of alarms raised by one node"
+    },
+    {
+     "id": "C",
+     "texto": "The VNI and the EVI of a Layer 2 service"
+    },
+    {
+     "id": "D",
+     "texto": "Common settings for nodes of the same type"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Reúne datos comunes a muchos nodos, como sistema operativo, versión, esquema YANG, imágenes y credenciales de alta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Node Onboarding",
+   "subtema": "Alta de nodos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué contiene un NodeProfile?",
+    "opciones": {
+     "A": "Los resultados de la última consulta EQL",
+     "B": "La lista de alarmas de un nodo",
+     "C": "El VNI y el EVI de un servicio de capa 2",
+     "D": "Ajustes comunes a nodos del mismo tipo"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "How does a DHCP request of a new switch let EDA recognize which TopoNode it is?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By the hostname set in EVPN"
+    },
+    {
+     "id": "B",
+     "texto": "By the VLAN of the request"
+    },
+    {
+     "id": "C",
+     "texto": "By the chassis serial number"
+    },
+    {
+     "id": "D",
+     "texto": "By the time of the first boot"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El número de serie viaja en la opción 61 (client identifier) y se asocia con el objeto del nodo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Node Onboarding",
+   "subtema": "Alta de nodos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Cómo permite el pedido DHCP de un switch nuevo que EDA reconozca a qué TopoNode corresponde?",
+    "opciones": {
+     "A": "Por el hostname definido en EVPN",
+     "B": "Por la VLAN del pedido",
+     "C": "Por el número de serie del chasis",
+     "D": "Por la hora del primer arranque"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "Which state in EDA means that the node has the configuration that EDA expects?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TryingToConnect"
+    },
+    {
+     "id": "B",
+     "texto": "Committing"
+    },
+    {
+     "id": "C",
+     "texto": "WaitingForInitialCfg"
+    },
+    {
+     "id": "D",
+     "texto": "Synced"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "TryingToConnect y WaitingForInitialCfg son etapas previas del alta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Node Onboarding",
+   "subtema": "Alta de nodos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué estado en EDA indica que el nodo tiene la configuración que EDA espera?"
+   }
+  },
+  {
+   "id": "4A0-D04-P-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "Which EDA element gives a new node its image and initial configuration when it is powered on?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The Digital Twin"
+    },
+    {
+     "id": "B",
+     "texto": "The alarm manager"
+    },
+    {
+     "id": "C",
+     "texto": "The query API (EQL)"
+    },
+    {
+     "id": "D",
+     "texto": "The bootstrap server (ZTP)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Funciona junto con el servidor de artefactos, donde están las imágenes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Node Onboarding",
+   "subtema": "Alta de nodos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué elemento de EDA entrega a un nodo nuevo su imagen y configuración inicial al encenderse?",
+    "opciones": {
+     "A": "El Digital Twin",
+     "B": "El gestor de alarmas",
+     "C": "La API de consultas (EQL)",
+     "D": "El servidor de bootstrap (ZTP)"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "A specific configuration has no app that covers it. Which resource pushes a piece of configuration to selected nodes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TopoLink"
+    },
+    {
+     "id": "B",
+     "texto": "Fabric"
+    },
+    {
+     "id": "C",
+     "texto": "IRBInterface"
+    },
+    {
+     "id": "D",
+     "texto": "Configlet"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Aplica configuración en JSON sobre una ruta YANG a los nodos seleccionados, por ejemplo un banner.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Node Onboarding",
+   "subtema": "Alta de nodos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "Una configuración específica no está cubierta por ninguna aplicación. ¿Qué recurso envía un fragmento de configuración a nodos elegidos?"
+   }
+  },
+  {
+   "id": "4A0-D04-P-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "What does the Fabric resource automate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The accounts of the Kubernetes users"
+    },
+    {
+     "id": "B",
+     "texto": "The underlay and the overlay BGP of the nodes"
+    },
+    {
+     "id": "C",
+     "texto": "The operating system of the attached servers"
+    },
+    {
+     "id": "D",
+     "texto": "The physical cabling between racks"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con pocos datos (selectores, pools, protocolo) genera direcciones, sesiones BGP y políticas en todos los nodos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Fabric Intent and Transactions",
+   "subtema": "Intención de fabric",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué automatiza el recurso Fabric?",
+    "opciones": {
+     "A": "Las cuentas de usuarios de Kubernetes",
+     "B": "El underlay y el BGP de overlay de los nodos",
+     "C": "El sistema operativo de los servidores",
+     "D": "El cableado físico entre racks"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "How does a Fabric normally know which nodes are leafs and which are spines?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By the order of installation"
+    },
+    {
+     "id": "B",
+     "texto": "By the number of attached VLANs"
+    },
+    {
+     "id": "C",
+     "texto": "By label selectors on the nodes"
+    },
+    {
+     "id": "D",
+     "texto": "By the lowest serial number"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al agregar un nodo con la etiqueta correcta, el fabric lo incluye sin editar una lista.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Fabric Intent and Transactions",
+   "subtema": "Intención de fabric",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Cómo sabe normalmente un Fabric qué nodos son leafs y cuáles spines?",
+    "opciones": {
+     "A": "Por el orden de instalación",
+     "B": "Por la cantidad de VLAN conectadas",
+     "C": "Por selectores de labels en los nodos",
+     "D": "Por el número de serie más bajo"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "What is an ISL in the Fabrics app?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A list of the installed licenses"
+    },
+    {
+     "id": "B",
+     "texto": "A link between a leaf and a server"
+    },
+    {
+     "id": "C",
+     "texto": "A log of all the previous queries"
+    },
+    {
+     "id": "D",
+     "texto": "A link between two fabric nodes"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es un enlace punto a punto en el que los dos extremos son nodos del fabric.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Fabric Intent and Transactions",
+   "subtema": "Intención de fabric",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué es un ISL en la aplicación Fabrics?",
+    "opciones": {
+     "A": "Una lista de licencias instaladas",
+     "B": "Un enlace entre un leaf y un servidor",
+     "C": "Un registro de consultas anteriores",
+     "D": "Un enlace entre dos nodos del fabric"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "What are allocation pools used for in a fabric intent?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To reserve bandwidth for tenants"
+    },
+    {
+     "id": "B",
+     "texto": "To assign IPs, AS numbers and indexes"
+    },
+    {
+     "id": "C",
+     "texto": "To store the images of the nodes"
+    },
+    {
+     "id": "D",
+     "texto": "To group users by their role"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Hay pools de índices, direcciones IP, direcciones con máscara y subredes. La misma solicitud recibe siempre el mismo valor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Fabric Intent and Transactions",
+   "subtema": "Intención de fabric",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usan los allocation pools en una intención de fabric?",
+    "opciones": {
+     "A": "Para reservar ancho de banda a clientes",
+     "B": "Para asignar IP, números de AS e índices",
+     "C": "Para guardar las imágenes de los nodos",
+     "D": "Para agrupar usuarios por su rol"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "Which pool type fits the addressing of point-to-point links with /31 networks?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IP address pool"
+    },
+    {
+     "id": "B",
+     "texto": "Label pool"
+    },
+    {
+     "id": "C",
+     "texto": "Index pool"
+    },
+    {
+     "id": "D",
+     "texto": "Subnet pool"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se indica una red grande y la longitud 31. Cada enlace recibe una subred.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Fabric Intent and Transactions",
+   "subtema": "Intención de fabric",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de pool conviene para direccionar enlaces punto a punto con redes /31?",
+    "opciones": {
+     "A": "Pool de direcciones IP",
+     "B": "Pool de etiquetas",
+     "C": "Pool de índices",
+     "D": "Pool de subredes"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "A change touches 20 nodes and one of them rejects it. What does EDA do with the transaction?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It repeats the change until the node reboots"
+    },
+    {
+     "id": "B",
+     "texto": "It removes the failed node from the fabric"
+    },
+    {
+     "id": "C",
+     "texto": "It keeps the change on the other 19 nodes"
+    },
+    {
+     "id": "D",
+     "texto": "It fails, and all nodes keep the earlier state"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La transacción se aplica completa o no se aplica. Así no quedan configuraciones a medias en la red.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Fabric Intent and Transactions",
+   "subtema": "Transacciones",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "Un cambio afecta a 20 nodos y uno lo rechaza. ¿Qué hace EDA con la transacción?",
+    "opciones": {
+     "A": "Repite el cambio hasta que el nodo se reinicie",
+     "B": "Quita del fabric el nodo que falló",
+     "C": "Conserva el cambio en los otros 19 nodos",
+     "D": "Falla y todos los nodos conservan el estado anterior"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "What does a dry run do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It validates the change without applying it"
+    },
+    {
+     "id": "B",
+     "texto": "It applies the change for ten minutes"
+    },
+    {
+     "id": "C",
+     "texto": "It applies the change on one node only"
+    },
+    {
+     "id": "D",
+     "texto": "It deletes the results of old changes"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Muestra qué recursos y configuraciones de nodo cambiarían y detecta errores, sin enviar nada a la red.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Fabric Intent and Transactions",
+   "subtema": "Transacciones",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué hace un dry run?",
+    "opciones": {
+     "A": "Valida el cambio sin aplicarlo",
+     "B": "Aplica el cambio durante diez minutos",
+     "C": "Aplica el cambio en un solo nodo",
+     "D": "Borra los resultados de cambios viejos"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "Three resources must be created together. How does the user do this in the EDA UI?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By opening three sessions at the same time"
+    },
+    {
+     "id": "B",
+     "texto": "By adding them to the transaction basket"
+    },
+    {
+     "id": "C",
+     "texto": "By stopping the ConfigEngine for a while"
+    },
+    {
+     "id": "D",
+     "texto": "By writing the three in one single alarm"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La canasta agrupa cambios pendientes en una sola transacción. Se puede hacer un dry run antes del commit.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Fabric Intent and Transactions",
+   "subtema": "Transacciones",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "Tres recursos deben crearse juntos. ¿Cómo lo hace el usuario en la interfaz de EDA?",
+    "opciones": {
+     "A": "Abriendo tres sesiones al mismo tiempo",
+     "B": "Agregándolos a la canasta de transacciones",
+     "C": "Deteniendo ConfigEngine un momento",
+     "D": "Escribiendo los tres en una sola alarma"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "What is the difference between reverting and restoring in EDA?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Revert returns to a point; restore undoes one transaction"
+    },
+    {
+     "id": "B",
+     "texto": "Revert needs a reboot of nodes; restore needs a new license"
+    },
+    {
+     "id": "C",
+     "texto": "Revert undoes one transaction; restore returns to a point"
+    },
+    {
+     "id": "D",
+     "texto": "Revert works on nodes; restore works only on the users"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Revert crea una transacción que anula una anterior. Restore lleva todos los recursos al estado posterior a la transacción elegida.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Fabric Intent and Transactions",
+   "subtema": "Transacciones",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué diferencia hay entre revertir y restaurar en EDA?",
+    "opciones": {
+     "A": "Revert vuelve a un punto; restore anula una transacción",
+     "B": "Revert exige reiniciar nodos; restore, otra licencia",
+     "C": "Revert anula una transacción; restore vuelve a un punto",
+     "D": "Revert actúa en nodos; restore solo en usuarios"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "A user cannot revert an old transaction. What is the usual reason?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The Digital Twin has not been installed"
+    },
+    {
+     "id": "B",
+     "texto": "The transaction had more than one node"
+    },
+    {
+     "id": "C",
+     "texto": "Later transactions changed the same resources"
+    },
+    {
+     "id": "D",
+     "texto": "The switches have been running for too long"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Hay que revertir primero las posteriores que afectan a los mismos recursos, o usar restore.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Fabric Intent and Transactions",
+   "subtema": "Transacciones",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "Un usuario no puede revertir una transacción vieja. ¿Cuál es el motivo habitual?",
+    "opciones": {
+     "A": "El Digital Twin no está instalado",
+     "B": "La transacción tenía más de un nodo",
+     "C": "Transacciones posteriores cambiaron los mismos recursos",
+     "D": "Los switches llevan demasiado tiempo encendidos"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "Which EDA resource creates a distributed Layer 2 domain for workloads?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Router"
+    },
+    {
+     "id": "B",
+     "texto": "NodeProfile"
+    },
+    {
+     "id": "C",
+     "texto": "BridgeDomain"
+    },
+    {
+     "id": "D",
+     "texto": "ISL"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En los nodos se traduce en MAC-VRF con EVPN-VXLAN. Router corresponde a una IP-VRF.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Workload Intent",
+   "subtema": "Intención de servicios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué recurso de EDA crea un dominio de capa 2 distribuido para las cargas de trabajo?"
+   }
+  },
+  {
+   "id": "4A0-D04-P-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "Which resource joins a BridgeDomain with a Router and defines the gateway address?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "BridgeInterface"
+    },
+    {
+     "id": "B",
+     "texto": "VLAN"
+    },
+    {
+     "id": "C",
+     "texto": "TopoLink"
+    },
+    {
+     "id": "D",
+     "texto": "IRBInterface"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Da a la subred una puerta de enlace anycast en los leafs donde existe.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Workload Intent",
+   "subtema": "Intención de servicios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué recurso une un BridgeDomain con un Router y define la dirección del gateway?"
+   }
+  },
+  {
+   "id": "4A0-D04-P-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "One resource can group the bridge domains, routers, VLANs and IRBs of a tenant. Which one?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IndexAllocationPool"
+    },
+    {
+     "id": "B",
+     "texto": "Configlet"
+    },
+    {
+     "id": "C",
+     "texto": "TopoNode"
+    },
+    {
+     "id": "D",
+     "texto": "VirtualNetwork"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se despliega todo como una unidad y resulta más fácil repetirlo para otros clientes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Workload Intent",
+   "subtema": "Intención de servicios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "Un recurso puede agrupar los bridge domains, routers, VLAN e IRB de un cliente. ¿Cuál?"
+   }
+  },
+  {
+   "id": "4A0-D04-P-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "A VLAN must be attached to a BridgeDomain on every interface of the type \"server\". How is it done without a list of ports?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With an interface selector based on labels"
+    },
+    {
+     "id": "B",
+     "texto": "With a DHCP reservation for each server"
+    },
+    {
+     "id": "C",
+     "texto": "With one manual CLI session on each leaf"
+    },
+    {
+     "id": "D",
+     "texto": "With an EQL query that runs every hour"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las interfaces nuevas con la misma etiqueta quedan incluidas de forma automática.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Workload Intent",
+   "subtema": "Intención de servicios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "Una VLAN debe unirse a un BridgeDomain en todas las interfaces de tipo \"servidor\". ¿Cómo se hace sin una lista de puertos?",
+    "opciones": {
+     "A": "Con un selector de interfaces por etiquetas",
+     "B": "Con una reserva DHCP para cada servidor",
+     "C": "Con una sesión CLI manual en cada leaf",
+     "D": "Con una consulta EQL que corre cada hora"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "An engineer changes the configuration of a leaf directly by CLI. How does EDA treat this change?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "As an error that removes the node"
+    },
+    {
+     "id": "B",
+     "texto": "As a deviation to accept or reject"
+    },
+    {
+     "id": "C",
+     "texto": "As a change that it cannot detect"
+    },
+    {
+     "id": "D",
+     "texto": "As a new intent that is always kept"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EDA es la fuente de verdad. El operador puede aceptar la desviación o rechazarla para volver al estado esperado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Continuous Operations",
+   "subtema": "Operación continua",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "Un ingeniero cambia la configuración de un leaf directamente por CLI. ¿Cómo trata EDA ese cambio?",
+    "opciones": {
+     "A": "Como un error que elimina el nodo",
+     "B": "Como una desviación para aceptar o rechazar",
+     "C": "Como un cambio que no puede detectar",
+     "D": "Como una intención nueva que siempre se conserva"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "What is the difference between an alarm and an event in EDA?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An alarm is only for users of the UI"
+    },
+    {
+     "id": "B",
+     "texto": "An event has a state and can be cleared"
+    },
+    {
+     "id": "C",
+     "texto": "An event is only for the BGP sessions"
+    },
+    {
+     "id": "D",
+     "texto": "An alarm has a state and can be cleared"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una alarma representa una condición anormal que se resuelve al llegar a un estado correcto. El evento es un aviso único.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Continuous Operations",
+   "subtema": "Operación continua",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué diferencia hay entre una alarma y un evento en EDA?",
+    "opciones": {
+     "A": "La alarma es solo para usuarios de la interfaz",
+     "B": "El evento tiene estado y puede resolverse",
+     "C": "El evento es solo para las sesiones BGP",
+     "D": "La alarma tiene estado y puede resolverse"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "What is EQL?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The file format of a transaction basket"
+    },
+    {
+     "id": "B",
+     "texto": "The query language for network data in EDA"
+    },
+    {
+     "id": "C",
+     "texto": "The license type for more than ten nodes"
+    },
+    {
+     "id": "D",
+     "texto": "The protocol that moves images to the nodes"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Permite filtrar, ordenar y recibir actualizaciones continuas de datos de todos los nodos con una sola consulta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Continuous Operations",
+   "subtema": "Operación continua",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué es EQL?",
+    "opciones": {
+     "A": "El formato de archivo de la canasta",
+     "B": "El lenguaje de consultas de datos de red en EDA",
+     "C": "El tipo de licencia para más de diez nodos",
+     "D": "El protocolo que lleva las imágenes a los nodos"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "Which EQL query returns only the interfaces that are down?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": ".namespace.node.srl.interface fields [oper-state = \"down\"]"
+    },
+    {
+     "id": "B",
+     "texto": ".namespace.node.srl.interface limit (oper-state = \"down\")"
+    },
+    {
+     "id": "C",
+     "texto": ".namespace.node.srl.interface where (oper-state = \"down\")"
+    },
+    {
+     "id": "D",
+     "texto": ".namespace.node.srl.interface order by [oper-state down]"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La condición va entre paréntesis después de where. fields elegiría las columnas y order by, el orden.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Continuous Operations",
+   "subtema": "Operación continua",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué consulta EQL devuelve solo las interfaces caídas?"
+   }
+  },
+  {
+   "id": "4A0-D04-P-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "An operator does not know EQL and wants the list of nodes with high CPU use. What does EDA offer?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A CLI script made by hand"
+    },
+    {
+     "id": "B",
+     "texto": "Queries in natural language"
+    },
+    {
+     "id": "C",
+     "texto": "An SNMP browser on each leaf"
+    },
+    {
+     "id": "D",
+     "texto": "A daily report sent by the switches"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EDA traduce la pregunta a EQL y muestra la consulta generada, que se puede ajustar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Continuous Operations",
+   "subtema": "Operación continua",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "Un operador no conoce EQL y quiere la lista de nodos con CPU alta. ¿Qué ofrece EDA?",
+    "opciones": {
+     "A": "Un script de CLI hecho a mano",
+     "B": "Consultas en lenguaje natural",
+     "C": "Un navegador SNMP en cada leaf",
+     "D": "Un informe diario enviado por los switches"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Which protocol does EDA mainly use to configure SR Linux nodes and to receive their telemetry?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TFTP"
+    },
+    {
+     "id": "B",
+     "texto": "Syslog"
+    },
+    {
+     "id": "C",
+     "texto": "SNMP"
+    },
+    {
+     "id": "D",
+     "texto": "gNMI"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "gNMI permite Set para la configuración y Subscribe on-change para el estado, con modelos YANG.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Intent-Based Automation",
+   "subtema": "Automatización por intención",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo usa EDA principalmente para configurar nodos SR Linux y recibir su telemetría?"
+   }
+  },
+  {
+   "id": "4A0-D04-P-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "A BridgeDomain was committed, but its status shows a problem on one leaf. Where should the operator look first?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In the status of the resource and its alarms"
+    },
+    {
+     "id": "B",
+     "texto": "In the source code of the Services app"
+    },
+    {
+     "id": "C",
+     "texto": "In the DHCP server of the management network"
+    },
+    {
+     "id": "D",
+     "texto": "In the list of users of the namespace"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El recurso resume la salud del servicio y las alarmas indican el objeto afectado, por ejemplo una interfaz caída.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Workload Intent",
+   "subtema": "Intención de servicios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "Un BridgeDomain se aplicó, pero su estado muestra un problema en un leaf. ¿Dónde mira primero el operador?",
+    "opciones": {
+     "A": "En el status del recurso y sus alarmas",
+     "B": "En el código fuente de la aplicación Services",
+     "C": "En el servidor DHCP de la red de gestión",
+     "D": "En la lista de usuarios del namespace"
+    }
+   }
+  },
+  {
+   "id": "4A0-D04-P-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "In EQL, which clause limits the columns that are returned?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "order by"
+    },
+    {
+     "id": "B",
+     "texto": "limit"
+    },
+    {
+     "id": "C",
+     "texto": "fields"
+    },
+    {
+     "id": "D",
+     "texto": "where"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se escribe fields [campo1, campo2] antes de where. limit restringe la cantidad de filas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Continuous Operations",
+   "subtema": "Operación continua",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D04"
+   },
+   "es": {
+    "enunciado": "En EQL, ¿qué cláusula limita las columnas devueltas?"
+   }
+  }
+ ]
+}
