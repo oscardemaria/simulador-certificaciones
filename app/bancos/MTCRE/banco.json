@@ -3413,6 +3413,78 @@
      "D": "Se elimina el BDR"
     }
    }
+  },
+  {
+   "id": "MTCRE-LAB-01",
+   "numero": 77,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: OSPF with two areas and a default route\n\nR1 has the Internet link, R2 is the ABR and R3 is a branch in area 1.\n\nTasks\n1. Configure OSPFv2 with router IDs 10.255.0.1, .2 and .3.\n2. Use point-to-point links and passive LANs.\n3. R1 must distribute the default route only if it has one.\n4. Make area 1 a stub area and summarize 172.16.0.0/22 toward the backbone.",
+   "imagenes": [
+    "img/lab-01.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\n/routing/ospf/instance/add name=v2 version=2 router-id=10.255.0.1 originate-default=if-installed\n/routing/ospf/area/add name=backbone area-id=0.0.0.0 instance=v2\n/routing/ospf/interface-template/add networks=10.0.12.0/30 area=backbone type=ptp\n```\n\n### R2\n```\n/routing/ospf/instance/add name=v2 version=2 router-id=10.255.0.2\n/routing/ospf/area/add name=backbone area-id=0.0.0.0 instance=v2\n/routing/ospf/area/add name=area1 area-id=0.0.0.1 instance=v2 type=stub default-cost=10\n/routing/ospf/area/range/add area=area1 prefix=172.16.0.0/22 advertise=yes\n/routing/ospf/interface-template/add networks=10.0.12.0/30 area=backbone type=ptp\n/routing/ospf/interface-template/add networks=10.0.23.0/30 area=area1 type=ptp\n```\n\n### R3\n```\n/routing/ospf/instance/add name=v2 version=2 router-id=10.255.0.3\n/routing/ospf/area/add name=area1 area-id=0.0.0.1 instance=v2 type=stub\n/routing/ospf/interface-template/add networks=10.0.23.0/30 area=area1 type=ptp\n/routing/ospf/interface-template/add networks=172.16.0.0/22 area=area1 passive\n```\n\n### Verificación\n```\n/routing/ospf/neighbor/print                 (state=\"Full\")\n/ip/route/print where ospf\nR1> /ip/route/print where dst-address=172.16.0.0/22\nR3> /ip/route/print where dst-address=0.0.0.0/0\n```\nEn RouterOS 7 la red se declara en interface-template. El menú \"network\" de la versión 6 ya no existe.\nError típico: no poner \"type=stub\" en R3. Los dos extremos deben coincidir o la vecindad no se forma.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: OSPF con dos áreas y ruta por defecto\n\nR1 tiene la salida a Internet, R2 es el ABR y R3 es una sucursal en el área 1.\n\nTareas\n1. Configurar OSPFv2 con router ID 10.255.0.1, .2 y .3.\n2. Usar enlaces punto a punto y las LAN como pasivas.\n3. R1 debe distribuir la ruta por defecto solo si la tiene.\n4. Hacer que el área 1 sea stub y resumir 172.16.0.0/22 hacia el backbone."
+   }
+  },
+  {
+   "id": "MTCRE-LAB-02",
+   "numero": 78,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Two providers with recursive failover and policy routing\n\nR1 has ISP1 (203.0.113.1) and ISP2 (198.51.100.1). Checking only the first hop is not enough.\n\nTasks\n1. The main route must go down if 8.8.8.8 stops responding through ISP1.\n2. ISP2 must take over, monitored with 1.1.1.1.\n3. The server network 192.168.20.0/24 must always go out through ISP2.\n4. Servers must still reach the LAN 192.168.10.0/24.",
+   "imagenes": [
+    "img/lab-02.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\n/ip/route\nadd dst-address=8.8.8.8/32 gateway=203.0.113.1 scope=10\nadd dst-address=1.1.1.1/32 gateway=198.51.100.1 scope=10\nadd dst-address=0.0.0.0/0 gateway=8.8.8.8 distance=1 target-scope=11 check-gateway=ping\nadd dst-address=0.0.0.0/0 gateway=1.1.1.1 distance=2 target-scope=11 check-gateway=ping\n\n/routing/table/add name=por-isp2 fib\n/ip/route/add dst-address=0.0.0.0/0 gateway=198.51.100.1@main routing-table=por-isp2\n\n/routing/rule\nadd dst-address=192.168.0.0/16 action=lookup table=main\nadd src-address=192.168.20.0/24 action=lookup-only-in-table table=por-isp2\n\n/ip/firewall/nat\nadd chain=srcnat out-interface=ether1 action=masquerade\nadd chain=srcnat out-interface=ether2 action=masquerade\n```\n\n### Verificación\n```\n/ip/route/print detail where dst-address=0.0.0.0/0   (immediate-gw muestra el enlace real)\n/tool/traceroute 9.9.9.9 src-address=192.168.10.1\n/tool/traceroute 9.9.9.9 src-address=192.168.20.1\n```\nLa ruta por defecto apunta a 8.8.8.8, que se resuelve por ISP1. Si 8.8.8.8 no responde, la ruta se desactiva aunque el gateway de ISP1 siga vivo.\n\"lookup-only-in-table\" impide que los servidores pasen a ISP1 si cae ISP2. Con \"action=lookup\" sí usarían la tabla main como respaldo.\nError típico: olvidar la primera regla. Los servidores enviarían a ISP2 incluso el tráfico hacia la LAN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Static Routing",
+   "subtema": "Recursive routing / policy routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Dos proveedores con failover recursivo y política de rutas\n\nR1 tiene ISP1 (203.0.113.1) e ISP2 (198.51.100.1). Comprobar solo el primer salto no alcanza.\n\nTareas\n1. La ruta principal debe caer si 8.8.8.8 deja de responder por ISP1.\n2. ISP2 debe tomar el lugar, monitoreado con 1.1.1.1.\n3. La red de servidores 192.168.20.0/24 debe salir siempre por ISP2.\n4. Los servidores deben seguir llegando a la LAN 192.168.10.0/24."
+   }
+  },
+  {
+   "id": "MTCRE-LAB-03",
+   "numero": 79,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Bridge VLAN filtering\n\nR1 routes between VLANs and SW1 is a CRS switch. Both run RouterOS 7.\n\nTasks\n1. On SW1, create one bridge with a tagged uplink (ether1) and access ports for VLAN 10 (ether2) and VLAN 20 (ether3).\n2. Use VLAN 99 to manage SW1 with the address 192.168.99.2.\n3. Configure the three VLAN gateways on R1.\n4. Enable VLAN filtering without losing access.",
+   "imagenes": [
+    "img/lab-03.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### SW1\n```\n/interface/bridge/add name=br1 vlan-filtering=no\n/interface/bridge/port\nadd bridge=br1 interface=ether1 frame-types=admit-only-vlan-tagged\nadd bridge=br1 interface=ether2 pvid=10 frame-types=admit-only-untagged-and-priority-tagged\nadd bridge=br1 interface=ether3 pvid=20 frame-types=admit-only-untagged-and-priority-tagged\n/interface/bridge/vlan\nadd bridge=br1 vlan-ids=10 tagged=ether1 untagged=ether2\nadd bridge=br1 vlan-ids=20 tagged=ether1 untagged=ether3\nadd bridge=br1 vlan-ids=99 tagged=ether1,br1\n/interface/vlan/add name=gestion interface=br1 vlan-id=99\n/ip/address/add address=192.168.99.2/24 interface=gestion\n/ip/route/add gateway=192.168.99.1\n   (con Safe Mode activo, al final:)\n/interface/bridge/set br1 vlan-filtering=yes\n```\n\n### R1\n```\n/interface/vlan\nadd name=vlan10 interface=ether2 vlan-id=10\nadd name=vlan20 interface=ether2 vlan-id=20\nadd name=vlan99 interface=ether2 vlan-id=99\n/ip/address\nadd address=192.168.10.1/24 interface=vlan10\nadd address=192.168.20.1/24 interface=vlan20\nadd address=192.168.99.1/24 interface=vlan99\n```\n\n### Verificación\n```\nSW1> /interface/bridge/vlan/print\nSW1> /interface/bridge/port/print            (flag H: hardware offload)\nSW1> /interface/bridge/host/print\nR1>  /ping 192.168.99.2\n```\nEl propio bridge debe estar en \"tagged\" de la VLAN 99. Sin eso, la CPU no recibe esa VLAN y se pierde la gestión.\nError típico: crear un bridge por VLAN. Funciona, pero en la mayoría de los equipos solo un bridge tiene hardware offload y el resto pasa por la CPU.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPNs, Tunnels and VLANs",
+   "subtema": "VLAN filtering",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Bridge con filtrado de VLAN\n\nR1 enruta entre VLAN y SW1 es un switch CRS. Los dos usan RouterOS 7.\n\nTareas\n1. En SW1, crear un solo bridge con uplink etiquetado (ether1) y puertos de acceso para VLAN 10 (ether2) y VLAN 20 (ether3).\n2. Usar la VLAN 99 para administrar SW1 con la dirección 192.168.99.2.\n3. Configurar los tres gateways de VLAN en R1.\n4. Activar el filtrado de VLAN sin perder el acceso."
+   }
   }
  ]
 }

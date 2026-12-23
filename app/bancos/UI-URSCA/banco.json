@@ -2837,6 +2837,78 @@
      "D": "Traduce direcciones privadas"
     }
    }
+  },
+  {
+   "id": "UI-URSCA-LAB-01",
+   "numero": 61,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: VLANs, port profiles and link aggregation\n\nTwo UniFi switches connect cameras, desktops and a NAS. Everything is in the default network today. Menu names correspond to UniFi Network 9.x.\n\nTasks\n1. Create the networks PCS (VLAN 20) and CAMERAS (VLAN 30).\n2. On SW2, put ports 1 to 8 in PCS and 9 to 16 in CAMERAS, without tagged VLANs.\n3. Aggregate two links between SW1 and SW2.\n4. SW1 must be the spanning tree root.",
+   "imagenes": [
+    "img/lab-01.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### Redes\nSettings > Networks > New Virtual Network:\n- PCS: 192.168.20.1/24, VLAN ID 20.\n- CAMERAS: 192.168.30.1/24, VLAN ID 30.\n\n### Puertos de SW2\n1. UniFi Devices > SW2 > Port Manager. Seleccione los puertos 1 a 8.\n2. Native VLAN = PCS (20), Tagged VLAN Management = Block All.\n3. Seleccione los puertos 9 a 16: Native VLAN = CAMERAS (30), Tagged VLAN Management = Block All.\n4. Reinicie el PoE de los puertos de cámaras para que pidan una dirección nueva.\n\n### Agregación\n1. Desconecte uno de los dos cables entre los switches.\n2. En SW2, el más alejado del gateway, Port Manager > puerto 23 > Operation = Aggregating, con los puertos 23 y 24.\n3. Haga lo mismo en SW1.\n4. Conecte el segundo cable.\n\n### Spanning tree\nUniFi Devices > SW1 > Settings: STP = RSTP, Priority = 4096. Deje SW2 en 32768.\n\n### Verificación\n1. Una PC en el puerto 1 debe recibir 192.168.20.x y una cámara en el 9, 192.168.30.x.\n2. En Port Manager, los puertos 23 y 24 deben aparecer como un solo enlace agregado.\n3. Desconecte uno de los cables durante un ping continuo: se pierde como mucho un paquete o dos.\n\nLa VLAN nativa es la que recibe el tráfico sin etiqueta. \"Block All\" impide que un equipo conectado ahí use otras VLAN.\nError típico: configurar primero la agregación en el switch cercano al gateway. El lejano queda sin gestión antes de recibir su parte.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Switching",
+   "subtema": "VLANs on UniFi",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: VLAN, puertos y agregación de enlaces\n\nDos switches UniFi conectan cámaras, PC y un NAS. Hoy todo está en la red por defecto. Los nombres de menú corresponden a UniFi Network 9.x.\n\nTareas\n1. Crear las redes PCS (VLAN 20) y CAMERAS (VLAN 30).\n2. En SW2, poner los puertos 1 a 8 en PCS y 9 a 16 en CAMERAS, sin VLAN etiquetadas.\n3. Agregar dos enlaces entre SW1 y SW2.\n4. SW1 debe ser la raíz de spanning tree."
+   }
+  },
+  {
+   "id": "UI-URSCA-LAB-02",
+   "numero": 62,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Isolate cameras with zone-based policies\n\nThe networks PCS (192.168.20.0/24) and CAMERAS (192.168.30.0/24) are both in the Internal zone. The recorder is 192.168.20.10. The gateway supports the zone-based firewall of UniFi Network 9.x.\n\nTasks\n1. Create a CAMERAS zone and move the network to it.\n2. Cameras must not reach the Internet.\n3. Cameras may start connections only to the recorder on TCP 7442.\n4. PCs may see the cameras, and cameras must not access the gateway administration.",
+   "imagenes": [
+    "img/lab-02.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### Zona\n1. Settings > Policy Engine > Zones (en 9.4, Settings > Zones).\n2. Create Zone: nombre CAMERAS, red CAMERAS. La red sale sola de Internal, porque cada red pertenece a una única zona.\n3. Una zona nueva bloquea por defecto el tráfico hacia las demás zonas. Revíselo en la matriz.\n\n### Políticas (Create Policy)\n```\nOrigen     Destino    Coincidencia                    Acción\nCAMERAS    Internal   IP 192.168.20.10, TCP 7442      Allow\nInternal   CAMERAS    Any                             Allow + Auto Allow Return Traffic\nCAMERAS    External   Any                             Block\nCAMERAS    Gateway    TCP 22, 80, 443                 Block\n```\nDeje permitidos DHCP (UDP 67) y DNS (UDP/TCP 53) desde CAMERAS hacia Gateway, si las cámaras los usan.\n\n### Verificación\n1. Desde una PC, abra la interfaz web de una cámara: debe funcionar.\n2. Desde una notebook conectada a un puerto de CAMERAS: ping a 8.8.8.8 debe fallar, https://192.168.30.1 no debe abrir y el puerto 7442 del grabador debe responder.\n3. Active Syslog Logging en las políticas Block y revise los eventos en el registro de tráfico.\n\n\"Auto Allow Return Traffic\" crea la regla para las respuestas. Sin ella, la PC envía la petición y la respuesta de la cámara se bloquea.\nLas políticas propias se evalúan antes que las incluidas de fábrica, y entre las propias manda el orden: use Reorder.\nError típico: bloquear todo hacia Gateway. Las cámaras se quedan sin DHCP y desaparecen al vencer la dirección.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cybersecurity",
+   "subtema": "Zone-based firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Aislar las cámaras con políticas por zona\n\nLas redes PCS (192.168.20.0/24) y CAMERAS (192.168.30.0/24) están en la zona Internal. El grabador es 192.168.20.10. El gateway soporta el firewall por zonas de UniFi Network 9.x.\n\nTareas\n1. Crear una zona CAMERAS y mover la red a ella.\n2. Las cámaras no deben llegar a Internet.\n3. Las cámaras solo pueden iniciar conexiones hacia el grabador en TCP 7442.\n4. Las PC pueden ver las cámaras, y las cámaras no deben acceder a la administración del gateway."
+   }
+  },
+  {
+   "id": "UI-URSCA-LAB-03",
+   "numero": 63,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Remote access and a published service\n\nThe office has a UniFi gateway with a public address. A technician needs remote access and a web server must be published.\n\nTasks\n1. Create a WireGuard VPN server and a client for the technician.\n2. Publish 192.168.20.80 port 443 on public port 8443, only from 198.51.100.0/24.\n3. Reserve the server address by DHCP.\n4. Test both from outside.",
+   "imagenes": [
+    "img/lab-03.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### VPN\n1. Settings > VPN > VPN Server > Create New: tipo WireGuard, puerto 51820, y revise que la red de clientes no coincida con ninguna LAN.\n2. En el mismo servidor, agregue el cliente \"tecnico\" y descargue el archivo o el código QR.\n3. Impórtelo en la aplicación WireGuard del técnico.\n\n### Reserva de dirección\nClient Devices > servidor web > Settings: active Fixed IP Address con 192.168.20.80.\n\n### Reenvío de puertos\nSettings > Policy Engine > Port Forwarding (en otras versiones, Settings > Security o Routing) > Create New:\n```\nNombre               web-publico\nInterfaz WAN         Primary\nPuerto WAN           8443\nOrigen (Limited)     198.51.100.0/24\nForward IP           192.168.20.80\nForward Port         443\nProtocolo            TCP\n```\n\n### Verificación\n1. Con el teléfono en datos móviles, active la VPN y abra 192.168.20.80.\n2. Desde 198.51.100.0/24, abra https://<IP pública>:8443: responde.\n3. Desde cualquier otra red, la misma dirección no debe responder.\n\nSi el gateway recibe una dirección privada o de CGNAT en la WAN (100.64.0.0/10), nada de esto funciona desde afuera. Hay que pedir una IP pública al proveedor o usar Teleport.\nError típico: probar el puerto publicado desde la misma LAN. Depende del hairpin NAT y no demuestra que funcione desde Internet.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Services",
+   "subtema": "VPN / port forwarding",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Acceso remoto y publicación de un servicio\n\nLa oficina tiene un gateway UniFi con dirección pública. Un técnico necesita acceso remoto y hay que publicar un servidor web.\n\nTareas\n1. Crear un servidor VPN WireGuard y un cliente para el técnico.\n2. Publicar 192.168.20.80 puerto 443 en el puerto público 8443, solo desde 198.51.100.0/24.\n3. Reservar la dirección del servidor por DHCP.\n4. Probar las dos cosas desde afuera."
+   }
   }
  ]
 }

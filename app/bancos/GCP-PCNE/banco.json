@@ -1,0 +1,2963 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "GCP-PCNE",
+  "titulo": "Google Cloud Professional Cloud Network Engineer (banco propio según el temario oficial)",
+  "fuente": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud",
+  "puntajeAprobacion": 70,
+  "tiempoMinutos": 120,
+  "preguntasExamen": 55,
+  "nota": "Formato oficial: 50 a 60 preguntas en 2 horas. Google no publica el corte; se usan 55 preguntas y 70 % como referencia. Pesos por sección de la guía oficial. GCP-PCNE es un código del simulador: Google no asigna uno. No contiene preguntas del examen real.",
+  "temas": [
+   {
+    "tema": "1. Designing and planning a VPC network",
+    "peso": 21
+   },
+   {
+    "tema": "2. Implementing a VPC network",
+    "peso": 20
+   },
+   {
+    "tema": "3. Configuring managed network services",
+    "peso": 16
+   },
+   {
+    "tema": "4. Hybrid and multicloud interconnectivity",
+    "peso": 16
+   },
+   {
+    "tema": "5. Managing, monitoring, and troubleshooting",
+    "peso": 14
+   },
+   {
+    "tema": "6. Cloud network security",
+    "peso": 13
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "GCP-PCNE-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "Which statement about Google Cloud VPC networks is correct?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The network and its subnets are always zonal"
+    },
+    {
+     "id": "B",
+     "texto": "The network is global, and its subnets are regional"
+    },
+    {
+     "id": "C",
+     "texto": "The network is zonal, and its subnets are global"
+    },
+    {
+     "id": "D",
+     "texto": "The network is regional, and its subnets are zonal"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La VPC es un recurso global y las subredes son regionales, por eso abarcan todas las zonas de la región.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Designing and planning a VPC network",
+   "subtema": "Arquitectura y diseño de VPC",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre las redes VPC de Google Cloud es correcta?",
+    "opciones": {
+     "A": "La red y sus subredes son siempre zonales",
+     "B": "La red es global y sus subredes son regionales",
+     "C": "La red es zonal y sus subredes son globales",
+     "D": "La red es regional y sus subredes son zonales"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "A company has 15 teams with their own projects and wants one network team to control subnets and firewalls. Which design fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "One Cloud VPN gateway per project"
+    },
+    {
+     "id": "B",
+     "texto": "A separate VPC peered by each team"
+    },
+    {
+     "id": "C",
+     "texto": "Shared VPC with a host project"
+    },
+    {
+     "id": "D",
+     "texto": "Auto mode networks in each project"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con Shared VPC, el proyecto host tiene la red y los proyectos de servicio usan sus subredes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Designing and planning a VPC network",
+   "subtema": "Arquitectura y diseño de VPC",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una empresa tiene 15 equipos con proyectos propios y quiere que un solo equipo de redes controle subredes y firewalls. ¿Qué diseño corresponde?",
+    "opciones": {
+     "A": "Una puerta Cloud VPN por proyecto",
+     "B": "Una VPC separada por equipo con peering",
+     "C": "Shared VPC con un proyecto host",
+     "D": "Redes en modo automático en cada proyecto"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "Developers of a service project must create VMs in one shared subnet only. Which role, at which level, follows least privilege?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Compute Network Admin on the subnet"
+    },
+    {
+     "id": "B",
+     "texto": "Compute Network User on the subnet"
+    },
+    {
+     "id": "C",
+     "texto": "Compute Network User on the host project"
+    },
+    {
+     "id": "D",
+     "texto": "Compute Shared VPC Admin on the folder"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "compute.networkUser otorgado en la subred limita el uso a esa subred. En el proyecto host permitiría usar todas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Designing and planning a VPC network",
+   "subtema": "Arquitectura y diseño de VPC",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Los desarrolladores de un proyecto de servicio deben crear VM en una sola subred compartida. ¿Qué rol y en qué nivel cumple el mínimo privilegio?",
+    "opciones": {
+     "A": "Compute Network Admin en la subred",
+     "B": "Compute Network User en la subred",
+     "C": "Compute Network User en el proyecto host",
+     "D": "Compute Shared VPC Admin en la carpeta"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "VPC A is peered with B, and B is peered with C. How can A and C communicate with the fewest changes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Create a peering between A and C"
+    },
+    {
+     "id": "B",
+     "texto": "Add a firewall rule in network B"
+    },
+    {
+     "id": "C",
+     "texto": "Enable global routing in network B"
+    },
+    {
+     "id": "D",
+     "texto": "Export the custom routes from B"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "VPC Network Peering no es transitivo. Se crea un peering directo entre A y C, o se migran las redes a Network Connectivity Center.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Designing and planning a VPC network",
+   "subtema": "Arquitectura y diseño de VPC",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "La VPC A tiene peering con B y B con C. ¿Cómo pueden comunicarse A y C con la menor cantidad de cambios?",
+    "opciones": {
+     "A": "Crear un peering entre A y C",
+     "B": "Agregar una regla de firewall en la red B",
+     "C": "Activar el enrutamiento global en la red B",
+     "D": "Exportar las rutas personalizadas desde B"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "Why is a custom mode VPC recommended for production instead of an auto mode VPC?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To have subnets that cover several regions"
+    },
+    {
+     "id": "B",
+     "texto": "To choose the IP ranges and avoid overlaps"
+    },
+    {
+     "id": "C",
+     "texto": "To obtain a higher bandwidth for each VM"
+    },
+    {
+     "id": "D",
+     "texto": "To use firewall rules, absent in auto mode"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El modo automático usa rangos predefinidos de 10.128.0.0/9 en cada región, que pueden chocar con la red local o con otras VPC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Designing and planning a VPC network",
+   "subtema": "Arquitectura y diseño de VPC",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Por qué se recomienda una VPC en modo personalizado para producción, en lugar del modo automático?",
+    "opciones": {
+     "A": "Para tener subredes que cubran varias regiones",
+     "B": "Para elegir los rangos IP y evitar superposiciones",
+     "C": "Para obtener más ancho de banda por cada VM",
+     "D": "Para usar reglas de firewall, ausentes en el automático"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "A latency-sensitive global application must keep user traffic on Google's backbone for as long as possible. Which network tier fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Standard Tier"
+    },
+    {
+     "id": "B",
+     "texto": "Premium Tier"
+    },
+    {
+     "id": "C",
+     "texto": "Essentials Tier"
+    },
+    {
+     "id": "D",
+     "texto": "Enterprise Tier"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Premium el tráfico entra y sale por el punto de presencia más cercano al usuario. En Standard viaja por Internet hasta la región.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Designing and planning a VPC network",
+   "subtema": "Arquitectura y diseño de VPC",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una aplicación global sensible a la latencia debe mantener el tráfico en la red troncal de Google el mayor tiempo posible. ¿Qué nivel de red corresponde?"
+   }
+  },
+  {
+   "id": "GCP-PCNE-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "Two VPC networks have the same subnet range and must exchange traffic. Which feature helps?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Private NAT"
+    },
+    {
+     "id": "B",
+     "texto": "Shared VPC"
+    },
+    {
+     "id": "C",
+     "texto": "VPC Network Peering"
+    },
+    {
+     "id": "D",
+     "texto": "Private Google Access"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Private NAT traduce entre redes privadas, por ejemplo entre spokes de Network Connectivity Center con rangos superpuestos. El peering no admite superposición.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Designing and planning a VPC network",
+   "subtema": "Arquitectura y diseño de VPC",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Dos redes VPC tienen el mismo rango de subred y deben intercambiar tráfico. ¿Qué función ayuda?"
+   }
+  },
+  {
+   "id": "GCP-PCNE-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "A producer VPC publishes a service, and the consumer wants to reach it through an IP address of its own VPC, without peering. Which feature fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "VPC Network Peering"
+    },
+    {
+     "id": "B",
+     "texto": "Private services access"
+    },
+    {
+     "id": "C",
+     "texto": "Private Google Access"
+    },
+    {
+     "id": "D",
+     "texto": "Private Service Connect"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Private Service Connect crea un endpoint en la VPC consumidora. No comparte rutas y tolera rangos superpuestos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Designing and planning a VPC network",
+   "subtema": "Acceso a servicios administrados",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una VPC productora publica un servicio y el consumidor quiere llegar a él por una IP de su propia VPC, sin peering. ¿Qué función corresponde?"
+   }
+  },
+  {
+   "id": "GCP-PCNE-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "Cloud SQL with a private IP uses private services access. What must be reserved first?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A secondary range in each of the subnets"
+    },
+    {
+     "id": "B",
+     "texto": "A global external address for the database"
+    },
+    {
+     "id": "C",
+     "texto": "An allocated internal range for the service producer"
+    },
+    {
+     "id": "D",
+     "texto": "A pair of addresses for Cloud VPN tunnels"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se asigna un rango interno para los servicios de Google, y luego se crea la conexión privada, que es un peering con la red del productor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Designing and planning a VPC network",
+   "subtema": "Acceso a servicios administrados",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Cloud SQL con IP privada usa acceso privado a servicios. ¿Qué hay que reservar primero?",
+    "opciones": {
+     "A": "Un rango secundario en cada una de las subredes",
+     "B": "Una dirección externa global para la base de datos",
+     "C": "Un rango interno asignado al productor del servicio",
+     "D": "Un par de direcciones para túneles de Cloud VPN"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "A company needs a dedicated 10 Gbps link to Google Cloud, and its router is in a colocation facility where Google is present. Which product fits best?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Cross-Cloud Interconnect"
+    },
+    {
+     "id": "B",
+     "texto": "Direct Peering"
+    },
+    {
+     "id": "C",
+     "texto": "Dedicated Interconnect"
+    },
+    {
+     "id": "D",
+     "texto": "Partner Interconnect"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Dedicated Interconnect conecta directo con Google en un sitio común. Partner Interconnect sirve si no se puede llegar a ese sitio o se necesita menos capacidad.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Designing and planning a VPC network",
+   "subtema": "Diseño híbrido y multinube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una empresa necesita un enlace dedicado de 10 Gbps a Google Cloud y su router está en un centro de colocación con presencia de Google. ¿Qué producto corresponde mejor?"
+   }
+  },
+  {
+   "id": "GCP-PCNE-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "Google Cloud and another cloud provider must be connected with high bandwidth, over a physical link managed by Google. Which product fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "HA VPN"
+    },
+    {
+     "id": "B",
+     "texto": "Cross-Cloud Interconnect"
+    },
+    {
+     "id": "C",
+     "texto": "Verified Peering Provider"
+    },
+    {
+     "id": "D",
+     "texto": "CDN Interconnect"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cross-Cloud Interconnect ofrece enlaces dedicados entre Google y otros proveedores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Designing and planning a VPC network",
+   "subtema": "Diseño híbrido y multinube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Hay que conectar Google Cloud con otro proveedor de nube con mucho ancho de banda, por un enlace físico administrado por Google. ¿Qué producto corresponde?"
+   }
+  },
+  {
+   "id": "GCP-PCNE-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "On-premises hosts must resolve names in a Cloud DNS private zone. What should be configured in the VPC?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A peering zone"
+    },
+    {
+     "id": "B",
+     "texto": "A public zone"
+    },
+    {
+     "id": "C",
+     "texto": "A forwarding zone"
+    },
+    {
+     "id": "D",
+     "texto": "An inbound server policy"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La política de servidor entrante crea direcciones en las subredes, a las que el DNS local reenvía las consultas. La zona de reenvío es para el sentido contrario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Designing and planning a VPC network",
+   "subtema": "Diseño híbrido y multinube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Los equipos locales deben resolver nombres de una zona privada de Cloud DNS. ¿Qué hay que configurar en la VPC?",
+    "opciones": {
+     "A": "Una zona de peering",
+     "B": "Una zona pública",
+     "C": "Una zona de reenvío",
+     "D": "Una política de servidor entrante"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "In a VPC-native GKE cluster, where do Pod IP addresses come from?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "From a secondary range of the subnet"
+    },
+    {
+     "id": "B",
+     "texto": "From the range of the control plane"
+    },
+    {
+     "id": "C",
+     "texto": "From the primary range of the subnet"
+    },
+    {
+     "id": "D",
+     "texto": "From the external addresses of the nodes"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los Pods usan un rango secundario de la subred como alias IP. Los nodos usan el rango primario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Designing and planning a VPC network",
+   "subtema": "Diseño de GKE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "En un clúster de GKE nativo de VPC, ¿de dónde salen las direcciones IP de los Pods?",
+    "opciones": {
+     "A": "De un rango secundario de la subred",
+     "B": "Del rango del plano de control",
+     "C": "Del rango primario de la subred",
+     "D": "De las direcciones externas de los nodos"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "With the default of 110 Pods per node, which range does GKE Standard assign to each node?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A /26 range"
+    },
+    {
+     "id": "B",
+     "texto": "A /28 range"
+    },
+    {
+     "id": "C",
+     "texto": "A /24 range"
+    },
+    {
+     "id": "D",
+     "texto": "A /25 range"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "GKE asigna un /24 (256 direcciones), más del doble de la cantidad de Pods, para reducir la reutilización de direcciones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Designing and planning a VPC network",
+   "subtema": "Diseño de GKE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Con el valor predeterminado de 110 Pods por nodo, ¿qué rango asigna GKE Standard a cada nodo?",
+    "opciones": {
+     "A": "Un rango /26",
+     "B": "Un rango /28",
+     "C": "Un rango /24",
+     "D": "Un rango /25"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "VMs with only internal addresses must read from Cloud Storage. What should be enabled?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "VPC Flow Logs on the subnet"
+    },
+    {
+     "id": "B",
+     "texto": "Global dynamic routing on the VPC"
+    },
+    {
+     "id": "C",
+     "texto": "Private Google Access on the bucket"
+    },
+    {
+     "id": "D",
+     "texto": "Private Google Access on the subnet"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Private Google Access se activa por subred y permite llegar a las API de Google sin IP externa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Implementing a VPC network",
+   "subtema": "Configuración de VPC",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Unas VM que solo tienen IP interna deben leer de Cloud Storage. ¿Qué hay que activar?",
+    "opciones": {
+     "A": "VPC Flow Logs en la subred",
+     "B": "Enrutamiento dinámico global en la VPC",
+     "C": "Private Google Access en el bucket",
+     "D": "Private Google Access en la subred"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "A subnet with range 10.10.0.0/24 has run out of addresses. What can the administrator do without downtime?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Expand the primary range to a shorter prefix"
+    },
+    {
+     "id": "B",
+     "texto": "Convert the subnet to a global subnet"
+    },
+    {
+     "id": "C",
+     "texto": "Shrink the range and then create it again"
+    },
+    {
+     "id": "D",
+     "texto": "Change the subnet to a different region"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El rango primario se puede ampliar (por ejemplo a /20) sin afectar a las VM. Después no se puede reducir.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Implementing a VPC network",
+   "subtema": "Configuración de VPC",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una subred con rango 10.10.0.0/24 se quedó sin direcciones. ¿Qué puede hacer el administrador sin interrupción?",
+    "opciones": {
+     "A": "Ampliar el rango primario a un prefijo más corto",
+     "B": "Convertir la subred en una subred global",
+     "C": "Reducir el rango y después volver a crearlo",
+     "D": "Cambiar la subred a una región diferente"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "Data from a BigQuery project must not be copied to projects outside the company, even with valid credentials. Which control fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An egress firewall rule for TCP 443"
+    },
+    {
+     "id": "B",
+     "texto": "A Cloud NAT with manual addresses"
+    },
+    {
+     "id": "C",
+     "texto": "A VPC Service Controls perimeter"
+    },
+    {
+     "id": "D",
+     "texto": "A Cloud Armor backend policy"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un perímetro de VPC Service Controls limita las API de Google y reduce la exfiltración. Las reglas de firewall no filtran llamadas a esas API.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Implementing a VPC network",
+   "subtema": "Configuración de VPC",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Los datos de un proyecto de BigQuery no deben copiarse a proyectos externos, ni siquiera con credenciales válidas. ¿Qué control corresponde?",
+    "opciones": {
+     "A": "Una regla de salida para TCP 443",
+     "B": "Un Cloud NAT con direcciones manuales",
+     "C": "Un perímetro de VPC Service Controls",
+     "D": "Una política de back-end de Cloud Armor"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Cloud Router in us-east1 learns routes by BGP, but VMs in europe-west1 cannot use them. What should be changed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The network tier of the VMs to Premium"
+    },
+    {
+     "id": "B",
+     "texto": "The ASN of the Cloud Router to a public one"
+    },
+    {
+     "id": "C",
+     "texto": "The MTU of the VPC network to 1500 bytes"
+    },
+    {
+     "id": "D",
+     "texto": "The dynamic routing mode of the VPC to global"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En modo regional, las rutas dinámicas solo se aplican en la región del Cloud Router. El modo global las lleva a todas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Implementing a VPC network",
+   "subtema": "Enrutamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Cloud Router en us-east1 aprende rutas por BGP, pero las VM de europe-west1 no pueden usarlas. ¿Qué hay que cambiar?",
+    "opciones": {
+     "A": "El nivel de red de las VM a Premium",
+     "B": "El ASN del Cloud Router a uno público",
+     "C": "La MTU de la red VPC a 1500 bytes",
+     "D": "El modo de enrutamiento dinámico de la VPC a global"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "In legacy best path selection, what may differ from the expected result when two Cloud Routers learn the same prefix with different AS path lengths?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The longest AS path is always the preferred one"
+    },
+    {
+     "id": "B",
+     "texto": "The AS path is replaced by the local preference"
+    },
+    {
+     "id": "C",
+     "texto": "The AS path length is not compared between them"
+    },
+    {
+     "id": "D",
+     "texto": "The prefix is rejected by the two Cloud Routers"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En modo legacy el AS path solo se compara dentro de una misma tarea BGP. Entre varias, decide la prioridad (MED). El modo estándar sí compara el AS path en toda la VPC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Implementing a VPC network",
+   "subtema": "Enrutamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "En la selección de ruta heredada (legacy), ¿qué puede sorprender cuando dos Cloud Routers aprenden el mismo prefijo con AS path de distinto largo?",
+    "opciones": {
+     "A": "El AS path más largo siempre es el preferido",
+     "B": "La preferencia local reemplaza al AS path",
+     "C": "El largo del AS path no se compara entre ellos",
+     "D": "Los dos Cloud Routers rechazan el prefijo"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "Two custom static routes have the same destination range. Which one is used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The route with the longest name in the list"
+    },
+    {
+     "id": "B",
+     "texto": "The route that was created most recently"
+    },
+    {
+     "id": "C",
+     "texto": "The route with the lowest priority number"
+    },
+    {
+     "id": "D",
+     "texto": "The route with the highest priority number"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con igual prefijo gana el número de prioridad más bajo. Con prioridades iguales se reparte por ECMP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Implementing a VPC network",
+   "subtema": "Enrutamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Dos rutas estáticas personalizadas tienen el mismo rango de destino. ¿Cuál se usa?",
+    "opciones": {
+     "A": "La ruta con el nombre más largo de la lista",
+     "B": "La ruta que se creó más recientemente",
+     "C": "La ruta con el número de prioridad más bajo",
+     "D": "La ruta con el número de prioridad más alto"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Traffic must be sent to a firewall appliance according to source range and protocol, not only destination. Which route type fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Dynamic route"
+    },
+    {
+     "id": "B",
+     "texto": "Peering subnet route"
+    },
+    {
+     "id": "C",
+     "texto": "Policy-based route"
+    },
+    {
+     "id": "D",
+     "texto": "Custom static route"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las rutas basadas en políticas evalúan origen, destino y protocolo, y usan un balanceador de red de transferencia interno como próximo salto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Implementing a VPC network",
+   "subtema": "Enrutamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "El tráfico debe enviarse a un firewall según el rango de origen y el protocolo, no solo el destino. ¿Qué tipo de ruta corresponde?",
+    "opciones": {
+     "A": "Ruta dinámica",
+     "B": "Ruta de subred de peering",
+     "C": "Ruta basada en políticas",
+     "D": "Ruta estática personalizada"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "VPC A has a VPN to the office and is peered with VPC B. VMs in B must reach the office. What is needed on the peering?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "B exports custom routes and A imports them"
+    },
+    {
+     "id": "B",
+     "texto": "A exports custom routes and B imports them"
+    },
+    {
+     "id": "C",
+     "texto": "A and B use the same primary subnet range"
+    },
+    {
+     "id": "D",
+     "texto": "A and B enable Private Google Access"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "A exporta rutas personalizadas y B las importa. Además, el Cloud Router de A debe anunciar los rangos de B a la oficina.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Implementing a VPC network",
+   "subtema": "Enrutamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "La VPC A tiene una VPN a la oficina y peering con la VPC B. Las VM de B deben llegar a la oficina. ¿Qué se necesita en el peering?",
+    "opciones": {
+     "A": "B exporta rutas personalizadas y A las importa",
+     "B": "A exporta rutas personalizadas y B las importa",
+     "C": "A y B usan el mismo rango primario",
+     "D": "A y B activan Private Google Access"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "In an NCC hub with star topology, what can the edge spokes reach?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only the other spokes in the edge group"
+    },
+    {
+     "id": "B",
+     "texto": "Only the hybrid spokes in other hubs"
+    },
+    {
+     "id": "C",
+     "texto": "Only the spokes in the center group"
+    },
+    {
+     "id": "D",
+     "texto": "All the spokes in the same hub"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los spokes edge solo se comunican con los del grupo center. Los center se comunican con todos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Implementing a VPC network",
+   "subtema": "Network Connectivity Center",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "En un hub de NCC con topología en estrella, ¿a qué llegan los spokes de borde (edge)?",
+    "opciones": {
+     "A": "Solo los demás spokes del grupo de borde",
+     "B": "Solo los spokes híbridos de otros hubs",
+     "C": "Solo los spokes del grupo central",
+     "D": "Todos los spokes del mismo hub"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "A company must connect 60 VPC networks with each other and keep the administration simple. Which option scales best?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A multi-NIC virtual machine with 60 interfaces"
+    },
+    {
+     "id": "B",
+     "texto": "VPC spokes in a Network Connectivity Center hub"
+    },
+    {
+     "id": "C",
+     "texto": "A full mesh of VPC Network Peering connections"
+    },
+    {
+     "id": "D",
+     "texto": "A Classic VPN tunnel between each pair of networks"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una malla completa con peering serían 1770 conexiones. En NCC cada VPC se agrega una vez como spoke.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Implementing a VPC network",
+   "subtema": "Network Connectivity Center",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una empresa debe conectar 60 redes VPC entre sí con una administración simple. ¿Qué opción escala mejor?",
+    "opciones": {
+     "A": "Una máquina virtual con 60 interfaces de red",
+     "B": "Spokes de VPC en un hub de Network Connectivity Center",
+     "C": "Una malla completa de conexiones de VPC Network Peering",
+     "D": "Un túnel de Classic VPN entre cada par de redes"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Which feature replaces kube-proxy iptables with eBPF and includes network policy enforcement?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "NodeLocal DNSCache"
+    },
+    {
+     "id": "B",
+     "texto": "GKE Dataplane V2"
+    },
+    {
+     "id": "C",
+     "texto": "GKE Gateway controller"
+    },
+    {
+     "id": "D",
+     "texto": "IP masquerade agent"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Dataplane V2 se basa en Cilium y eBPF, y trae registro de políticas de red.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Implementing a VPC network",
+   "subtema": "Clústeres de GKE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué función reemplaza las iptables de kube-proxy por eBPF e incluye la aplicación de políticas de red?"
+   }
+  },
+  {
+   "id": "GCP-PCNE-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "Only the office range must reach the control plane of a GKE cluster through its external endpoint. What should be configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Network policies"
+    },
+    {
+     "id": "B",
+     "texto": "Node taints"
+    },
+    {
+     "id": "C",
+     "texto": "Authorized networks"
+    },
+    {
+     "id": "D",
+     "texto": "Pod security standards"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las redes autorizadas limitan qué rangos IP llegan al plano de control.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Implementing a VPC network",
+   "subtema": "Clústeres de GKE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Solo el rango de la oficina debe llegar al plano de control de un clúster de GKE por su endpoint externo. ¿Qué hay que configurar?",
+    "opciones": {
+     "A": "Políticas de red",
+     "B": "Taints de nodos",
+     "C": "Redes autorizadas",
+     "D": "Estándares de seguridad de Pods"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "A public web application runs in three regions and needs one anycast IP address and URL-based routing. Which load balancer fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Regional internal Application Load Balancer"
+    },
+    {
+     "id": "B",
+     "texto": "Internal passthrough Network Load Balancer"
+    },
+    {
+     "id": "C",
+     "texto": "Global external Application Load Balancer"
+    },
+    {
+     "id": "D",
+     "texto": "External passthrough Network Load Balancer"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El Application Load Balancer externo global es de capa 7, con una sola IP anycast y mapas de URL.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Configuring managed network services",
+   "subtema": "Balanceo de carga",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una aplicación web pública funciona en tres regiones y necesita una sola IP anycast y enrutamiento por URL. ¿Qué balanceador corresponde?"
+   }
+  },
+  {
+   "id": "GCP-PCNE-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "A UDP service must see the original client IP address in the packets. Which load balancer fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Global external Application Load Balancer"
+    },
+    {
+     "id": "B",
+     "texto": "Cross-region internal Application Load Balancer"
+    },
+    {
+     "id": "C",
+     "texto": "External proxy Network Load Balancer"
+    },
+    {
+     "id": "D",
+     "texto": "External passthrough Network Load Balancer"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El de transferencia (passthrough) no termina la conexión y conserva la IP de origen. Los de tipo proxy abren una conexión nueva.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Configuring managed network services",
+   "subtema": "Balanceo de carga",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Un servicio UDP debe ver la IP original del cliente en los paquetes. ¿Qué balanceador corresponde?"
+   }
+  },
+  {
+   "id": "GCP-PCNE-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "All backends appear unhealthy, but the application answers locally. Which source ranges must the firewall allow for most health checks?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "199.36.153.4/30 and 10.128.0.0/9"
+    },
+    {
+     "id": "B",
+     "texto": "130.211.0.0/22 and 35.191.0.0/16"
+    },
+    {
+     "id": "C",
+     "texto": "169.254.0.0/16 and 100.64.0.0/10"
+    },
+    {
+     "id": "D",
+     "texto": "192.0.2.0/24 and 198.51.100.0/24"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los sondeos salen de 130.211.0.0/22 y 35.191.0.0/16. Sin una regla de entrada, la regla implícita los bloquea.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Configuring managed network services",
+   "subtema": "Balanceo de carga",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Todos los back-ends figuran en mal estado, pero la aplicación responde localmente. ¿Qué rangos de origen debe permitir el firewall para la mayoría de los chequeos?",
+    "opciones": {
+     "A": "199.36.153.4/30 y 10.128.0.0/9",
+     "B": "130.211.0.0/22 y 35.191.0.0/16",
+     "C": "169.254.0.0/16 y 100.64.0.0/10",
+     "D": "192.0.2.0/24 y 198.51.100.0/24"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "Which backend type sends traffic straight to Pod addresses in GKE?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Zonal network endpoint groups"
+    },
+    {
+     "id": "B",
+     "texto": "Unmanaged instance groups"
+    },
+    {
+     "id": "C",
+     "texto": "Internet network endpoint groups"
+    },
+    {
+     "id": "D",
+     "texto": "Backend buckets"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los NEG zonales (balanceo nativo de contenedores) evitan el salto extra por el nodo y kube-proxy.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Configuring managed network services",
+   "subtema": "Balanceo de carga",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de back-end envía el tráfico directo a las direcciones de los Pods en GKE?",
+    "opciones": {
+     "A": "Grupos de extremos de red (NEG) zonales",
+     "B": "Grupos de instancias no administrados",
+     "C": "Grupos de extremos de red (NEG) de Internet",
+     "D": "Buckets de back-end"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Clients in another region cannot use a regional internal passthrough Network Load Balancer. Which option solves this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Enable session affinity"
+    },
+    {
+     "id": "B",
+     "texto": "Enable global access"
+    },
+    {
+     "id": "C",
+     "texto": "Enable Cloud CDN"
+    },
+    {
+     "id": "D",
+     "texto": "Enable connection draining"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El acceso global permite clientes de cualquier región de la VPC. Los back-ends siguen en la región del balanceador.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Configuring managed network services",
+   "subtema": "Balanceo de carga",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Clientes de otra región no pueden usar un balanceador de red de transferencia interno regional. ¿Qué opción lo resuelve?",
+    "opciones": {
+     "A": "Activar la afinidad de sesión",
+     "B": "Activar el acceso global",
+     "C": "Activar Cloud CDN",
+     "D": "Activar el vaciado de conexiones"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "An object was corrected, but Cloud CDN keeps serving the old version. What removes it from the caches before it expires?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A longer TTL value"
+    },
+    {
+     "id": "B",
+     "texto": "A URL map redirect"
+    },
+    {
+     "id": "C",
+     "texto": "A cache invalidation"
+    },
+    {
+     "id": "D",
+     "texto": "A new health check"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La invalidación marca el contenido como no válido. Para cambios frecuentes conviene usar URL con versión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Configuring managed network services",
+   "subtema": "Cloud CDN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Se corrigió un objeto, pero Cloud CDN sigue entregando la versión vieja. ¿Qué la quita de las cachés antes de que venza?",
+    "opciones": {
+     "A": "Un valor de TTL más largo",
+     "B": "Una redirección en el mapa de URL",
+     "C": "Una invalidación de caché",
+     "D": "Un chequeo de estado nuevo"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "Cloud CDN must cache content from a server outside Google Cloud. Which backend is needed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A zonal NEG"
+    },
+    {
+     "id": "B",
+     "texto": "A serverless NEG"
+    },
+    {
+     "id": "C",
+     "texto": "A backend bucket"
+    },
+    {
+     "id": "D",
+     "texto": "An internet NEG"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El NEG de Internet apunta a un FQDN o IP externa como origen personalizado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Configuring managed network services",
+   "subtema": "Cloud CDN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Cloud CDN debe guardar en caché contenido de un servidor externo a Google Cloud. ¿Qué back-end se necesita?",
+    "opciones": {
+     "A": "Un NEG zonal",
+     "B": "Un NEG sin servidor",
+     "C": "Un bucket de back-end",
+     "D": "Un NEG de Internet"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "Cloud DNS must send queries for corp.example to the on-premises DNS servers. Which zone type is needed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Public zone"
+    },
+    {
+     "id": "B",
+     "texto": "Reverse lookup zone"
+    },
+    {
+     "id": "C",
+     "texto": "Peering zone"
+    },
+    {
+     "id": "D",
+     "texto": "Forwarding zone"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La zona de reenvío envía a destinos específicos. El firewall local debe permitir el origen 35.199.192.0/19 y la red local debe tener ruta de retorno.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Configuring managed network services",
+   "subtema": "Cloud DNS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Cloud DNS debe enviar las consultas de corp.example a los servidores DNS locales. ¿Qué tipo de zona se necesita?",
+    "opciones": {
+     "A": "Zona pública",
+     "B": "Zona de búsqueda inversa",
+     "C": "Zona de peering",
+     "D": "Zona de reenvío"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "The same domain must give internal addresses inside the VPC and public addresses on the internet. What is this configuration called?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "DNS failover policy"
+    },
+    {
+     "id": "B",
+     "texto": "DNSSEC delegation"
+    },
+    {
+     "id": "C",
+     "texto": "Split-horizon DNS"
+    },
+    {
+     "id": "D",
+     "texto": "DNS peering"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con DNS dividido hay una zona privada y una pública con el mismo nombre. Dentro de la VPC gana la privada.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Configuring managed network services",
+   "subtema": "Cloud DNS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "El mismo dominio debe dar direcciones internas dentro de la VPC y públicas en Internet. ¿Cómo se llama esta configuración?",
+    "opciones": {
+     "A": "Política de conmutación de DNS",
+     "B": "Delegación de DNSSEC",
+     "C": "DNS de horizonte dividido",
+     "D": "Peering de DNS"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "After DNSSEC is enabled in a public zone, which step activates validation from the parent domain?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Adding an MX record in the private zone"
+    },
+    {
+     "id": "B",
+     "texto": "Adding the DS record at the registrar"
+    },
+    {
+     "id": "C",
+     "texto": "Creating an inbound policy in the VPC"
+    },
+    {
+     "id": "D",
+     "texto": "Lowering the TTL of the NS record to zero"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El registro DS en el registrador une la cadena de confianza. Si no coincide con la clave, los resolutores que validan fallan.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Configuring managed network services",
+   "subtema": "Cloud DNS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Tras activar DNSSEC en una zona pública, ¿qué paso habilita la validación desde el dominio superior?",
+    "opciones": {
+     "A": "Agregar un registro MX en la zona privada",
+     "B": "Agregar el registro DS en el registrador",
+     "C": "Crear una política entrante en la VPC",
+     "D": "Bajar a cero el TTL del registro NS"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "Which topology does Google require for a 99.99% SLA with Dedicated Interconnect?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Four connections, two in each of two metros"
+    },
+    {
+     "id": "B",
+     "texto": "One connection plus one Classic VPN tunnel"
+    },
+    {
+     "id": "C",
+     "texto": "Four connections in one metro and one domain"
+    },
+    {
+     "id": "D",
+     "texto": "Two connections in one metro and one domain"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Dos metros con dos conexiones en cada uno, en dominios de disponibilidad de borde distintos, y Cloud Routers en dos regiones con enrutamiento global.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Hybrid and multicloud interconnectivity",
+   "subtema": "Cloud Interconnect",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué topología exige Google para un SLA de 99.99 % con Dedicated Interconnect?",
+    "opciones": {
+     "A": "Cuatro conexiones, dos en cada uno de dos metros",
+     "B": "Una conexión más un túnel de Classic VPN",
+     "C": "Cuatro conexiones en un metro y un mismo dominio",
+     "D": "Dos conexiones en un metro y un mismo dominio"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "What does a VLAN attachment connect?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A GKE node pool with a load balancer"
+    },
+    {
+     "id": "B",
+     "texto": "A peering connection with a Cloud NAT"
+    },
+    {
+     "id": "C",
+     "texto": "An Interconnect connection with a Cloud Router"
+    },
+    {
+     "id": "D",
+     "texto": "A VM with a second network interface"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Une la conexión de Interconnect con un Cloud Router y, por él, con una VPC en una región.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Hybrid and multicloud interconnectivity",
+   "subtema": "Cloud Interconnect",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué conecta un adjunto de VLAN?",
+    "opciones": {
+     "A": "Un grupo de nodos de GKE con un balanceador",
+     "B": "Una conexión de peering con un Cloud NAT",
+     "C": "Una conexión de Interconnect con un Cloud Router",
+     "D": "Una VM con una segunda interfaz de red"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "With a layer 3 Partner Interconnect connection, who establishes the BGP session with Cloud Router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The Cloud VPN gateway"
+    },
+    {
+     "id": "B",
+     "texto": "The Google support team"
+    },
+    {
+     "id": "C",
+     "texto": "The customer's router"
+    },
+    {
+     "id": "D",
+     "texto": "The service provider"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En capa 3 el proveedor configura BGP con Cloud Router. En capa 2 lo hace el router del cliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Hybrid and multicloud interconnectivity",
+   "subtema": "Cloud Interconnect",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "En una conexión de Partner Interconnect de capa 3, ¿quién establece la sesión BGP con Cloud Router?",
+    "opciones": {
+     "A": "La puerta de enlace Cloud VPN",
+     "B": "El equipo de soporte de Google",
+     "C": "El router del cliente",
+     "D": "El proveedor de servicios"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "Traffic over Dedicated Interconnect must be encrypted with IPsec. Which solution does Google offer?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Cloud Armor edge policies"
+    },
+    {
+     "id": "B",
+     "texto": "MACsec for Cloud Interconnect"
+    },
+    {
+     "id": "C",
+     "texto": "Private Service Connect"
+    },
+    {
+     "id": "D",
+     "texto": "HA VPN over Cloud Interconnect"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "HA VPN over Cloud Interconnect agrega IPsec sobre adjuntos de VLAN cifrados. MACsec cifra en capa 2, solo entre el router del cliente y el borde de Google.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Hybrid and multicloud interconnectivity",
+   "subtema": "Cloud Interconnect",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "El tráfico por Dedicated Interconnect debe cifrarse con IPsec. ¿Qué solución ofrece Google?",
+    "opciones": {
+     "A": "Políticas de borde de Cloud Armor",
+     "B": "MACsec para Cloud Interconnect",
+     "D": "HA VPN sobre Cloud Interconnect"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "What is required to obtain the 99.99% SLA with HA VPN to an on-premises gateway?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Tunnels on both interfaces of the HA VPN gateway"
+    },
+    {
+     "id": "B",
+     "texto": "Two Classic VPN gateways in different projects"
+    },
+    {
+     "id": "C",
+     "texto": "Two tunnels on the same interface of the gateway"
+    },
+    {
+     "id": "D",
+     "texto": "One tunnel with a static route and high priority"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Hay que tener un túnel en cada una de las dos interfaces de HA VPN. Un solo túnel no alcanza.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Hybrid and multicloud interconnectivity",
+   "subtema": "Cloud VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué se necesita para obtener el SLA de 99.99 % con HA VPN hacia una puerta de enlace local?",
+    "opciones": {
+     "A": "Túneles en las dos interfaces de la puerta HA VPN",
+     "B": "Dos puertas Classic VPN en proyectos distintos",
+     "C": "Dos túneles en la misma interfaz de la puerta",
+     "D": "Un túnel con una ruta estática de prioridad alta"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "Which routing does HA VPN support?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Policy-based routing"
+    },
+    {
+     "id": "B",
+     "texto": "Dynamic routing with OSPF"
+    },
+    {
+     "id": "C",
+     "texto": "Static route-based routing"
+    },
+    {
+     "id": "D",
+     "texto": "Dynamic routing with BGP"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "HA VPN exige BGP con Cloud Router. Las rutas estáticas y los selectores de políticas son de Classic VPN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Hybrid and multicloud interconnectivity",
+   "subtema": "Cloud VPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué enrutamiento admite HA VPN?",
+    "opciones": {
+     "A": "Enrutamiento por políticas",
+     "B": "Enrutamiento dinámico con OSPF",
+     "C": "Enrutamiento estático por rutas",
+     "D": "Enrutamiento dinámico con BGP"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "Two tunnels carry the same prefix. Traffic from Google Cloud must prefer tunnel 1. What should the on-premises router do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Remove the BGP password from tunnel 2"
+    },
+    {
+     "id": "B",
+     "texto": "Advertise a higher MED through tunnel 1"
+    },
+    {
+     "id": "C",
+     "texto": "Raise the local preference on tunnel 2"
+    },
+    {
+     "id": "D",
+     "texto": "Advertise a lower MED through tunnel 1"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cloud Router prefiere el MED más bajo. La prioridad anunciada de Cloud Router influye en el sentido contrario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Hybrid and multicloud interconnectivity",
+   "subtema": "Cloud Router",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Dos túneles llevan el mismo prefijo. El tráfico desde Google Cloud debe preferir el túnel 1. ¿Qué debe hacer el router local?",
+    "opciones": {
+     "A": "Quitar la contraseña BGP del túnel 2",
+     "B": "Anunciar un MED más alto por el túnel 1",
+     "C": "Subir la preferencia local en el túnel 2",
+     "D": "Anunciar un MED más bajo por el túnel 1"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "On-premises hosts must reach restricted.googleapis.com over the VPN. Which range must Cloud Router advertise?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "35.199.192.0/19"
+    },
+    {
+     "id": "B",
+     "texto": "199.36.153.4/30"
+    },
+    {
+     "id": "C",
+     "texto": "169.254.169.0/24"
+    },
+    {
+     "id": "D",
+     "texto": "130.211.0.0/22"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se agrega como ruta anunciada personalizada 199.36.153.4/30. También se configuran el DNS local y la ruta de la VPC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Hybrid and multicloud interconnectivity",
+   "subtema": "Cloud Router",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Los equipos locales deben llegar a restricted.googleapis.com por la VPN. ¿Qué rango debe anunciar Cloud Router?"
+   }
+  },
+  {
+   "id": "GCP-PCNE-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "Which feature detects the failure of an Interconnect path faster than the BGP hold timer?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Graceful restart"
+    },
+    {
+     "id": "B",
+     "texto": "BFD for Cloud Router"
+    },
+    {
+     "id": "C",
+     "texto": "MD5 authentication"
+    },
+    {
+     "id": "D",
+     "texto": "Custom learned routes"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BFD detecta la caída en pocos segundos en adjuntos de VLAN y retira las rutas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Hybrid and multicloud interconnectivity",
+   "subtema": "Cloud Router",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué función detecta la falla de un camino de Interconnect más rápido que el temporizador hold de BGP?",
+    "opciones": {
+     "A": "Reinicio ordenado (graceful restart)",
+     "B": "BFD para Cloud Router",
+     "C": "Autenticación MD5",
+     "D": "Rutas aprendidas personalizadas"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "Two branch offices with VPN to Google Cloud must communicate with each other through Google's network. What should be used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Private Google Access for on-premises hosts"
+    },
+    {
+     "id": "B",
+     "texto": "Cloud NAT with dynamic port allocation"
+    },
+    {
+     "id": "C",
+     "texto": "NCC hybrid spokes with site-to-site data transfer"
+    },
+    {
+     "id": "D",
+     "texto": "VPC spokes in a hub with star topology"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los spokes híbridos con transferencia de datos de sitio a sitio intercambian las rutas entre sedes. Depende de que la ubicación lo admita.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Hybrid and multicloud interconnectivity",
+   "subtema": "NCC híbrido",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Dos sucursales con VPN a Google Cloud deben comunicarse entre sí por la red de Google. ¿Qué se debe usar?",
+    "opciones": {
+     "A": "Private Google Access para equipos locales",
+     "B": "Cloud NAT con asignación dinámica de puertos",
+     "C": "Spokes híbridos de NCC con transferencia de sitio a sitio",
+     "D": "Spokes de VPC en un hub con topología en estrella"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "The team must know which IP addresses exchange the most traffic in a subnet. Which source of data is needed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "VPC Flow Logs"
+    },
+    {
+     "id": "B",
+     "texto": "Cloud Trace"
+    },
+    {
+     "id": "C",
+     "texto": "Cloud Audit Logs"
+    },
+    {
+     "id": "D",
+     "texto": "Firewall Insights"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "VPC Flow Logs registra una muestra de los flujos, y Flow Analyzer ayuda a consultarlos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Managing, monitoring, and troubleshooting",
+   "subtema": "Registro y monitoreo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "El equipo debe saber qué direcciones IP intercambian más tráfico en una subred. ¿Qué fuente de datos se necesita?"
+   }
+  },
+  {
+   "id": "GCP-PCNE-0048",
+   "numero": 48,
+   "tipo": "multiple",
+   "enunciado": "VPC Flow Logs costs too much. Which changes reduce the volume and keep the feature active? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Lower the sampling rate"
+    },
+    {
+     "id": "B",
+     "texto": "Add all the metadata annotations"
+    },
+    {
+     "id": "C",
+     "texto": "Enable the logs in more subnets"
+    },
+    {
+     "id": "D",
+     "texto": "Reduce the MTU of the VPC network"
+    },
+    {
+     "id": "E",
+     "texto": "Increase the aggregation interval"
+    }
+   ],
+   "correctas": [
+    "A",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Menor muestreo y un intervalo de agregación más largo generan menos entradas. También se pueden filtrar registros y omitir metadatos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Managing, monitoring, and troubleshooting",
+   "subtema": "Registro y monitoreo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "VPC Flow Logs cuesta demasiado. ¿Qué cambios reducen el volumen y mantienen la función activa? (Elige dos.)",
+    "opciones": {
+     "A": "Bajar la tasa de muestreo",
+     "B": "Agregar todas las anotaciones de metadatos",
+     "C": "Activar los registros en más subredes",
+     "D": "Reducir la MTU de la red VPC",
+     "E": "Aumentar el intervalo de agregación"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "An HA VPN tunnel is established, but the BGP session stays down. What is a likely cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The IKE version is different on each side"
+    },
+    {
+     "id": "B",
+     "texto": "The peer gateway address is not reachable"
+    },
+    {
+     "id": "C",
+     "texto": "The pre-shared key is different on each side"
+    },
+    {
+     "id": "D",
+     "texto": "The peer ASN does not match the configuration"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con IKE e IPsec activos, el problema está en BGP: ASN del par, direcciones link-local o autenticación MD5.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Managing, monitoring, and troubleshooting",
+   "subtema": "Solución de problemas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Un túnel HA VPN está establecido, pero la sesión BGP sigue caída. ¿Cuál es una causa probable?",
+    "opciones": {
+     "A": "La versión de IKE es distinta en cada lado",
+     "B": "La dirección de la puerta par no es alcanzable",
+     "C": "La clave precompartida es distinta en cada lado",
+     "D": "El ASN del par no coincide con la configuración"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "Small packets cross the VPN, but large file transfers hang. What should be checked first?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The priority of the default route"
+    },
+    {
+     "id": "B",
+     "texto": "The IAM roles of the VPN operators"
+    },
+    {
+     "id": "C",
+     "texto": "The DNS policy of the VPC network"
+    },
+    {
+     "id": "D",
+     "texto": "The MTU and the TCP MSS on the path"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El encapsulado IPsec reduce la MTU útil. Se ajusta el MSS o la MTU, y se permiten los mensajes ICMP de fragmentación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Managing, monitoring, and troubleshooting",
+   "subtema": "Solución de problemas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Los paquetes chicos cruzan la VPN, pero las transferencias grandes se cuelgan. ¿Qué se debe revisar primero?",
+    "opciones": {
+     "A": "La prioridad de la ruta predeterminada",
+     "B": "Los roles de IAM de los operadores de la VPN",
+     "C": "La política de DNS de la red VPC",
+     "D": "La MTU y el MSS de TCP en el camino"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "Before maintenance, a backend must stop receiving new connections while existing ones finish. Which setting does this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Outlier detection"
+    },
+    {
+     "id": "B",
+     "texto": "Session affinity"
+    },
+    {
+     "id": "C",
+     "texto": "Connection draining"
+    },
+    {
+     "id": "D",
+     "texto": "Request mirroring"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El vaciado de conexiones da un tiempo a las conexiones en curso al quitar el back-end.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Managing, monitoring, and troubleshooting",
+   "subtema": "Solución de problemas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Antes de un mantenimiento, un back-end debe dejar de recibir conexiones nuevas mientras terminan las existentes. ¿Qué opción lo hace?",
+    "opciones": {
+     "A": "Detección de valores atípicos",
+     "B": "Afinidad de sesión",
+     "C": "Vaciado de conexiones",
+     "D": "Duplicación de solicitudes"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "Which tool analyzes the configuration and shows which firewall rule or route blocks the path between two endpoints?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Connectivity Tests"
+    },
+    {
+     "id": "B",
+     "texto": "Performance Dashboard"
+    },
+    {
+     "id": "C",
+     "texto": "Network Topology"
+    },
+    {
+     "id": "D",
+     "texto": "Flow Analyzer"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Connectivity Tests simula el recorrido del paquete y, en casos admitidos, también envía sondeos reales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Managing, monitoring, and troubleshooting",
+   "subtema": "Network Intelligence Center",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta analiza la configuración y muestra qué regla de firewall o ruta bloquea el camino entre dos extremos?"
+   }
+  },
+  {
+   "id": "GCP-PCNE-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "Which tool finds shadowed firewall rules and rules that are too permissive?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Network Analyzer"
+    },
+    {
+     "id": "B",
+     "texto": "Firewall Insights"
+    },
+    {
+     "id": "C",
+     "texto": "Performance Dashboard"
+    },
+    {
+     "id": "D",
+     "texto": "Connectivity Tests"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Firewall Insights usa la configuración y los registros de las reglas para detectarlas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Managing, monitoring, and troubleshooting",
+   "subtema": "Network Intelligence Center",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta encuentra reglas de firewall eclipsadas y reglas demasiado permisivas?"
+   }
+  },
+  {
+   "id": "GCP-PCNE-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "Users report slowness, and the team wants to know whether Google's network has packet loss between two zones. Which tool fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Firewall Insights"
+    },
+    {
+     "id": "B",
+     "texto": "Network Topology"
+    },
+    {
+     "id": "C",
+     "texto": "Cloud DNS logs"
+    },
+    {
+     "id": "D",
+     "texto": "Performance Dashboard"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Performance Dashboard muestra latencia y pérdida del proyecto y de toda la red de Google.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Managing, monitoring, and troubleshooting",
+   "subtema": "Network Intelligence Center",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Los usuarios informan lentitud y el equipo quiere saber si la red de Google tiene pérdida de paquetes entre dos zonas. ¿Qué herramienta corresponde?",
+    "opciones": {
+     "C": "Registros de Cloud DNS"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "A login page receives thousands of attempts per minute from a few addresses. Which type of Cloud Armor rule helps most?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A rate-based rule"
+    },
+    {
+     "id": "B",
+     "texto": "A rule in an edge policy for cached objects"
+    },
+    {
+     "id": "C",
+     "texto": "A preconfigured SQL injection rule"
+    },
+    {
+     "id": "D",
+     "texto": "A geographic allow rule"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La limitación de frecuencia restringe o bloquea por un tiempo al cliente que supera el umbral.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cloud network security",
+   "subtema": "Cloud Armor",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una página de inicio de sesión recibe miles de intentos por minuto desde pocas direcciones. ¿Qué tipo de regla de Cloud Armor ayuda más?",
+    "opciones": {
+     "A": "Una regla basada en frecuencia",
+     "B": "Una regla de borde para objetos en caché",
+     "C": "Una regla preconfigurada de inyección SQL",
+     "D": "Una regla geográfica de permitir"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "How can a new Cloud Armor rule be tested in production without blocking requests?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With a lower priority"
+    },
+    {
+     "id": "B",
+     "texto": "With session affinity"
+    },
+    {
+     "id": "C",
+     "texto": "With preview mode"
+    },
+    {
+     "id": "D",
+     "texto": "With a longer cache TTL"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En modo de vista previa la acción se registra en Cloud Logging, pero no se aplica.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cloud network security",
+   "subtema": "Cloud Armor",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Cómo se prueba una regla nueva de Cloud Armor en producción sin bloquear solicitudes?",
+    "opciones": {
+     "A": "Con una prioridad más baja",
+     "B": "Con la afinidad de sesión",
+     "C": "Con el modo de vista previa",
+     "D": "Con un TTL de caché más largo"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "With the default enforcement order, which rules are evaluated first?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "VPC firewall rules"
+    },
+    {
+     "id": "B",
+     "texto": "Global network firewall policies"
+    },
+    {
+     "id": "C",
+     "texto": "Regional network firewall policies"
+    },
+    {
+     "id": "D",
+     "texto": "Hierarchical firewall policies"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Primero las políticas jerárquicas (organización y carpetas), después las reglas de firewall de VPC y luego las políticas de red globales y regionales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cloud network security",
+   "subtema": "Cloud NGFW y reglas de firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Con el orden de aplicación predeterminado, ¿qué reglas se evalúan primero?",
+    "opciones": {
+     "A": "Reglas de firewall de VPC",
+     "B": "Políticas de firewall de red globales",
+     "C": "Políticas de firewall de red regionales",
+     "D": "Políticas de firewall jerárquicas"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "A company needs intrusion prevention with layer 7 inspection. Which Cloud NGFW tier is required?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Premium"
+    },
+    {
+     "id": "B",
+     "texto": "Enterprise"
+    },
+    {
+     "id": "C",
+     "texto": "Essentials"
+    },
+    {
+     "id": "D",
+     "texto": "Standard"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Enterprise incluye detección y prevención de intrusiones e inspección TLS. Standard agrega FQDN, geolocalización e inteligencia de amenazas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cloud network security",
+   "subtema": "Cloud NGFW y reglas de firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Una empresa necesita prevención de intrusiones con inspección de capa 7. ¿Qué nivel de Cloud NGFW se requiere?"
+   }
+  },
+  {
+   "id": "GCP-PCNE-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "Why are secure tags safer than network tags for micro-segmentation?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They are created by Google for each VM"
+    },
+    {
+     "id": "B",
+     "texto": "They encrypt the traffic of the VM"
+    },
+    {
+     "id": "C",
+     "texto": "IAM controls who can attach them"
+    },
+    {
+     "id": "D",
+     "texto": "They need no firewall rule to work"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con IAM se controla quién asigna una etiqueta segura. Una etiqueta de red la puede poner cualquiera que edite la VM.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cloud network security",
+   "subtema": "Cloud NGFW y reglas de firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Por qué las etiquetas seguras son mejores que las etiquetas de red para la microsegmentación?",
+    "opciones": {
+     "A": "Google las crea para cada máquina",
+     "B": "Cifran el tráfico de la máquina virtual",
+     "C": "IAM controla quién puede asignarlas",
+     "D": "No necesitan reglas para funcionar"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0060",
+   "numero": 60,
+   "tipo": "unica",
+   "enunciado": "Which implied rules exist in each VPC network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Deny all egress and deny all ingress"
+    },
+    {
+     "id": "B",
+     "texto": "Deny all egress and allow all ingress"
+    },
+    {
+     "id": "C",
+     "texto": "Allow all egress and deny all ingress"
+    },
+    {
+     "id": "D",
+     "texto": "Allow all egress and allow all ingress"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Tienen la prioridad más baja (65535). No se pueden borrar, pero sí anular con reglas de mayor prioridad.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cloud network security",
+   "subtema": "Cloud NGFW y reglas de firewall",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "¿Qué reglas implícitas existen en cada red VPC?",
+    "opciones": {
+     "A": "Denegar toda la salida y denegar toda la entrada",
+     "B": "Denegar toda la salida y permitir toda la entrada",
+     "C": "Permitir toda la salida y denegar toda la entrada",
+     "D": "Permitir toda la salida y permitir toda la entrada"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0061",
+   "numero": 61,
+   "tipo": "unica",
+   "enunciado": "A few VMs behind Cloud NAT open many connections and drop packets, while the others are idle. Which change uses the ports best?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Endpoint-independent mapping"
+    },
+    {
+     "id": "B",
+     "texto": "A lower minimum of static ports"
+    },
+    {
+     "id": "C",
+     "texto": "Regional dynamic routing"
+    },
+    {
+     "id": "D",
+     "texto": "Dynamic port allocation"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La asignación dinámica da más puertos a la VM que los necesita, entre un mínimo y un máximo. No es compatible con la asignación independiente del extremo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cloud network security",
+   "subtema": "Salida a Internet e inspección",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Algunas VM detrás de Cloud NAT abren muchas conexiones y pierden paquetes, mientras las demás están ociosas. ¿Qué cambio aprovecha mejor los puertos?",
+    "opciones": {
+     "A": "Asignación independiente del extremo",
+     "B": "Un mínimo menor de puertos estáticos",
+     "C": "Enrutamiento dinámico regional",
+     "D": "Asignación dinámica de puertos"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0062",
+   "numero": 62,
+   "tipo": "unica",
+   "enunciado": "Outbound web access must be allowed by URL and by the identity of the workload. Which product fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Secure Web Proxy"
+    },
+    {
+     "id": "B",
+     "texto": "Cloud NAT"
+    },
+    {
+     "id": "C",
+     "texto": "Cloud Armor"
+    },
+    {
+     "id": "D",
+     "texto": "Identity-Aware Proxy"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Secure Web Proxy inspecciona HTTP y HTTPS de salida con políticas por identidad y destino. Cloud NAT solo traduce direcciones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cloud network security",
+   "subtema": "Salida a Internet e inspección",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "El acceso web saliente debe permitirse según la URL y la identidad de la carga. ¿Qué producto corresponde?"
+   }
+  },
+  {
+   "id": "GCP-PCNE-0063",
+   "numero": 63,
+   "tipo": "unica",
+   "enunciado": "An intrusion detection system must receive a copy of all packets from some VMs, including the payload. Which feature fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Packet Mirroring"
+    },
+    {
+     "id": "B",
+     "texto": "Firewall rules logging"
+    },
+    {
+     "id": "C",
+     "texto": "Connectivity Tests"
+    },
+    {
+     "id": "D",
+     "texto": "VPC Flow Logs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Packet Mirroring clona el tráfico hacia un balanceador interno con los recolectores. VPC Flow Logs solo guarda metadatos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cloud network security",
+   "subtema": "Salida a Internet e inspección",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Un sistema de detección de intrusiones debe recibir una copia de todos los paquetes de ciertas VM, con su contenido. ¿Qué función corresponde?",
+    "opciones": {
+     "B": "Registro de reglas de firewall"
+    }
+   }
+  },
+  {
+   "id": "GCP-PCNE-0064",
+   "numero": 64,
+   "tipo": "unica",
+   "enunciado": "Two firewall VMs with several interfaces must inspect the traffic between VPC networks with high availability. What should be the next hop of the routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The default internet gateway of the network"
+    },
+    {
+     "id": "B",
+     "texto": "A global external Application Load Balancer"
+    },
+    {
+     "id": "C",
+     "texto": "The internal address of the first firewall VM"
+    },
+    {
+     "id": "D",
+     "texto": "An internal passthrough Network Load Balancer"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El balanceador de transferencia interno reparte el tráfico entre las VM sanas. Apuntar a una sola instancia deja un punto único de falla.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Cloud network security",
+   "subtema": "Salida a Internet e inspección",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen Professional Cloud Network Engineer de Google Cloud"
+   },
+   "es": {
+    "enunciado": "Dos VM de firewall con varias interfaces deben inspeccionar el tráfico entre redes VPC con alta disponibilidad. ¿Cuál debe ser el próximo salto de las rutas?",
+    "opciones": {
+     "A": "La puerta de Internet predeterminada de la red",
+     "B": "Un Application Load Balancer externo global",
+     "C": "La dirección interna de la primera VM de firewall",
+     "D": "Un balanceador de red de transferencia interno"
+    }
+   }
+  }
+ ]
+}

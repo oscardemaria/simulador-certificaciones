@@ -1,0 +1,1895 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "4A0-116-P",
+  "titulo": "Nokia Segment Routing 4A0-116 (banco propio según el temario)",
+  "fuente": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116",
+  "puntajeAprobacion": 80,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 40,
+  "nota": "El examen real tiene 40 preguntas y 90 minutos. Nokia no publica el puntaje de corte; se usa 80 % como referencia. No contiene preguntas de la práctica oficial.",
+  "temas": [
+   {
+    "tema": "1. Introduction to Segment Routing",
+    "peso": 10
+   },
+   {
+    "tema": "2. Configuration and Operation",
+    "peso": 7
+   },
+   {
+    "tema": "3. Traffic Engineering",
+    "peso": 11
+   },
+   {
+    "tema": "4. Fast Reroute",
+    "peso": 6
+   },
+   {
+    "tema": "5. Flexible Algorithms",
+    "peso": 6
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "4A0-116-P-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "In segment routing, where is the path of a packet stored?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In the BGP table of the egress router only"
+    },
+    {
+     "id": "B",
+     "texto": "In the label stack added by the ingress router"
+    },
+    {
+     "id": "C",
+     "texto": "In the routing table of the customer router"
+    },
+    {
+     "id": "D",
+     "texto": "In the state that RSVP keeps on each router"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El router de entrada agrega la lista de segmentos. Los nodos intermedios no guardan estado por túnel.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to Segment Routing",
+   "subtema": "Conceptos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "En segment routing, ¿dónde está guardado el camino de un paquete?",
+    "opciones": {
+     "A": "Solo en la tabla BGP del router de salida",
+     "B": "En la pila de etiquetas que pone el router de entrada",
+     "C": "En la tabla de rutas del router del cliente",
+     "D": "En el estado que RSVP mantiene en cada router"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "Which protocol distributes SR-MPLS segment IDs inside an IS-IS network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IS-IS itself, with new sub-TLVs"
+    },
+    {
+     "id": "B",
+     "texto": "LDP, with a targeted session"
+    },
+    {
+     "id": "C",
+     "texto": "PIM, with a new join type"
+    },
+    {
+     "id": "D",
+     "texto": "RSVP-TE, with new objects"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El IGP lleva los SID en sus propias TLV. No hace falta LDP ni RSVP-TE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to Segment Routing",
+   "subtema": "Conceptos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo distribuye los segment ID de SR-MPLS dentro de una red IS-IS?",
+    "opciones": {
+     "A": "El propio IS-IS, con sub-TLV nuevas",
+     "B": "LDP, con una sesión dirigida",
+     "C": "PIM, con un join nuevo",
+     "D": "RSVP-TE, con objetos nuevos"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "What does a node SID represent?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "One customer service on an egress PE"
+    },
+    {
+     "id": "B",
+     "texto": "The shortest path to a specific router"
+    },
+    {
+     "id": "C",
+     "texto": "The backup path of a protected link"
+    },
+    {
+     "id": "D",
+     "texto": "One specific link of the local router"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es un prefix SID de la dirección system de un nodo. Es global: tiene el mismo significado en todo el dominio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to Segment Routing",
+   "subtema": "Conceptos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué representa un node SID?",
+    "opciones": {
+     "A": "Un servicio de cliente en un PE de salida",
+     "B": "El camino más corto hacia un router determinado",
+     "C": "El camino de respaldo de un enlace",
+     "D": "Un enlace determinado del router local"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "What does a router do with a packet whose top label is its own adjacency SID?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It pops the label and uses that specific link"
+    },
+    {
+     "id": "B",
+     "texto": "It drops the packet, because the SID is local"
+    },
+    {
+     "id": "C",
+     "texto": "It swaps the label and uses the shortest path"
+    },
+    {
+     "id": "D",
+     "texto": "It adds a second label for the return path"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El adjacency SID es local al router que lo anuncia y fuerza la salida por ese enlace, aunque no sea el camino más corto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to Segment Routing",
+   "subtema": "Conceptos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué hace un router con un paquete cuya etiqueta superior es un adjacency SID propio?",
+    "opciones": {
+     "A": "Quita la etiqueta y usa ese enlace",
+     "B": "Descarta el paquete, porque el SID es local",
+     "C": "Cambia la etiqueta y usa el camino más corto",
+     "D": "Agrega una etiqueta para el camino de vuelta"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "What is the segment routing global block (SRGB)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The label range reserved for global SIDs"
+    },
+    {
+     "id": "B",
+     "texto": "The database of all SR-TE policies"
+    },
+    {
+     "id": "C",
+     "texto": "The set of routers that support SR"
+    },
+    {
+     "id": "D",
+     "texto": "The list of links with an adjacency SID"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un índice anunciado se suma a la base del SRGB para obtener la etiqueta. Conviene usar el mismo bloque en todos los routers.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to Segment Routing",
+   "subtema": "Conceptos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué es el segment routing global block (SRGB)?",
+    "opciones": {
+     "A": "El rango de etiquetas reservado para SID globales",
+     "B": "La base de datos de políticas SR-TE",
+     "C": "El conjunto de routers que soportan SR",
+     "D": "La lista de enlaces con adjacency SID"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "A router has an SRGB of 20000 to 27999. Which label does it use for the prefix SID index 45?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "45"
+    },
+    {
+     "id": "B",
+     "texto": "20450"
+    },
+    {
+     "id": "C",
+     "texto": "20045"
+    },
+    {
+     "id": "D",
+     "texto": "27954"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Etiqueta = base del SRGB + índice = 20000 + 45.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to Segment Routing",
+   "subtema": "Conceptos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "Un router tiene SRGB de 20000 a 27999. ¿Qué etiqueta usa para el prefix SID de índice 45?"
+   }
+  },
+  {
+   "id": "4A0-116-P-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "R2 has SRGB base 30000 and R1 has SRGB base 20000. R1 sends a packet to R2 for index 7. Which outgoing label does R1 use?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "20007"
+    },
+    {
+     "id": "B",
+     "texto": "50007"
+    },
+    {
+     "id": "C",
+     "texto": "30007"
+    },
+    {
+     "id": "D",
+     "texto": "7"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La etiqueta de salida se calcula con el SRGB del próximo salto, porque es él quien debe interpretarla.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to Segment Routing",
+   "subtema": "Conceptos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "R2 tiene SRGB con base 30000 y R1 con base 20000. R1 envía a R2 un paquete para el índice 7. ¿Qué etiqueta de salida usa R1?"
+   }
+  },
+  {
+   "id": "4A0-116-P-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "Which benefit does SR-MPLS have over RSVP-TE in the core?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Transit routers keep no state for each LSP"
+    },
+    {
+     "id": "B",
+     "texto": "Transit routers reserve bandwidth for each LSP"
+    },
+    {
+     "id": "C",
+     "texto": "The IGP is no longer needed in the network"
+    },
+    {
+     "id": "D",
+     "texto": "The ingress router never needs a label stack"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RSVP-TE mantiene y refresca sesiones en cada nodo del camino. En SR el estado está solo en el router de entrada.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to Segment Routing",
+   "subtema": "Conceptos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué ventaja tiene SR-MPLS sobre RSVP-TE en el núcleo?",
+    "opciones": {
+     "A": "Los routers de tránsito no guardan estado por LSP",
+     "B": "Los routers de tránsito reservan ancho de banda por LSP",
+     "C": "El IGP deja de ser necesario en la red",
+     "D": "El router de entrada nunca necesita una pila de etiquetas"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "Which MPLS operation does a transit router perform for a node SID that belongs to a router several hops away?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Swap, often to the same label value"
+    },
+    {
+     "id": "B",
+     "texto": "Pop, and then an IP lookup"
+    },
+    {
+     "id": "C",
+     "texto": "Push of a second node SID"
+    },
+    {
+     "id": "D",
+     "texto": "No operation, only a TTL check"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con el mismo SRGB el valor de entrada y salida es igual, pero la operación sigue siendo swap (CONTINUE).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to Segment Routing",
+   "subtema": "Conceptos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué operación MPLS hace un router de tránsito con un node SID de un router que está a varios saltos?",
+    "opciones": {
+     "A": "Swap, a menudo con el mismo valor",
+     "B": "Pop, y luego una búsqueda IP",
+     "C": "Push de un segundo node SID",
+     "D": "Ninguna, solo revisa el TTL"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "Before segment routing is enabled in IS-IS on SR OS, which label resource must be reserved?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The static LSP range"
+    },
+    {
+     "id": "B",
+     "texto": "The LDP egress label"
+    },
+    {
+     "id": "C",
+     "texto": "The VPN label block"
+    },
+    {
+     "id": "D",
+     "texto": "The sr-labels range"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En mpls-labels se define sr-labels con inicio y fin. Luego el IGP usa todo el bloque (global) o una parte.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Configuration and Operation",
+   "subtema": "Configuración y operación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "Antes de activar segment routing en IS-IS en SR OS, ¿qué recurso de etiquetas se debe reservar?",
+    "opciones": {
+     "A": "El rango de LSP estáticos",
+     "B": "La etiqueta de egreso LDP",
+     "C": "El bloque de etiquetas VPN",
+     "D": "El rango sr-labels"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "Two routers are configured by mistake with the same node SID index. What is the effect?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A loss of the IS-IS adjacency between the two"
+    },
+    {
+     "id": "B",
+     "texto": "ECMP between the two routers, as in any network"
+    },
+    {
+     "id": "C",
+     "texto": "A new index that IS-IS assigns automatically"
+    },
+    {
+     "id": "D",
+     "texto": "A conflict, and traffic may not reach one of them"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El índice debe ser único en el dominio. SR OS detecta el conflicto y registra un evento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Configuration and Operation",
+   "subtema": "Configuración y operación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "Dos routers se configuran por error con el mismo índice de node SID. ¿Qué efecto tiene?",
+    "opciones": {
+     "A": "La pérdida de la adyacencia IS-IS entre los dos",
+     "B": "ECMP entre los dos routers, como en cualquier red",
+     "C": "Un índice nuevo que IS-IS asigna solo",
+     "D": "Un conflicto: el tráfico puede no llegar a uno de ellos"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "How are adjacency SIDs normally assigned?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By the PCE, when an LSP is requested"
+    },
+    {
+     "id": "B",
+     "texto": "By the route reflector, for each session"
+    },
+    {
+     "id": "C",
+     "texto": "Manually, and unique in the whole domain"
+    },
+    {
+     "id": "D",
+     "texto": "Automatically, from the dynamic label range"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Son locales, así que no hace falta coordinarlos. También se pueden fijar manualmente con un bloque local reservado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Configuration and Operation",
+   "subtema": "Configuración y operación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Cómo se asignan normalmente los adjacency SID?",
+    "opciones": {
+     "A": "Por el PCE, cuando se pide un LSP",
+     "B": "Por el route reflector, para cada sesión",
+     "C": "Manualmente y únicos en todo el dominio",
+     "D": "Automáticamente, del rango dinámico de etiquetas"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "Which type of OSPF LSA carries segment routing information?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Opaque LSAs"
+    },
+    {
+     "id": "B",
+     "texto": "Router LSAs"
+    },
+    {
+     "id": "C",
+     "texto": "Summary LSAs"
+    },
+    {
+     "id": "D",
+     "texto": "Network LSAs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Son LSA opacas tipo 10, de alcance de área: router information, extended prefix y extended link.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Configuration and Operation",
+   "subtema": "Configuración y operación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de LSA de OSPF lleva la información de segment routing?",
+    "opciones": {
+     "A": "LSA opacas",
+     "B": "Router LSA",
+     "C": "Summary LSA",
+     "D": "Network LSA"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "By default, what does the penultimate router do with the node SID of the next router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It removes the label"
+    },
+    {
+     "id": "B",
+     "texto": "It adds a new label"
+    },
+    {
+     "id": "C",
+     "texto": "It drops the packet"
+    },
+    {
+     "id": "D",
+     "texto": "It keeps the label"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es el penultimate hop popping. Con el flag no-PHP (P) el nodo pide recibir la etiqueta, por ejemplo para conservar EXP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Configuration and Operation",
+   "subtema": "Configuración y operación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "Por defecto, ¿qué hace el penúltimo router con el node SID del próximo router?",
+    "opciones": {
+     "A": "Quita la etiqueta",
+     "B": "Agrega una etiqueta",
+     "C": "Descarta el paquete",
+     "D": "Conserva la etiqueta"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "In the SR OS tunnel table, LDP and SR-ISIS tunnels to the same PE exist. Which one is preferred by default?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The first one that was created"
+    },
+    {
+     "id": "B",
+     "texto": "LDP, because its preference is 9"
+    },
+    {
+     "id": "C",
+     "texto": "SR-ISIS, because its preference is 7"
+    },
+    {
+     "id": "D",
+     "texto": "The two tunnels, because ECMP is on"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Valores por defecto: RSVP 7, SR-TE 8, LDP 9, SR-OSPF 10, SR-ISIS 11. Gana el menor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Configuration and Operation",
+   "subtema": "Configuración y operación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "En la tabla de túneles de SR OS hay un túnel LDP y uno SR-ISIS al mismo PE. ¿Cuál se prefiere por defecto?",
+    "opciones": {
+     "A": "El primero que se creó",
+     "B": "LDP, porque su preferencia es 9",
+     "C": "SR-ISIS, porque su preferencia es 7",
+     "D": "Los dos, porque ECMP está activo"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "Some routers support only LDP and others only SR. Which function advertises SIDs on behalf of the LDP routers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Route reflector"
+    },
+    {
+     "id": "B",
+     "texto": "PCE server"
+    },
+    {
+     "id": "C",
+     "texto": "DHCP relay"
+    },
+    {
+     "id": "D",
+     "texto": "SR mapping server"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El mapping server asocia prefijos con SID. En la frontera, un router conecta (stitching) los LSP de LDP y SR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Configuration and Operation",
+   "subtema": "Configuración y operación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "Algunos routers solo soportan LDP y otros solo SR. ¿Qué función anuncia SID en nombre de los routers LDP?",
+    "opciones": {
+     "B": "Servidor PCE"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "An SR-TE LSP must go through R4 before it reaches R7. Which label stack does R1 push in a network with a common SRGB?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Node SID of R7 only, with a longer TTL"
+    },
+    {
+     "id": "B",
+     "texto": "Adjacency SID of R7 only, without R4"
+    },
+    {
+     "id": "C",
+     "texto": "Node SID of R4 on top, then node SID of R7"
+    },
+    {
+     "id": "D",
+     "texto": "Node SID of R7 on top, then node SID of R4"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La etiqueta superior guía hasta R4 por el camino más corto. Allí queda expuesta la de R7.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "SR-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "Un LSP SR-TE debe pasar por R4 antes de llegar a R7. ¿Qué pila de etiquetas pone R1 en una red con SRGB común?",
+    "opciones": {
+     "A": "Solo el node SID de R7, con TTL mayor",
+     "B": "Solo un adjacency SID de R7, sin R4",
+     "C": "Node SID de R4 arriba y luego el de R7",
+     "D": "Node SID de R7 arriba y luego el de R4"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "What does CSPF do that the normal SPF does not?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It sends a label request to each next hop"
+    },
+    {
+     "id": "B",
+     "texto": "It removes the links that break the constraints"
+    },
+    {
+     "id": "C",
+     "texto": "It uses the paths of all the areas at the same time"
+    },
+    {
+     "id": "D",
+     "texto": "It finds the path with the most hops available"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Primero elimina los enlaces que no cumplen (grupos, SRLG, saltos) y luego calcula el camino más corto con el resto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "SR-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué hace CSPF que no hace el SPF normal?",
+    "opciones": {
+     "A": "Envía un pedido de etiqueta a cada salto",
+     "B": "Elimina los enlaces que no cumplen las restricciones",
+     "C": "Usa los caminos de todas las áreas a la vez",
+     "D": "Encuentra el camino con más saltos disponibles"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "Which information must the IGP flood for CSPF to work, besides the normal topology?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Traffic engineering link attributes"
+    },
+    {
+     "id": "B",
+     "texto": "The BGP communities of each prefix"
+    },
+    {
+     "id": "C",
+     "texto": "Label bindings for all the services"
+    },
+    {
+     "id": "D",
+     "texto": "The MAC address of each neighbor"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Son los atributos TE: métrica TE, grupos administrativos, SRLG y anchos de banda. Se guardan en la TED.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "SR-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "Además de la topología normal, ¿qué información debe difundir el IGP para que funcione CSPF?",
+    "opciones": {
+     "A": "Atributos TE de los enlaces",
+     "B": "Las communities BGP de cada prefijo",
+     "C": "Las etiquetas de todos los servicios",
+     "D": "La MAC de cada vecino"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "An LSP must avoid all satellite links. Which constraint fits best?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Set a maximum number of labels"
+    },
+    {
+     "id": "B",
+     "texto": "Exclude an administrative group"
+    },
+    {
+     "id": "C",
+     "texto": "Set a higher BGP preference"
+    },
+    {
+     "id": "D",
+     "texto": "Exclude a segment routing block"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se asigna un grupo (color) a esos enlaces y el LSP lo excluye. También se puede incluir solo un grupo deseado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "SR-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "Un LSP debe evitar todos los enlaces satelitales. ¿Qué restricción conviene?",
+    "opciones": {
+     "A": "Fijar un máximo de etiquetas",
+     "B": "Excluir un grupo administrativo",
+     "C": "Fijar una preferencia BGP mayor",
+     "D": "Excluir un bloque SRGB"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Two links use the same fiber duct. Which attribute lets the secondary path avoid sharing this risk with the primary?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TTL"
+    },
+    {
+     "id": "B",
+     "texto": "SRLG"
+    },
+    {
+     "id": "C",
+     "texto": "PHP"
+    },
+    {
+     "id": "D",
+     "texto": "SRGB"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los enlaces con riesgo común se configuran en el mismo Shared Risk Link Group y el secundario se calcula con la opción srlg.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "SR-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "Dos enlaces usan el mismo ducto de fibra. ¿Qué atributo permite que el camino secundario no comparta ese riesgo con el primario?"
+   }
+  },
+  {
+   "id": "4A0-116-P-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "A path with 9 hops exceeds the maximum label stack of the ingress router. Which technique helps?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Label stack reduction with node SIDs"
+    },
+    {
+     "id": "B",
+     "texto": "A lower MPLS MTU on all of the links"
+    },
+    {
+     "id": "C",
+     "texto": "A larger SRGB on the egress router"
+    },
+    {
+     "id": "D",
+     "texto": "One adjacency SID for every hop"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Varios saltos seguidos que coinciden con el camino más corto se reemplazan por un solo node SID.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "SR-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "Un camino de 9 saltos supera la pila máxima de etiquetas del router de entrada. ¿Qué técnica ayuda?",
+    "opciones": {
+     "A": "Reducir la pila con node SID",
+     "B": "Bajar el MTU de MPLS en los enlaces",
+     "C": "Un SRGB mayor en el router de salida",
+     "D": "Un adjacency SID por cada salto"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "The primary path of an SR-TE LSP is broken at a transit link, but the ingress router does not notice it. What is needed for a fast switch to the secondary?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A lower LDP hello interval"
+    },
+    {
+     "id": "B",
+     "texto": "An RSVP path error message"
+    },
+    {
+     "id": "C",
+     "texto": "Seamless BFD on the LSP paths"
+    },
+    {
+     "id": "D",
+     "texto": "A second node SID per router"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En SR no hay señalización que informe la falla. S-BFD prueba el camino de extremo a extremo desde el router de entrada.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "SR-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "El camino primario de un LSP SR-TE se corta en un enlace de tránsito y el router de entrada no lo nota. ¿Qué hace falta para pasar rápido al secundario?",
+    "opciones": {
+     "A": "Un hello de LDP más corto",
+     "B": "Un mensaje path error de RSVP",
+     "C": "Seamless BFD en los caminos del LSP",
+     "D": "Un segundo node SID por router"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "In seamless BFD, what must the egress router have configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A policy that copies the packets"
+    },
+    {
+     "id": "B",
+     "texto": "A BFD session for every ingress"
+    },
+    {
+     "id": "C",
+     "texto": "A reflector with a discriminator"
+    },
+    {
+     "id": "D",
+     "texto": "A static LSP back to the ingress"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El reflector contesta sin mantener una sesión por LSP. El router de entrada usa el discriminador para dirigirse a él.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "SR-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "En seamless BFD, ¿qué debe tener configurado el router de salida?",
+    "opciones": {
+     "A": "Una política que copie los paquetes",
+     "B": "Una sesión BFD por cada router de entrada",
+     "C": "Un reflector con un discriminador",
+     "D": "Un LSP estático hacia la entrada"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "What is the role of a PCE in an SR-TE network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It computes paths for the routers"
+    },
+    {
+     "id": "B",
+     "texto": "It forwards the labeled packets"
+    },
+    {
+     "id": "C",
+     "texto": "It assigns a system IP to routers"
+    },
+    {
+     "id": "D",
+     "texto": "It replaces the link-state protocol"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El router (PCC) se comunica con el PCE por PCEP. El PCE ve toda la red y puede optimizar varios LSP o varias áreas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "SR-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué función cumple un PCE en una red SR-TE?",
+    "opciones": {
+     "A": "Calcula caminos para los routers",
+     "B": "Reenvía los paquetes con etiqueta",
+     "C": "Asigna una IP system a los routers",
+     "D": "Reemplaza al protocolo de estado de enlace"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "Why can an SR-TE LSP not guarantee bandwidth by itself in the way RSVP-TE does?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Transit routers accept only one label per packet"
+    },
+    {
+     "id": "B",
+     "texto": "Transit routers do not know that the LSP exists"
+    },
+    {
+     "id": "C",
+     "texto": "The ingress router cannot use several paths"
+    },
+    {
+     "id": "D",
+     "texto": "The IGP does not know the speed of the links"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin señalización por nodo no hay control de admisión. Un PCE puede llevar esa cuenta de forma centralizada.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "SR-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Por qué un LSP SR-TE no puede garantizar ancho de banda por sí mismo como RSVP-TE?",
+    "opciones": {
+     "A": "Los routers de tránsito aceptan una sola etiqueta",
+     "B": "Los routers de tránsito no saben que existe el LSP",
+     "C": "El router de entrada no puede usar varios caminos",
+     "D": "El IGP no conoce la velocidad de los enlaces"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "Which condition must a neighbor meet to be a loop-free alternate for a destination?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Its shortest path does not return through the source"
+    },
+    {
+     "id": "B",
+     "texto": "It has a segment ID lower than that of the source"
+    },
+    {
+     "id": "C",
+     "texto": "It is the router that is farthest from the source"
+    },
+    {
+     "id": "D",
+     "texto": "It has the same metric as the primary next hop"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La desigualdad es D(N,D) < D(N,S) + D(S,D). Si no se cumple, el vecino devolvería el paquete.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Fast Reroute",
+   "subtema": "Protección LFA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué condición debe cumplir un vecino para ser loop-free alternate de un destino?",
+    "opciones": {
+     "A": "Su camino más corto no vuelve por el origen",
+     "B": "Tiene un segment ID menor que el del origen",
+     "C": "Es el router más lejano del origen",
+     "D": "Tiene igual métrica que el next hop primario"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "Which type of LFA protects any link failure in any topology, as long as a second path exists?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Standard link LFA"
+    },
+    {
+     "id": "B",
+     "texto": "Remote LFA"
+    },
+    {
+     "id": "C",
+     "texto": "Equal-cost multipath"
+    },
+    {
+     "id": "D",
+     "texto": "Topology-independent LFA"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "TI-LFA usa listas de segmentos para llegar al camino de respaldo. LFA básica y remota dependen de la topología.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Fast Reroute",
+   "subtema": "Protección LFA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de LFA protege ante la falla de un enlace en cualquier topología, si existe un segundo camino?",
+    "opciones": {
+     "A": "LFA estándar de enlace",
+     "B": "LFA remota",
+     "C": "Multicamino de igual costo",
+     "D": "LFA independiente de la topología"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "Which path does TI-LFA choose as backup?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The path that the IGP will use after convergence"
+    },
+    {
+     "id": "B",
+     "texto": "The path that passes through the PCE server"
+    },
+    {
+     "id": "C",
+     "texto": "The path with the highest administrative group"
+    },
+    {
+     "id": "D",
+     "texto": "The path with the smallest number of labels"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Así el tráfico no cambia de camino dos veces: usa desde el inicio la ruta que quedará tras la convergencia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Fast Reroute",
+   "subtema": "Protección LFA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué camino elige TI-LFA como respaldo?",
+    "opciones": {
+     "A": "El que usará el IGP después de converger",
+     "B": "El que pasa por el servidor PCE",
+     "C": "El que tiene el grupo administrativo más alto",
+     "D": "El que tenga la menor cantidad de etiquetas"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "In remote LFA, what is the PQ node?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A node that computes paths for the others"
+    },
+    {
+     "id": "B",
+     "texto": "A node that has failed and must be avoided"
+    },
+    {
+     "id": "C",
+     "texto": "A node that is reachable and loop-free for the repair"
+    },
+    {
+     "id": "D",
+     "texto": "A node that has no segment ID of its own"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Está en el espacio P (alcanzable desde el origen sin el enlace) y en el Q (llega al destino sin el enlace). El tráfico se tuneliza hasta él.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Fast Reroute",
+   "subtema": "Protección LFA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "En remote LFA, ¿qué es el nodo PQ?",
+    "opciones": {
+     "A": "Un nodo que calcula caminos para otros",
+     "B": "Un nodo que falló y debe evitarse",
+     "C": "Un nodo alcanzable y sin bucles para la reparación",
+     "D": "Un nodo que no tiene segment ID propio"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Which router acts first when a link protected by TI-LFA fails?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The ingress router of the tunnel"
+    },
+    {
+     "id": "B",
+     "texto": "The route reflector of the core"
+    },
+    {
+     "id": "C",
+     "texto": "The router next to the failed link"
+    },
+    {
+     "id": "D",
+     "texto": "The egress router of the tunnel"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El punto de reparación local tiene el respaldo ya instalado y no espera a la convergencia del IGP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Fast Reroute",
+   "subtema": "Protección LFA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué router actúa primero cuando falla un enlace protegido por TI-LFA?",
+    "opciones": {
+     "A": "El router de entrada del túnel",
+     "B": "El route reflector del núcleo",
+     "C": "El router contiguo al enlace que falló",
+     "D": "El router de salida del túnel"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "What does microloop avoidance in SR do after a topology change?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It uses a temporary segment list for a short time"
+    },
+    {
+     "id": "B",
+     "texto": "It lowers the TTL value of each labeled packet"
+    },
+    {
+     "id": "C",
+     "texto": "It stops all forwarding until the IGP converges"
+    },
+    {
+     "id": "D",
+     "texto": "It moves every LSP to another IGP instance"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los routers convergen en momentos distintos. Un camino explícito temporal evita que dos nodos se reenvíen el paquete.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Fast Reroute",
+   "subtema": "Protección LFA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué hace la prevención de microloops en SR tras un cambio de topología?",
+    "opciones": {
+     "A": "Usa una lista de segmentos temporal por un tiempo",
+     "B": "Baja el TTL de cada paquete etiquetado",
+     "C": "Detiene el reenvío hasta que converge el IGP",
+     "D": "Pasa cada LSP a otra instancia del IGP"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "What does a flexible algorithm define?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A metric, a calculation type and constraints"
+    },
+    {
+     "id": "B",
+     "texto": "A label range, a VPN ID and a route target"
+    },
+    {
+     "id": "C",
+     "texto": "A list of explicit hops for one single LSP"
+    },
+    {
+     "id": "D",
+     "texto": "A policer, a queue and a forwarding class"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por ejemplo, métrica de retardo y exclusión de un grupo de enlaces. Los routers calculan una topología propia para ese algoritmo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Flexible Algorithms",
+   "subtema": "Flex-Algo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué define un algoritmo flexible (Flex-Algo)?",
+    "opciones": {
+     "A": "Una métrica, un tipo de cálculo y restricciones",
+     "B": "Un rango de etiquetas, un VPN ID y un route target",
+     "C": "Una lista de saltos explícitos para un LSP",
+     "D": "Un policer, una cola y una clase de reenvío"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "Which numbers are valid for a user-defined flexible algorithm?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "1 to 64"
+    },
+    {
+     "id": "B",
+     "texto": "256 to 511"
+    },
+    {
+     "id": "C",
+     "texto": "128 to 255"
+    },
+    {
+     "id": "D",
+     "texto": "0 to 127"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El 0 es el SPF normal y el 1 es strict SPF. El rango 128 a 255 queda para definiciones del operador.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Flexible Algorithms",
+   "subtema": "Flex-Algo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué números son válidos para un algoritmo flexible definido por el usuario?",
+    "opciones": {
+     "A": "1 a 64",
+     "B": "256 a 511",
+     "C": "128 a 255",
+     "D": "0 a 127"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "Two routers advertise a different definition for algorithm 130. Which one is used by the domain?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The one with the lowest priority"
+    },
+    {
+     "id": "B",
+     "texto": "The two of them, each in its area"
+    },
+    {
+     "id": "C",
+     "texto": "The one with the highest priority"
+    },
+    {
+     "id": "D",
+     "texto": "The one that was received first"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si la prioridad empata, gana el router con system ID o router ID más alto. Todos llegan a la misma elección.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Flexible Algorithms",
+   "subtema": "Flex-Algo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "Dos routers anuncian una definición distinta para el algoritmo 130. ¿Cuál usa el dominio?",
+    "opciones": {
+     "A": "La de menor prioridad",
+     "B": "Las dos, cada una en su área",
+     "C": "La de mayor prioridad",
+     "D": "La que se recibió primero"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "How does a packet follow the path of algorithm 130 instead of the default shortest path?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It carries a VLAN tag reserved for SR"
+    },
+    {
+     "id": "B",
+     "texto": "It carries a DSCP value equal to 130"
+    },
+    {
+     "id": "C",
+     "texto": "It carries the node SID of that algorithm"
+    },
+    {
+     "id": "D",
+     "texto": "It carries one adjacency SID for each hop"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada nodo anuncia un prefix SID adicional por algoritmo. Alcanza con una etiqueta, lo que evita pilas largas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Flexible Algorithms",
+   "subtema": "Flex-Algo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Cómo sigue un paquete el camino del algoritmo 130 en lugar del camino más corto normal?",
+    "opciones": {
+     "A": "Lleva una VLAN reservada para SR",
+     "B": "Lleva un valor DSCP igual a 130",
+     "C": "Lleva el node SID de ese algoritmo",
+     "D": "Lleva un adjacency SID por cada salto"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "A router does not participate in algorithm 128. What do the other routers do when they calculate it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They leave it out of that topology"
+    },
+    {
+     "id": "B",
+     "texto": "They stop the calculation for all"
+    },
+    {
+     "id": "C",
+     "texto": "They use it only as the last hop"
+    },
+    {
+     "id": "D",
+     "texto": "They give it the default priority"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Solo se consideran los nodos que anuncian su participación. Así se pueden crear planos separados en la misma red.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Flexible Algorithms",
+   "subtema": "Flex-Algo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "Un router no participa en el algoritmo 128. ¿Qué hacen los demás routers al calcularlo?",
+    "opciones": {
+     "A": "Lo excluyen de esa topología",
+     "B": "Detienen el cálculo para todos",
+     "C": "Lo usan solo como último salto",
+     "D": "Le asignan la prioridad por defecto"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Which advantage does Flex-Algo have over SR-TE LSPs for a low-latency plane across the whole network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Routers without segment routing can take part"
+    },
+    {
+     "id": "B",
+     "texto": "No LSP has to be configured for each destination"
+    },
+    {
+     "id": "C",
+     "texto": "The network no longer needs a metric on links"
+    },
+    {
+     "id": "D",
+     "texto": "Each flow gets its own bandwidth reservation"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El IGP calcula los caminos en todos los nodos y TI-LFA usa las mismas restricciones. No hace falta un LSP por cada par de PE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Flexible Algorithms",
+   "subtema": "Flex-Algo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "¿Qué ventaja tiene Flex-Algo sobre los LSP SR-TE para un plano de baja latencia en toda la red?",
+    "opciones": {
+     "A": "Pueden participar routers sin segment routing",
+     "B": "No hay que configurar un LSP por cada destino",
+     "C": "La red ya no necesita métricas en los enlaces",
+     "D": "Cada flujo recibe su propia reserva de banda"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "An SR-TE LSP has a primary path and two standby secondary paths. When are the secondary paths established?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only after the primary path has failed"
+    },
+    {
+     "id": "B",
+     "texto": "In advance, before the primary path fails"
+    },
+    {
+     "id": "C",
+     "texto": "Only when the PCE sends a request"
+    },
+    {
+     "id": "D",
+     "texto": "Every time that a new flow arrives"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los standby quedan listos y se vigilan con S-BFD. Un secundario que no es standby se calcula recién cuando falla el primario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Traffic Engineering",
+   "subtema": "SR-TE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "Un LSP SR-TE tiene un camino primario y dos secundarios standby. ¿Cuándo se establecen los secundarios?",
+    "opciones": {
+     "A": "Solo después de que falle el primario",
+     "B": "De antemano, antes de que falle el primario",
+     "C": "Solo cuando el PCE envía un pedido",
+     "D": "Cada vez que llega un flujo nuevo"
+    }
+   }
+  },
+  {
+   "id": "4A0-116-P-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "A segment list has a node SID, an adjacency SID and a second node SID. Which feature of SR does it show?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Source routing with combined segments"
+    },
+    {
+     "id": "B",
+     "texto": "Hop-by-hop routing by destination prefix"
+    },
+    {
+     "id": "C",
+     "texto": "Three separate tunnels for one service"
+    },
+    {
+     "id": "D",
+     "texto": "Load sharing between three equal paths"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El origen puede combinar tramos por el camino más corto con enlaces obligados. Es enrutamiento desde el origen (source routing).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to Segment Routing",
+   "subtema": "Conceptos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-116"
+   },
+   "es": {
+    "enunciado": "Una lista de segmentos tiene un node SID, un adjacency SID y otro node SID. ¿Qué característica de SR muestra?",
+    "opciones": {
+     "A": "Enrutamiento desde el origen con segmentos combinados",
+     "B": "Enrutamiento salto a salto por prefijo destino",
+     "C": "Tres túneles separados para un servicio",
+     "D": "Reparto de carga entre tres caminos iguales"
+    }
+   }
+  }
+ ]
+}

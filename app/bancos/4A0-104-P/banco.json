@@ -1,0 +1,2365 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "4A0-104-P",
+  "titulo": "Nokia Services Architecture 4A0-104 (banco propio según el temario)",
+  "fuente": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104",
+  "puntajeAprobacion": 80,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 40,
+  "nota": "Nokia retira este examen el 8 de febrero de 2027. El examen real tiene 40 preguntas y 90 minutos. Nokia no publica el puntaje de corte; se usa 80 % como referencia. No contiene preguntas de la práctica oficial.",
+  "temas": [
+   {
+    "tema": "1. Services Overview",
+    "peso": 13
+   },
+   {
+    "tema": "2. Virtual Private Wire Service",
+    "peso": 9
+   },
+   {
+    "tema": "3. Virtual Private LAN Service",
+    "peso": 7
+   },
+   {
+    "tema": "4. OAM and Mirroring",
+    "peso": 10
+   },
+   {
+    "tema": "5. Layer 3 Services",
+    "peso": 13
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "4A0-104-P-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "What is a SAP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The point where customer traffic enters a service"
+    },
+    {
+     "id": "B",
+     "texto": "The address that identifies a router in the core"
+    },
+    {
+     "id": "C",
+     "texto": "The database that stores the customer routes"
+    },
+    {
+     "id": "D",
+     "texto": "The tunnel that joins two provider edge routers"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Combina puerto (o LAG) y encapsulación, por ejemplo 1/1/2:50. El SDP, en cambio, lleva al router remoto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Services Overview",
+   "subtema": "Conceptos de servicios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué es un SAP?",
+    "opciones": {
+     "A": "El punto donde el tráfico del cliente entra al servicio",
+     "B": "La dirección que identifica un router en el núcleo",
+     "C": "La base de datos que guarda las rutas de cliente",
+     "D": "El túnel que une dos routers de borde del proveedor"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "Which port mode is needed on a port that carries MPLS packets toward the core?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "mirror"
+    },
+    {
+     "id": "B",
+     "texto": "network"
+    },
+    {
+     "id": "C",
+     "texto": "access"
+    },
+    {
+     "id": "D",
+     "texto": "null"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los puertos access reciben SAP. El modo hybrid admite los dos usos en el mismo puerto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Services Overview",
+   "subtema": "Conceptos de servicios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué modo necesita un puerto que lleva paquetes MPLS hacia el núcleo?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "Services are local or distributed. What makes a service distributed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It has more than one SAP on one router"
+    },
+    {
+     "id": "B",
+     "texto": "It has endpoints on more than one router"
+    },
+    {
+     "id": "C",
+     "texto": "It has a forwarding table with IPv6 routes"
+    },
+    {
+     "id": "D",
+     "texto": "It has more than one customer assigned"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un servicio local tiene todos sus SAP en un mismo router y no necesita SDP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Services Overview",
+   "subtema": "Conceptos de servicios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Los servicios son locales o distribuidos. ¿Qué hace que un servicio sea distribuido?",
+    "opciones": {
+     "A": "Tiene más de un SAP en un router",
+     "B": "Tiene extremos en más de un router",
+     "C": "Tiene una tabla de reenvío con rutas IPv6",
+     "D": "Tiene más de un cliente asignado"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Which encapsulation types can an SDP use on SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IPsec and L2TP"
+    },
+    {
+     "id": "B",
+     "texto": "PPP and HDLC"
+    },
+    {
+     "id": "C",
+     "texto": "dot1q and QinQ"
+    },
+    {
+     "id": "D",
+     "texto": "GRE and MPLS"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "GRE sirve si el núcleo no soporta MPLS. Con MPLS, el SDP usa LSP de LDP, RSVP-TE, BGP o SR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Services Overview",
+   "subtema": "Conceptos de servicios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué tipos de encapsulación puede usar un SDP en SR OS?",
+    "opciones": {
+     "A": "IPsec y L2TP",
+     "B": "PPP y HDLC",
+     "C": "dot1q y QinQ",
+     "D": "GRE y MPLS"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "SDP 5 is configured from PE1 to PE2. What else is needed for traffic from PE2 to PE1?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Nothing, because an SDP is bidirectional"
+    },
+    {
+     "id": "B",
+     "texto": "A second SDP on PE1 with the same ID"
+    },
+    {
+     "id": "C",
+     "texto": "A SAP on PE2 with the SDP number 5"
+    },
+    {
+     "id": "D",
+     "texto": "An SDP configured on PE2 toward PE1"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los SDP son unidireccionales. El número tiene valor local y no necesita ser igual en los dos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Services Overview",
+   "subtema": "Conceptos de servicios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Se configuró el SDP 5 de PE1 a PE2. ¿Qué más hace falta para el tráfico de PE2 a PE1?",
+    "opciones": {
+     "A": "Nada, porque un SDP es bidireccional",
+     "B": "Otro SDP en PE1 con el mismo ID",
+     "C": "Un SAP en PE2 con el número de SDP 5",
+     "D": "Un SDP configurado en PE2 hacia PE1"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "What does the VC ID identify?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The customer that owns a set of services"
+    },
+    {
+     "id": "B",
+     "texto": "The LSP that carries traffic between two PEs"
+    },
+    {
+     "id": "C",
+     "texto": "The pseudowire of a service over an SDP"
+    },
+    {
+     "id": "D",
+     "texto": "The VLAN used by the CE on the access port"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En sdp-id:vc-id, el VC ID debe ser igual en los dos extremos para que T-LDP establezca el pseudowire.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Services Overview",
+   "subtema": "Conceptos de servicios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué identifica el VC ID?",
+    "opciones": {
+     "A": "El cliente que posee un conjunto de servicios",
+     "B": "El LSP que lleva tráfico entre dos PE",
+     "C": "El pseudowire de un servicio sobre un SDP",
+     "D": "La VLAN que usa el CE en el puerto de acceso"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "Two different protocols often signal the two labels of a service packet. Which pair is correct for an Epipe?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "BGP for transport and RSVP for the service"
+    },
+    {
+     "id": "B",
+     "texto": "OSPF for transport and LDP for the service"
+    },
+    {
+     "id": "C",
+     "texto": "T-LDP for transport and OSPF for the service"
+    },
+    {
+     "id": "D",
+     "texto": "LDP for transport and T-LDP for the service"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La etiqueta externa pertenece al túnel y la interna al servicio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Services Overview",
+   "subtema": "Conceptos de servicios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Dos protocolos distintos suelen señalizar las dos etiquetas de un paquete de servicio. ¿Qué par es correcto para un Epipe?",
+    "opciones": {
+     "A": "BGP para transporte y RSVP para el servicio",
+     "B": "OSPF para transporte y LDP para el servicio",
+     "C": "T-LDP para transporte y OSPF para el servicio",
+     "D": "LDP para transporte y T-LDP para el servicio"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "What is the default service MTU of an Epipe or VPLS on SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "1500"
+    },
+    {
+     "id": "B",
+     "texto": "9212"
+    },
+    {
+     "id": "C",
+     "texto": "1514"
+    },
+    {
+     "id": "D",
+     "texto": "1518"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Son 1500 bytes de carga más 14 del encabezado Ethernet. No incluye la etiqueta que delimita el servicio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Services Overview",
+   "subtema": "MTU",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el MTU de servicio por defecto de un Epipe o VPLS en SR OS?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "A network port must carry an Epipe with service MTU 1514 over MPLS with two labels. What is the minimum port MTU on Ethernet?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "1522"
+    },
+    {
+     "id": "B",
+     "texto": "1518"
+    },
+    {
+     "id": "C",
+     "texto": "1536"
+    },
+    {
+     "id": "D",
+     "texto": "1514"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "1514 + 8 de etiquetas + 14 del encabezado Ethernet externo = 1536. En la práctica se usan puertos jumbo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Services Overview",
+   "subtema": "MTU",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Un puerto de red debe llevar un Epipe con MTU de servicio 1514 sobre MPLS con dos etiquetas. ¿Cuál es el MTU mínimo del puerto en Ethernet?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "A SAP on a dot1q port with MTU 1514 is added to a service with MTU 1514. Why is the SAP down?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The port also needs 8 bytes for the MPLS labels"
+    },
+    {
+     "id": "B",
+     "texto": "The SAP accepts only an MTU of 1500 bytes"
+    },
+    {
+     "id": "C",
+     "texto": "The port also needs 4 bytes for the VLAN tag"
+    },
+    {
+     "id": "D",
+     "texto": "The SAP needs an SDP before it can be up"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El MTU del puerto debe ser al menos el del servicio más la etiqueta (4 bytes): 1518. Con QinQ, 1522.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Services Overview",
+   "subtema": "MTU",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Se agrega un SAP de un puerto dot1q con MTU 1514 a un servicio con MTU 1514. ¿Por qué queda caído?",
+    "opciones": {
+     "A": "El puerto necesita además 8 bytes para MPLS",
+     "B": "El SAP solo acepta un MTU de 1500 bytes",
+     "C": "El puerto necesita además 4 bytes para la VLAN",
+     "D": "El SAP necesita un SDP para activarse"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "Which statement about MAC addresses in an Epipe is correct?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They are learned and sent to the other PE by T-LDP"
+    },
+    {
+     "id": "B",
+     "texto": "They are replaced by the MAC of the provider edge"
+    },
+    {
+     "id": "C",
+     "texto": "They are learned only on the SAP of each router"
+    },
+    {
+     "id": "D",
+     "texto": "They are not learned, because there are only two ends"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es punto a punto: lo que entra por un extremo sale por el otro. No hay FDB ni decisión de reenvío por MAC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Virtual Private Wire Service",
+   "subtema": "Epipe",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre las MAC en un Epipe es correcta?",
+    "opciones": {
+     "A": "Se aprenden y se envían al otro PE por T-LDP",
+     "B": "Se reemplazan por la MAC del PE",
+     "C": "Se aprenden solo en el SAP de cada router",
+     "D": "No se aprenden, porque solo hay dos extremos"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "An Epipe has the SAP up, but the SDP binding is down with the flag \"NoEgressVCLabel\". What does it suggest?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The QoS policy of the SAP does not exist"
+    },
+    {
+     "id": "B",
+     "texto": "The local port has a wrong encapsulation"
+    },
+    {
+     "id": "C",
+     "texto": "The customer device does not send traffic"
+    },
+    {
+     "id": "D",
+     "texto": "The remote PE has not signaled its label"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El PE remoto no envió su etiqueta: falta el servicio, el VC ID no coincide, está en shutdown o no hay sesión T-LDP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Virtual Private Wire Service",
+   "subtema": "Epipe",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Un Epipe tiene el SAP activo, pero el SDP binding está caído con el indicador \"NoEgressVCLabel\". ¿Qué sugiere?",
+    "opciones": {
+     "A": "La política QoS del SAP no existe",
+     "B": "El puerto local tiene mal la encapsulación",
+     "C": "El equipo del cliente no envía tráfico",
+     "D": "El PE remoto no señalizó su etiqueta"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "A customer wants a point-to-point Ethernet service and also to keep its VLAN tags end to end. Which SAP on a null port is the simplest?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SAP 1/1/4:0"
+    },
+    {
+     "id": "B",
+     "texto": "SAP 1/1/4:10.20"
+    },
+    {
+     "id": "C",
+     "texto": "SAP 1/1/4:4095.10"
+    },
+    {
+     "id": "D",
+     "texto": "SAP 1/1/4"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con encapsulación null, todo lo que entra por el puerto pertenece al servicio y las etiquetas del cliente se transportan como datos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Virtual Private Wire Service",
+   "subtema": "Epipe",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Un cliente quiere un servicio Ethernet punto a punto que conserve sus VLAN de extremo a extremo. ¿Qué SAP en un puerto null es el más simple?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "On a dot1q port, what does SAP 1/1/5:* accept?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only frames with two VLAN tags of the same value"
+    },
+    {
+     "id": "B",
+     "texto": "Only frames that arrive without a VLAN tag on the port"
+    },
+    {
+     "id": "C",
+     "texto": "Every frame, even if another SAP matches its tag"
+    },
+    {
+     "id": "D",
+     "texto": "Tags that match no other SAP, and untagged frames"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es el SAP por defecto. Un SAP con VLAN específica tiene prioridad para su etiqueta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Virtual Private Wire Service",
+   "subtema": "Epipe",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "En un puerto dot1q, ¿qué acepta el SAP 1/1/5:*?",
+    "opciones": {
+     "A": "Solo tramas con dos etiquetas VLAN de igual valor",
+     "B": "Solo tramas que llegan sin etiqueta VLAN al puerto",
+     "C": "Toda trama, aunque otro SAP coincida con su etiqueta",
+     "D": "Etiquetas que no coinciden con otro SAP y tramas sin etiqueta"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "On which SAP does a frame with outer tag 100 and inner tag 20 arrive, on a QinQ port?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "1/1/6:20"
+    },
+    {
+     "id": "B",
+     "texto": "1/1/6:100.20"
+    },
+    {
+     "id": "C",
+     "texto": "1/1/6:100"
+    },
+    {
+     "id": "D",
+     "texto": "1/1/6:20.100"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El formato es puerto:externa.interna. 100.* aceptaría cualquier etiqueta interna.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Virtual Private Wire Service",
+   "subtema": "Epipe",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿En qué SAP entra una trama con etiqueta externa 100 e interna 20, en un puerto QinQ?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "Which table does a VPLS use to forward frames?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The global routing table"
+    },
+    {
+     "id": "B",
+     "texto": "The forwarding database (FDB)"
+    },
+    {
+     "id": "C",
+     "texto": "The VRF of the customer"
+    },
+    {
+     "id": "D",
+     "texto": "The LDP label database"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Asocia cada MAC con un SAP o SDP binding y se llena con las MAC de origen.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Virtual Private LAN Service",
+   "subtema": "VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué tabla usa una VPLS para reenviar tramas?",
+    "opciones": {
+     "A": "La tabla de rutas global",
+     "B": "La forwarding database (FDB)",
+     "C": "La VRF del cliente",
+     "D": "La base de etiquetas de LDP"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "Three PEs in a VPLS have a full mesh of mesh SDPs. PE2 loses its pseudowire to PE3 only. What is the effect?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Sites on PE1 lose the connection to PE2"
+    },
+    {
+     "id": "B",
+     "texto": "The entire VPLS goes down on the three PEs"
+    },
+    {
+     "id": "C",
+     "texto": "PE1 forwards the frames between PE2 and PE3"
+    },
+    {
+     "id": "D",
+     "texto": "Sites on PE2 and PE3 cannot reach each other"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PE1 no retransmite entre mesh SDP. Por eso una malla incompleta produce conectividad parcial.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Virtual Private LAN Service",
+   "subtema": "VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Tres PE de una VPLS tienen malla completa de mesh SDP. PE2 pierde solo su pseudowire con PE3. ¿Qué efecto tiene?",
+    "opciones": {
+     "A": "Los sitios de PE1 pierden conexión con PE2",
+     "B": "Toda la VPLS cae en los tres PE",
+     "C": "PE1 reenvía las tramas entre PE2 y PE3",
+     "D": "Los sitios de PE2 y PE3 no se alcanzan entre sí"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Which two types of frames are always flooded in a VPLS without extra features?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Tagged frames and unknown unicast"
+    },
+    {
+     "id": "B",
+     "texto": "Broadcast and unknown unicast"
+    },
+    {
+     "id": "C",
+     "texto": "Known unicast and broadcast"
+    },
+    {
+     "id": "D",
+     "texto": "Known unicast and tagged frames"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una MAC conocida se envía a un solo destino. IGMP snooping puede acotar el multicast.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Virtual Private LAN Service",
+   "subtema": "VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué dos tipos de tramas se inundan siempre en una VPLS sin funciones adicionales?",
+    "opciones": {
+     "A": "Tramas con VLAN y unicast desconocido",
+     "B": "Broadcast y unicast desconocido",
+     "C": "Unicast conocido y broadcast",
+     "D": "Unicast conocido y tramas con VLAN"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "Is a mesh SDP needed in a VPLS where all SAPs are on one router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Yes, one SDP is needed for each SAP"
+    },
+    {
+     "id": "B",
+     "texto": "No, because it uses IP routes instead"
+    },
+    {
+     "id": "C",
+     "texto": "No, a local VPLS uses only SAPs"
+    },
+    {
+     "id": "D",
+     "texto": "Yes, one SDP to the system address"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es una VPLS local: la conmutación ocurre dentro del mismo equipo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Virtual Private LAN Service",
+   "subtema": "VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Hace falta un mesh SDP en una VPLS con todos sus SAP en un router?",
+    "opciones": {
+     "A": "Sí, hace falta un SDP por SAP",
+     "B": "No, porque usa rutas IP",
+     "C": "No, una VPLS local usa solo SAP",
+     "D": "Sí, un SDP hacia la dirección system"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "Which topology does a VPLS with spoke SDPs from each branch to one central PE create?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Hub and spoke"
+    },
+    {
+     "id": "B",
+     "texto": "Ring with RSVP"
+    },
+    {
+     "id": "C",
+     "texto": "Inter-AS"
+    },
+    {
+     "id": "D",
+     "texto": "Full mesh"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El PE central reenvía entre los spokes. Hay menos pseudowires, pero el tráfico entre sucursales pasa por el centro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Virtual Private LAN Service",
+   "subtema": "VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué topología crea una VPLS con spoke SDP de cada sucursal hacia un PE central?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Which tool verifies that an SDP works in the two directions and measures the round-trip time?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "oam svc-ping"
+    },
+    {
+     "id": "B",
+     "texto": "oam sdp-ping"
+    },
+    {
+     "id": "C",
+     "texto": "oam mac-ping"
+    },
+    {
+     "id": "D",
+     "texto": "show service sap-using"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con resp-sdp se indica el SDP de regreso. Prueba el túnel, no un servicio en particular.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OAM and Mirroring",
+   "subtema": "OAM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta verifica que un SDP funcione en los dos sentidos y mide el tiempo de ida y vuelta?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "Which OAM tool checks that a service exists and is consistent on the local and remote routers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "oam sdp-mtu"
+    },
+    {
+     "id": "B",
+     "texto": "oam svc-ping"
+    },
+    {
+     "id": "C",
+     "texto": "oam cpe-ping"
+    },
+    {
+     "id": "D",
+     "texto": "oam lsp-trace"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Informa el estado del servicio, tipo, MTU y etiquetas en los dos extremos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OAM and Mirroring",
+   "subtema": "OAM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta OAM comprueba que un servicio exista y sea coherente en el router local y en el remoto?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "What does oam sdp-mtu find?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The largest frame that the SDP can carry"
+    },
+    {
+     "id": "B",
+     "texto": "The number of MACs learned over the SDP"
+    },
+    {
+     "id": "C",
+     "texto": "The number of services that use the SDP"
+    },
+    {
+     "id": "D",
+     "texto": "The bandwidth reserved for the SDP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Envía mensajes de tamaño creciente por el túnel hasta que dejan de pasar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OAM and Mirroring",
+   "subtema": "OAM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué averigua oam sdp-mtu?",
+    "opciones": {
+     "A": "La trama más grande que admite el SDP",
+     "B": "La cantidad de MAC aprendidas por el SDP",
+     "C": "La cantidad de servicios que usan el SDP",
+     "D": "El ancho de banda reservado para el SDP"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "Which tool tests whether a MAC address can be reached in a VPLS and at which SAP it is?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "oam vprn-ping"
+    },
+    {
+     "id": "B",
+     "texto": "oam sdp-ping"
+    },
+    {
+     "id": "C",
+     "texto": "oam lsp-ping"
+    },
+    {
+     "id": "D",
+     "texto": "oam mac-ping"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "mac-trace muestra además los nodos intermedios. cpe-ping busca un equipo por su IP dentro de la VPLS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OAM and Mirroring",
+   "subtema": "OAM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta prueba si una MAC es alcanzable en una VPLS y en qué SAP está?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "A provider needs to analyze a customer's traffic from a distant PE, with the analyzer in the operations center. Which service is used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A distributed (remote) mirror service"
+    },
+    {
+     "id": "B",
+     "texto": "An IES interface with a static route"
+    },
+    {
+     "id": "C",
+     "texto": "A local mirror service on the distant PE"
+    },
+    {
+     "id": "D",
+     "texto": "A management VPLS that spans two PEs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La copia viaja por un SDP hasta el router donde está el analizador. En uno local, origen y destino están en el mismo router.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OAM and Mirroring",
+   "subtema": "OAM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Un proveedor debe analizar el tráfico de un cliente en un PE lejano y el analizador está en el centro de operaciones. ¿Qué servicio se usa?",
+    "opciones": {
+     "A": "Un servicio de mirror distribuido (remoto)",
+     "B": "Una interfaz IES con ruta estática",
+     "C": "Un servicio de mirror local en el PE lejano",
+     "D": "Una VPLS de gestión entre dos PE"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "Mirrored packets use too much bandwidth, and only headers are needed. Which option is set in the mirror?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "slice-size"
+    },
+    {
+     "id": "B",
+     "texto": "fdb-table-size"
+    },
+    {
+     "id": "C",
+     "texto": "service-mtu"
+    },
+    {
+     "id": "D",
+     "texto": "vc-type"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Recorta cada paquete copiado al tamaño indicado. No afecta el tráfico original.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OAM and Mirroring",
+   "subtema": "OAM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Los paquetes copiados usan demasiado ancho de banda y solo interesan los encabezados. ¿Qué opción se configura en el mirror?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "Does mirroring change the original customer packets?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "No, only a copy is sent to the destination"
+    },
+    {
+     "id": "B",
+     "texto": "Yes, they receive an extra MPLS label"
+    },
+    {
+     "id": "C",
+     "texto": "No, but they are moved to best effort"
+    },
+    {
+     "id": "D",
+     "texto": "Yes, they are delayed until the copy is sent"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El router hace una copia. El original sigue su camino con su clase y destino normales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OAM and Mirroring",
+   "subtema": "OAM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿El mirroring modifica los paquetes originales del cliente?",
+    "opciones": {
+     "A": "No, solo se envía una copia al destino",
+     "B": "Sí, reciben una etiqueta MPLS adicional",
+     "C": "No, pero pasan a best effort",
+     "D": "Sí, se demoran hasta enviar la copia"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "In an IES, where are the routes of the customer interface installed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In the table of the management port"
+    },
+    {
+     "id": "B",
+     "texto": "In the base (global) routing table"
+    },
+    {
+     "id": "C",
+     "texto": "In the FDB of the associated VPLS"
+    },
+    {
+     "id": "D",
+     "texto": "In a private table for the customer"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un IES es una interfaz enrutada con SAP en el router base, útil para acceso a Internet. Una VPRN usa su propia VRF.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Layer 3 Services",
+   "subtema": "IES y R-VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "En un IES, ¿dónde se instalan las rutas de la interfaz del cliente?",
+    "opciones": {
+     "A": "En la tabla del puerto de gestión",
+     "B": "En la tabla de rutas base (global)",
+     "C": "En la FDB de la VPLS asociada",
+     "D": "En una tabla privada del cliente"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "Which advantage does an IES interface have over a normal network interface for a customer?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It hides the prefix from the global table"
+    },
+    {
+     "id": "B",
+     "texto": "It does not need an IP address on the router"
+    },
+    {
+     "id": "C",
+     "texto": "It supports overlapping customer addresses"
+    },
+    {
+     "id": "D",
+     "texto": "It uses a SAP, with its QoS and accounting"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al usar un SAP se aplican políticas QoS, filtros y contabilidad por servicio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Layer 3 Services",
+   "subtema": "IES y R-VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué ventaja tiene para un cliente una interfaz IES frente a una interfaz de red normal?",
+    "opciones": {
+     "A": "Oculta el prefijo en la tabla global",
+     "B": "No necesita una dirección IP en el router",
+     "C": "Admite direcciones superpuestas de clientes",
+     "D": "Usa un SAP, con su QoS y contabilidad"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "Hosts in a VPLS need a default gateway inside the same router. Which solution avoids an external router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A mesh SDP"
+    },
+    {
+     "id": "B",
+     "texto": "An M-VPLS"
+    },
+    {
+     "id": "C",
+     "texto": "A routed VPLS"
+    },
+    {
+     "id": "D",
+     "texto": "An Epipe"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una interfaz IP de un IES o VPRN se asocia a la VPLS por nombre. Así se combina conmutación y enrutamiento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Layer 3 Services",
+   "subtema": "IES y R-VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Los equipos de una VPLS necesitan una puerta de enlace en el mismo router. ¿Qué solución evita un router externo?",
+    "opciones": {
+     "A": "Un mesh SDP",
+     "B": "Una M-VPLS",
+     "C": "Una R-VPLS",
+     "D": "Un Epipe"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Which service of SR OS keeps customer routes separate from the global table?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "VPLS"
+    },
+    {
+     "id": "B",
+     "texto": "Epipe"
+    },
+    {
+     "id": "C",
+     "texto": "VPRN"
+    },
+    {
+     "id": "D",
+     "texto": "IES"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada VPRN tiene su VRF. Epipe y VPLS no manejan rutas, y un IES usa la tabla global.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Layer 3 Services",
+   "subtema": "VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio de SR OS mantiene las rutas del cliente separadas de la tabla global?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "Which protocol carries customer routes and VPN labels between the PEs of a VPRN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "OSPF"
+    },
+    {
+     "id": "B",
+     "texto": "MP-BGP"
+    },
+    {
+     "id": "C",
+     "texto": "RSVP-TE"
+    },
+    {
+     "id": "D",
+     "texto": "T-LDP"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Usa las familias vpn-ipv4 y vpn-ipv6. T-LDP señaliza pseudowires, no rutas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Layer 3 Services",
+   "subtema": "VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo lleva las rutas de cliente y las etiquetas VPN entre los PE de una VPRN?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "What must be unique for each VPRN so that overlapping customer prefixes can coexist in BGP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SAP number"
+    },
+    {
+     "id": "B",
+     "texto": "Service MTU"
+    },
+    {
+     "id": "C",
+     "texto": "Route distinguisher"
+    },
+    {
+     "id": "D",
+     "texto": "Autonomous system"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se antepone al prefijo IPv4. El route target controla la importación, y puede ser compartido.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Layer 3 Services",
+   "subtema": "VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué debe ser único en cada VPRN para que convivan en BGP prefijos de cliente superpuestos?",
+    "opciones": {
+     "A": "Número de SAP",
+     "B": "MTU de servicio",
+     "D": "Sistema autónomo"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "A VPRN on PE1 has its SAP up and the CE route in its table, but PE2 does not receive it. BGP is established. What is a likely cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "No vrf-target or vrf-export is configured"
+    },
+    {
+     "id": "B",
+     "texto": "No P router has a VRF for the customer"
+    },
+    {
+     "id": "C",
+     "texto": "No FDB entry exists for the CE router"
+    },
+    {
+     "id": "D",
+     "texto": "No mesh SDP is configured in the VPRN"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin vrf-target ni vrf-export, la ruta no lleva route target y no se anuncia como VPN-IPv4.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Layer 3 Services",
+   "subtema": "VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Una VPRN en PE1 tiene su SAP activo y la ruta del CE en su tabla, pero PE2 no la recibe. BGP está establecido. ¿Qué causa es probable?",
+    "opciones": {
+     "A": "No hay vrf-target ni vrf-export configurado",
+     "B": "Ningún router P tiene una VRF del cliente",
+     "C": "No existe una entrada FDB para el CE",
+     "D": "No hay un mesh SDP configurado en la VPRN"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "Which address families are needed between PEs for a VPRN with dual-stack customers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "vpn-ipv4 and vpn-ipv6"
+    },
+    {
+     "id": "B",
+     "texto": "mcast-ipv4 and vpn-ipv4"
+    },
+    {
+     "id": "C",
+     "texto": "ipv4 and ipv6"
+    },
+    {
+     "id": "D",
+     "texto": "l2-vpn and evpn"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las dos pueden usar la misma sesión MP-BGP sobre IPv4 y los mismos túneles de transporte.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Layer 3 Services",
+   "subtema": "VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué familias se necesitan entre los PE para una VPRN con clientes dual-stack?",
+    "opciones": {
+     "A": "vpn-ipv4 y vpn-ipv6",
+     "B": "mcast-ipv4 y vpn-ipv4",
+     "C": "ipv4 e ipv6",
+     "D": "l2-vpn y evpn"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "Which command lists all services of a router with their type and state?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show port description"
+    },
+    {
+     "id": "B",
+     "texto": "show service service-using"
+    },
+    {
+     "id": "C",
+     "texto": "show service fdb-info"
+    },
+    {
+     "id": "D",
+     "texto": "show router interface"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "show service id <n> base muestra los detalles de uno solo, con sus SAP y SDP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Layer 3 Services",
+   "subtema": "VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué comando lista todos los servicios de un router con su tipo y estado?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "An operator configures an Epipe with VC ID 100 on PE1 and 200 on PE2. What happens?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Traffic passes in only one direction"
+    },
+    {
+     "id": "B",
+     "texto": "The lower VC ID is used by both PEs"
+    },
+    {
+     "id": "C",
+     "texto": "The pseudowire is not established"
+    },
+    {
+     "id": "D",
+     "texto": "The service works, but without QoS"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "T-LDP asocia las etiquetas por VC ID. Si no coinciden, ningún extremo tiene la etiqueta del otro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Layer 3 Services",
+   "subtema": "VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Un operador configura un Epipe con VC ID 100 en PE1 y 200 en PE2. ¿Qué ocurre?",
+    "opciones": {
+     "A": "El tráfico pasa en un solo sentido",
+     "B": "Los dos PE usan el VC ID menor",
+     "C": "El pseudowire no se establece",
+     "D": "El servicio funciona, pero sin QoS"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "What does the customer ID of a service define on SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The VLAN that the customer must use on the SAP"
+    },
+    {
+     "id": "B",
+     "texto": "The AS number that the customer uses in BGP"
+    },
+    {
+     "id": "C",
+     "texto": "The label that is added to each customer packet"
+    },
+    {
+     "id": "D",
+     "texto": "The customer to which the service is assigned"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es un dato administrativo que agrupa servicios. No viaja en los paquetes ni necesita coincidir para el reenvío.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Services Overview",
+   "subtema": "Conceptos de servicios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué define el customer ID de un servicio en SR OS?",
+    "opciones": {
+     "A": "La VLAN que debe usar el cliente en el SAP",
+     "B": "El número de AS que usa el cliente en BGP",
+     "C": "La etiqueta que se agrega a cada paquete",
+     "D": "El cliente al que se asigna el servicio"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "oam sdp-ping succeeds between PE1 and PE2, but customers of VPLS 20 cannot communicate. What does this result show?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The SAPs work, so the tunnel must be checked"
+    },
+    {
+     "id": "B",
+     "texto": "The tunnel works, so the service must be checked"
+    },
+    {
+     "id": "C",
+     "texto": "The IGP has no route to the system address"
+    },
+    {
+     "id": "D",
+     "texto": "The customers use wrong MAC addresses on site"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Hay que seguir con el servicio: svc-ping, estado de SAP y SDP binding, VC ID, MTU y FDB.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OAM and Mirroring",
+   "subtema": "OAM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "oam sdp-ping funciona entre PE1 y PE2, pero los clientes de la VPLS 20 no se comunican. ¿Qué muestra este resultado?",
+    "opciones": {
+     "A": "Los SAP funcionan, hay que revisar el túnel",
+     "B": "El túnel funciona, hay que revisar el servicio",
+     "C": "El IGP no tiene ruta a la dirección system",
+     "D": "Los clientes usan direcciones MAC equivocadas"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "Which service fits a customer that connects exactly two offices and runs its own routing protocol between them?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IES"
+    },
+    {
+     "id": "B",
+     "texto": "Epipe"
+    },
+    {
+     "id": "C",
+     "texto": "Mirror"
+    },
+    {
+     "id": "D",
+     "texto": "VPRN"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El Epipe se comporta como un cable Ethernet y es transparente para los protocolos del cliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Virtual Private Wire Service",
+   "subtema": "Epipe",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio conviene a un cliente que une exactamente dos oficinas y usa su propio protocolo de enrutamiento entre ellas?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "A pseudowire packet leaves the ingress PE. In which order are the labels, from top to bottom?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Transport label, then service label"
+    },
+    {
+     "id": "B",
+     "texto": "Service label, then transport label"
+    },
+    {
+     "id": "C",
+     "texto": "Transport label, then customer VLAN tag only"
+    },
+    {
+     "id": "D",
+     "texto": "Service label only, since the SDP has no label"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La de transporte lleva al PE remoto y la de servicio indica el servicio. Puede seguir una control word opcional.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Services Overview",
+   "subtema": "Conceptos de servicios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Un paquete de pseudowire sale del PE de entrada. ¿En qué orden van las etiquetas, de arriba hacia abajo?",
+    "opciones": {
+     "A": "Etiqueta de transporte y luego la de servicio",
+     "B": "Etiqueta de servicio y luego la de transporte",
+     "C": "Etiqueta de transporte y luego solo la VLAN",
+     "D": "Solo la de servicio, el SDP no usa etiqueta"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "Fifty services run between PE1 and PE2. How many SDPs are needed from PE1 to PE2 at a minimum?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "2"
+    },
+    {
+     "id": "B",
+     "texto": "1"
+    },
+    {
+     "id": "C",
+     "texto": "50"
+    },
+    {
+     "id": "D",
+     "texto": "25"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un SDP transporta muchos servicios. Cada uno se distingue por su etiqueta de servicio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Services Overview",
+   "subtema": "Conceptos de servicios",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Hay cincuenta servicios entre PE1 y PE2. ¿Cuántos SDP se necesitan como mínimo de PE1 a PE2?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "Which VPWS type connects two Frame Relay circuits across the MPLS network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Epipe"
+    },
+    {
+     "id": "B",
+     "texto": "Cpipe"
+    },
+    {
+     "id": "C",
+     "texto": "Fpipe"
+    },
+    {
+     "id": "D",
+     "texto": "Apipe"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Apipe es para ATM, Cpipe para TDM y Epipe para Ethernet. Ipipe interconecta IP entre medios distintos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Virtual Private Wire Service",
+   "subtema": "VPWS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de VPWS une dos circuitos Frame Relay a través de la red MPLS?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "A provider moves a TDM E1 line of a customer over MPLS. Which service is used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Cpipe"
+    },
+    {
+     "id": "B",
+     "texto": "Epipe"
+    },
+    {
+     "id": "C",
+     "texto": "Ipipe"
+    },
+    {
+     "id": "D",
+     "texto": "Apipe"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es emulación de circuitos (CES). Requiere sincronización entre los extremos y un búfer contra el jitter.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Virtual Private Wire Service",
+   "subtema": "VPWS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Un proveedor transporta una línea E1 TDM de un cliente sobre MPLS. ¿Qué servicio usa?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "In an Epipe, SAP 1/1/1:100 on PE1 is connected to SAP 1/1/2:200 on PE2. How does the customer frame arrive?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With the two VLAN tags"
+    },
+    {
+     "id": "B",
+     "texto": "With VLAN tag 100"
+    },
+    {
+     "id": "C",
+     "texto": "With VLAN tag 200"
+    },
+    {
+     "id": "D",
+     "texto": "It is dropped at PE2"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En SAP dot1q la etiqueta que define al SAP se quita al entrar y el SAP de salida agrega la suya, con vc-type ether.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Virtual Private Wire Service",
+   "subtema": "VPWS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "En un Epipe, el SAP 1/1/1:100 de PE1 se conecta al SAP 1/1/2:200 de PE2. ¿Cómo llega la trama del cliente?",
+    "opciones": {
+     "A": "Con las dos etiquetas de VLAN",
+     "B": "Con la etiqueta de VLAN 100",
+     "C": "Con la etiqueta de VLAN 200",
+     "D": "Se descarta en PE2"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "In a fully meshed VPLS, PE2 receives a broadcast frame on a mesh SDP. Where does PE2 send it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To the other mesh SDPs only"
+    },
+    {
+     "id": "B",
+     "texto": "To its SAPs and all the mesh SDPs"
+    },
+    {
+     "id": "C",
+     "texto": "To its SAPs and spoke SDPs only"
+    },
+    {
+     "id": "D",
+     "texto": "To the PE that sent the frame"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los mesh SDP forman un split horizon: lo recibido por uno no sale por otro mesh SDP. Por eso se necesita malla completa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Virtual Private LAN Service",
+   "subtema": "VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "En un VPLS con malla completa, PE2 recibe un broadcast por un mesh SDP. ¿A dónde lo envía?",
+    "opciones": {
+     "A": "Solo a los otros mesh SDP",
+     "B": "A sus SAP y todos los mesh SDP",
+     "C": "Solo a sus SAP y spoke SDP",
+     "D": "Al PE que envió la trama"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "A VPLS learned MAC M on SAP 1. The same MAC now arrives on a spoke SDP. What happens by default?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The FDB entry moves to the spoke SDP"
+    },
+    {
+     "id": "B",
+     "texto": "The two entries are kept in the FDB"
+    },
+    {
+     "id": "C",
+     "texto": "The frame is dropped as a duplicate"
+    },
+    {
+     "id": "D",
+     "texto": "The SAP is shut down immediately"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es un movimiento de MAC normal. Si se repite muchas veces indica un bucle y mac-move puede bloquear el puerto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Virtual Private LAN Service",
+   "subtema": "VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Un VPLS aprendió la MAC M en el SAP 1. Ahora la misma MAC llega por un spoke SDP. ¿Qué ocurre por defecto?",
+    "opciones": {
+     "A": "La entrada de la FDB pasa al spoke SDP",
+     "B": "Se conservan las dos entradas",
+     "C": "La trama se descarta por duplicada",
+     "D": "El SAP se apaga de inmediato"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "A provider suspects that an LSP to 10.10.10.5 is broken, although the IGP is fine. Which SR OS tool tests only the LSP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "oam mac-ping"
+    },
+    {
+     "id": "B",
+     "texto": "oam sdp-ping"
+    },
+    {
+     "id": "C",
+     "texto": "oam svc-ping"
+    },
+    {
+     "id": "D",
+     "texto": "oam lsp-ping"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "lsp-trace muestra además en qué salto falla. sdp-ping y svc-ping prueban las capas superiores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OAM and Mirroring",
+   "subtema": "OAM y mirroring",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Un proveedor sospecha que un LSP a 10.10.10.5 está roto, aunque el IGP funciona. ¿Qué herramienta de SR OS prueba solo el LSP?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "What is the right order to isolate the fault of an Epipe that is down?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IGP, LSP, SDP, then service"
+    },
+    {
+     "id": "B",
+     "texto": "Service, SDP, IGP, then LSP"
+    },
+    {
+     "id": "C",
+     "texto": "SDP, IGP, service, then LSP"
+    },
+    {
+     "id": "D",
+     "texto": "LSP, service, IGP, then SDP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada capa depende de la anterior. Sin LSP no hay SDP, y sin SDP no hay servicio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OAM and Mirroring",
+   "subtema": "OAM y mirroring",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el orden correcto para aislar la falla de un Epipe caído?",
+    "opciones": {
+     "A": "IGP, LSP, SDP y luego el servicio",
+     "B": "Servicio, SDP, IGP y luego el LSP",
+     "C": "SDP, IGP, servicio y luego el LSP",
+     "D": "LSP, servicio, IGP y luego el SDP"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "A VPRN spoke-SDP connects a remote Epipe customer to a VPRN interface. What is the benefit?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The VPRN does not need route targets"
+    },
+    {
+     "id": "B",
+     "texto": "The core does not need any label"
+    },
+    {
+     "id": "C",
+     "texto": "The access PE does not need a VPRN"
+    },
+    {
+     "id": "D",
+     "texto": "The customer does not need an IP address"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El PE de acceso solo necesita servicios de capa 2. El enrutamiento se concentra en el PE con el VPRN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Layer 3 Services",
+   "subtema": "Servicios de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "En un VPRN, un spoke SDP conecta a un cliente de un Epipe remoto con una interfaz del VPRN. ¿Cuál es la ventaja?",
+    "opciones": {
+     "A": "El VPRN no necesita route targets",
+     "B": "El core no necesita etiquetas",
+     "C": "El PE de acceso no necesita un VPRN",
+     "D": "El cliente no necesita una dirección IP"
+    }
+   }
+  },
+  {
+   "id": "4A0-104-P-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "Which command shows the FDB of VPLS 200 with the MAC addresses and where they were learned?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show service id 200 sap detail"
+    },
+    {
+     "id": "B",
+     "texto": "show service id 200 fdb detail"
+    },
+    {
+     "id": "C",
+     "texto": "show router 200 route-table"
+    },
+    {
+     "id": "D",
+     "texto": "show service sdp 200 detail"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La salida indica el SAP o SDP, el tipo (learned, static) y la antigüedad.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Layer 3 Services",
+   "subtema": "Servicios de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra la FDB del VPLS 200, con las MAC y dónde se aprendieron?"
+   }
+  },
+  {
+   "id": "4A0-104-P-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "A VPRN is down on PE1 and its show output says that no route distinguisher is set. What does the service need to come up?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A configured route distinguisher"
+    },
+    {
+     "id": "B",
+     "texto": "A mesh SDP to all the other PEs"
+    },
+    {
+     "id": "C",
+     "texto": "A VLAN tag on the system interface"
+    },
+    {
+     "id": "D",
+     "texto": "A default route toward the CE"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El RD es obligatorio en el VPRN. El route target define qué se importa, pero no evita que el servicio esté activo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Layer 3 Services",
+   "subtema": "Servicios de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-104"
+   },
+   "es": {
+    "enunciado": "Un VPRN está caído en PE1 y no tiene route distinguisher configurado. ¿Qué necesita el servicio para levantar?",
+    "opciones": {
+     "A": "Un route distinguisher configurado",
+     "B": "Un mesh SDP a todos los otros PE",
+     "C": "Una VLAN en la interfaz system",
+     "D": "Una ruta por defecto hacia el CE"
+    }
+   }
+  }
+ ]
+}

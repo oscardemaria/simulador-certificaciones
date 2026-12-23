@@ -1,0 +1,2415 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "4A0-102-P",
+  "titulo": "Nokia Border Gateway Protocol for Internet Routing 4A0-102 (banco propio según el temario)",
+  "fuente": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102",
+  "puntajeAprobacion": 80,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 40,
+  "nota": "El examen real tiene 40 preguntas y 90 minutos. Nokia no publica el puntaje de corte; se usa 80 % como referencia. No contiene preguntas de la práctica oficial.",
+  "temas": [
+   {
+    "tema": "1. Inter-domain Routing and BGP Overview",
+    "peso": 10
+   },
+   {
+    "tema": "2. BGP in SR OS",
+    "peso": 16
+   },
+   {
+    "tema": "3. Routing Policy",
+    "peso": 14
+   },
+   {
+    "tema": "4. Scaling iBGP",
+    "peso": 7
+   },
+   {
+    "tema": "5. Advanced BGP Features",
+    "peso": 6
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "4A0-102-P-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "An ISP exchanges only its own and its customers' routes with another ISP, and neither of them pays. Which relationship is this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Peering"
+    },
+    {
+     "id": "B",
+     "texto": "Confederation"
+    },
+    {
+     "id": "C",
+     "texto": "Transit"
+    },
+    {
+     "id": "D",
+     "texto": "Multihoming"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En el peering cada parte da acceso a su red y a sus clientes, no al resto de Internet. El tránsito es un servicio pago que da acceso a todo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Inter-domain Routing and BGP Overview",
+   "subtema": "Internet y sistemas autónomos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un ISP intercambia con otro ISP solo sus rutas y las de sus clientes, y ninguno paga. ¿Qué relación es?",
+    "opciones": {
+     "A": "Peering",
+     "B": "Confederación",
+     "C": "Tránsito",
+     "D": "Multihoming"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "Which AS advertises routes learned from one external AS to a different external AS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Transit AS"
+    },
+    {
+     "id": "B",
+     "texto": "Private AS"
+    },
+    {
+     "id": "C",
+     "texto": "Stub AS"
+    },
+    {
+     "id": "D",
+     "texto": "Multihomed nontransit AS"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un AS multihomed sin tránsito también tiene varias conexiones, pero filtra para no pasar tráfico entre sus proveedores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Inter-domain Routing and BGP Overview",
+   "subtema": "Internet y sistemas autónomos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de AS anuncia a un AS externo rutas aprendidas de otro AS externo?",
+    "opciones": {
+     "A": "AS de tránsito",
+     "B": "AS privado",
+     "C": "AS stub",
+     "D": "AS multihomed sin tránsito"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "Why is BGP used between autonomous systems instead of a link-state protocol?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It converges faster than IS-IS after each link failure"
+    },
+    {
+     "id": "B",
+     "texto": "It selects paths by the bandwidth of every link in use"
+    },
+    {
+     "id": "C",
+     "texto": "It scales and lets each AS apply its own policies"
+    },
+    {
+     "id": "D",
+     "texto": "It gives each router a full map of all the networks"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BGP soporta una gran cantidad de prefijos y permite decidir por política comercial, sin conocer la topología interna de los demás.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Inter-domain Routing and BGP Overview",
+   "subtema": "Internet y sistemas autónomos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿Por qué se usa BGP entre sistemas autónomos y no un protocolo de estado de enlace?",
+    "opciones": {
+     "A": "Converge más rápido que IS-IS ante cada falla de enlace",
+     "B": "Elige caminos por el ancho de banda de cada enlace en uso",
+     "C": "Escala y deja a cada AS aplicar sus propias políticas",
+     "D": "Da a cada router un mapa completo de todas las redes"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Which BGP message carries withdrawn routes and new path attributes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "NOTIFICATION"
+    },
+    {
+     "id": "B",
+     "texto": "UPDATE"
+    },
+    {
+     "id": "C",
+     "texto": "KEEPALIVE"
+    },
+    {
+     "id": "D",
+     "texto": "OPEN"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OPEN negocia parámetros, KEEPALIVE mantiene la sesión y NOTIFICATION informa un error y la cierra.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Inter-domain Routing and BGP Overview",
+   "subtema": "Mensajes y estados",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿Qué mensaje BGP lleva rutas retiradas y nuevos atributos?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "Two peers propose hold times of 90 and 30 seconds. How often are keepalives sent, if the interval is one third of the negotiated value?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Every 30 seconds"
+    },
+    {
+     "id": "B",
+     "texto": "Every 60 seconds"
+    },
+    {
+     "id": "C",
+     "texto": "Every 10 seconds"
+    },
+    {
+     "id": "D",
+     "texto": "Every 90 seconds"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se usa el menor hold time, 30 segundos. En SR OS los valores por defecto son hold 90 y keepalive 30.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Inter-domain Routing and BGP Overview",
+   "subtema": "Mensajes y estados",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Dos vecinos proponen hold time de 90 y 30 segundos. ¿Cada cuánto se envían keepalives, si el intervalo es un tercio del valor negociado?",
+    "opciones": {
+     "A": "Cada 30 segundos",
+     "B": "Cada 60 segundos",
+     "C": "Cada 10 segundos",
+     "D": "Cada 90 segundos"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "In which state does a BGP speaker wait for a KEEPALIVE after it accepted the peer's OPEN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Connect"
+    },
+    {
+     "id": "B",
+     "texto": "OpenConfirm"
+    },
+    {
+     "id": "C",
+     "texto": "Established"
+    },
+    {
+     "id": "D",
+     "texto": "OpenSent"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El orden es Idle, Connect, Active si falla TCP, OpenSent, OpenConfirm y Established.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Inter-domain Routing and BGP Overview",
+   "subtema": "Mensajes y estados",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿En qué estado espera BGP un KEEPALIVE tras aceptar el OPEN del vecino?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "Which group of attributes must every BGP implementation recognize and include in updates for IPv4 prefixes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Next hop, community and aggregator"
+    },
+    {
+     "id": "B",
+     "texto": "Origin, MED and community"
+    },
+    {
+     "id": "C",
+     "texto": "AS path, MED and local preference"
+    },
+    {
+     "id": "D",
+     "texto": "Origin, AS path and next hop"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Son los bien conocidos obligatorios. Local preference es bien conocido, pero discrecional; MED es opcional no transitivo y community, opcional transitivo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Inter-domain Routing and BGP Overview",
+   "subtema": "Atributos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿Qué grupo de atributos debe reconocer e incluir toda implementación de BGP en los updates de prefijos IPv4?",
+    "opciones": {
+     "A": "Next hop, community y aggregator",
+     "B": "Origin, MED y community",
+     "C": "AS path, MED y local preference",
+     "D": "Origin, AS path y next hop"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "A router does not recognize an optional transitive attribute. What does it do with it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It rejects the route and logs an error"
+    },
+    {
+     "id": "B",
+     "texto": "It passes it on and sets the Partial bit"
+    },
+    {
+     "id": "C",
+     "texto": "It closes the session with the peer"
+    },
+    {
+     "id": "D",
+     "texto": "It removes it and keeps the route"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El bit Partial indica que algún router del camino no lo entendió. Un atributo opcional no transitivo desconocido se descarta en silencio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Inter-domain Routing and BGP Overview",
+   "subtema": "Atributos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un router no reconoce un atributo opcional transitivo. ¿Qué hace?",
+    "opciones": {
+     "A": "Rechaza la ruta y registra un error",
+     "B": "Lo reenvía y activa el bit Partial",
+     "C": "Cierra la sesión con el vecino",
+     "D": "Lo elimina y conserva la ruta"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "In SR OS, what is the default preference of BGP routes in the route table manager?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "170"
+    },
+    {
+     "id": "B",
+     "texto": "20"
+    },
+    {
+     "id": "C",
+     "texto": "100"
+    },
+    {
+     "id": "D",
+     "texto": "200"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En SR OS es la misma para eBGP e iBGP. OSPF interna usa 10, IS-IS nivel 1 usa 15 y estática, 5.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. BGP in SR OS",
+   "subtema": "Configuración en SR OS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "En SR OS, ¿qué preferencia tienen por defecto las rutas BGP en la tabla de rutas?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "In the MD-CLI, where are common parameters for a set of BGP neighbors defined?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In a BGP group"
+    },
+    {
+     "id": "B",
+     "texto": "In a prefix list"
+    },
+    {
+     "id": "C",
+     "texto": "In a service SDP"
+    },
+    {
+     "id": "D",
+     "texto": "In a slope policy"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada vecino pertenece a un grupo y hereda sus valores. Un valor en el vecino tiene prioridad sobre el del grupo, y el del grupo sobre el global.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. BGP in SR OS",
+   "subtema": "Configuración en SR OS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "En MD-CLI, ¿dónde se definen los parámetros comunes de un conjunto de vecinos BGP?",
+    "opciones": {
+     "A": "En un grupo BGP",
+     "B": "En una prefix list",
+     "C": "En un SDP de servicio",
+     "D": "En una slope policy"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "The same parameter has different values at the BGP global, group and neighbor levels. Which value does SR OS use for that neighbor?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The group value"
+    },
+    {
+     "id": "B",
+     "texto": "The global value"
+    },
+    {
+     "id": "C",
+     "texto": "The neighbor value"
+    },
+    {
+     "id": "D",
+     "texto": "The lowest value"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se aplica siempre el nivel más específico. Esto también vale para las políticas import y export: no se suman.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. BGP in SR OS",
+   "subtema": "Configuración en SR OS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un parámetro tiene valores distintos en los niveles global, grupo y vecino de BGP. ¿Cuál usa SR OS para ese vecino?",
+    "opciones": {
+     "A": "El del grupo",
+     "B": "El global",
+     "C": "El del vecino",
+     "D": "El menor"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "An SR OS router has an Established BGP session but advertises none of its OSPF routes. No policy exists. What is the reason?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The routes need a preference above 170"
+    },
+    {
+     "id": "B",
+     "texto": "Non-BGP routes need an export policy"
+    },
+    {
+     "id": "C",
+     "texto": "OSPF routes need a static route to Null"
+    },
+    {
+     "id": "D",
+     "texto": "The session needs the network command"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En SR OS no hay comandos network ni redistribute: las rutas de otros protocolos entran en BGP solo mediante una política de exportación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. BGP in SR OS",
+   "subtema": "Configuración en SR OS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un router SR OS tiene la sesión BGP Established, pero no anuncia ninguna de sus rutas OSPF. No hay políticas. ¿Por qué?",
+    "opciones": {
+     "A": "Las rutas necesitan una preferencia mayor que 170",
+     "B": "Las rutas ajenas a BGP necesitan una política export",
+     "C": "Las rutas OSPF necesitan una estática a Null",
+     "D": "La sesión necesita el comando network"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "In the MD-CLI, a new eBGP peer is Established but routes are neither accepted nor advertised, and no policy is applied. Which default explains it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ebgp-default-reject-policy"
+    },
+    {
+     "id": "B",
+     "texto": "third-party-nexthop"
+    },
+    {
+     "id": "C",
+     "texto": "loop-detect discard-route"
+    },
+    {
+     "id": "D",
+     "texto": "split-horizon"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sigue RFC 8212: sin política import y export explícita, eBGP rechaza las rutas. Se modifica con ebgp-default-reject-policy.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. BGP in SR OS",
+   "subtema": "Configuración en SR OS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "En MD-CLI, un vecino eBGP nuevo está Established, pero no se aceptan ni anuncian rutas, y no hay políticas. ¿Qué valor por defecto lo explica?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "Two iBGP peers use their system addresses. What must SR OS use as the source of the TCP session to match the peer configuration?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The management port address"
+    },
+    {
+     "id": "B",
+     "texto": "The address of the outgoing port"
+    },
+    {
+     "id": "C",
+     "texto": "The lowest interface address"
+    },
+    {
+     "id": "D",
+     "texto": "The system interface address"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Para iBGP, SR OS usa la dirección system por defecto; se puede cambiar con local-address. Así la sesión no depende de un solo enlace.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. BGP in SR OS",
+   "subtema": "Configuración en SR OS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Dos vecinos iBGP usan sus direcciones system. ¿Qué origen debe usar SR OS para la sesión TCP, según la configuración del vecino?",
+    "opciones": {
+     "A": "La dirección del puerto de gestión",
+     "B": "La dirección del puerto de salida",
+     "C": "La dirección de interfaz más baja",
+     "D": "La dirección de la interfaz system"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Two eBGP peers connect through their loopbacks across one directly connected link. Which parameter is needed on the session?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "cluster"
+    },
+    {
+     "id": "B",
+     "texto": "as-override"
+    },
+    {
+     "id": "C",
+     "texto": "damping"
+    },
+    {
+     "id": "D",
+     "texto": "multihop"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por defecto, los paquetes eBGP salen con TTL 1. También hace falta una ruta hacia el loopback del vecino, por ejemplo estática.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. BGP in SR OS",
+   "subtema": "Configuración en SR OS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Dos vecinos eBGP se conectan por sus loopbacks a través de un enlace directo. ¿Qué parámetro necesita la sesión?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "Which SR OS command shows a BGP prefix as received and as advertised, with all its attributes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show router bgp summary 10.1.0.0/16"
+    },
+    {
+     "id": "B",
+     "texto": "show router bgp neighbor 10.1.0.0/16"
+    },
+    {
+     "id": "C",
+     "texto": "show router bgp routes 10.1.0.0/16 hunt"
+    },
+    {
+     "id": "D",
+     "texto": "show router route-table 10.1.0.0/16"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "hunt muestra las entradas RIB In y RIB Out del prefijo. detail muestra los atributos, pero no el detalle de cada anuncio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. BGP in SR OS",
+   "subtema": "Configuración en SR OS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿Qué comando de SR OS muestra un prefijo BGP como se recibió y como se anunció, con todos sus atributos?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "In the SR OS output of show router bgp routes, a route has the flags u*>. What do they mean?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Unknown, stale and best"
+    },
+    {
+     "id": "B",
+     "texto": "Used, valid and best"
+    },
+    {
+     "id": "C",
+     "texto": "Used, damped and external"
+    },
+    {
+     "id": "D",
+     "texto": "Updated, valid and internal"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Son u (used), * (valid) y > (best). Una ruta sin * no se considera, por ejemplo si su next hop no se alcanza.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. BGP in SR OS",
+   "subtema": "Configuración en SR OS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "En show router bgp routes de SR OS, una ruta tiene los indicadores u*>. ¿Qué significan?",
+    "opciones": {
+     "A": "Desconocida, obsoleta y mejor",
+     "B": "Usada, válida y mejor",
+     "C": "Usada, penalizada y externa",
+     "D": "Actualizada, válida e interna"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "An iBGP peer receives an external route, but the route is not valid. The next hop is the interface of the remote AS. Which change on the border router solves it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "next-hop-self toward the iBGP peers"
+    },
+    {
+     "id": "B",
+     "texto": "multihop toward the external peer"
+    },
+    {
+     "id": "C",
+     "texto": "A lower MED toward the iBGP peers"
+    },
+    {
+     "id": "D",
+     "texto": "local-as toward the external peer"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "eBGP a iBGP conserva el next hop. La alternativa es llevar la red del enlace externo en el IGP, por ejemplo como interfaz pasiva.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. BGP in SR OS",
+   "subtema": "Configuración en SR OS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un vecino iBGP recibe una ruta externa, pero no es válida. El next hop es la interfaz del AS remoto. ¿Qué cambio en el router de borde lo resuelve?",
+    "opciones": {
+     "A": "next-hop-self hacia los vecinos iBGP",
+     "B": "multihop hacia el vecino externo",
+     "C": "Un MED menor hacia los vecinos iBGP",
+     "D": "local-as hacia el vecino externo"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "Two valid BGP routes have local preference 100 and 150. The first has a shorter AS path. Which one does SR OS select?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The two routes, with ECMP"
+    },
+    {
+     "id": "B",
+     "texto": "The one with the shorter AS path"
+    },
+    {
+     "id": "C",
+     "texto": "The one that arrived first"
+    },
+    {
+     "id": "D",
+     "texto": "The one with local preference 150"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Local preference se compara antes que el largo del AS path, y gana el valor más alto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. BGP in SR OS",
+   "subtema": "Selección de rutas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Dos rutas BGP válidas tienen local preference 100 y 150. La primera tiene un AS path más corto. ¿Cuál elige SR OS?",
+    "opciones": {
+     "A": "Las dos, con ECMP",
+     "B": "La de AS path más corto",
+     "C": "La que llegó primero",
+     "D": "La de local preference 150"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "When two routes are equal up to the MED step, by default which routes does SR OS compare by MED?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Routes learned through iBGP only"
+    },
+    {
+     "id": "B",
+     "texto": "Routes from the same neighboring AS"
+    },
+    {
+     "id": "C",
+     "texto": "Routes with the same next hop only"
+    },
+    {
+     "id": "D",
+     "texto": "Routes from any neighboring AS"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El MED solo tiene sentido entre enlaces con el mismo vecino. always-compare-med permite compararlo entre AS distintos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. BGP in SR OS",
+   "subtema": "Selección de rutas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Si dos rutas empatan hasta el paso del MED, ¿qué rutas compara SR OS por MED por defecto?",
+    "opciones": {
+     "A": "Solo rutas aprendidas por iBGP",
+     "B": "Rutas del mismo AS vecino",
+     "C": "Solo rutas con el mismo next hop",
+     "D": "Rutas de cualquier AS vecino"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "A router has two equal eBGP routes to a prefix from the same AS and ECMP is 2 in the router context. Only one is used. What is missing?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A route reflector"
+    },
+    {
+     "id": "B",
+     "texto": "A second system address"
+    },
+    {
+     "id": "C",
+     "texto": "multipath under BGP"
+    },
+    {
+     "id": "D",
+     "texto": "damping under BGP"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BGP elige un solo mejor camino. Para instalar varios hacen falta ecmp en el router y multipath en BGP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. BGP in SR OS",
+   "subtema": "Selección de rutas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un router tiene dos rutas eBGP iguales a un prefijo desde el mismo AS y ECMP 2 en el contexto router. Solo usa una. ¿Qué falta?",
+    "opciones": {
+     "A": "Un route reflector",
+     "B": "Una segunda dirección system",
+     "C": "multipath en BGP",
+     "D": "damping en BGP"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "In an SR OS policy statement, in which order are the entries evaluated?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "From accept entries to reject entries"
+    },
+    {
+     "id": "B",
+     "texto": "From the last configured to the first"
+    },
+    {
+     "id": "C",
+     "texto": "From the most specific match to the least"
+    },
+    {
+     "id": "D",
+     "texto": "From the lowest entry number to the highest"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La evaluación termina en la primera coincidencia con accept o reject. next-entry y next-policy permiten continuar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Routing Policy",
+   "subtema": "Estructura de políticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿En qué orden se evalúan las entradas de una política en SR OS?",
+    "opciones": {
+     "A": "De las que aceptan a las que rechazan",
+     "B": "De la última configurada a la primera",
+     "C": "De la coincidencia más específica a la menos",
+     "D": "Del número más bajo al más alto"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "A route matches no entry of the policy statement. Which element decides its treatment first?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The order of the prefix lists"
+    },
+    {
+     "id": "B",
+     "texto": "The route preference of the peer"
+    },
+    {
+     "id": "C",
+     "texto": "The first entry of the policy"
+    },
+    {
+     "id": "D",
+     "texto": "The default-action of the policy"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si no hay default-action, se evalúa la política siguiente y, al final, se aplica el comportamiento por defecto del protocolo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Routing Policy",
+   "subtema": "Estructura de políticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Una ruta no coincide con ninguna entrada de la política. ¿Qué elemento decide primero su tratamiento?",
+    "opciones": {
+     "A": "El orden de las prefix lists",
+     "B": "La preferencia de ruta del vecino",
+     "C": "La primera entrada de la política",
+     "D": "El default-action de la política"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "A prefix list has 10.10.0.0/16 with type longer. Which prefix matches?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "10.0.0.0/8"
+    },
+    {
+     "id": "B",
+     "texto": "10.10.128.0/17"
+    },
+    {
+     "id": "C",
+     "texto": "0.0.0.0/0"
+    },
+    {
+     "id": "D",
+     "texto": "10.11.0.0/24"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "longer incluye el prefijo exacto y todos los más específicos. exact admitiría solo 10.10.0.0/16.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Routing Policy",
+   "subtema": "Estructura de políticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Una prefix list tiene 10.10.0.0/16 con type longer. ¿Qué prefijo coincide?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Which prefix list entry matches only prefixes of length /24 inside 172.16.0.0/12?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type range, from length 24 to 24"
+    },
+    {
+     "id": "B",
+     "texto": "Type longer, without a length"
+    },
+    {
+     "id": "C",
+     "texto": "Type exact, with length 24"
+    },
+    {
+     "id": "D",
+     "texto": "Type through, up to length 32"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El tipo range fija la longitud mínima y máxima. longer también admitiría /12, /16, /30, etc.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Routing Policy",
+   "subtema": "Estructura de políticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿Qué entrada de prefix list coincide solo con prefijos /24 dentro de 172.16.0.0/12?",
+    "opciones": {
+     "A": "Tipo range, de longitud 24 a 24",
+     "B": "Tipo longer, sin longitud",
+     "C": "Tipo exact, con longitud 24",
+     "D": "Tipo through, hasta longitud 32"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "An import policy accepts a route and also sets its local preference. Where is the attribute changed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In the action accept context of the entry"
+    },
+    {
+     "id": "B",
+     "texto": "In the group of the internal peers"
+    },
+    {
+     "id": "C",
+     "texto": "In the from context of the same entry"
+    },
+    {
+     "id": "D",
+     "texto": "In the prefix list used by the entry"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los atributos se modifican dentro de la acción accept. El nuevo valor se usa en la selección y se anuncia a los vecinos iBGP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Routing Policy",
+   "subtema": "Estructura de políticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Una política import acepta una ruta y además fija su local preference. ¿Dónde se cambia el atributo?",
+    "opciones": {
+     "A": "En el contexto action accept de la entrada",
+     "B": "En el grupo de los vecinos internos",
+     "C": "En el contexto from de la misma entrada",
+     "D": "En la prefix list que usa la entrada"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "A customer AS wants its provider to send inbound traffic through link B only as backup. Link A must be the main one. Which export action on link B helps?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "next-hop-self toward the provider router"
+    },
+    {
+     "id": "B",
+     "texto": "as-path-prepend with its own AS number"
+    },
+    {
+     "id": "C",
+     "texto": "A lower MED value than the one on link A"
+    },
+    {
+     "id": "D",
+     "texto": "A higher local preference in the update"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Alarga el AS path visto por los demás. También podría enviar un MED mayor por B o una community acordada con el proveedor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Routing Policy",
+   "subtema": "Aplicación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un AS cliente quiere que su proveedor use el enlace B solo como respaldo. El principal es A. ¿Qué acción de exportación en B ayuda?",
+    "opciones": {
+     "A": "next-hop-self hacia el router del proveedor",
+     "B": "as-path-prepend con su propio número de AS",
+     "C": "Un MED menor que el del enlace A",
+     "D": "Un local preference mayor en el update"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "Which attribute is the best tool for an AS to choose the exit for its outbound traffic across all of its routers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "MED"
+    },
+    {
+     "id": "B",
+     "texto": "AS path prepend"
+    },
+    {
+     "id": "C",
+     "texto": "Aggregator"
+    },
+    {
+     "id": "D",
+     "texto": "Local preference"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Local preference se propaga dentro del AS. MED y AS path prepend influyen en cómo entra el tráfico desde otros AS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Routing Policy",
+   "subtema": "Aplicación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿Qué atributo conviene para que un AS elija la salida de su tráfico en todos sus routers?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "A route carries the community no-export. How does the receiving AS treat it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It is not used to forward traffic"
+    },
+    {
+     "id": "B",
+     "texto": "It is not advertised to any peer"
+    },
+    {
+     "id": "C",
+     "texto": "It is not advertised to eBGP peers"
+    },
+    {
+     "id": "D",
+     "texto": "It is not accepted from iBGP peers"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Dentro del AS sigue circulando por iBGP. no-advertise, en cambio, impide anunciarla a cualquier vecino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Routing Policy",
+   "subtema": "Aplicación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Una ruta lleva la community no-export. ¿Cómo la trata el AS que la recibe?",
+    "opciones": {
+     "A": "No se usa para reenviar tráfico",
+     "B": "No se anuncia a ningún vecino",
+     "C": "No se anuncia a vecinos eBGP",
+     "D": "No se acepta de vecinos iBGP"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "An ISP must block a full-table leak from a customer that should send at most 50 prefixes. Which SR OS feature closes the session or alerts at a limit?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "hold-time"
+    },
+    {
+     "id": "B",
+     "texto": "min-route-advertisement"
+    },
+    {
+     "id": "C",
+     "texto": "prefix-limit"
+    },
+    {
+     "id": "D",
+     "texto": "split-horizon"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "prefix-limit se define por familia. Conviene combinarlo con una política import que solo acepte los prefijos del cliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Routing Policy",
+   "subtema": "Aplicación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un ISP debe frenar la fuga de una tabla completa de un cliente que debería enviar como máximo 50 prefijos. ¿Qué función de SR OS corta la sesión o avisa al llegar al límite?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "AS 65010 must not become transit between its two ISPs. Which export policy toward each ISP is correct?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Accept every route with a valid next hop"
+    },
+    {
+     "id": "B",
+     "texto": "Accept only routes that originate in AS 65010"
+    },
+    {
+     "id": "C",
+     "texto": "Accept every route and set the MED to zero"
+    },
+    {
+     "id": "D",
+     "texto": "Accept only routes learned from the other ISP"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Así las rutas aprendidas de un ISP nunca se anuncian al otro. Una forma habitual es permitir solo el AS path vacío (null).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Routing Policy",
+   "subtema": "Aplicación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "El AS 65010 no debe ser tránsito entre sus dos ISP. ¿Qué política de exportación hacia cada ISP es correcta?",
+    "opciones": {
+     "A": "Aceptar toda ruta con next hop válido",
+     "B": "Aceptar solo rutas originadas en AS 65010",
+     "C": "Aceptar toda ruta y poner el MED en cero",
+     "D": "Aceptar solo rutas aprendidas del otro ISP"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "How many iBGP sessions does a full mesh of 12 routers need?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "132"
+    },
+    {
+     "id": "B",
+     "texto": "24"
+    },
+    {
+     "id": "C",
+     "texto": "144"
+    },
+    {
+     "id": "D",
+     "texto": "66"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "n(n-1)/2 = 12 x 11 / 2 = 66. Este crecimiento justifica usar route reflectors o confederaciones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Scaling iBGP",
+   "subtema": "Escalado de iBGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿Cuántas sesiones iBGP necesita una malla completa de 12 routers?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "A route reflector receives a route from a nonclient peer. To which iBGP peers is it reflected?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Clients only"
+    },
+    {
+     "id": "B",
+     "texto": "Clients and nonclients"
+    },
+    {
+     "id": "C",
+     "texto": "No iBGP peers"
+    },
+    {
+     "id": "D",
+     "texto": "Nonclients only"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si la ruta viene de un cliente, se envía a clientes y no clientes. Las aprendidas por eBGP van a todos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Scaling iBGP",
+   "subtema": "Escalado de iBGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un route reflector recibe una ruta de un vecino que no es cliente. ¿A qué vecinos iBGP la refleja?",
+    "opciones": {
+     "A": "Solo a los clientes",
+     "B": "A clientes y no clientes",
+     "C": "A ningún vecino iBGP",
+     "D": "Solo a los no clientes"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "Which SR OS configuration turns a router into a route reflector for a group of peers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "cluster with a cluster ID in the group"
+    },
+    {
+     "id": "B",
+     "texto": "confederation with the member AS list"
+    },
+    {
+     "id": "C",
+     "texto": "next-hop-self on each of the clients"
+    },
+    {
+     "id": "D",
+     "texto": "type external in the group of clients"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Solo se configura en el reflector; los clientes no saben que lo son. El cluster ID suele ser la dirección system.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Scaling iBGP",
+   "subtema": "Escalado de iBGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿Qué configuración de SR OS convierte a un router en route reflector de un grupo de vecinos?",
+    "opciones": {
+     "A": "cluster con un cluster ID en el grupo",
+     "B": "confederation con la lista de AS miembros",
+     "C": "next-hop-self en cada cliente",
+     "D": "type external en el grupo de clientes"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "Which attribute does a route reflector add so that a router can detect that it receives its own route again?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Originator ID"
+    },
+    {
+     "id": "B",
+     "texto": "Aggregator"
+    },
+    {
+     "id": "C",
+     "texto": "Local preference"
+    },
+    {
+     "id": "D",
+     "texto": "Atomic aggregate"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Contiene el router ID de quien originó la ruta en el AS. Cluster list detecta bucles entre reflectores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Scaling iBGP",
+   "subtema": "Escalado de iBGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿Qué atributo agrega un route reflector para que un router detecte que recibe de nuevo su propia ruta?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "In a confederation, how are the member AS numbers shown to an external AS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They appear as communities of the route"
+    },
+    {
+     "id": "B",
+     "texto": "They are visible only in the cluster list"
+    },
+    {
+     "id": "C",
+     "texto": "They appear in the AS path in reverse order"
+    },
+    {
+     "id": "D",
+     "texto": "They are replaced by the confederation AS"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al salir se quitan los segmentos de confederación del AS path y se agrega el AS de la confederación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Scaling iBGP",
+   "subtema": "Escalado de iBGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "En una confederación, ¿cómo ve un AS externo los AS miembros?",
+    "opciones": {
+     "A": "Aparecen como communities de la ruta",
+     "B": "Se ven solo en la cluster list",
+     "C": "Aparecen en el AS path en orden inverso",
+     "D": "Se reemplazan por el AS de la confederación"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "With one route reflector, a client learns only one of the two exits to a prefix. Which feature lets the reflector advertise the two paths?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Add-paths"
+    },
+    {
+     "id": "B",
+     "texto": "Route refresh"
+    },
+    {
+     "id": "C",
+     "texto": "Route damping"
+    },
+    {
+     "id": "D",
+     "texto": "Remove-private"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Add-paths agrega un identificador de camino al NLRI y se negocia en ambos vecinos. Habilita ECMP o un respaldo precalculado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced BGP Features",
+   "subtema": "Funciones avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Con un route reflector, un cliente aprende solo una de las dos salidas a un prefijo. ¿Qué función permite que el reflector anuncie las dos?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "What does BGP route damping do with a prefix whose penalty goes above the suppress threshold?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It closes the session that sent the prefix"
+    },
+    {
+     "id": "B",
+     "texto": "It stops using it until the penalty decays"
+    },
+    {
+     "id": "C",
+     "texto": "It lowers its local preference to zero"
+    },
+    {
+     "id": "D",
+     "texto": "It advertises it with a longer AS path"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La penalidad baja a la mitad en cada half-life. Se vuelve a usar cuando cae por debajo del umbral de reutilización o vence el tiempo máximo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced BGP Features",
+   "subtema": "Funciones avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿Qué hace el damping de BGP con un prefijo cuya penalidad supera el umbral de supresión?",
+    "opciones": {
+     "A": "Cierra la sesión que envió el prefijo",
+     "B": "Deja de usarlo hasta que baje la penalidad",
+     "C": "Baja su local preference a cero",
+     "D": "Lo anuncia con un AS path más largo"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "Which mechanism lets a router apply a changed import policy without closing the session and without storing all received routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Graceful restart"
+    },
+    {
+     "id": "B",
+     "texto": "Peer tracking"
+    },
+    {
+     "id": "C",
+     "texto": "Route aggregation"
+    },
+    {
+     "id": "D",
+     "texto": "Route refresh"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El router pide al vecino que reenvíe sus rutas. La capacidad se negocia en el mensaje OPEN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced BGP Features",
+   "subtema": "Funciones avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo permite aplicar una política import modificada sin cerrar la sesión ni guardar todas las rutas recibidas?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "A provider blackholes traffic toward an attacked /32 at its edge. What is usually sent through BGP to trigger it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The /32 with a local preference of zero"
+    },
+    {
+     "id": "B",
+     "texto": "A default route with a very long AS path"
+    },
+    {
+     "id": "C",
+     "texto": "The /32 with an agreed community"
+    },
+    {
+     "id": "D",
+     "texto": "A withdrawal of the whole address block"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los routers de borde asocian esa community con un next hop que apunta a una ruta blackhole. Es el RTBH.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced BGP Features",
+   "subtema": "Funciones avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un proveedor descarta en el borde el tráfico hacia un /32 atacado. ¿Qué se envía normalmente por BGP para activarlo?",
+    "opciones": {
+     "A": "El /32 con local preference cero",
+     "B": "Una ruta por defecto con AS path muy largo",
+     "C": "El /32 con una community acordada",
+     "D": "Una retirada de todo el bloque de direcciones"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "Which feature keeps forwarding traffic with the last known routes while the BGP process of a peer restarts?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Fast external failover"
+    },
+    {
+     "id": "B",
+     "texto": "Route refresh"
+    },
+    {
+     "id": "C",
+     "texto": "Graceful restart"
+    },
+    {
+     "id": "D",
+     "texto": "Outbound route filtering"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El router que ayuda marca las rutas como stale hasta recibir el End-of-RIB o hasta que vence el temporizador.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced BGP Features",
+   "subtema": "Funciones avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿Qué función sigue reenviando tráfico con las últimas rutas conocidas mientras se reinicia el proceso BGP de un vecino?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0042",
+   "numero": 42,
+   "tipo": "multiple",
+   "enunciado": "Which two attributes are well-known mandatory in every BGP update that carries IPv4 routes? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Local-Pref"
+    },
+    {
+     "id": "B",
+     "texto": "Atomic-Aggregate"
+    },
+    {
+     "id": "C",
+     "texto": "Communities"
+    },
+    {
+     "id": "D",
+     "texto": "Origin"
+    },
+    {
+     "id": "E",
+     "texto": "AS-Path"
+    }
+   ],
+   "correctas": [
+    "D",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "El tercero es Next-Hop. Local-Pref y Atomic-Aggregate son well-known discretionary.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Inter-domain Routing and BGP Overview",
+   "subtema": "BGP y sistemas autónomos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "¿Qué dos atributos son well-known mandatory en toda actualización BGP con rutas IPv4? (Elige dos.)"
+   }
+  },
+  {
+   "id": "4A0-102-P-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "A stub AS has one link to one provider and no need for traffic policies. Which design is the simplest?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A confederation with the provider"
+    },
+    {
+     "id": "B",
+     "texto": "iBGP between the customer and the ISP"
+    },
+    {
+     "id": "C",
+     "texto": "A default route, without BGP"
+    },
+    {
+     "id": "D",
+     "texto": "eBGP with the full Internet table"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin alternativas de salida, BGP no aporta nada. El proveedor puede originar el prefijo del cliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Inter-domain Routing and BGP Overview",
+   "subtema": "BGP y sistemas autónomos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un AS stub tiene un enlace a un único proveedor y no necesita políticas de tráfico. ¿Qué diseño es el más simple?",
+    "opciones": {
+     "A": "Una confederación con el proveedor",
+     "B": "iBGP entre el cliente y el ISP",
+     "C": "Una ruta por defecto, sin BGP",
+     "D": "eBGP con la tabla completa de Internet"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "A router has eBGP on the interface address and iBGP on the system address. In which state does a peer remain if no route to its address exists?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Active or Connect"
+    },
+    {
+     "id": "B",
+     "texto": "Established"
+    },
+    {
+     "id": "C",
+     "texto": "OpenConfirm"
+    },
+    {
+     "id": "D",
+     "texto": "OpenSent"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin ruta no se puede abrir la sesión TCP. El vecino alterna entre los estados previos a OpenSent.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. BGP in SR OS",
+   "subtema": "BGP en SR OS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un router tiene eBGP por la interfaz e iBGP por la dirección system. ¿En qué estado queda un vecino si no hay ruta a su dirección?",
+    "opciones": {
+     "A": "Active o Connect"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "An OPEN message is rejected because the peer-as value is wrong. Which message ends the attempt?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ROUTE-REFRESH"
+    },
+    {
+     "id": "B",
+     "texto": "NOTIFICATION"
+    },
+    {
+     "id": "C",
+     "texto": "UPDATE"
+    },
+    {
+     "id": "D",
+     "texto": "KEEPALIVE"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "NOTIFICATION lleva el código y el subcódigo del error, y después se cierra la conexión TCP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. BGP in SR OS",
+   "subtema": "BGP en SR OS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un mensaje OPEN se rechaza porque el valor de peer-as es incorrecto. ¿Qué mensaje termina el intento?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "A router has an internal OSPF route and an iBGP route to the same prefix, with default preferences. Which one is used for forwarding?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The one learned first"
+    },
+    {
+     "id": "B",
+     "texto": "The two, with ECMP"
+    },
+    {
+     "id": "C",
+     "texto": "The iBGP route"
+    },
+    {
+     "id": "D",
+     "texto": "The OSPF route"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OSPF interna tiene preferencia 10 y BGP 170. En SR OS gana el valor menor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. BGP in SR OS",
+   "subtema": "BGP en SR OS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un router tiene una ruta OSPF interna y una iBGP al mismo prefijo, con preferencias por defecto. ¿Cuál se usa para reenviar?",
+    "opciones": {
+     "A": "La primera que se aprendió",
+     "B": "Las dos, con ECMP",
+     "C": "La ruta iBGP",
+     "D": "La ruta OSPF"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "IS-IS routes and static routes need the same export action. How is the policy written?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "One prefix list that includes the protocol names"
+    },
+    {
+     "id": "B",
+     "texto": "One policy with no from criteria and action reject"
+    },
+    {
+     "id": "C",
+     "texto": "One entry for each protocol, with the same action"
+    },
+    {
+     "id": "D",
+     "texto": "One entry that requires the two protocols at once"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada entrada compara un protocolo en from. Las condiciones dentro de una misma entrada se combinan con AND.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Routing Policy",
+   "subtema": "Políticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Las rutas de IS-IS y las estáticas necesitan la misma acción de exportación. ¿Cómo se escribe la política?",
+    "opciones": {
+     "A": "Una prefix-list con los nombres de protocolo",
+     "B": "Una política sin criterios from y con reject",
+     "C": "Una entrada por protocolo, con la misma acción",
+     "D": "Una entrada que exige los dos protocolos a la vez"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "An AS path regular expression must match only routes originated by the directly connected AS 65020. Which one fits on SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "\".* 65020\""
+    },
+    {
+     "id": "B",
+     "texto": "\"65020\""
+    },
+    {
+     "id": "C",
+     "texto": "\".* 65020 .*\""
+    },
+    {
+     "id": "D",
+     "texto": "\"65020 .*\""
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En SR OS cada término es un número de AS completo y la expresión cubre todo el AS path. \".* 65020\" admite otros AS antes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Routing Policy",
+   "subtema": "Políticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Una expresión de AS path debe coincidir solo con rutas originadas por el AS vecino 65020. ¿Cuál sirve en SR OS?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "A policy sets a community with \"community add\". What happens to the communities that the route already has?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They are deleted, and the new one is set"
+    },
+    {
+     "id": "B",
+     "texto": "They are moved to the extended communities"
+    },
+    {
+     "id": "C",
+     "texto": "They are kept, and the new one is added"
+    },
+    {
+     "id": "D",
+     "texto": "They are kept only when the peer is internal"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "replace deja solo las nuevas y remove quita las indicadas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Routing Policy",
+   "subtema": "Políticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Una política usa \"community add\". ¿Qué pasa con las comunidades que la ruta ya tiene?",
+    "opciones": {
+     "A": "Se borran y queda solo la nueva",
+     "B": "Pasan a las comunidades extendidas",
+     "C": "Se conservan y se agrega la nueva",
+     "D": "Se conservan solo si el vecino es interno"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "AS 65001 advertises an aggregate and wants to hide its more specific routes from eBGP peers. Which option of the aggregate does it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "black-hole"
+    },
+    {
+     "id": "B",
+     "texto": "as-set"
+    },
+    {
+     "id": "C",
+     "texto": "aggregator"
+    },
+    {
+     "id": "D",
+     "texto": "summary-only"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El agregado se activa si existe al menos una ruta más específica. summary-only suprime el anuncio de esas rutas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Routing Policy",
+   "subtema": "Políticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "El AS 65001 anuncia un agregado y quiere ocultar las rutas más específicas a sus vecinos eBGP. ¿Qué opción del agregado lo hace?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "Two route reflectors serve the same clients and use different cluster IDs. What is the effect compared with the same cluster ID?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The clients must peer with only one of them"
+    },
+    {
+     "id": "B",
+     "texto": "Each RR keeps the routes from the other RR"
+    },
+    {
+     "id": "C",
+     "texto": "The clients see a loop and reset the session"
+    },
+    {
+     "id": "D",
+     "texto": "The two RRs stop reflecting to the clients"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con el mismo cluster ID, cada RR descarta las rutas reflejadas por el otro al ver su propio valor en el cluster list.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Scaling iBGP",
+   "subtema": "Escalar iBGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Dos route reflectors atienden a los mismos clientes con cluster ID distintos. ¿Qué efecto tiene frente a usar el mismo?",
+    "opciones": {
+     "A": "Los clientes deben tener sesión con uno solo",
+     "B": "Cada RR conserva las rutas que llegan del otro",
+     "C": "Los clientes ven un bucle y reinician la sesión",
+     "D": "Los dos RR dejan de reflejar a los clientes"
+    }
+   }
+  },
+  {
+   "id": "4A0-102-P-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "Inside a confederation, which attribute is kept unchanged between member ASs, unlike normal eBGP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Cluster-List"
+    },
+    {
+     "id": "B",
+     "texto": "Local-Pref"
+    },
+    {
+     "id": "C",
+     "texto": "Originator-ID"
+    },
+    {
+     "id": "D",
+     "texto": "Weight"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En las sesiones entre miembros también se conservan el MED y, por defecto, el next hop.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Scaling iBGP",
+   "subtema": "Escalar iBGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Dentro de una confederación, ¿qué atributo se mantiene entre los AS miembros, a diferencia de eBGP normal?"
+   }
+  },
+  {
+   "id": "4A0-102-P-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "An SR OS router learns the best route through iBGP, but has its own eBGP route to the prefix. By default, what does it advertise to its iBGP peers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The external route"
+    },
+    {
+     "id": "B",
+     "texto": "A default route"
+    },
+    {
+     "id": "C",
+     "texto": "The two routes"
+    },
+    {
+     "id": "D",
+     "texto": "Nothing for this prefix"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Solo se anuncia la mejor ruta y las iBGP no se reenvían por iBGP. advertise-external permite anunciar la mejor ruta externa como respaldo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Advanced BGP Features",
+   "subtema": "Funciones avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-102"
+   },
+   "es": {
+    "enunciado": "Un router SR OS elige una ruta iBGP como mejor y tiene además una ruta eBGP al prefijo. Por defecto, ¿qué anuncia a sus vecinos iBGP?",
+    "opciones": {
+     "A": "La ruta externa",
+     "B": "Una ruta por defecto",
+     "C": "Las dos rutas",
+     "D": "Nada para ese prefijo"
+    }
+   }
+  }
+ ]
+}

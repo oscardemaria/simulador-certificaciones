@@ -1,0 +1,1880 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "4A0-D03-P",
+  "titulo": "Nokia SR Linux EVPN and DCI 4A0-D03 (banco propio según el temario)",
+  "fuente": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03",
+  "puntajeAprobacion": 80,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 40,
+  "nota": "El examen real tiene 40 preguntas y 90 minutos. Nokia no publica el puntaje de corte; se usa 80 % como referencia. No contiene preguntas de la práctica oficial.",
+  "temas": [
+   {
+    "tema": "1. EVPN on SR Linux",
+    "peso": 8
+   },
+   {
+    "tema": "2. Layer 2 EVPN",
+    "peso": 9
+   },
+   {
+    "tema": "3. Layer 3 EVPN",
+    "peso": 9
+   },
+   {
+    "tema": "4. Multi-homing",
+    "peso": 9
+   },
+   {
+    "tema": "5. Data Center Interconnect",
+    "peso": 5
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "4A0-D03-P-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "Why is EVPN used in a data center fabric instead of VXLAN with flood-and-learn?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "VXLAN needs no underlay with EVPN"
+    },
+    {
+     "id": "B",
+     "texto": "Hosts are learned through BGP updates"
+    },
+    {
+     "id": "C",
+     "texto": "Leafs no longer need a MAC table"
+    },
+    {
+     "id": "D",
+     "texto": "EVPN frames are smaller than VXLAN"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EVPN anuncia MAC e IP por BGP. Reduce la inundación y habilita multihoming y enrutamiento distribuido.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. EVPN on SR Linux",
+   "subtema": "EVPN en SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Por qué se usa EVPN en un fabric en lugar de VXLAN con inundación y aprendizaje?",
+    "opciones": {
+     "A": "VXLAN no necesita underlay con EVPN",
+     "B": "Los equipos se conocen por updates BGP",
+     "C": "Los leafs ya no necesitan tabla MAC",
+     "D": "Las tramas EVPN son menores que VXLAN"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "Which address is the source of the VXLAN tunnels on an SR Linux leaf?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The IPv4 address of system0.0"
+    },
+    {
+     "id": "B",
+     "texto": "The address of the uplink"
+    },
+    {
+     "id": "C",
+     "texto": "The address of mgmt0.0"
+    },
+    {
+     "id": "D",
+     "texto": "The address of the IRB"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se anuncia en el underlay a todos los leafs y se usa como VTEP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. EVPN on SR Linux",
+   "subtema": "EVPN en SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Qué dirección es el origen de los túneles VXLAN en un leaf SR Linux?",
+    "opciones": {
+     "A": "La IPv4 de system0.0",
+     "B": "La dirección del uplink",
+     "C": "La dirección de mgmt0.0",
+     "D": "La dirección de la IRB"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "Spines act as route reflectors for EVPN. Do they need the MAC-VRFs of the tenants?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Yes, one MAC-VRF for each leaf"
+    },
+    {
+     "id": "B",
+     "texto": "No, they only reflect the EVPN routes"
+    },
+    {
+     "id": "C",
+     "texto": "Yes, but only the ones with an IRB"
+    },
+    {
+     "id": "D",
+     "texto": "No, because they translate the VNI"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Solo reflejan las rutas y enrutan los paquetes VXLAN por su encabezado IP externo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. EVPN on SR Linux",
+   "subtema": "EVPN en SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Los spines son route reflectors de EVPN. ¿Necesitan las MAC-VRF de los clientes?",
+    "opciones": {
+     "A": "Sí, una MAC-VRF por leaf",
+     "B": "No, solo reflejan las rutas EVPN",
+     "C": "Sí, pero solo las que tienen IRB",
+     "D": "No, porque traducen el VNI"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Under which protocol context of a network instance are evi and vxlan-interface set for EVPN in SR Linux?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "bgp-evpn"
+    },
+    {
+     "id": "B",
+     "texto": "bgp-vpn"
+    },
+    {
+     "id": "C",
+     "texto": "directly-connected"
+    },
+    {
+     "id": "D",
+     "texto": "isis"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En bgp-vpn se definen el RD y los route targets, si no se derivan automáticamente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. EVPN on SR Linux",
+   "subtema": "EVPN en SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿En qué contexto de protocolo de una network-instance se configuran evi y vxlan-interface para EVPN en SR Linux?"
+   }
+  },
+  {
+   "id": "4A0-D03-P-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "EVI 100 is configured without an explicit RD. How does SR Linux build it by default?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "From the hostname and the AS"
+    },
+    {
+     "id": "B",
+     "texto": "From the MAC and the VLAN"
+    },
+    {
+     "id": "C",
+     "texto": "From the system IP and the EVI"
+    },
+    {
+     "id": "D",
+     "texto": "From the VNI and the port"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El formato es <ip>:<evi>. El route target automático es <AS>:<evi>, por lo que en eBGP con distintos AS hay que fijarlo a mano.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. EVPN on SR Linux",
+   "subtema": "EVPN en SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Se configura EVI 100 sin un RD explícito. ¿Cómo lo arma SR Linux por defecto?",
+    "opciones": {
+     "A": "Con el hostname y el AS",
+     "B": "Con la MAC y la VLAN",
+     "C": "Con la IP system y el EVI",
+     "D": "Con el VNI y el puerto"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "Leafs use different AS numbers and automatic route targets. MAC routes arrive, but they are not imported. Why?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The EVPN family does not work between ASs"
+    },
+    {
+     "id": "B",
+     "texto": "The automatic RT includes the local AS number"
+    },
+    {
+     "id": "C",
+     "texto": "The automatic RT includes the port number"
+    },
+    {
+     "id": "D",
+     "texto": "The VXLAN interface needs a different VNI"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El route target automático es <AS>:<evi>. Se corrige configurando el mismo valor en todos o usando un AS común para el overlay.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. EVPN on SR Linux",
+   "subtema": "EVPN en SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Los leafs usan AS distintos y route targets automáticos. Las rutas MAC llegan, pero no se importan. ¿Por qué?",
+    "opciones": {
+     "A": "La familia EVPN no funciona entre AS",
+     "B": "El RT automático incluye el AS local",
+     "C": "El RT automático incluye el número de puerto",
+     "D": "La interfaz VXLAN necesita otro VNI"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "Which command checks the EVPN routes that were received on SR Linux?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show network-instance default protocols bgp routes evpn route-type summary"
+    },
+    {
+     "id": "B",
+     "texto": "show interface ethernet-1/1 detail"
+    },
+    {
+     "id": "C",
+     "texto": "show system network-instance summary"
+    },
+    {
+     "id": "D",
+     "texto": "show network-instance default route-table ipv4-unicast summary"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se puede ver por tipo de ruta o el resumen. La sesión se verifica con show network-instance default protocols bgp neighbor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. EVPN on SR Linux",
+   "subtema": "EVPN en SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Qué comando revisa las rutas EVPN recibidas en SR Linux?"
+   }
+  },
+  {
+   "id": "4A0-D03-P-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "Which subinterface type connects a server VLAN to a MAC-VRF?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "tunnel"
+    },
+    {
+     "id": "B",
+     "texto": "bridged"
+    },
+    {
+     "id": "C",
+     "texto": "routed"
+    },
+    {
+     "id": "D",
+     "texto": "loopback"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las subinterfaces routed se usan en default o ip-vrf. La VLAN se indica en vlan encap.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Layer 2 EVPN",
+   "subtema": "EVPN de capa 2",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de subinterfaz conecta la VLAN de un servidor con una MAC-VRF?"
+   }
+  },
+  {
+   "id": "4A0-D03-P-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "A leaf learns a MAC on a local port. Where does it appear on a remote leaf?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In the ARP table, as an incomplete entry"
+    },
+    {
+     "id": "B",
+     "texto": "In the MAC table, with a VXLAN destination"
+    },
+    {
+     "id": "C",
+     "texto": "In the MAC table, on a local access port"
+    },
+    {
+     "id": "D",
+     "texto": "In the IPv4 table, as a static host route"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La ruta tipo 2 la instala en la tabla MAC con destino el VTEP y VNI del leaf que la anunció.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Layer 2 EVPN",
+   "subtema": "EVPN de capa 2",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Un leaf aprende una MAC en un puerto local. ¿Dónde aparece en un leaf remoto?",
+    "opciones": {
+     "A": "En la tabla ARP, como entrada incompleta",
+     "B": "En la tabla MAC, con destino VXLAN",
+     "C": "En la tabla MAC, en un puerto de acceso local",
+     "D": "En la tabla IPv4, como ruta estática de host"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "What do IMET routes create in a MAC-VRF of SR Linux?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The list of VTEPs for BUM traffic"
+    },
+    {
+     "id": "B",
+     "texto": "The list of members of a LAG"
+    },
+    {
+     "id": "C",
+     "texto": "The list of gateways of the subnet"
+    },
+    {
+     "id": "D",
+     "texto": "The list of protected MAC addresses"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada IMET agrega un VTEP a la lista. Se usa replicación en el ingreso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Layer 2 EVPN",
+   "subtema": "EVPN de capa 2",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Qué crean las rutas IMET en una MAC-VRF de SR Linux?",
+    "opciones": {
+     "A": "La lista de VTEP para tráfico BUM",
+     "B": "La lista de miembros de un LAG",
+     "C": "La lista de gateways de la subred",
+     "D": "La lista de MAC protegidas"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "A server moves to another leaf. Which value makes the new location win?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A higher local VLAN identifier"
+    },
+    {
+     "id": "B",
+     "texto": "A lower route distinguisher number"
+    },
+    {
+     "id": "C",
+     "texto": "A lower VXLAN network identifier"
+    },
+    {
+     "id": "D",
+     "texto": "A higher MAC mobility sequence number"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La community MAC mobility lleva el número. El leaf anterior retira su ruta al ver uno mayor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Layer 2 EVPN",
+   "subtema": "EVPN de capa 2",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Un servidor se muda a otro leaf. ¿Qué valor hace que gane la nueva ubicación?",
+    "opciones": {
+     "A": "Un identificador de VLAN local mayor",
+     "B": "Un route distinguisher menor",
+     "C": "Un identificador VXLAN menor",
+     "D": "Un número de secuencia de MAC mobility mayor"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "By default in SR Linux, how many moves within the 3-minute window make a MAC a duplicate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "5"
+    },
+    {
+     "id": "B",
+     "texto": "50"
+    },
+    {
+     "id": "C",
+     "texto": "2"
+    },
+    {
+     "id": "D",
+     "texto": "10"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se ajusta en mac-duplication con num-moves y monitoring-window.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Layer 2 EVPN",
+   "subtema": "EVPN de capa 2",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Por defecto en SR Linux, ¿cuántos movimientos en la ventana de 3 minutos hacen que una MAC sea duplicada?"
+   }
+  },
+  {
+   "id": "4A0-D03-P-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "A MAC is declared duplicate and the action is oper-down. What does SR Linux do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It drops every new MAC"
+    },
+    {
+     "id": "B",
+     "texto": "It brings the subinterface down"
+    },
+    {
+     "id": "C",
+     "texto": "It deletes the entire MAC-VRF"
+    },
+    {
+     "id": "D",
+     "texto": "It restarts the BGP session"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "stop-learning (por defecto) solo congela la MAC. blackhole descarta el tráfico desde y hacia ella.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Layer 2 EVPN",
+   "subtema": "EVPN de capa 2",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Una MAC se declara duplicada y la acción es oper-down. ¿Qué hace SR Linux?",
+    "opciones": {
+     "A": "Descarta toda MAC nueva",
+     "B": "Baja la subinterfaz",
+     "C": "Elimina toda la MAC-VRF",
+     "D": "Reinicia la sesión BGP"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "Another host starts using the IP address of a server. Which function detects this in an EVPN MAC-VRF?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "BFD on the underlay neighbors"
+    },
+    {
+     "id": "B",
+     "texto": "Storm control on the access port"
+    },
+    {
+     "id": "C",
+     "texto": "Local bias on the Ethernet segment"
+    },
+    {
+     "id": "D",
+     "texto": "Proxy-ARP with IP duplication detection"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Proxy-ARP observa los cambios de MAC de una misma IP y puede marcarla como duplicada (anti-spoofing).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Layer 2 EVPN",
+   "subtema": "EVPN de capa 2",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Otro equipo empieza a usar la IP de un servidor. ¿Qué función lo detecta en una MAC-VRF con EVPN?",
+    "opciones": {
+     "A": "BFD en los vecinos del underlay",
+     "B": "Storm control en el puerto de acceso",
+     "C": "Local bias en el Ethernet segment",
+     "D": "Proxy-ARP con detección de IP duplicada"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "How can the MAC address of a firewall be fixed so that it cannot be learned on another port?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With a second IRB in the MAC-VRF"
+    },
+    {
+     "id": "B",
+     "texto": "With a static route in the IP-VRF"
+    },
+    {
+     "id": "C",
+     "texto": "With a longer aging time in the MAC-VRF"
+    },
+    {
+     "id": "D",
+     "texto": "With a static MAC in the MAC-VRF"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se anuncia por EVPN con el bit sticky, por lo que los demás leafs también la protegen.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Layer 2 EVPN",
+   "subtema": "EVPN de capa 2",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Cómo se fija la MAC de un firewall para que no se aprenda en otro puerto?",
+    "opciones": {
+     "A": "Con una segunda IRB en la MAC-VRF",
+     "B": "Con una ruta estática en la IP-VRF",
+     "C": "Con un tiempo de aging más largo",
+     "D": "Con una MAC estática en la MAC-VRF"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "All leafs have an IRB with the same IP and the same MAC for a subnet. What is this called?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Floating static"
+    },
+    {
+     "id": "B",
+     "texto": "Sticky gateway"
+    },
+    {
+     "id": "C",
+     "texto": "Anycast gateway"
+    },
+    {
+     "id": "D",
+     "texto": "Proxy gateway"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En SR Linux se marca la IP con anycast-gw true. El equipo conserva su gateway al moverse.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 3 EVPN",
+   "subtema": "EVPN de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Todos los leafs tienen una IRB con la misma IP y la misma MAC para una subred. ¿Cómo se llama?",
+    "opciones": {
+     "A": "Estática flotante",
+     "B": "Gateway sticky",
+     "C": "Gateway anycast",
+     "D": "Gateway proxy"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "In the asymmetric model, which leaf routes a packet between two subnets?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only the ingress leaf"
+    },
+    {
+     "id": "B",
+     "texto": "The spine that is nearest"
+    },
+    {
+     "id": "C",
+     "texto": "The ingress and the egress leaf"
+    },
+    {
+     "id": "D",
+     "texto": "Only the egress leaf"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El leaf de entrada enruta y envía por el VNI de la MAC-VRF de destino. El de salida solo conmuta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 3 EVPN",
+   "subtema": "EVPN de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "En el modelo asimétrico, ¿qué leaf enruta un paquete entre dos subredes?",
+    "opciones": {
+     "A": "Solo el leaf de entrada",
+     "B": "El spine más cercano",
+     "C": "El de entrada y el de salida",
+     "D": "Solo el leaf de salida"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Which model scales better when most subnets exist on only a few leafs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The flood model, with type 3 routes"
+    },
+    {
+     "id": "B",
+     "texto": "The single-active model, with type 4 routes"
+    },
+    {
+     "id": "C",
+     "texto": "The asymmetric model, with type 2 routes"
+    },
+    {
+     "id": "D",
+     "texto": "The symmetric model, with type 5 routes"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada leaf configura solo sus MAC-VRF locales y llega a las demás por la IP-VRF.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 3 EVPN",
+   "subtema": "EVPN de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Qué modelo escala mejor si la mayoría de las subredes existe solo en pocos leafs?",
+    "opciones": {
+     "A": "El modelo de inundación, con rutas tipo 3",
+     "B": "El modelo single-active, con rutas tipo 4",
+     "C": "El modelo asimétrico, con rutas tipo 2",
+     "D": "El modelo simétrico, con rutas tipo 5"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "Which vxlan-interface type is attached to an IP-VRF for the symmetric model in SR Linux?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "routed"
+    },
+    {
+     "id": "B",
+     "texto": "multicast"
+    },
+    {
+     "id": "C",
+     "texto": "anycast"
+    },
+    {
+     "id": "D",
+     "texto": "bridged"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En las MAC-VRF se usa el tipo bridged. Las dos se crean en un tunnel-interface.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 3 EVPN",
+   "subtema": "EVPN de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de vxlan-interface se asocia a una IP-VRF en el modelo simétrico de SR Linux?"
+   }
+  },
+  {
+   "id": "4A0-D03-P-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "A type 5 route for 10.1.0.0/24 arrives with a router MAC in an extended community. What is this MAC used for?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "As source MAC of all hosts in the subnet"
+    },
+    {
+     "id": "B",
+     "texto": "As inner destination MAC toward that leaf"
+    },
+    {
+     "id": "C",
+     "texto": "As the key to elect the designated forwarder"
+    },
+    {
+     "id": "D",
+     "texto": "As the identifier of the Ethernet segment"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En interface-less con VXLAN, la trama interna necesita una MAC destino. Es la del leaf que anuncia el prefijo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 3 EVPN",
+   "subtema": "EVPN de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Llega una ruta tipo 5 para 10.1.0.0/24 con una router MAC en una community extendida. ¿Para qué se usa?",
+    "opciones": {
+     "A": "Como MAC origen de los equipos de la subred",
+     "B": "Como MAC destino interna hacia ese leaf",
+     "C": "Como clave para elegir el designated forwarder",
+     "D": "Como identificador del Ethernet segment"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "A subnet is stretched over leafs 1 and 2. Remote leafs send traffic for a host on leaf 2 to leaf 1. What makes the routing more precise?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Advertising a default route from leaf 1"
+    },
+    {
+     "id": "B",
+     "texto": "Increasing the ECMP limit of the spines"
+    },
+    {
+     "id": "C",
+     "texto": "Disabling the anycast gateway on leaf 2"
+    },
+    {
+     "id": "D",
+     "texto": "Advertising host routes (/32) by EVPN"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con rutas de host /32 generadas desde ARP/ND, los remotos eligen el leaf donde está el equipo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 3 EVPN",
+   "subtema": "EVPN de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Una subred está extendida en los leafs 1 y 2. Los leafs remotos envían a leaf 1 el tráfico de un equipo del leaf 2. ¿Qué hace más preciso el enrutamiento?",
+    "opciones": {
+     "A": "Anunciar una ruta por defecto desde leaf 1",
+     "B": "Aumentar el límite de ECMP en los spines",
+     "C": "Desactivar el gateway anycast en leaf 2",
+     "D": "Anunciar rutas de host (/32) por EVPN"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "A firewall connected to a leaf runs BGP with the IP-VRF. How do its routes reach the other leafs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "As routes of the underlay"
+    },
+    {
+     "id": "B",
+     "texto": "As EVPN type 3 routes"
+    },
+    {
+     "id": "C",
+     "texto": "As EVPN type 5 routes"
+    },
+    {
+     "id": "D",
+     "texto": "As static routes on each leaf"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es el peering PE-CE. Los atributos, como AS path y communities, pueden propagarse a través de EVPN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 3 EVPN",
+   "subtema": "EVPN de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Un firewall conectado a un leaf usa BGP con la IP-VRF. ¿Cómo llegan sus rutas a los demás leafs?",
+    "opciones": {
+     "A": "Como rutas del underlay",
+     "B": "Como rutas EVPN tipo 3",
+     "C": "Como rutas EVPN tipo 5",
+     "D": "Como estáticas en cada leaf"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "Which command verifies that a remote prefix is installed in IP-VRF RED?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show network-instance RED route-table"
+    },
+    {
+     "id": "B",
+     "texto": "show system lldp neighbor"
+    },
+    {
+     "id": "C",
+     "texto": "show network-instance default interfaces"
+    },
+    {
+     "id": "D",
+     "texto": "show network-instance RED bridge-table"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las rutas de EVPN aparecen con tipo bgp-evpn y un next hop resuelto en un túnel VXLAN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 3 EVPN",
+   "subtema": "EVPN de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Qué comando verifica que un prefijo remoto esté instalado en la IP-VRF RED?"
+   }
+  },
+  {
+   "id": "4A0-D03-P-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "How does a server connect to two leafs in all-active mode?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With one BGP session to each of the leafs"
+    },
+    {
+     "id": "B",
+     "texto": "With one link and a spanning tree backup"
+    },
+    {
+     "id": "C",
+     "texto": "With one LAG that ends on the two leafs"
+    },
+    {
+     "id": "D",
+     "texto": "With two IP addresses in different subnets"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los leafs usan el mismo system-id-mac y admin-key de LACP en su LAG, y el mismo ESI.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Cómo se conecta un servidor a dos leafs en modo all-active?",
+    "opciones": {
+     "A": "Con una sesión BGP a cada leaf",
+     "B": "Con un enlace y respaldo por spanning tree",
+     "C": "Con un LAG que termina en los dos leafs",
+     "D": "Con dos IP en subredes distintas"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "What must be equal on the two leafs that share an Ethernet segment?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The system address"
+    },
+    {
+     "id": "B",
+     "texto": "The ESI"
+    },
+    {
+     "id": "C",
+     "texto": "The route distinguisher"
+    },
+    {
+     "id": "D",
+     "texto": "The port number"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con el ESI y las rutas tipo 4, los leafs se reconocen. Las direcciones system son distintas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Qué debe ser igual en los dos leafs que comparten un Ethernet segment?",
+    "opciones": {
+     "A": "La dirección system",
+     "B": "El ESI",
+     "C": "El route distinguisher",
+     "D": "El número de puerto"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "Which mechanism prevents loops of BUM traffic in VXLAN multihoming, where no ESI label exists?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Mass withdrawal"
+    },
+    {
+     "id": "B",
+     "texto": "Local bias"
+    },
+    {
+     "id": "C",
+     "texto": "MAC pinning"
+    },
+    {
+     "id": "D",
+     "texto": "Route damping"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El leaf que recibe BUM en un puerto local lo entrega a sus Ethernet segments locales. El otro reconoce el VTEP de origen y no lo devuelve al segmento común.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Qué mecanismo evita bucles de tráfico BUM en multihoming con VXLAN, donde no existe etiqueta ESI?",
+    "opciones": {
+     "A": "Retiro masivo",
+     "B": "Local bias",
+     "C": "MAC pinning",
+     "D": "Damping de rutas"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "Which EVPN route lets the leafs of an Ethernet segment elect the designated forwarder?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type 5"
+    },
+    {
+     "id": "B",
+     "texto": "Type 4"
+    },
+    {
+     "id": "C",
+     "texto": "Type 3"
+    },
+    {
+     "id": "D",
+     "texto": "Type 1"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La elección determina quién entrega BUM al equipo en cada servicio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Qué ruta EVPN permite a los leafs de un Ethernet segment elegir el designated forwarder?",
+    "opciones": {
+     "A": "Tipo 5",
+     "B": "Tipo 4",
+     "C": "Tipo 3",
+     "D": "Tipo 1"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "What are the two uses of EVPN type 1 routes in multihoming?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Aliasing and mass withdrawal"
+    },
+    {
+     "id": "B",
+     "texto": "IP prefixes and host routes"
+    },
+    {
+     "id": "C",
+     "texto": "DF election and proxy-ARP"
+    },
+    {
+     "id": "D",
+     "texto": "Flooding lists and mobility"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La ruta por EVI permite balancear hacia todos los leafs del segmento, y la ruta por ES, retirar todas sus MAC de una vez.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Qué dos usos tienen las rutas EVPN tipo 1 en multihoming?",
+    "opciones": {
+     "A": "Aliasing y retiro masivo",
+     "B": "Prefijos IP y rutas de host",
+     "C": "Elección de DF y proxy-ARP",
+     "D": "Listas de inundación y movilidad"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "In single-active mode, the DF leaf fails. What must the other leaf do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Wait for the MAC aging time to end"
+    },
+    {
+     "id": "B",
+     "texto": "Become DF and start forwarding"
+    },
+    {
+     "id": "C",
+     "texto": "Create a second Ethernet segment"
+    },
+    {
+     "id": "D",
+     "texto": "Ask the spines to forward the frames"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se hace una nueva elección con las rutas tipo 4 que quedan y el puerto pasa a reenviar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "En modo single-active, falla el leaf DF. ¿Qué debe hacer el otro leaf?",
+    "opciones": {
+     "A": "Esperar a que venza el aging de las MAC",
+     "B": "Pasar a ser DF y comenzar a reenviar",
+     "C": "Crear un segundo Ethernet segment",
+     "D": "Pedir a los spines que reenvíen las tramas"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "Where are Ethernet segments configured in SR Linux?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In the system network-instance, under evpn"
+    },
+    {
+     "id": "B",
+     "texto": "In each MAC-VRF, under the bridge table"
+    },
+    {
+     "id": "C",
+     "texto": "In the default instance, under static routes"
+    },
+    {
+     "id": "D",
+     "texto": "In the TLS profile, under the gNMI server"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El segmento se asocia a una interfaz, por lo general un LAG, y vale para todos sus servicios.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Dónde se configuran los Ethernet segments en SR Linux?",
+    "opciones": {
+     "A": "En system network-instance, dentro de evpn",
+     "B": "En cada MAC-VRF, dentro de bridge-table",
+     "C": "En la instancia default, en rutas estáticas",
+     "D": "En el perfil TLS, dentro del servidor gNMI"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "A router is connected to two leafs in a Layer 3 multihoming design. What does IP aliasing improve?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The size of the frames that are sent to the router"
+    },
+    {
+     "id": "B",
+     "texto": "Load sharing to the two leafs from remote leafs"
+    },
+    {
+     "id": "C",
+     "texto": "The detection of the duplicated IPs in a subnet"
+    },
+    {
+     "id": "D",
+     "texto": "The number of VLANs supported by each of the leafs"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un leaf remoto que recibe el prefijo de uno solo puede balancear hacia los dos del mismo segmento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Un router se conecta a dos leafs en un diseño de multihoming de capa 3. ¿Qué mejora el IP aliasing?",
+    "opciones": {
+     "A": "El tamaño de las tramas enviadas al router",
+     "B": "El reparto de carga desde leafs remotos hacia los dos",
+     "C": "La detección de IP duplicadas en una subred",
+     "D": "La cantidad de VLAN que admite cada leaf"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "What characterizes a gateway-less interconnection between two data centers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "VXLAN tunnels go from leaf to leaf across the WAN"
+    },
+    {
+     "id": "B",
+     "texto": "Each data center uses its own spanning tree domain"
+    },
+    {
+     "id": "C",
+     "texto": "VXLAN tunnels end on a router at each of the sites"
+    },
+    {
+     "id": "D",
+     "texto": "Each server builds an IPsec tunnel to the other site"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es simple, pero los leafs de los dos sitios se conocen entre sí, lo que limita la escala y el aislamiento de fallas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Data Center Interconnect",
+   "subtema": "Interconexión de centros de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Qué caracteriza a una interconexión sin gateway entre dos centros de datos?",
+    "opciones": {
+     "A": "Los túneles VXLAN van de leaf a leaf por la WAN",
+     "B": "Cada centro usa su propio dominio de spanning tree",
+     "C": "Los túneles VXLAN terminan en un router por sitio",
+     "D": "Cada servidor crea un túnel IPsec al otro sitio"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "Which advantage does a gateway-based DCI offer?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The WAN has to support jumbo frames for VXLAN"
+    },
+    {
+     "id": "B",
+     "texto": "Each site hides its leafs behind the gateway"
+    },
+    {
+     "id": "C",
+     "texto": "Each leaf learns all the VTEPs of the other sites"
+    },
+    {
+     "id": "D",
+     "texto": "The two sites must use the same VNI values"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El gateway vuelve a anunciar las rutas con su next hop, por lo que un sitio ve al otro como un solo VTEP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Data Center Interconnect",
+   "subtema": "Interconexión de centros de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "¿Qué ventaja ofrece una DCI con gateway?",
+    "opciones": {
+     "A": "La WAN debe soportar tramas jumbo para VXLAN",
+     "B": "Cada sitio oculta sus leafs tras el gateway",
+     "C": "Cada leaf aprende todos los VTEP de otros sitios",
+     "D": "Los dos sitios deben usar los mismos VNI"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "A WAN runs EVPN-MPLS and the data center runs EVPN-VXLAN. Which role does the 7750 SR have in a Layer 2 DCI?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It works as a spine for the two data centers"
+    },
+    {
+     "id": "B",
+     "texto": "It assigns the VLANs to the servers by DHCP"
+    },
+    {
+     "id": "C",
+     "texto": "It joins VXLAN and MPLS in one EVPN-VPLS"
+    },
+    {
+     "id": "D",
+     "texto": "It converts the MAC routes into OSPF routes"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En una misma VPLS termina una instancia VXLAN y otra MPLS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Data Center Interconnect",
+   "subtema": "Interconexión de centros de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "La WAN usa EVPN-MPLS y el centro de datos, EVPN-VXLAN. ¿Qué rol cumple el 7750 SR en una DCI de capa 2?",
+    "opciones": {
+     "A": "Funciona como spine de los dos centros",
+     "B": "Asigna las VLAN a los servidores por DHCP",
+     "C": "Une VXLAN y MPLS en una VPLS EVPN",
+     "D": "Convierte las rutas MAC en rutas OSPF"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "An IP-VRF of the fabric must connect to an existing MPLS VPRN in the WAN. What does the gateway translate in the control plane?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "EVPN type 3 routes and PIM joins"
+    },
+    {
+     "id": "B",
+     "texto": "EVPN type 1 routes and static ARP"
+    },
+    {
+     "id": "C",
+     "texto": "EVPN type 4 routes and LDP labels"
+    },
+    {
+     "id": "D",
+     "texto": "EVPN type 5 routes and VPN-IPv4 routes"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Importa las rutas EVPN en la VPRN y las anuncia como VPN-IPv4, y viceversa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Data Center Interconnect",
+   "subtema": "Interconexión de centros de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Una IP-VRF del fabric debe unirse a una VPRN MPLS existente en la WAN. ¿Qué traduce el gateway en el plano de control?",
+    "opciones": {
+     "A": "Rutas EVPN tipo 3 y joins PIM",
+     "B": "Rutas EVPN tipo 1 y ARP estático",
+     "C": "Rutas EVPN tipo 4 y etiquetas LDP",
+     "D": "Rutas EVPN tipo 5 y rutas VPN-IPv4"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "Two gateways per site connect the same service to the WAN. What must the design avoid?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The use of BGP between each gateway and the WAN"
+    },
+    {
+     "id": "B",
+     "texto": "Loops of BUM traffic and of re-advertised routes"
+    },
+    {
+     "id": "C",
+     "texto": "Traffic from the servers that uses the two gateways"
+    },
+    {
+     "id": "D",
+     "texto": "The use of the same subnet on the two data centers"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se usan mecanismos como un Ethernet segment de interconexión con DF, o communities y atributos que eviten reimportar rutas propias.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Data Center Interconnect",
+   "subtema": "Interconexión de centros de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Dos gateways por sitio unen el mismo servicio con la WAN. ¿Qué debe evitar el diseño?",
+    "opciones": {
+     "A": "El uso de BGP entre cada gateway y la WAN",
+     "B": "Bucles de tráfico BUM y de rutas reanunciadas",
+     "C": "Tráfico de servidores que use los dos gateways",
+     "D": "El uso de la misma subred en los dos centros"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "EVPN sessions between leafs are Established, but no VXLAN tunnel to leaf 3 exists. What should be checked in the underlay?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The MAC table of the servers on leaf 3"
+    },
+    {
+     "id": "B",
+     "texto": "The TLS profile of the gNMI server on leaf 3"
+    },
+    {
+     "id": "C",
+     "texto": "The user roles that are configured on leaf 3"
+    },
+    {
+     "id": "D",
+     "texto": "The route to the system0 address of leaf 3"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El next hop de las rutas EVPN es el VTEP remoto. Sin una ruta hacia él, el túnel no se resuelve.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. EVPN on SR Linux",
+   "subtema": "EVPN en SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Las sesiones EVPN están Established, pero no existe túnel VXLAN hacia leaf 3. ¿Qué se revisa en el underlay?",
+    "opciones": {
+     "A": "La tabla MAC de los servidores de leaf 3",
+     "B": "El perfil TLS del servidor gNMI de leaf 3",
+     "C": "Los roles de usuario configurados en leaf 3",
+     "D": "La ruta a la dirección system0 de leaf 3"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Servers on leaf 1 and leaf 2 are in the same MAC-VRF but use VLAN 10 and VLAN 20. Can they communicate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Yes, because the VLAN has only local meaning"
+    },
+    {
+     "id": "B",
+     "texto": "Yes, but only through an IP-VRF with an IRB"
+    },
+    {
+     "id": "C",
+     "texto": "No, because each VLAN needs a different spine"
+    },
+    {
+     "id": "D",
+     "texto": "No, because the VLAN must match on all leafs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La etiqueta se quita al entrar y se agrega la del puerto de salida. Lo que une los sitios es el EVI/VNI.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Layer 2 EVPN",
+   "subtema": "EVPN de capa 2",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Servidores en leaf 1 y leaf 2 están en la misma MAC-VRF, pero usan VLAN 10 y VLAN 20. ¿Pueden comunicarse?",
+    "opciones": {
+     "A": "Sí, porque la VLAN solo tiene valor local",
+     "B": "Sí, pero solo a través de una IP-VRF con IRB",
+     "C": "No, porque cada VLAN necesita otro spine",
+     "D": "No, porque la VLAN debe coincidir en todos"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "In the asymmetric model, a leaf must route to subnet B, which has no local hosts. What does this leaf need?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An Ethernet segment for subnet B"
+    },
+    {
+     "id": "B",
+     "texto": "The MAC-VRF and the IRB of subnet B"
+    },
+    {
+     "id": "C",
+     "texto": "A static route to a host in subnet B"
+    },
+    {
+     "id": "D",
+     "texto": "A physical port in the VLAN of subnet B"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El leaf de entrada entrega el paquete en la MAC-VRF de destino, por lo que debe tenerla configurada.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Layer 3 EVPN",
+   "subtema": "EVPN de capa 3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "En el modelo asimétrico, un leaf debe enrutar hacia la subred B, que no tiene equipos locales. ¿Qué necesita ese leaf?",
+    "opciones": {
+     "A": "Un Ethernet segment para la subred B",
+     "B": "La MAC-VRF y la IRB de la subred B",
+     "C": "Una ruta estática a un equipo de la subred B",
+     "D": "Un puerto físico en la VLAN de la subred B"
+    }
+   }
+  },
+  {
+   "id": "4A0-D03-P-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "An all-active LAG to a server works on leaf 1, but leaf 2 never bundles its port. ESI values are correct. What is a likely cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The LACP system ID or key is different on leaf 2"
+    },
+    {
+     "id": "B",
+     "texto": "The server has the same MAC address on the two links"
+    },
+    {
+     "id": "C",
+     "texto": "The system0 address of leaf 2 is a different one"
+    },
+    {
+     "id": "D",
+     "texto": "The route distinguisher of leaf 2 is a different one"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El servidor debe ver un solo sistema LACP. Los dos leafs necesitan los mismos valores en su LAG.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Multi-homing",
+   "subtema": "Multihoming",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D03"
+   },
+   "es": {
+    "enunciado": "Un LAG all-active hacia un servidor funciona en leaf 1, pero leaf 2 nunca agrega su puerto. Los ESI son correctos. ¿Qué causa es probable?",
+    "opciones": {
+     "A": "El system ID o la clave LACP es distinta en leaf 2",
+     "B": "El servidor tiene la misma MAC en los dos enlaces",
+     "C": "La dirección system0 de leaf 2 es distinta",
+     "D": "El route distinguisher de leaf 2 es distinto"
+    }
+   }
+  }
+ ]
+}

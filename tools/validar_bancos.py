@@ -28,7 +28,12 @@ for it in indice:
             letras = {o['id'] for o in q.get('opciones', [])}
             if q.get('correctas') and not set(q['correctas']) <= letras:
                 errores.append(f"{it['id']} {q.get('id')}: clave fuera de opciones")
-    ficha = {'titulo': b['examen'].get('titulo') or it.get('titulo', ''), 'preguntas': len(qs)}
+        if q.get('pares'):
+            es_p = (q.get('es') or {}).get('pares') or q['pares']
+            if q.get('tipo') != 'arrastrar' or len(es_p) != len(q['pares']) or not all(x.get('elemento') and x.get('destino') for x in q['pares'] + es_p):
+                errores.append(f"{it['id']} {q.get('id')}: pares mal formados")
+    labs = sum(q.get('tipo') == 'laboratorio' for q in qs)
+    ficha = {'titulo': b['examen'].get('titulo') or it.get('titulo', ''), 'preguntas': len(qs), **({'laboratorios': labs} if labs else {})}
     if '--indice' in sys.argv:
         it.update(ficha)
     elif it.get('preguntas', len(qs)) != len(qs):

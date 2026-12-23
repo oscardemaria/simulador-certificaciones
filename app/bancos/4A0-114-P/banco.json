@@ -1,0 +1,1167 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "4A0-114-P",
+  "titulo": "Nokia Border Gateway Protocol Fundamentals for Services 4A0-114 (banco propio según el temario)",
+  "fuente": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114",
+  "puntajeAprobacion": 80,
+  "tiempoMinutos": 56,
+  "preguntasExamen": 25,
+  "nota": "Nokia retira este examen el 8 de febrero de 2027. El examen real tiene 40 preguntas y 90 minutos. Nokia no publica el puntaje de corte; se usa 80 % como referencia. No contiene preguntas de la práctica oficial.",
+  "temas": [
+   {
+    "tema": "1. BGP Fundamentals",
+    "peso": 10
+   },
+   {
+    "tema": "2. Multiprotocol BGP",
+    "peso": 7
+   },
+   {
+    "tema": "3. Route Reflectors",
+    "peso": 8
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "4A0-114-P-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "Which type of protocol is BGP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Link state"
+    },
+    {
+     "id": "B",
+     "texto": "Distance vector"
+    },
+    {
+     "id": "C",
+     "texto": "Label distribution"
+    },
+    {
+     "id": "D",
+     "texto": "Path vector"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Lleva la lista de AS cruzados. Eso evita bucles y permite aplicar políticas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP Fundamentals",
+   "subtema": "Fundamentos de BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de protocolo es BGP?",
+    "opciones": {
+     "A": "Estado de enlace",
+     "B": "Vector distancia",
+     "C": "Distribución de etiquetas",
+     "D": "Vector de caminos"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "Why can BGP peers be several hops apart, unlike OSPF neighbors?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "BGP discovers its peers by LDP"
+    },
+    {
+     "id": "B",
+     "texto": "BGP runs over a TCP session"
+    },
+    {
+     "id": "C",
+     "texto": "BGP packets are never routed"
+    },
+    {
+     "id": "D",
+     "texto": "BGP uses multicast between routers"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La sesión TCP se enruta como cualquier otra. Los vecinos se configuran de forma explícita.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP Fundamentals",
+   "subtema": "Fundamentos de BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "¿Por qué los vecinos BGP pueden estar a varios saltos, a diferencia de los de OSPF?",
+    "opciones": {
+     "A": "BGP descubre sus vecinos por LDP",
+     "B": "BGP corre sobre una sesión TCP",
+     "C": "Los paquetes BGP nunca se enrutan",
+     "D": "BGP usa multicast entre routers"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "When is a BGP session called external?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "When the peers belong to different OSPF areas"
+    },
+    {
+     "id": "B",
+     "texto": "When the peers are more than one hop from each other"
+    },
+    {
+     "id": "C",
+     "texto": "When the peers are in different autonomous systems"
+    },
+    {
+     "id": "D",
+     "texto": "When the peers are connected by a public address"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En una sesión interna los dos routers están en el mismo AS, sin importar la distancia física.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP Fundamentals",
+   "subtema": "Fundamentos de BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "¿Cuándo se llama externa a una sesión BGP?",
+    "opciones": {
+     "A": "Cuando los vecinos están en áreas OSPF distintas",
+     "B": "Cuando los vecinos están a más de un salto",
+     "C": "Cuando los vecinos están en AS distintos",
+     "D": "Cuando los vecinos usan direcciones públicas"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Which state means that two BGP peers can exchange routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Established"
+    },
+    {
+     "id": "B",
+     "texto": "Connect"
+    },
+    {
+     "id": "C",
+     "texto": "Active"
+    },
+    {
+     "id": "D",
+     "texto": "OpenSent"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Active significa que se intenta abrir la conexión TCP, no que la sesión funcione.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP Fundamentals",
+   "subtema": "Fundamentos de BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "¿Qué estado indica que dos vecinos BGP pueden intercambiar rutas?"
+   }
+  },
+  {
+   "id": "4A0-114-P-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "How does BGP detect a loop between autonomous systems?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It receives the same MED from two peers"
+    },
+    {
+     "id": "B",
+     "texto": "It counts more than 15 hops to the network"
+    },
+    {
+     "id": "C",
+     "texto": "It finds its own AS number in the AS path"
+    },
+    {
+     "id": "D",
+     "texto": "It finds its own address in the next hop"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada AS agrega su número al anunciar la ruta a otro AS. Si aparece el propio, la ruta no se usa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP Fundamentals",
+   "subtema": "Fundamentos de BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "¿Cómo detecta BGP un bucle entre sistemas autónomos?",
+    "opciones": {
+     "A": "Recibe el mismo MED de dos vecinos",
+     "B": "Cuenta más de 15 saltos hasta la red",
+     "C": "Encuentra su propio número en el AS path",
+     "D": "Encuentra su propia dirección en el next hop"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "When a route is sent from an eBGP border router to its iBGP peers, what happens to the next hop by default?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It becomes the border router"
+    },
+    {
+     "id": "B",
+     "texto": "It becomes the route reflector"
+    },
+    {
+     "id": "C",
+     "texto": "It is removed from the update"
+    },
+    {
+     "id": "D",
+     "texto": "It is not changed"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los vecinos internos necesitan una ruta a esa dirección, o se configura next-hop-self en el borde.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP Fundamentals",
+   "subtema": "Fundamentos de BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "Cuando un router de borde envía una ruta eBGP a sus vecinos iBGP, ¿qué pasa por defecto con el next hop?",
+    "opciones": {
+     "A": "Pasa a ser el router de borde",
+     "B": "Pasa a ser el route reflector",
+     "C": "Se quita del update",
+     "D": "No cambia"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "A prefix is received with local preference 100 and AS path length 2, and with local preference 100 and AS path length 4. All else is equal. Which is best?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The route with four ASs in the path"
+    },
+    {
+     "id": "B",
+     "texto": "The route with the highest next hop"
+    },
+    {
+     "id": "C",
+     "texto": "The route with two ASs in the path"
+    },
+    {
+     "id": "D",
+     "texto": "The route that has the newest update"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al empatar local preference, se compara el largo del AS path y gana el más corto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP Fundamentals",
+   "subtema": "Fundamentos de BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "Un prefijo llega con local preference 100 y AS path de largo 2, y también con local preference 100 y largo 4. Lo demás es igual. ¿Cuál es mejor?",
+    "opciones": {
+     "A": "La que tiene cuatro AS en el camino",
+     "B": "La del next hop más alto",
+     "C": "La que tiene dos AS en el camino",
+     "D": "La del update más reciente"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "Which attribute is not sent to eBGP peers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Origin"
+    },
+    {
+     "id": "B",
+     "texto": "Next hop"
+    },
+    {
+     "id": "C",
+     "texto": "AS path"
+    },
+    {
+     "id": "D",
+     "texto": "Local preference"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Local preference solo tiene valor dentro del AS. Origin, AS path y next hop son obligatorios en todo update.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP Fundamentals",
+   "subtema": "Fundamentos de BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "¿Qué atributo no se envía a vecinos eBGP?"
+   }
+  },
+  {
+   "id": "4A0-114-P-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "On SR OS, which object is used to change the local preference of routes that a peer sends?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A route policy applied as export"
+    },
+    {
+     "id": "B",
+     "texto": "A route policy applied as import"
+    },
+    {
+     "id": "C",
+     "texto": "An IP filter applied on ingress"
+    },
+    {
+     "id": "D",
+     "texto": "A QoS policy applied on the SAP"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se aplica como import en el vecino o en el grupo. Una política export cambia lo que el router anuncia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP Fundamentals",
+   "subtema": "Fundamentos de BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "En SR OS, ¿qué objeto se usa para cambiar el local preference de las rutas que envía un vecino?",
+    "opciones": {
+     "A": "Una política de rutas aplicada como export",
+     "B": "Una política de rutas aplicada como import",
+     "C": "Un filtro IP aplicado en el ingreso",
+     "D": "Una política QoS aplicada en el SAP"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "A policy entry matches a prefix list and has the action reject. What happens to a matching route in an import policy?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It is used with a lower priority"
+    },
+    {
+     "id": "B",
+     "texto": "It closes the BGP session"
+    },
+    {
+     "id": "C",
+     "texto": "It is sent back to the neighbor"
+    },
+    {
+     "id": "D",
+     "texto": "It is not used by the router"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La sesión no se afecta y las demás rutas se siguen evaluando.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. BGP Fundamentals",
+   "subtema": "Fundamentos de BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "Una entrada de política coincide con una prefix list y su acción es reject. ¿Qué pasa con una ruta que coincide en una política import?",
+    "opciones": {
+     "A": "Se usa con menor prioridad",
+     "B": "Cierra la sesión BGP",
+     "C": "Se devuelve al vecino",
+     "D": "El router no la usa"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "Which attributes let BGP carry routes other than plain IPv4 unicast?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "CLUSTER_LIST and ORIGINATOR_ID"
+    },
+    {
+     "id": "B",
+     "texto": "MULTI_EXIT_DISC and AGGREGATOR"
+    },
+    {
+     "id": "C",
+     "texto": "MP_REACH_NLRI and MP_UNREACH_NLRI"
+    },
+    {
+     "id": "D",
+     "texto": "ORIGIN and ATOMIC_AGGREGATE"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Incluyen AFI y SAFI, el next hop y los NLRI de la familia. Son opcionales no transitivos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Multiprotocol BGP",
+   "subtema": "Multiprotocolo BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "¿Qué atributos permiten que BGP lleve rutas distintas de IPv4 unicast?",
+    "opciones": {
+     "A": "CLUSTER_LIST y ORIGINATOR_ID",
+     "B": "MULTI_EXIT_DISC y AGGREGATOR",
+     "C": "MP_REACH_NLRI y MP_UNREACH_NLRI",
+     "D": "ORIGIN y ATOMIC_AGGREGATE"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "When do two peers learn which address families the other supports?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In the community of the first UPDATE"
+    },
+    {
+     "id": "B",
+     "texto": "In the first KEEPALIVE of the session"
+    },
+    {
+     "id": "C",
+     "texto": "In the LDP hello before the session"
+    },
+    {
+     "id": "D",
+     "texto": "In the capabilities of the OPEN message"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se anuncian como capacidades. Solo se usan las familias que los dos tienen configuradas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Multiprotocol BGP",
+   "subtema": "Multiprotocolo BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "¿Cuándo saben dos vecinos qué familias de direcciones soporta el otro?",
+    "opciones": {
+     "A": "En la community del primer UPDATE",
+     "B": "En el primer KEEPALIVE de la sesión",
+     "C": "En el hello de LDP antes de la sesión",
+     "D": "En las capacidades del mensaje OPEN"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "Why is the VPN-IPv4 family needed for Layer 3 VPN services?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IPv4 routes cannot have a next hop in BGP"
+    },
+    {
+     "id": "B",
+     "texto": "IPv4 routes cannot be sent between two PEs"
+    },
+    {
+     "id": "C",
+     "texto": "Customers may use the same private prefixes"
+    },
+    {
+     "id": "D",
+     "texto": "Customers require encrypted routing updates"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El route distinguisher se antepone a cada prefijo y lo hace único dentro del proveedor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Multiprotocol BGP",
+   "subtema": "Multiprotocolo BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "¿Por qué se necesita la familia VPN-IPv4 en los servicios VPN de capa 3?",
+    "opciones": {
+     "A": "Las rutas IPv4 no pueden tener next hop en BGP",
+     "B": "Las rutas IPv4 no pueden enviarse entre dos PE",
+     "C": "Los clientes pueden usar los mismos prefijos privados",
+     "D": "Los clientes exigen updates cifrados"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "Which attribute carries the route targets of a VPN route?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Multi-exit discriminator"
+    },
+    {
+     "id": "B",
+     "texto": "AS path"
+    },
+    {
+     "id": "C",
+     "texto": "Cluster list"
+    },
+    {
+     "id": "D",
+     "texto": "Extended community"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una ruta puede llevar varios. El PE receptor los compara con los valores de importación de cada VPRN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Multiprotocol BGP",
+   "subtema": "Multiprotocolo BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "¿Qué atributo lleva los route targets de una ruta VPN?"
+   }
+  },
+  {
+   "id": "4A0-114-P-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Two regions of a network run separate IGPs, and PEs need an end-to-end tunnel. Which BGP family distributes the PE addresses with labels?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "label-ipv4"
+    },
+    {
+     "id": "B",
+     "texto": "vpn-ipv4"
+    },
+    {
+     "id": "C",
+     "texto": "ipv4"
+    },
+    {
+     "id": "D",
+     "texto": "evpn"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es la base de seamless MPLS y de inter-AS opción C. El túnel BGP se apoya en el túnel LDP o RSVP de cada región.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Multiprotocol BGP",
+   "subtema": "Multiprotocolo BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "Dos regiones de una red usan IGP separados y los PE necesitan un túnel de extremo a extremo. ¿Qué familia BGP distribuye las direcciones de los PE con etiquetas?"
+   }
+  },
+  {
+   "id": "4A0-114-P-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "An L3VPN uses BGP label-ipv4 tunnels over LDP. How many labels does a packet have in the middle of a region, without PHP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "1"
+    },
+    {
+     "id": "B",
+     "texto": "5"
+    },
+    {
+     "id": "C",
+     "texto": "3"
+    },
+    {
+     "id": "D",
+     "texto": "2"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Son la de LDP (hasta el borde de la región), la de BGP (hasta el PE remoto) y la de VPN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Multiprotocol BGP",
+   "subtema": "Multiprotocolo BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "Una L3VPN usa túneles BGP label-ipv4 sobre LDP. ¿Cuántas etiquetas lleva un paquete en medio de una región, sin PHP?"
+   }
+  },
+  {
+   "id": "4A0-114-P-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "How are BGP routes of the family vpn-ipv6 transported over an IPv4 MPLS core?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In native IPv6 packets between P routers"
+    },
+    {
+     "id": "B",
+     "texto": "In IPv4 packets translated by the PEs"
+    },
+    {
+     "id": "C",
+     "texto": "In GRE tunnels between the CE routers"
+    },
+    {
+     "id": "D",
+     "texto": "In the same LSPs used by VPN-IPv4 traffic"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es 6VPE. La sesión MP-BGP puede ser sobre IPv4 y los paquetes IPv6 viajan con etiquetas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Multiprotocol BGP",
+   "subtema": "Multiprotocolo BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "¿Cómo se transportan las rutas y el tráfico de vpn-ipv6 sobre un núcleo MPLS IPv4?",
+    "opciones": {
+     "A": "En paquetes IPv6 nativos entre routers P",
+     "B": "En paquetes IPv4 traducidos por los PE",
+     "C": "En túneles GRE entre los CE",
+     "D": "En los mismos LSP que usa el tráfico VPN-IPv4"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Why does iBGP need a full mesh when no route reflector is used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An iBGP route has a TTL of one by default"
+    },
+    {
+     "id": "B",
+     "texto": "An iBGP session works only on a direct link"
+    },
+    {
+     "id": "C",
+     "texto": "An iBGP route is not sent to other iBGP peers"
+    },
+    {
+     "id": "D",
+     "texto": "An iBGP peer accepts routes from only one AS"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La regla evita bucles dentro del AS, donde el AS path no cambia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Route Reflectors",
+   "subtema": "Route reflectors",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "¿Por qué iBGP necesita malla completa si no hay route reflector?",
+    "opciones": {
+     "A": "Una ruta iBGP tiene TTL uno por defecto",
+     "B": "Una sesión iBGP funciona solo en enlace directo",
+     "C": "Una ruta iBGP no se envía a otros vecinos iBGP",
+     "D": "Un vecino iBGP acepta rutas de un solo AS"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "What is a route reflection cluster?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "One or more reflectors with their clients"
+    },
+    {
+     "id": "B",
+     "texto": "All the clients of the autonomous system"
+    },
+    {
+     "id": "C",
+     "texto": "A group of eBGP peers with one policy"
+    },
+    {
+     "id": "D",
+     "texto": "A pair of PEs that share a customer site"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los clientes solo necesitan sesión con sus reflectores. Un cluster puede tener más de un reflector.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Route Reflectors",
+   "subtema": "Route reflectors",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "¿Qué es un cluster de reflexión de rutas?",
+    "opciones": {
+     "A": "Uno o más reflectores con sus clientes",
+     "B": "Todos los clientes del sistema autónomo",
+     "C": "Un grupo de vecinos eBGP con una política",
+     "D": "Dos PE que comparten un sitio de cliente"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "A route reflector receives a route that has its own cluster ID in the cluster list. What does it do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It prefers the route"
+    },
+    {
+     "id": "B",
+     "texto": "It removes the cluster ID"
+    },
+    {
+     "id": "C",
+     "texto": "It sends it to clients only"
+    },
+    {
+     "id": "D",
+     "texto": "It discards the route"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Significa que la ruta ya pasó por ese cluster. Es el equivalente del AS path entre reflectores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Route Reflectors",
+   "subtema": "Route reflectors",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "Un route reflector recibe una ruta con su propio cluster ID en la cluster list. ¿Qué hace?",
+    "opciones": {
+     "A": "Prefiere la ruta",
+     "B": "Quita el cluster ID",
+     "C": "La envía solo a clientes",
+     "D": "Descarta la ruta"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Does a route reflector normally have to be in the data path of the services?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "No, because it does not change the next hop"
+    },
+    {
+     "id": "B",
+     "texto": "No, because it works only with eBGP peers"
+    },
+    {
+     "id": "C",
+     "texto": "Yes, because it swaps the VPN labels of packets"
+    },
+    {
+     "id": "D",
+     "texto": "Yes, because it changes the next hop to itself"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El next hop sigue siendo el PE original. Por eso puede ser un equipo dedicado o virtual.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Route Reflectors",
+   "subtema": "Route reflectors",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "¿Un route reflector debe estar normalmente en el camino de datos de los servicios?",
+    "opciones": {
+     "A": "No, porque no cambia el next hop",
+     "B": "No, porque trabaja solo con vecinos eBGP",
+     "C": "Sí, porque conmuta las etiquetas VPN",
+     "D": "Sí, porque se pone como next hop"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "Which design avoids a single point of failure in route reflection?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Two reflectors, with each client peering to the two"
+    },
+    {
+     "id": "B",
+     "texto": "One reflector and a full mesh between all of the clients"
+    },
+    {
+     "id": "C",
+     "texto": "One reflector with two sessions to each of the clients"
+    },
+    {
+     "id": "D",
+     "texto": "Two reflectors, with half of the clients on each one"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada cliente mantiene sesión con los dos. Los dos reflectores son vecinos iBGP comunes entre sí.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Route Reflectors",
+   "subtema": "Route reflectors",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "¿Qué diseño evita un único punto de falla en la reflexión de rutas?",
+    "opciones": {
+     "A": "Dos reflectores, con cada cliente unido a los dos",
+     "B": "Un reflector y malla completa entre los clientes",
+     "C": "Un reflector con dos sesiones hacia cada cliente",
+     "D": "Dos reflectores, con la mitad de los clientes en cada uno"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "In a network with 10 clients and one route reflector, how many iBGP sessions are needed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "45"
+    },
+    {
+     "id": "B",
+     "texto": "55"
+    },
+    {
+     "id": "C",
+     "texto": "10"
+    },
+    {
+     "id": "D",
+     "texto": "11"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una por cliente. Una malla completa de esos 11 routers tendría 55.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Route Reflectors",
+   "subtema": "Route reflectors",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "En una red con 10 clientes y un route reflector, ¿cuántas sesiones iBGP hacen falta?"
+   }
+  },
+  {
+   "id": "4A0-114-P-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "Which special configuration does a route reflector client need on SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The next-hop-self option for iBGP"
+    },
+    {
+     "id": "B",
+     "texto": "The cluster ID of the reflector"
+    },
+    {
+     "id": "C",
+     "texto": "The list of all the other clients"
+    },
+    {
+     "id": "D",
+     "texto": "None, only a normal iBGP session"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El cliente ve al reflector como un vecino iBGP común. El rol se define en el reflector con cluster.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Route Reflectors",
+   "subtema": "Route reflectors",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "¿Qué configuración especial necesita en SR OS un cliente de route reflector?",
+    "opciones": {
+     "A": "La opción next-hop-self para iBGP",
+     "B": "El cluster ID del reflector",
+     "C": "La lista de los demás clientes",
+     "D": "Ninguna, solo una sesión iBGP normal"
+    }
+   }
+  },
+  {
+   "id": "4A0-114-P-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "A new VPN-IPv4 service is deployed, but the reflector does not pass VPN routes. IPv4 routes pass. What is missing on the reflector?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The vpn-ipv4 family in its BGP group"
+    },
+    {
+     "id": "B",
+     "texto": "A second system address for BGP"
+    },
+    {
+     "id": "C",
+     "texto": "A VPRN for each of the customers"
+    },
+    {
+     "id": "D",
+     "texto": "An SDP toward each of the PEs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada familia debe estar activa en todas las sesiones por las que pasa: PE a reflector y reflector a PE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Route Reflectors",
+   "subtema": "Route reflectors",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-114"
+   },
+   "es": {
+    "enunciado": "Se despliega un servicio VPN-IPv4 nuevo, pero el reflector no pasa las rutas VPN. Las IPv4 sí pasan. ¿Qué falta en el reflector?",
+    "opciones": {
+     "A": "La familia vpn-ipv4 en su grupo BGP",
+     "B": "Una segunda dirección system para BGP",
+     "C": "Una VPRN para cada cliente",
+     "D": "Un SDP hacia cada PE"
+    }
+   }
+  }
+ ]
+}

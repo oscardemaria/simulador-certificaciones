@@ -1,8 +1,10 @@
 # Simulador de exámenes
 
-Simulador de exámenes de certificación que se usa en el navegador. Trae 17 bancos con 1790 preguntas originales sobre temarios de Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik y Ubiquiti, todas con explicación y versión en español. También permite cargar los tuyos desde un PDF o un JSON.
+Simulador de exámenes de certificación que se usa en el navegador. Trae 42 bancos con 3916 preguntas y 65 laboratorios originales sobre temarios de Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik, Ubiquiti, CompTIA, AWS, Azure y Google Cloud, todas con explicación y versión en español. También permite cargar los tuyos desde un PDF o un JSON.
 
-Funciona en Windows, macOS y Linux. Solo necesita Python 3.8 o superior, sin instalar paquetes.
+**Úsalo en el navegador o instálalo en el celular: [oscardemaria.github.io/simulador-certificaciones](https://oscardemaria.github.io/simulador-certificaciones/)**
+
+También puedes correrlo en tu equipo con Windows, macOS o Linux. Solo necesita Python 3.8 o superior, sin instalar paquetes.
 
 ![Pantalla para elegir un examen](docs/examen.jpg)
 
@@ -11,8 +13,10 @@ Funciona en Windows, macOS y Linux. Solo necesita Python 3.8 o superior, sin ins
 - **Portada con mapa de red.** Cada nodo es un fabricante y el número indica cuántas preguntas tiene. Al pulsarlo, la lista muestra solo sus exámenes.
 - **Modo examen y modo estudio.** Con tiempo y resultado al final, o con la corrección y la explicación de cada pregunta.
 - **Resultado por tema.** Muestra qué temas repasar y permite reintentar solo las falladas.
+- **Laboratorios.** Consignas con topología para resolver en EVE-NG, GNS3 o equipos reales, con la solución paso a paso y los comandos de verificación.
 - **Carga de bancos propios.** Lee un PDF o un JSON en el navegador y muestra las preguntas antes de guardarlas.
 - **Inglés y español**, con cambio en cualquier pregunta.
+- **App para el celular.** Se instala desde el navegador, con su ícono, y funciona sin conexión.
 - **Tema claro u oscuro**, según la configuración de tu sistema, en computadora y celular.
 
 | Resultado del examen | Revisión de un PDF cargado |
@@ -21,14 +25,39 @@ Funciona en Windows, macOS y Linux. Solo necesita Python 3.8 o superior, sin ins
 | **Tema oscuro** | **En el celular** |
 | ![Portada en tema oscuro](docs/oscuro.jpg) | ![Portada y pregunta en el celular](docs/celular.jpg) |
 
-**Ir a:** [Instalación](#instalación) · [Uso](#uso) · [Cargar tus bancos](#cargar-tus-bancos) · [Formato JSON](#formato-json) · [Bancos incluidos](#bancos-incluidos) · [Servidor](#instalarlo-en-un-servidor)
+**Ir a:** [Celular](#en-el-celular) · [Instalación](#instalación) · [Uso](#uso) · [Cargar tus bancos](#cargar-tus-bancos) · [Formato JSON](#formato-json) · [Bancos incluidos](#bancos-incluidos) · [Servidor](#instalarlo-en-un-servidor)
+
+## En el celular
+
+Abre [oscardemaria.github.io/simulador-certificaciones](https://oscardemaria.github.io/simulador-certificaciones/) y toca **Instalar**.
+
+| Celular | Si el navegador no muestra el aviso de instalación |
+|---|---|
+| Android | Menú **⋮** → **Instalar app** o **Agregar a la pantalla principal** |
+| iPhone | **Compartir** → **Agregar a inicio** |
+
+Espera a ver "Lista para usar sin conexión" en la portada. Desde ahí todos los exámenes funcionan sin internet, y se actualizan solos cuando vuelve la conexión.
+
+El avance y los bancos que cargues quedan en ese celular. En iPhone, la app instalada guarda sus datos aparte de los de Safari: carga tus bancos desde la app.
 
 ## Instalación
+
+**1. Descarga el simulador.** Con Git se actualiza solo en cada inicio:
 
 ```bash
 git clone https://github.com/oscardemaria/simulador-certificaciones.git
 cd simulador-certificaciones
 ```
+
+En Windows, si `git` no está instalado, ejecuta esto en PowerShell, cierra la ventana y abre otra:
+
+```powershell
+winget install --id Git.Git -e --source winget
+```
+
+Git es opcional: también puedes usar **Code → Download ZIP** en la página del repositorio y descomprimirlo.
+
+**2. Inícialo** con el archivo de tu sistema, dentro de la carpeta descargada:
 
 | Sistema | Cómo iniciarlo | Si no tienes Python |
 |---|---|---|
@@ -57,9 +86,9 @@ Los lanzadores buscan la última versión en cada inicio con `git pull`. Si desc
 2. Elige el modo:
    - **Modo examen**: con tiempo, y el resultado al terminar.
    - **Modo estudio**: corrige y explica cada pregunta al pulsar Siguiente.
-3. Ajusta la cantidad de preguntas, los minutos, el porcentaje de aprobación y los temas, y pulsa **Comenzar**.
+3. Ajusta la cantidad de preguntas, los minutos, el porcentaje de aprobación y los temas, y pulsa **Comenzar**. Marca **Solo laboratorios** para practicarlos aparte, o **Incluir laboratorios y las de autoevaluación** para mezclarlos en el examen.
 
-![Una pregunta corregida en modo estudio](docs/pregunta.jpg)
+![Una pregunta sobre comunidades BGP corregida en modo estudio](docs/pregunta.jpg)
 
 Durante el examen puedes marcar preguntas, revisar las que faltan y cambiar entre inglés y español. Al final ves el resultado por tema y puedes reintentar solo las falladas.
 
@@ -158,7 +187,8 @@ Lo mínimo es el enunciado, las opciones y la respuesta:
 | `opciones` | Sí | Lista de `{id, texto, imagen}`, o solo textos |
 | `correctas` | Sí | Letras correctas, siempre como lista: `["A", "C"]` |
 | `id` | No | Identificador único. Si falta, se genera |
-| `tipo` | No | `unica`, `multiple`, `arrastrar` o `laboratorio`. Los dos últimos se autoevalúan y no necesitan `opciones` ni `correctas` |
+| `tipo` | No | `unica`, `multiple`, `arrastrar` o `laboratorio`. Los dos últimos no necesitan `opciones` ni `correctas` y se autoevalúan, salvo que una `arrastrar` lleve `pares` |
+| `pares` | No | Solo en `arrastrar`: lista de `{elemento, destino}`. La página muestra un desplegable por elemento y corrige la respuesta. La traducción va en `es.pares`, en el mismo orden |
 | `seleccionesRequeridas` | No | Cuántas opciones pide elegir |
 | `explicacion` | No | Se muestra al corregir |
 | `tema` | No | Agrupa los resultados. Por defecto, `General` |
@@ -174,10 +204,16 @@ En un JSON que se carga desde la página, las imágenes tienen que estar incrust
 | Cisco | CCNA 200-301 v2.0, ENCOR 350-401, ENARSI 300-410, SPCOR 350-501, SPRI 300-510 |
 | Fortinet | NSE 4 FortiOS 8.0, NSE 7 Secure Networking 7.6, FortiManager 7.6 |
 | Juniper | JNCIA-Junos JN0-106, JNCIS-ENT JN0-352 |
-| Nokia | IP Networks and Services Fundamentals 4A0-100 |
+| Nokia, rutas y servicios | Fundamentals 4A0-100, BGP 4A0-102, MPLS 4A0-103, Services Architecture 4A0-104, VPLS 4A0-105, VPRN 4A0-106, QoS 4A0-107, IS-IS 4A0-112, OSPF 4A0-113, BGP Fundamentals for Services 4A0-114, EVPN 4A0-115, Segment Routing 4A0-116 |
+| Nokia, centro de datos y automatización | Data Center Fabric 4A0-D01, SR Linux EVPN y DCI 4A0-D03, Event-Driven Automation 4A0-D04, NSP IP Network Automation 4A0-AI1 |
+| Nokia, exámenes compuestos | 4A0-C02, 4A0-C03 y 4A0-C04. Reúnen las preguntas de los exámenes sueltos, que no se cuentan dos veces en el total |
 | Huawei | HCIA-Datacom H12-811 V2.0 |
 | MikroTik | MTCNA, MTCRE, MTCINE |
 | Ubiquiti | UWA, URSCA |
+| AWS | Cloud Practitioner CLF-C02, Solutions Architect Associate SAA-C03 |
+| Azure | Azure Fundamentals AZ-900, Azure Network Engineer AZ-700 |
+| CompTIA | Linux+ XK0-006 |
+| Google Cloud | Cloud Digital Leader (GCP-CDL), Professional Cloud Network Engineer (GCP-PCNE) |
 
 Las preguntas se redactaron para este proyecto a partir de temarios públicos, documentación y material de estudio. No provienen de exámenes reales. Pueden tener errores: si encuentras uno, abre un *issue* con el código del examen y el número de pregunta.
 
@@ -187,9 +223,13 @@ En [`guias/`](guias) hay dos guías en PDF, con tablas de repaso y las preguntas
 
 Puedes proponer preguntas nuevas o correcciones con un *pull request*. Solo se aceptan preguntas propias: nada copiado de exámenes reales, de volcados (*dumps*) ni de material con derechos de autor.
 
+## Publicación de la app web
+
+Cada cambio en `app/` que llega a `main` se publica en GitHub Pages con `.github/workflows/pages.yml`. En una copia del repositorio, actívalo una vez en **Settings → Pages → Source: GitHub Actions**.
+
 ## Aviso
 
-Proyecto independiente, sin relación con Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik ni Ubiquiti, y sin su aval. Los nombres y marcas pertenecen a sus dueños. Cada persona es responsable de tener derecho a usar los archivos que carga.
+Proyecto independiente, sin relación con Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik, Ubiquiti, CompTIA, Amazon Web Services, Microsoft ni Google, y sin su aval. Los nombres y marcas pertenecen a sus dueños. Cada persona es responsable de tener derecho a usar los archivos que carga.
 
 ## Instalarlo en un servidor
 

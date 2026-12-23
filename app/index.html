@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Simulador de exámenes</title>
 <meta name="claude:search" content="Simulador de exámenes de certificación de redes. En la sección Examen se elige un banco por fabricante, el modo examen o entrenamiento, y se responde en una ventana al estilo de un reproductor de exámenes de escritorio. La portada es una topología de red oscura y animada donde cada nodo es un fabricante. Tiene resultados por tema y reintento de falladas. En la sección Cargar bancos se sube un PDF o un JSON de preguntas y queda listo para practicar. Parecido a un VCE player o test engine.">
+<meta name="theme-color" content="#06131b">
+<meta name="apple-mobile-web-app-title" content="Simulador">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -69,6 +74,8 @@ label{display:block}.mute{color:var(--mute)}.small{font-size:14px}
 .trad{font-size:13px;background:var(--sub);border:1px solid var(--line);color:var(--mute);padding:6px 10px;border-radius:8px;margin-bottom:8px}
 .verd{font-size:20px;font-weight:700;margin-bottom:6px}
 .exp{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.exp h4{margin:18px 0 8px;font:600 16px/1.3 Sora,Inter,sans-serif}.exp h4:first-child{margin-top:0}.exp p{margin:8px 0;max-width:75ch}
+.exp pre{margin:8px 0;padding:12px 14px;overflow-x:auto;white-space:pre;overflow-wrap:normal;font:13px/1.5 "JetBrains Mono",monospace;background:var(--abismo);color:#e4eef2;border-radius:8px}
 .side{border-left:1px solid var(--line);overflow:auto;background:var(--sub)}
 .side table{width:100%;border-collapse:collapse;font-size:14px}
 .side th{position:sticky;top:0;background:var(--navy2);color:#fff;text-align:left;padding:6px 8px;font-weight:600}
@@ -90,6 +97,7 @@ label{display:block}.mute{color:var(--mute)}.small{font-size:14px}
 .top>div,.band>div,.main{max-width:1240px;margin:0 auto;padding-inline:max(3vw,16px)}
 .top>div{display:flex;align-items:stretch;gap:8px 32px;flex-wrap:wrap;min-height:60px}
 nav{display:flex;gap:4px}
+.inst{margin-inline-start:auto;align-self:center;background:none;border-color:#4b93a8;color:var(--luz);font-weight:600}.inst:hover{background:#0f3f50}
 nav a{display:flex;align-items:center;min-height:48px;padding:0 16px;color:#9fb9c4;text-decoration:none;font-weight:600;border-bottom:2px solid transparent;border-top:2px solid transparent}
 nav a:hover{color:#fff}nav a[aria-current]{color:#fff;border-bottom-color:var(--luz)}
 .band{background:radial-gradient(circle at 74% 45%,#0f3f50 0,transparent 46%),var(--abismo);color:#fff}
@@ -163,8 +171,10 @@ summary{cursor:pointer;font-weight:600}
 .rgrid .g{background:light-dark(#e6f6ee,#123526);border-color:var(--ok)}.rgrid .b{background:light-dark(#fdecee,#3a1820);border-color:var(--bad)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button[aria-pressed=true]{background:var(--blue);color:var(--onb);border-color:var(--blue)}
 #imgModal{cursor:zoom-out}#imgModal img{max-width:100%;max-height:100%;background:#fff}
-@media(max-width:860px){.band>div{grid-template-columns:minmax(0,1fr)}#topo{height:320px}.figs{margin-top:20px}.flow{justify-content:start}.cols{grid-template-columns:minmax(0,1fr)}.cfg{position:static}.cat{max-height:420px}.body.list{grid-template-columns:minmax(0,1fr)}.body.list .content{display:none}.verdict{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.top>div{padding-top:12px;gap:4px 32px}table.t th:nth-child(4),table.t td:has(.meter){display:none}.ex{grid-template-columns:1fr auto;gap:2px 12px}.ex>span:first-child{grid-column:1/-1}.ex>.n:nth-child(2){text-align:left}.title{grid-template-columns:1fr auto}.ttl{display:none}.subbar{grid-template-columns:auto 1fr;padding:8px 12px}.subbar .qn{min-width:0;text-align:right}.subbar .ref{display:block;white-space:normal;overflow-wrap:anywhere}.subbar .lang{grid-column:1;justify-self:start;margin:0}.lnk{grid-column:2;justify-self:end}.content{padding:14px}
+@media(max-width:860px){.band>div{grid-template-columns:minmax(0,1fr)}#topo{height:430px}.figs{margin-top:20px}.flow{justify-content:start}.cols{grid-template-columns:minmax(0,1fr)}.cfg{position:static}.cat{max-height:420px}.body.list{grid-template-columns:minmax(0,1fr)}.body.list .content{display:none}.verdict{grid-template-columns:minmax(0,1fr)}}
+.pares{display:grid;gap:8px;margin:14px 0}.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,42%);gap:4px 14px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.par select{width:100%;min-height:42px}.par>b{grid-column:2}.par.good{border-color:var(--ok)}.par.wrong{border-color:var(--bad)}.par>.t+b{grid-column:auto}
+@media(max-width:600px){.par{grid-template-columns:minmax(0,1fr)}.par>b{grid-column:auto}}
+@media(max-width:600px){.top>div{padding-top:12px;gap:4px 8px}.top .logo{width:100%}nav a{padding:0 12px}.inst{padding:0 12px;min-height:38px}table.t th:nth-child(4),table.t td:has(.meter){display:none}.ex{grid-template-columns:1fr auto;gap:2px 12px}.ex>span:first-child{grid-column:1/-1}.ex>.n:nth-child(2){text-align:left}.title{grid-template-columns:1fr auto}.ttl{display:none}.subbar{grid-template-columns:auto 1fr;padding:8px 12px}.subbar .qn{min-width:0;text-align:right}.subbar .ref{display:block;white-space:normal;overflow-wrap:anywhere}.subbar .lang{grid-column:1;justify-self:start;margin:0}.lnk{grid-column:2;justify-self:end}.content{padding:14px}
  .btns,.foot{padding:8px 10px;gap:6px}.btns button,.foot button{flex:1 1 40%;min-width:0;padding:0 8px}.btns .sp{display:none}.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.content{scroll-behavior:smooth}}
 </style>
@@ -176,11 +186,12 @@ summary{cursor:pointer;font-weight:600}
   <header class="top"><div>
     <div class="logo"><svg viewBox="0 0 26 26" fill="none" stroke="#7fdcf0" stroke-width="1.6" aria-hidden="true"><path d="M13 5 5 19h16z"/><g fill="#06131b"><circle cx="13" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="21" cy="19" r="3"/></g></svg> Simulador de exámenes</div>
     <nav aria-label="Secciones"><a href="#examen" data-tab="examen">Examen</a><a href="#cargar" data-tab="cargar">Cargar bancos</a></nav>
+    <button class="inst hide" id="btnInstalar" aria-label="Instalar app">Instalar</button>
   </div></header>
 
   <section id="t-examen">
     <div class="band"><div>
-      <div><h1>Elige un examen y empieza</h1><p id="loadmsg">Cargando la lista de exámenes…</p><dl class="figs" id="figs"></dl></div>
+      <div><h1>Elige un examen y empieza</h1><p id="loadmsg">Cargando la lista de exámenes…</p><p class="small hide" id="offline" role="status"></p><dl class="figs" id="figs"></dl></div>
       <div id="topo" role="group" aria-label="Fabricantes, como nodos de una red"></div>
     </div></div>
     <div class="main"><div class="cols">
@@ -200,7 +211,7 @@ summary{cursor:pointer;font-weight:600}
             <button type="button" data-m="practica" aria-pressed="false"><b>Modo estudio</b><br><span class="small">corrige y explica cada una</span></button>
           </div>
           <div class="g3">
-            <label>Preguntas<input type="number" id="nQ" min="1" value="60"></label>
+            <label><span>Preguntas <span class="small mute" id="nMax"></span></span><input type="number" id="nQ" min="1" value="60"></label>
             <label><span>Minutos <span class="small mute">(0 = libre)</span></span><input type="number" id="nMin" min="0" value="90"></label>
             <label>% aprobación<input type="number" id="nPass" min="1" max="100" value="82"></label>
           </div>
@@ -208,7 +219,8 @@ summary{cursor:pointer;font-weight:600}
           <p class="small mute" id="poolInfo" style="margin:0"></p>
           <div class="chips">
             <label class="chip"><input type="checkbox" id="optShuffle" checked> Orden aleatorio</label>
-            <label class="chip"><input type="checkbox" id="optSelf"> Incluir arrastrar y laboratorios</label>
+            <label class="chip"><input type="checkbox" id="optSelf"> Incluir laboratorios y las de autoevaluación</label>
+            <label class="chip hide" id="wLab"><input type="checkbox" id="optLab"> Solo laboratorios <span class="mute" id="nLab"></span></label>
             <label class="chip hide" id="wPeso" title="Reparte las preguntas por tema según el peso del temario oficial"><input type="checkbox" id="optPeso" checked> Reparto por tema como el examen real</label>
           </div>
           <div><div class="small mute" style="margin-bottom:6px">Temas</div><div class="chips" id="topics"></div></div>
@@ -315,7 +327,7 @@ function normalize(raw,name,base){
     let id=String(r.id??(meta.codigo||'Q')+'-'+n);if(seen.has(id)){errs.push(`#${n}: id repetido ${id}`);id+='_'+n}seen.add(id);
     const q={id,numero:r.numero??n,tipo,enunciado:r.enunciado||r.pregunta||r.question||'',imagenes:r.imagenes||r.images||[],opciones:ops,correctas:c,
       req:r.seleccionesRequeridas||Math.max(1,c.length),es:r.es&&typeof r.es==='object'?r.es:null,explicacion:r.explicacion||r.explanation||'',imagenesRespuesta:r.imagenesRespuesta||[],
-      imagenesExplicacion:r.imagenesExplicacion||[],tema:r.tema||r.dominio||r.topic||'General',subtema:r.subtema||'',base};
+      imagenesExplicacion:r.imagenesExplicacion||[],pares:tipo==='arrastrar'&&Array.isArray(r.pares)&&r.pares.length?r.pares:null,tema:r.tema||r.dominio||r.topic||'General',subtema:r.subtema||'',base};
     if(tipo==='unica'||tipo==='multiple'){
       if(!c.length)errs.push(`#${q.numero}: sin respuesta correcta (se omite)`);
       else if(c.some(x=>!ops.find(o=>o.id===x)))errs.push(`#${q.numero}: respuesta ${c.join('')} no está entre las opciones (se omite)`);
@@ -339,7 +351,7 @@ const mo=new MutationObserver(()=>hydrate(document.body));mo.observe(document.bo
 
 /* ---------- bancos e inicio ---------- */
 /* banks = fichas {key,codigo,titulo,prov,n,own}; el contenido se descarga al elegir el examen */
-const PROV=[[/^(200|300|350|400)-\d/,'Cisco'],[/^(NSE|FCP|FCSS|FCX)/i,'Fortinet'],[/^JN0/i,'Juniper'],[/^4A0/i,'Nokia'],[/^H\d\d-/i,'Huawei'],[/^MTC/i,'MikroTik'],[/^UI-/i,'Ubiquiti'],[/^Cambium/i,'Cambium']];
+const PROV=[[/^(200|300|350|400)-\d/,'Cisco'],[/^(NSE|FCP|FCSS|FCX)/i,'Fortinet'],[/^JN0/i,'Juniper'],[/^4A0/i,'Nokia'],[/^H\d\d-/i,'Huawei'],[/^MTC/i,'MikroTik'],[/^UI-/i,'Ubiquiti'],[/^Cambium/i,'Cambium'],[/^XK0-/i,'CompTIA'],[/^GCP-/i,'Google Cloud'],[/^AZ-\d/i,'Azure'],[/^(CLF|SAA)-C\d/i,'AWS']];
 const MIOS='Mis bancos',provDe=c=>(PROV.find(([re])=>re.test(c))||[0,'Otros'])[1];
 let provF='',selKey=null,selN=0;
 /* bancos propios en IndexedDB: entran imágenes, que no caben en localStorage */
@@ -351,6 +363,8 @@ const propio=(key,raw)=>{const b=normalize(raw,key,null);return ficha(b,{own:tru
 async function cargarBanco(m){if(m.full)return m.full;const r=await fetch(m.ruta+'banco.json',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);
   m.full=normalize(await r.json(),m.key,m.ruta);m.n??=m.full.qs.length;m.codigo=m.full.codigo||m.codigo;m.titulo=m.full.titulo||m.titulo;return m.full}
 
+/* preguntas de un banco sin contar los laboratorios, que se informan aparte */
+const np=b=>(b.n||0)-(b.labs||0);
 function renderCat(){
   const orden=[MIOS,...PROV.map(p=>p[1]),'Otros'],pv=orden.filter(p=>banks.some(b=>b.prov===p));if(provF&&!pv.includes(provF))provF='';
   $('#vend').innerHTML=['',...pv].map(p=>`<button data-prov="${esc(p)}" aria-pressed="${p===provF}">${esc(p||'Todos')}</button>`).join('');
@@ -358,9 +372,9 @@ function renderCat(){
   const ok=banks.filter(b=>(!provF||b.prov===provF)&&(!t||(b.codigo+' '+b.titulo+' '+b.prov).toLowerCase().includes(t)));
   $('#exList').innerHTML=pv.map(p=>{const l=ok.filter(b=>b.prov===p);if(!l.length)return'';return `<h3>${esc(p)} <span>${l.length} ${l.length===1?'examen':'exámenes'}</span></h3>`+l.map(b=>{
     const h=hist.filter(x=>x.bank===b.key),mejor=h.length?Math.max(...h.map(x=>x.pct)):null;
-    return `<button class="ex" data-bank="${esc(b.key)}" aria-pressed="${b.key===selKey}"><span><b class="cod">${esc(b.codigo||b.titulo)}</b><br><span class="small mute">${esc(b.codigo?b.titulo:'')}</span></span><span class="n small">${b.n??'…'} preg.</span><span class="n small">${mejor===null?'<span class="mute">sin intentos</span>':`mejor <b>${esc(mejor)}%</b>`}</span></button>`}).join('')}).join('')||`<p class="mute" style="padding:18px;margin:0">${banks.length?'Ningún examen coincide con la búsqueda.':'Todavía no hay exámenes. Agrega uno en “Cargar bancos”.'}</p>`;
-  const tq=banks.reduce((a,b)=>a+(b.n||0),0);
-  topoN=pv.map(p=>({p,n:banks.reduce((a,b)=>a+(b.prov===p?b.n||0:0),0)}));topo();
+    return `<button class="ex" data-bank="${esc(b.key)}" aria-pressed="${b.key===selKey}"><span><b class="cod">${esc(b.codigo||b.titulo)}</b><br><span class="small mute">${esc(b.codigo?b.titulo:'')}${b.labs?` · <b>${b.labs} ${b.labs===1?'laboratorio':'laboratorios'}</b>`:''}</span></span><span class="n small">${b.n==null?'…':np(b)} preg.</span><span class="n small">${mejor===null?'<span class="mute">sin intentos</span>':`mejor <b>${esc(mejor)}%</b>`}</span></button>`}).join('')}).join('')||`<p class="mute" style="padding:18px;margin:0">${banks.length?'Ningún examen coincide con la búsqueda.':'Todavía no hay exámenes. Agrega uno en “Cargar bancos”.'}</p>`;
+  const tq=banks.reduce((a,b)=>a+np(b),0);
+  topoN=pv.map(p=>({p,n:banks.reduce((a,b)=>a+(b.prov===p?np(b):0),0)}));topo();
   $('#figs').innerHTML=[[banks.length,'exámenes'],[tq.toLocaleString('es'),'preguntas'],[hist.length>=30?'30+':hist.length,'intentos']].map(([n,l])=>`<div><dt>${l}</dt><dd>${n}</dd></div>`).join('');
 }
 /* topología de la portada: cada fabricante es un nodo conectado a dos routers del core; al elegirlo se filtra la lista */
@@ -386,11 +400,11 @@ async function elegir(k,ir){
   let b;try{b=await cargarBanco(m)}catch(e){if(turno===selN)$('#cfgSub').textContent='No se pudo descargar este banco. Revisa la conexión y vuelve a elegirlo.';return}
   if(turno!==selN)return;bank=b;$('#btnStart').disabled=false;
   $('#cfgTitle').textContent=b.codigo||b.titulo;$('#cfgSub').textContent=b.codigo?b.titulo:'';
-  $('#nPass').value=b.aprob||80;$('#nMin').value=b.min??90;$('#nQ').value=Math.min(b.nEx||60,b.qs.length);
+  $('#nPass').value=b.aprob||80;const nl=labs(b);$('#wLab').classList.toggle('hide',!nl);$('#nLab').textContent=nl;if(!nl)$('#optLab').checked=false;sugeridos();
   $('#wPeso').classList.toggle('hide',!b.pesos.length);$('#exNota').textContent=b.nota;
   const nums=b.qs.map(q=>+q.numero||0);$('#rFrom').value=nums.length?nums.reduce((a,x)=>Math.min(a,x))||1:1;$('#rTo').value=nums.reduce((a,x)=>Math.max(a,x),0)||b.qs.length;
   const temas=[...new Set(b.qs.map(q=>q.tema))].sort();
-  $('#topics').innerHTML=temas.map(t=>`<label class="chip"><input type="checkbox" value="${esc(t)}" checked> ${esc(t)} <span class="mute">${b.qs.filter(q=>q.tema===t).length}</span></label>`).join('');
+  $('#topics').innerHTML=temas.map(t=>`<label class="chip"><input type="checkbox" value="${esc(t)}" checked> ${esc(t)} <span class="mute"></span></label>`).join('');
   pool();
 }
 function renderHome(k){
@@ -450,10 +464,17 @@ async function descargar(m){const data=JSON.stringify(m.raw,null,1),nom=(m.codig
   if(window.claude?.use){try{const d=await window.claude.use('downloads');if(d){await d.save({filename:nom,data});return}}catch(e){return}
     dialog('Descargar banco','<p class="mute" style="margin:0">Aquí no se puede descargar. Abre el simulador en tu equipo para exportarlo.</p>');return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=nom;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-function pool(){if(!bank)return[];const ts=new Set([...document.querySelectorAll('#topics input:checked')].map(i=>i.value));const self=$('#optSelf').checked;
+function pool(){if(!bank)return[];const ts=new Set([...document.querySelectorAll('#topics input:checked')].map(i=>i.value));const lab=soloLab(),self=$('#optSelf').checked;
   const a=+$('#rFrom').value||0,z=+$('#rTo').value||1e9;
-  const p=bank.qs.filter(q=>ts.has(q.tema)&&(self||q.tipo==='unica'||q.tipo==='multiple')&&q.numero>=a&&q.numero<=z);
-  $('#poolInfo').textContent=p.length===1?'1 pregunta disponible con estos filtros.':`${p.length} preguntas disponibles con estos filtros.`;return p}
+  const sirve=q=>(lab?q.tipo==='laboratorio':self||!isSelf(q))&&q.numero>=a&&q.numero<=z,p=bank.qs.filter(q=>ts.has(q.tema)&&sirve(q));
+  const xt={};bank.qs.forEach(q=>{if(sirve(q))xt[q.tema]=(xt[q.tema]||0)+1});document.querySelectorAll('#topics input').forEach(i=>i.parentNode.querySelector('span').textContent=xt[i.value]||0);
+  $('#poolInfo').textContent=(lab?(p.length===1?'1 laboratorio disponible':`${p.length} laboratorios disponibles`):p.length===1?'1 pregunta disponible':`${p.length} preguntas disponibles`)+' con estos filtros.'+(lab?' Los resuelves en tu propio laboratorio y luego comparas con la solución.':'');tope(p.length);return p}
+const labs=b=>b.qs.filter(q=>q.tipo==='laboratorio').length,soloLab=()=>$('#optLab').checked;
+/* la cantidad nunca supera lo que dejan los filtros; si se amplían, vuelve a la que se había pedido */
+let pedidas=60;
+function tope(n){$('#nQ').max=Math.max(1,n);$('#nQ').value=Math.max(1,Math.min(pedidas,n));$('#nMax').textContent=`de ${n}`;$('#btnStart').disabled=!n}
+/* cantidad y minutos sugeridos: los del examen, o todos los laboratorios sin límite de tiempo */
+function sugeridos(){const lab=soloLab();pedidas=lab?labs(bank):bank.nEx||60;$('#nMin').value=lab?0:bank.min??90;$('#optSelf').disabled=$('#optPeso').disabled=lab}
 function renderSessions(){
   const ss=(store.get('simx.sessions')||[]).filter(s=>!s.done);
   $('#sessList').innerHTML=ss.length?ss.map((s,k)=>{const b=banks.find(x=>x.key===s.bank);const ans=Object.values(s.resp).filter(r=>r.length).length+Object.keys(s.self).length;
@@ -474,8 +495,11 @@ function start(ids,o){S={sid:'s'+Date.now(),bank:bank.key,ids,i:0,resp:{},mk:[],
   left:o.min?o.min*60:null,used:0,done:false,review:false,filter:null};showAns=false;show('exam')}
 function saveSession(){if(!S)return;S.saved=new Date().toLocaleString();const ss=(store.get('simx.sessions')||[]).filter(s=>s.sid!==S.sid);ss.unshift(S);return store.set('simx.sessions',ss.slice(0,10))}
 const Q=id=>bank.qs.find(q=>q.id===id);
-const isSelf=q=>q.tipo==='arrastrar'||q.tipo==='laboratorio';
-function grade(q){if(isSelf(q))return S.self[q.id]===true?1:S.self[q.id]===false?0:null;const r=S.resp[q.id];if(!r||!r.length)return null;return r.length===q.correctas.length&&r.every(x=>q.correctas.includes(x))?1:0}
+/* arrastrar con "pares" se responde y corrige en la página; con imágenes, se autoevalúa */
+const isSelf=q=>q.tipo==='arrastrar'&&!q.pares||q.tipo==='laboratorio';
+const destinos=q=>[...new Set(q.pares.map(p=>p.destino))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+const okPar=(q,r,k)=>destinos(q)[r[k]]===q.pares[k].destino;
+function grade(q){if(isSelf(q))return S.self[q.id]===true?1:S.self[q.id]===false?0:null;const r=S.resp[q.id];if(!r||!r.length)return null;if(q.pares)return q.pares.every((_,k)=>okPar(q,r,k))?1:0;return r.length===q.correctas.length&&r.every(x=>q.correctas.includes(x))?1:0}
 const answered=id=>(S.resp[id]||[]).length>0||id in S.self;
 let showAns=false;
 let lang=(()=>{try{return localStorage.getItem('simx.lang')||'en'}catch(e){return 'en'}})();
@@ -506,7 +530,12 @@ function renderQ(){
   $('#v-exam .lang').classList.toggle('hide',!hayEs);
   let h=(lang==='es'&&hayEs?(es?'<div class="trad">Traducción al español: algunos términos técnicos pueden prestarse a confusión. Ante la duda, cambia a EN para ver el texto original del examen.</div>':'<div class="trad">Esta pregunta todavía no tiene traducción: se muestra en inglés.</div>'):'')+`<div class="qtype">${tipoTxt[q.tipo]}${multi?` · ELIGE ${q.req}`:''}</div><div class="stem" style="font-size:${17*zoomPct/100}px">${esc(stemTxt)}</div>`;
   if(q.imagenes.length)h+=`<div class="shots">${q.imagenes.map((p,k)=>img(q,p,'Exhibit '+(k+1))).join('')}</div>`;
-  if(!isSelf(q)){
+  if(q.pares){
+    const ds=destinos(q),tr=d=>{const k=q.pares.findIndex(p=>p.destino===d);return es?.pares?.[k]?.destino??d};
+    h+=`<div class="pares">${q.pares.map((p,k)=>{const ok=reveal&&okPar(q,r,k),t=es?.pares?.[k]?.elemento??p.elemento;
+      return `<label class="par${reveal?ok?' good':' wrong':''}"><span class="t">${esc(t)}</span><select data-par="${k}" ${reveal?'disabled':''}><option value="">${es?'Elegir…':'Select…'}</option>${ds.map((d,j)=>`<option value="${j}" ${r[k]===j?'selected':''}>${esc(tr(d))}</option>`).join('')}</select>${reveal&&!ok?`<b class="okc">✔ ${esc(tr(p.destino))}</b>`:''}</label>`}).join('')}</div>`;
+    if(reveal){const g=grade(q),n=q.pares.filter((_,k)=>okPar(q,r,k)).length;h+=`<div class="ans ${g===1?'':'bad'}">${g===null?'':`<div class="verd ${g?'okc':'err'}">${g?'✔ Correcto':'✘ Incorrecto'}. Acertaste ${n} de ${q.pares.length}.</div>`}${expl(q)}</div>`}
+  }else if(!isSelf(q)){
     h+=`<div class="opts" role="${multi?'group':'radiogroup'}">`+q.opciones.map(o=>{let c='opt'+(r.includes(o.id)?' sel':'');
       if(reveal){if(q.correctas.includes(o.id))c+=' good';else if(r.includes(o.id))c+=' wrong'}
       return `<label class="${c}" data-o="${esc(o.id)}"><input type="${multi?'checkbox':'radio'}" name="opt" ${r.includes(o.id)?'checked':''} ${S.review?'disabled':''}><span class="k">${esc(o.id)}.</span><div><div class="t">${esc(optTxt(o))}</div>${o.imagen?img(q,o.imagen,'Opción '+o.id):''}</div></label>`}).join('')+'</div>';
@@ -521,15 +550,20 @@ function renderQ(){
   $('#qView').innerHTML=h;$('#qView').querySelectorAll('.t,.exp').forEach(e=>e.style.fontSize=(zoomPct/100)+'em');$('#qView').scrollTop=0;
   if(!$('#side').classList.contains('hide'))renderList();
 }
-function expl(q){return `${q.explicacion?`<div class="exp">${esc(q.explicacion)}</div>`:''}${q.imagenesExplicacion.length?`<div class="shots">${q.imagenesExplicacion.map(p=>img(q,p,'Explicación')).join('')}</div>`:''}`}
+/* las soluciones con bloques ``` (laboratorios propios) separan texto, subtítulos ### y configuración */
+const rico=t=>!/^(```|### )/m.test(t)?esc(t):t.split(/^```\n?/m).map((p,i)=>i%2?`<pre tabindex="0">${esc(p.trimEnd())}</pre>`:p.split('\n').filter(l=>l.trim()).map(l=>l.startsWith('### ')?`<h4>${esc(l.slice(4))}</h4>`:`<p>${esc(l)}</p>`).join('')).join('');
+function expl(q){return `${q.explicacion?`<div class="exp">${rico(q.explicacion)}</div>`:''}${q.imagenesExplicacion.length?`<div class="shots">${q.imagenesExplicacion.map(p=>img(q,p,'Explicación')).join('')}</div>`:''}`}
 function stat(id){const q=Q(id);if(S.review||S.shown[id]||showAns){const g=grade(q);if(g===1)return['✔','st-g'];if(g===0)return['✘','st-b']}
   if(S.mk.includes(id))return['★','st-m'];return answered(id)?['●','st-a']:['○','mute']}
+const resumen=id=>{const q=Q(id),r=S.resp[id]||[];return q.pares?(r.length?`${r.filter(x=>x!=null&&x!=='').length}/${q.pares.length}`:''):r.join(',')};
 function renderList(){
   $('#side').innerHTML=`<table><thead><tr><th>#</th><th>Estado</th><th>Respuesta</th></tr></thead><tbody>${S.ids.map((id,k)=>{const[s,c]=stat(id);
-    return `<tr data-go="${k}" class="${k===S.i?'cur':''}"><td>${k+1}</td><td class="${c}">${s}${S.mk.includes(id)&&s!=='★'?' <span class="st-m">★</span>':''}</td><td>${esc((S.resp[id]||[]).join(',')||(id in S.self?(S.self[id]?'✔':'✘'):'—'))}</td></tr>`}).join('')}</tbody></table>`;
+    return `<tr data-go="${k}" class="${k===S.i?'cur':''}"><td>${k+1}</td><td class="${c}">${s}${S.mk.includes(id)&&s!=='★'?' <span class="st-m">★</span>':''}</td><td>${esc(resumen(id)||(id in S.self?(S.self[id]?'✔':'✘'):'—'))}</td></tr>`}).join('')}</tbody></table>`;
   $('#side').querySelector('tr.cur')?.scrollIntoView({block:'nearest'});
 }
-function pick(o){const q=Q(S.ids[S.i]);if(S.review||isSelf(q))return;if(S.modo==='practica'&&(S.shown[q.id]||showAns)&&(S.resp[q.id]||[]).length)return;
+function parear(k,v){const q=Q(S.ids[S.i]),r=q.pares.map((_,j)=>S.resp[q.id]?.[j]??'');r[k]=v===''?'':+v;S.resp[q.id]=r.every(x=>x==='')?[]:r;
+  renderQ();$(`#qView [data-par="${k}"]`)?.focus()}
+function pick(o){const q=Q(S.ids[S.i]);if(S.review||isSelf(q)||q.pares)return;if(S.modo==='practica'&&(S.shown[q.id]||showAns)&&(S.resp[q.id]||[]).length)return;
   let r=S.resp[q.id]||[];r=q.tipo==='multiple'?(r.includes(o)?r.filter(x=>x!==o):[...r,o].sort()):[o];S.resp[q.id]=r;
 renderQ()}
 /* modo estudio: Siguiente primero corrige la respuesta y muestra la explicación; el segundo clic avanza */
@@ -573,11 +607,12 @@ function renderRes(){
   <section class="card"><h2>Resultado por tema</h2><div style="padding:6px 6px 10px"><table class="t"><thead><tr><th>Tema</th><th class="n">Aciertos</th><th class="n">%</th><th style="width:34%"></th></tr></thead><tbody>
    ${Object.entries(temas).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n).map(([t,v])=>{const p=Math.round(v.ok/v.n*100);return `<tr><td>${esc(t)}</td><td class="n">${v.ok}/${v.n}</td><td class="n">${p}%</td><td><div class="meter"><i style="width:${p}%;background:${p>=S.aprob?'var(--ok)':'var(--orange)'}"></i></div></td></tr>`}).join('')}</tbody></table></div></section>
   <section class="card"><h2>Falladas y sin responder (${failed.length})</h2><div style="padding:8px 14px 14px">
-   ${failed.length?failed.map(({q})=>{const mine=isSelf(q)?(S.self[q.id]===false?'Marcada como fallada':'Sin autoevaluar'):((S.resp[q.id]||[]).join(', ')||'Sin responder');
+   ${failed.length?failed.map(({q})=>{const mine=isSelf(q)?(S.self[q.id]===false?'Marcada como fallada':'Sin autoevaluar'):q.pares?(resumen(q.id)?`${q.pares.filter((_,k)=>okPar(q,S.resp[q.id],k)).length} de ${q.pares.length} bien`:'Sin responder'):((S.resp[q.id]||[]).join(', ')||'Sin responder');
      return `<details><summary>Q${esc(q.numero)} · ${esc(q.enunciado.slice(0,120))}${q.enunciado.length>120?'…':''}</summary>
       <div class="stem" style="font-size:15px;margin-top:8px">${esc(q.enunciado)}</div><div class="shots">${q.imagenes.map((p,k)=>img(q,p,'Exhibit '+(k+1))).join('')}</div>
       <div class="opts">${q.opciones.map(o=>`<div class="opt ${q.correctas.includes(o.id)?'good':(S.resp[q.id]||[]).includes(o.id)?'wrong':''}" style="grid-template-columns:28px minmax(0,1fr)"><span class="k">${esc(o.id)}.</span><div><div class="t">${esc(o.texto)}</div>${o.imagen?img(q,o.imagen,'Opción '+o.id):''}</div></div>`).join('')}</div>
-      <p>Tu respuesta: <b class="err">${esc(mine)}</b>${isSelf(q)?'':` · Correcta: <b class="okc">${q.correctas.join(', ')}</b>`}</p>
+      ${q.pares?`<div class="pares">${q.pares.map(p=>`<div class="par"><span class="t">${esc(p.elemento)}</span><b class="okc">${esc(p.destino)}</b></div>`).join('')}</div>`:''}
+      <p>Tu respuesta: <b class="err">${esc(mine)}</b>${isSelf(q)||q.pares?'':` · Correcta: <b class="okc">${q.correctas.join(', ')}</b>`}</p>
       <div class="shots">${q.imagenesRespuesta.map(p=>img(q,p,'Respuesta')).join('')}</div>${expl(q)}</details>`}).join(''):'<p class="okc">Sin errores.</p>'}
   </div></section>
   ${hist.length>1?`<section class="card"><h2>Intentos recientes</h2><div style="padding:6px"><table class="t"><tbody>${hist.map(h=>`<tr><td>${esc(h.fecha)}</td><td>${h.modo==='examen'?'Examen':'Estudio'}</td><td class="n">${h.n} preg.</td><td class="n">${h.pct}%</td></tr>`).join('')}</tbody></table></div></section>`:''}`;
@@ -608,7 +643,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.delsess){store.set('simx.sessions',(store.get('simx.sessions')||[]).filter(x=>x.sid!==t.dataset.delsess));renderSessions();return}
   switch(t.id){
     case'btnStart':{const p=pool();if(!p.length)return;const n=Math.max(1,Math.min(p.length,+$('#nQ').value||p.length));
-      let sel=$('#optShuffle').checked?shuffle(p).slice(0,n):p.slice(0,n);if(bank.pesos.length&&$('#optPeso').checked)sel=porPeso(p,n,bank.pesos);start(sel.map(q=>q.id),{modo:cfg.modo,min:Math.max(0,+$('#nMin').value||0),aprob:+$('#nPass').value||80});break}
+      let sel=$('#optShuffle').checked?shuffle(p).slice(0,n):p.slice(0,n);if(bank.pesos.length&&$('#optPeso').checked&&!soloLab())sel=porPeso(p,n,bank.pesos);start(sel.map(q=>q.id),{modo:cfg.modo,min:Math.max(0,+$('#nMin').value||0),aprob:+$('#nPass').value||80});break}
     case'btnPrev':go(S.i-1);break;case'btnNext':next();break;
     case'btnReview':$('#revPop').classList.toggle('hide');break;
     case'btnShowAns':if(S.modo==='practica'||S.review){showAns=!showAns;renderQ()}break;
@@ -618,6 +653,7 @@ document.addEventListener('click',e=>{
     case'btnEnd':if(S.review)show('res');else endDlg();break;
     case'btnConfirmEnd':finish();break;
     case'btnHelp':dialog('Instrucciones',`<ul style="margin:0;padding-left:20px;display:grid;gap:6px"><li><b>Marcar</b> (tecla M) deja la pregunta señalada para revisarla luego.</li><li><b>Anterior / Siguiente</b> (flechas ← →) o escribe el número en “Pregunta N” y pulsa Enter.</li><li>Responde con las teclas <b>A–F</b> o con el ratón.</li><li><b>Revisar</b> abre la hoja de respuestas: todas, marcadas o sin responder.</li><li>En <b>modo estudio</b>, al pulsar <b>Siguiente</b> (o → / Enter) se corrige tu respuesta y aparece la explicación; vuelve a pulsar para pasar a la siguiente.</li><li><b>Mostrar respuesta</b> solo está disponible en modo estudio y en la revisión final.</li><li><b>Mostrar lista</b> abre el panel lateral con el estado de cada pregunta.</li><li><b>Guardar sesión</b> guarda tu avance en este navegador, incluido el tiempo restante.</li><li>Haz clic en una imagen para ampliarla. Los botones + y − cambian el tamaño del texto.</li></ul>`);break;
+    case'btnInstalar':instalar();break;
     case'dlgX':closeDlg();break;
     case'btnRetry':{const ids=summary().rows.filter(x=>x.g!==1).map(x=>x.q.id),k=ids.length/S.ids.length;start(ids,{modo:S.modo,min:S.min?Math.max(1,Math.ceil(S.min*k)):0,aprob:S.aprob});break}
     case'btnRevAll':S.review=true;S.i=0;S.filter=null;show('exam');break;
@@ -645,6 +681,9 @@ document.addEventListener('keydown',e=>{
   else if(/^[a-fA-F]$/.test(e.key))pick(e.key.toUpperCase());
   else if((e.key==='m'||e.key==='M')&&!S.review)$('#chkMark').click();
 });
+document.addEventListener('change',e=>{if(e.target.dataset?.par!==undefined)parear(+e.target.dataset.par,e.target.value)});
+$('#nQ').addEventListener('change',e=>{pedidas=Math.max(1,Math.floor(+e.target.value)||1);pool()});
+$('#optLab').addEventListener('change',()=>{if(bank){sugeridos();pool()}});
 $('#file').addEventListener('change',e=>recibir(e.target.files[0]));
 $('#buscar').addEventListener('input',renderCat);
 const tieneArchivo=e=>[...(e.dataTransfer?.types||[])].includes('Files');
@@ -655,6 +694,25 @@ const SAMPLE={formato:'simulador-examenes/v1',examen:{codigo:'DEMO',titulo:'Banc
   {id:'DEMO-1',tipo:'unica',enunciado:'Which protocol uses a 20-bit label?',opciones:[{id:'A',texto:'MPLS'},{id:'B',texto:'OSPF'},{id:'C',texto:'BGP'}],correctas:['A'],explicacion:'MPLS labels are 20 bits.',tema:'VPN'},
   {id:'DEMO-2',tipo:'multiple',enunciado:'Which two are link-state protocols? (Choose two.)',opciones:[{id:'A',texto:'OSPF'},{id:'B',texto:'IS-IS'},{id:'C',texto:'RIP'},{id:'D',texto:'EIGRP'}],correctas:['A','B'],seleccionesRequeridas:2,tema:'Routing'}]};
 
+/* ---------- app instalable y uso sin conexión ---------- */
+/* solo en una dirección https propia: dentro de Claude o en el servidor local no hace falta */
+const instalada=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+let avisoInst=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();avisoInst=e});
+addEventListener('appinstalled',()=>$('#btnInstalar').classList.add('hide'));
+async function instalar(){
+  if(avisoInst){const p=avisoInst;avisoInst=null;p.prompt();return}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+  dialog('Instalar en el celular',(ios?'<ol class="steps"><li>Toca <b>Compartir</b> en el navegador. Si no lo ves, está en el menú <b>⋯</b>.</li><li>Elige <b>Agregar a inicio</b>.</li><li>Confirma con <b>Agregar</b>.</li></ol>'
+    :'<ol class="steps"><li>Abre el menú <b>⋮</b> del navegador.</li><li>Elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li><li>Confirma con <b>Instalar</b>.</li></ol>')
+    +'<p class="small mute" style="margin:0">Queda con su ícono y funciona sin conexión.</p>')}
+if('serviceWorker'in navigator&&location.protocol==='https:'&&!window.claude){
+  $('#btnInstalar').classList.toggle('hide',instalada);
+  navigator.serviceWorker.addEventListener('message',e=>{const{listos,total}=e.data||{};if(!total)return;$('#offline').classList.remove('hide');
+    $('#offline').textContent=listos===total?'✓ Lista para usar sin conexión.':`Sin conexión puedes usar ${listos} de ${total} exámenes.`});
+  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage('sincronizar')).catch(()=>{});
+}
+
 /* ---------- arranque ---------- */
 /* si se publica una versión nueva con la página abierta, se conserva lo pegado (el examen en curso ya se autoguarda) */
 window.claude?.hot?.snapshot?.(()=>({pegado:$('#paste').value}));
@@ -663,7 +721,7 @@ tab();
 (async()=>{
   /* bancos/index.json = [{"id","ruta","titulo","preguntas"}]. Sin "preguntas" (un banco recién registrado) se lee el banco para contarlas. */
   let list=null;try{const r=await fetch('bancos/index.json',{cache:'no-cache'});if(r.ok)list=await r.json()}catch(e){}
-  const served=(Array.isArray(list)?list:[]).map(it=>{if(it.paquetes)PACKED.add(it.ruta||'');return{key:it.id,codigo:it.codigo||it.id,titulo:it.titulo||'',n:it.preguntas,ruta:it.ruta||'',prov:it.proveedor||provDe(it.id)}});
+  const served=(Array.isArray(list)?list:[]).map(it=>{if(it.paquetes)PACKED.add(it.ruta||'');return{key:it.id,codigo:it.codigo||it.id,titulo:it.titulo||'',n:it.preguntas,labs:it.laboratorios||0,ruta:it.ruta||'',prov:it.proveedor||provDe(it.id)}});
   let own=[];try{const viejos=store.get('simx.banks');if(viejos){for(const[key,raw]of Object.entries(viejos))await db.put({key,raw});store.del('simx.banks')}
     own=(await db.all()).flatMap(({key,raw})=>{try{return[propio(key,raw)]}catch(e){return[]}})}catch(e){}
   own.forEach(m=>{if(served.some(s=>s.key===m.key))m.key=m.full.key=m.key+' (mío)'});

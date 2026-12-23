@@ -2813,6 +2813,54 @@
      "D": "Que hay muy pocos clientes"
     }
    }
+  },
+  {
+   "id": "UI-UWA-LAB-01",
+   "numero": 61,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Corporate and guest WiFi with VLANs\n\nA UniFi gateway, a PoE switch and two access points are already adopted. The office uses the default network. Menu names correspond to UniFi Network 9.x.\n\nTasks\n1. Create the networks STAFF (VLAN 10) and GUEST (VLAN 50).\n2. Create WiFi Oficina with WPA2/WPA3 on STAFF.\n3. Create WiFi Visitas with a captive portal on GUEST, with clients isolated from each other.\n4. Make sure the switch carries the VLANs to the access points.\n5. Verify that a guest reaches the Internet but not the office.",
+   "imagenes": [
+    "img/lab-01.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### Redes\n1. Settings > Networks > New Virtual Network.\n2. STAFF: desmarque Auto-Scale Network, Host Address 192.168.10.1/24, Advanced en Manual, VLAN ID 10.\n3. GUEST: Host Address 192.168.50.1/24, VLAN ID 50, y active Isolation (Network). Con el firewall por zonas, verifique que GUEST quede en la zona Hotspot.\n\n### WiFi Oficina\n1. Settings > WiFi > Create New: nombre Oficina, red STAFF.\n2. Advanced en Manual: Security Protocol = WPA2/WPA3.\n3. Broadcasting APs: todos.\n\n### WiFi Visitas\n1. Settings > WiFi > Create New: nombre Visitas, red GUEST.\n2. Active Hotspot Portal y elija el método (contraseña, voucher o simple aceptación).\n3. Active Client Device Isolation para que los clientes no se vean entre sí.\n\n### Puertos del switch\nUniFi Devices > SW1 > Port Manager: en los puertos 1, 2 y 3, Native VLAN = Default y Tagged VLAN Management = Allow All, o Custom con las VLAN 10 y 50.\n\n### Verificación\n1. Conecte un teléfono a Oficina: debe recibir 192.168.10.x.\n2. Conecte otro a Visitas: aparece el portal y recibe 192.168.50.x.\n3. Desde Visitas, haga ping a 192.168.10.1 y a un equipo de STAFF: debe fallar. La navegación debe funcionar.\n4. En Client Devices revise la red, la VLAN y el access point de cada uno.\n\nError típico: bloquear las VLAN etiquetadas en el puerto del access point. El WiFi aparece, pero los clientes no reciben dirección IP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. WLAN Deployment",
+   "subtema": "WLAN deployment",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: WiFi corporativo y de invitados con VLAN\n\nUn gateway UniFi, un switch PoE y dos access points ya están adoptados. La oficina usa la red por defecto. Los nombres de menú corresponden a UniFi Network 9.x.\n\nTareas\n1. Crear las redes STAFF (VLAN 10) y GUEST (VLAN 50).\n2. Crear el WiFi Oficina con WPA2/WPA3 en STAFF.\n3. Crear el WiFi Visitas con portal cautivo en GUEST, con los clientes aislados entre sí.\n4. Asegurar que el switch lleve las VLAN hasta los access points.\n5. Verificar que un invitado llegue a Internet pero no a la oficina."
+   }
+  },
+  {
+   "id": "UI-UWA-LAB-02",
+   "numero": 62,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Channel and power plan for three access points\n\nThree access points on the same floor use Auto. Users report slow WiFi and laptops that stay connected to a distant access point.\n\nTasks\n1. Assign non-overlapping 2.4 GHz channels with 20 MHz width.\n2. Assign different 5 GHz channels with 40 MHz width.\n3. Balance the transmit power between bands to favor 5 GHz.\n4. Disconnect clients with a very weak signal so that they roam.\n5. Compare the result before and after.",
+   "imagenes": [
+    "img/lab-02.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### Medir antes\nEn UniFi Devices, abra cada access point y anote canal, potencia, utilización del canal y cantidad de clientes. En Client Devices, ordene por señal y anote los que están por debajo de -75 dBm.\n\n### Plan\n```\nAP    2,4 GHz (20 MHz)   5 GHz (40 MHz)\nAP1   canal 1            canal 36 (36+40)\nAP2   canal 6            canal 44 (44+48)\nAP3   canal 11           canal 149 (149+153)\n```\nLos canales de 5 GHz habilitados dependen del país. Los canales DFS (52 a 144) sirven, pero el access point debe abandonarlos si detecta un radar.\n\n### Aplicar\n1. UniFi Devices > AP1 > Settings > Radios. En 2,4 GHz: Channel Width 20 MHz, Channel 1, Transmit Power Low.\n2. En 5 GHz: Channel Width 40 MHz, Channel 36, Transmit Power Medium o High.\n3. Repita con AP2 y AP3 según la tabla.\n4. En los mismos ajustes de radio, active Minimum RSSI con -75 dBm en cada banda.\n\n### Verificación\n1. Camine por el piso con un teléfono y observe en Client Devices el cambio de access point.\n2. Compare la utilización de canal y la señal con los valores anotados.\n3. Compruebe que nadie quede sin servicio en los bordes. Si ocurre, baje el umbral a -80 dBm.\n\nLa potencia en 2,4 GHz se deja unos 6 dB por debajo de la de 5 GHz, porque 2,4 llega más lejos y retiene a los clientes.\nMinimum RSSI desconecta al cliente; la decisión de adónde ir sigue siendo del cliente. Si solo hay un access point al alcance, volverá al mismo.\nError típico: subir la potencia de todo al máximo. El teléfono escucha al access point, pero el access point no escucha al teléfono, y aumenta la interferencia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. WLAN Planning and Design",
+   "subtema": "Channel plan",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Plan de canales y potencia para tres access points\n\nTres access points en el mismo piso están en Auto. Los usuarios reportan lentitud y notebooks que quedan conectadas a un access point lejano.\n\nTareas\n1. Asignar canales de 2,4 GHz sin solapamiento con ancho de 20 MHz.\n2. Asignar canales distintos de 5 GHz con ancho de 40 MHz.\n3. Equilibrar la potencia entre bandas para favorecer 5 GHz.\n4. Desconectar a los clientes con señal muy débil para que cambien de access point.\n5. Comparar el resultado antes y después."
+   }
   }
  ]
 }

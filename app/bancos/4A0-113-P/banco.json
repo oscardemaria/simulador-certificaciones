@@ -1,0 +1,2425 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "4A0-113-P",
+  "titulo": "Nokia OSPF Routing Protocol 4A0-113 (banco propio según el temario)",
+  "fuente": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113",
+  "puntajeAprobacion": 80,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 40,
+  "nota": "Nokia retira este examen el 8 de febrero de 2027. El examen real tiene 40 preguntas y 90 minutos. Nokia no publica el puntaje de corte; se usa 80 % como referencia. No contiene preguntas de la práctica oficial.",
+  "temas": [
+   {
+    "tema": "1. IP Routing Review",
+    "peso": 7
+   },
+   {
+    "tema": "2. Static Routes",
+    "peso": 5
+   },
+   {
+    "tema": "3. Interior Gateway Protocols",
+    "peso": 4
+   },
+   {
+    "tema": "4. OSPF",
+    "peso": 36
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "4A0-113-P-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "A router has routes to 10.0.0.0/8, 10.20.0.0/16 and 10.20.30.0/24. Which one is used for destination 10.20.31.5?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "10.20.0.0/16"
+    },
+    {
+     "id": "B",
+     "texto": "The default route"
+    },
+    {
+     "id": "C",
+     "texto": "10.20.30.0/24"
+    },
+    {
+     "id": "D",
+     "texto": "10.0.0.0/8"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "10.20.31.5 no pertenece a 10.20.30.0/24. La coincidencia más larga que lo contiene es la /16.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. IP Routing Review",
+   "subtema": "Repaso de enrutamiento IP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Un router tiene rutas a 10.0.0.0/8, 10.20.0.0/16 y 10.20.30.0/24. ¿Cuál usa para el destino 10.20.31.5?",
+    "opciones": {
+     "B": "La ruta por defecto"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "On SR OS, the same prefix is known from a static route, OSPF internal and IS-IS level 2, all with default preferences. Which one is active?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The static route"
+    },
+    {
+     "id": "B",
+     "texto": "The OSPF route"
+    },
+    {
+     "id": "C",
+     "texto": "All three of them"
+    },
+    {
+     "id": "D",
+     "texto": "The IS-IS route"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Preferencias: estática 5, OSPF interna 10, IS-IS nivel 1 15, IS-IS nivel 2 18. Gana la menor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. IP Routing Review",
+   "subtema": "Repaso de enrutamiento IP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "En SR OS, un mismo prefijo se conoce por ruta estática, OSPF interna e IS-IS nivel 2, con preferencias por defecto. ¿Cuál queda activa?",
+    "opciones": {
+     "A": "La ruta estática",
+     "B": "La ruta OSPF",
+     "C": "Las tres",
+     "D": "La ruta IS-IS"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "An SR OS router learns two equal-cost paths but installs only one. What must be changed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The preference of the protocol"
+    },
+    {
+     "id": "B",
+     "texto": "The router ID of the neighbors"
+    },
+    {
+     "id": "C",
+     "texto": "The MTU of the two interfaces"
+    },
+    {
+     "id": "D",
+     "texto": "The ecmp value of the router"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El valor por defecto de ecmp es 1. Se ajusta en el contexto router.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. IP Routing Review",
+   "subtema": "Repaso de enrutamiento IP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Un router SR OS aprende dos caminos de igual costo, pero instala uno solo. ¿Qué se cambia?",
+    "opciones": {
+     "A": "La preferencia del protocolo",
+     "B": "El router ID de los vecinos",
+     "C": "El MTU de las dos interfaces",
+     "D": "El valor ecmp del router"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "How does a router normally distribute packets over ECMP paths?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By packet, in strict round-robin order"
+    },
+    {
+     "id": "B",
+     "texto": "By flow, with a hash of header fields"
+    },
+    {
+     "id": "C",
+     "texto": "By size, with large packets on one path"
+    },
+    {
+     "id": "D",
+     "texto": "By time, changing the path each minute"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El hash usa campos como IP de origen y destino. Así los paquetes de un flujo no llegan desordenados.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. IP Routing Review",
+   "subtema": "Repaso de enrutamiento IP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Cómo reparte normalmente un router los paquetes entre caminos ECMP?",
+    "opciones": {
+     "A": "Por paquete, en turnos estrictos",
+     "B": "Por flujo, con un hash de campos del encabezado",
+     "C": "Por tamaño, con los paquetes grandes por uno",
+     "D": "Por tiempo, cambiando de camino cada minuto"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "Routes from one protocol must be advertised into another on SR OS. Which tool controls this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An IP filter on an interface"
+    },
+    {
+     "id": "B",
+     "texto": "A static host route"
+    },
+    {
+     "id": "C",
+     "texto": "A scheduler policy"
+    },
+    {
+     "id": "D",
+     "texto": "An export route policy"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La política se aplica como export en el protocolo de destino. Elige rutas por protocolo o prefijo y fija atributos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. IP Routing Review",
+   "subtema": "Repaso de enrutamiento IP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "En SR OS, las rutas de un protocolo deben anunciarse en otro. ¿Qué herramienta lo controla?",
+    "opciones": {
+     "A": "Un filtro IP en una interfaz",
+     "B": "Una ruta estática de host",
+     "C": "Una scheduler policy",
+     "D": "Una política de rutas de exportación"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "Which module of a Nokia 7750 SR runs the routing protocols and builds the routing table?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The input/output module (IOM)"
+    },
+    {
+     "id": "B",
+     "texto": "The small form-factor optics (SFP)"
+    },
+    {
+     "id": "C",
+     "texto": "The media dependent adapter (MDA)"
+    },
+    {
+     "id": "D",
+     "texto": "The control processor module (CPM)"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los IOM/IMM tienen los puertos y reenvían con una copia de la tabla (FIB).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. IP Routing Review",
+   "subtema": "Repaso de enrutamiento IP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué módulo de un Nokia 7750 SR ejecuta los protocolos de enrutamiento y arma la tabla de rutas?",
+    "opciones": {
+     "A": "El input/output module (IOM)",
+     "B": "La óptica SFP",
+     "C": "El media dependent adapter (MDA)",
+     "D": "El control processor module (CPM)"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "What is special about the system interface on SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It carries only management traffic by VLAN"
+    },
+    {
+     "id": "B",
+     "texto": "It supports only IPv6 addresses in /64"
+    },
+    {
+     "id": "C",
+     "texto": "It must be connected to the first port"
+    },
+    {
+     "id": "D",
+     "texto": "It is always up and identifies the router"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es una interfaz lógica /32 que no depende de un puerto físico. Se usa como router ID y extremo de túneles.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. IP Routing Review",
+   "subtema": "Repaso de enrutamiento IP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué tiene de especial la interfaz system en SR OS?",
+    "opciones": {
+     "A": "Lleva solo tráfico de gestión por VLAN",
+     "B": "Admite solo direcciones IPv6 en /64",
+     "C": "Debe conectarse al primer puerto",
+     "D": "Siempre está activa e identifica al router"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "On SR OS, a static route must use a next hop that is not directly connected and is resolved by the IGP. Which option is used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "black-hole"
+    },
+    {
+     "id": "B",
+     "texto": "next-hop"
+    },
+    {
+     "id": "C",
+     "texto": "indirect"
+    },
+    {
+     "id": "D",
+     "texto": "preference"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "next-hop exige una red directamente conectada. black-hole descarta el tráfico.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Static Routes",
+   "subtema": "Rutas estáticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "En SR OS, una ruta estática debe usar un next hop que no es directo y se resuelve por el IGP. ¿Qué opción se usa?"
+   }
+  },
+  {
+   "id": "4A0-113-P-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "A static default route has preference 5 and must be a backup of an OSPF external route (150). Which preference fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "1"
+    },
+    {
+     "id": "B",
+     "texto": "200"
+    },
+    {
+     "id": "C",
+     "texto": "149"
+    },
+    {
+     "id": "D",
+     "texto": "10"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es una ruta estática flotante: su preferencia debe ser mayor que la de la ruta principal.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Static Routes",
+   "subtema": "Rutas estáticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Una ruta estática por defecto tiene preferencia 5 y debe ser respaldo de una OSPF externa (150). ¿Qué preferencia conviene?"
+   }
+  },
+  {
+   "id": "4A0-113-P-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "A static route points to a next hop across a Layer 2 switch. The remote router fails but the local port stays up. How is the failure detected quickly?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With an ARP timer of four hours"
+    },
+    {
+     "id": "B",
+     "texto": "With a second address on the port"
+    },
+    {
+     "id": "C",
+     "texto": "With BFD on the static route"
+    },
+    {
+     "id": "D",
+     "texto": "With a lower metric on the route"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BFD intercambia paquetes frecuentes con el next hop. Otra opción más lenta en SR OS es cpe-check, que usa ping.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Static Routes",
+   "subtema": "Rutas estáticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Una ruta estática apunta a un next hop detrás de un switch. El router remoto falla, pero el puerto local sigue activo. ¿Cómo se detecta rápido?",
+    "opciones": {
+     "A": "Con un temporizador ARP de cuatro horas",
+     "B": "Con una segunda dirección en el puerto",
+     "C": "Con BFD en la ruta estática",
+     "D": "Con una métrica menor en la ruta"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "Which next hop can an IPv6 static route use if the interface is also specified?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A link-local address"
+    },
+    {
+     "id": "B",
+     "texto": "A multicast address"
+    },
+    {
+     "id": "C",
+     "texto": "The unspecified address"
+    },
+    {
+     "id": "D",
+     "texto": "The loopback address ::1"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las link-local solo tienen sentido en su enlace, por eso hace falta la interfaz.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Static Routes",
+   "subtema": "Rutas estáticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué next hop puede usar una ruta estática IPv6 si también se indica la interfaz?",
+    "opciones": {
+     "A": "Una dirección link-local",
+     "B": "Una dirección multicast",
+     "C": "La dirección no especificada",
+     "D": "La dirección de loopback ::1"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "What information does each router have in a link-state protocol within one area?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The full topology of the area"
+    },
+    {
+     "id": "B",
+     "texto": "The routing tables of its neighbors"
+    },
+    {
+     "id": "C",
+     "texto": "Only the list of its neighbors"
+    },
+    {
+     "id": "D",
+     "texto": "Only the distance to each network"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con la misma base de datos, cada router calcula su propio árbol SPF. En vector distancia solo se conoce lo que anuncia el vecino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Interior Gateway Protocols",
+   "subtema": "Protocolos IGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué información tiene cada router en un protocolo de estado de enlace dentro de un área?",
+    "opciones": {
+     "A": "La topología completa del área",
+     "B": "Las tablas de rutas de sus vecinos",
+     "C": "Solo la lista de sus vecinos",
+     "D": "Solo la distancia a cada red"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "A router receives a link-state advertisement with a sequence number lower than the one in its database. What does it do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It installs the received one and floods it"
+    },
+    {
+     "id": "B",
+     "texto": "It keeps its copy and sends the newer one back"
+    },
+    {
+     "id": "C",
+     "texto": "It deletes the two and starts a new SPF"
+    },
+    {
+     "id": "D",
+     "texto": "It closes the adjacency with the neighbor"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Así el vecino con información vieja se actualiza. Si fuera igual, solo se confirma; si fuera mayor, se instala y difunde.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Interior Gateway Protocols",
+   "subtema": "Protocolos IGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Un router recibe un anuncio de estado de enlace con número de secuencia menor que el de su base de datos. ¿Qué hace?",
+    "opciones": {
+     "A": "Instala la recibida y la difunde",
+     "B": "Conserva su copia y devuelve la más nueva",
+     "C": "Borra las dos e inicia otro SPF",
+     "D": "Cierra la adyacencia con el vecino"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "R1 reaches 10.9.0.0/24 through R2 (cost 10 + 20) or through R3 (cost 15 + 10). Which path does SPF select?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Through R3, with cost 25"
+    },
+    {
+     "id": "B",
+     "texto": "Through R2, with cost 10"
+    },
+    {
+     "id": "C",
+     "texto": "Through the two, by ECMP"
+    },
+    {
+     "id": "D",
+     "texto": "Through R2, with cost 30"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "15 + 10 = 25, menor que 30. Cuenta el costo total, no el del primer enlace.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Interior Gateway Protocols",
+   "subtema": "Protocolos IGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "R1 llega a 10.9.0.0/24 por R2 (costo 10 + 20) o por R3 (costo 15 + 10). ¿Qué camino elige SPF?",
+    "opciones": {
+     "A": "Por R3, con costo 25",
+     "B": "Por R2, con costo 10",
+     "C": "Por los dos, con ECMP",
+     "D": "Por R2, con costo 30"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Which transport does OSPF use?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "IP protocol 89"
+    },
+    {
+     "id": "B",
+     "texto": "UDP port 520"
+    },
+    {
+     "id": "C",
+     "texto": "TCP port 89"
+    },
+    {
+     "id": "D",
+     "texto": "Ethernet frames"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "No usa TCP ni UDP. OSPF tiene su propio mecanismo de confirmación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Fundamentos de OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué transporte usa OSPF?",
+    "opciones": {
+     "A": "Protocolo IP 89",
+     "B": "Puerto UDP 520",
+     "C": "Puerto TCP 89",
+     "D": "Tramas Ethernet"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "In which order are these OSPF packet types used while a new adjacency loads its database?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Update, request, database description"
+    },
+    {
+     "id": "B",
+     "texto": "Database description, update, request"
+    },
+    {
+     "id": "C",
+     "texto": "Database description, request, update"
+    },
+    {
+     "id": "D",
+     "texto": "Request, database description, update"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Primero se intercambian resúmenes; luego se piden las LSA que faltan y se envían en updates.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Fundamentos de OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿En qué orden se usan estos paquetes OSPF mientras una adyacencia nueva carga su base de datos?",
+    "opciones": {
+     "A": "Update, request, database description",
+     "B": "Database description, update, request",
+     "C": "Database description, request, update",
+     "D": "Request, database description, update"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "Which parameter does NOT need to match for two OSPF routers to become neighbors?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Area number"
+    },
+    {
+     "id": "B",
+     "texto": "Hello interval"
+    },
+    {
+     "id": "C",
+     "texto": "Dead interval"
+    },
+    {
+     "id": "D",
+     "texto": "Interface cost"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Área, temporizadores, máscara (en broadcast), autenticación y tipo de área deben coincidir. El costo puede ser distinto en cada extremo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Fundamentos de OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué parámetro NO necesita coincidir para que dos routers OSPF sean vecinos?",
+    "opciones": {
+     "A": "Número de área",
+     "B": "Intervalo de hello",
+     "C": "Intervalo dead",
+     "D": "Costo de la interfaz"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Two OSPF neighbors stay in ExStart. Ping with small packets works. What is the usual cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The MTU is different on the two sides"
+    },
+    {
+     "id": "B",
+     "texto": "The areas are different"
+    },
+    {
+     "id": "C",
+     "texto": "The hello timers are different"
+    },
+    {
+     "id": "D",
+     "texto": "The costs are different"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El MTU viaja en los paquetes database description. En SR OS se ajusta en el puerto, en la interfaz o con el mtu de OSPF.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Fundamentos de OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Dos vecinos OSPF quedan en ExStart. El ping con paquetes chicos funciona. ¿Cuál es la causa habitual?",
+    "opciones": {
+     "A": "El MTU es distinto en los dos lados",
+     "B": "Las áreas son distintas",
+     "C": "Los temporizadores de hello son distintos",
+     "D": "Los costos son distintos"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "Five routers share an Ethernet segment. How many of them does a DROTHER have full adjacencies with?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "1"
+    },
+    {
+     "id": "B",
+     "texto": "4"
+    },
+    {
+     "id": "C",
+     "texto": "5"
+    },
+    {
+     "id": "D",
+     "texto": "2"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Solo con el DR y el BDR. Con los otros DROTHER queda en 2-Way, que es normal.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Fundamentos de OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Cinco routers comparten un segmento Ethernet. ¿Con cuántos tiene adyacencia Full un DROTHER?"
+   }
+  },
+  {
+   "id": "4A0-113-P-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "A router with priority 200 joins a segment where the DR has priority 100. What happens?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The new router becomes BDR"
+    },
+    {
+     "id": "B",
+     "texto": "The segment has two DRs"
+    },
+    {
+     "id": "C",
+     "texto": "The current DR keeps its role"
+    },
+    {
+     "id": "D",
+     "texto": "The new router becomes DR"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La elección de OSPF no es preemptive. El nuevo router podrá ser elegido cuando falle el DR o el BDR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Fundamentos de OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Un router con prioridad 200 se suma a un segmento cuyo DR tiene prioridad 100. ¿Qué ocurre?",
+    "opciones": {
+     "A": "El router nuevo pasa a ser BDR",
+     "B": "El segmento tiene dos DR",
+     "C": "El DR actual conserva su rol",
+     "D": "El router nuevo pasa a ser DR"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Why is interface-type point-to-point often configured on an Ethernet link between two routers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "No DR election or type 2 LSA is needed"
+    },
+    {
+     "id": "B",
+     "texto": "The link can carry more than one area"
+    },
+    {
+     "id": "C",
+     "texto": "The hello packets become unicast in IPv4"
+    },
+    {
+     "id": "D",
+     "texto": "The link gets a lower cost automatically"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La adyacencia se forma más rápido y no se genera una LSA tipo 2. Debe configurarse en los dos extremos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Fundamentos de OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Por qué suele configurarse interface-type point-to-point en un enlace Ethernet entre dos routers?",
+    "opciones": {
+     "A": "No hace falta elegir DR ni LSA tipo 2",
+     "B": "El enlace puede llevar más de un área",
+     "C": "Los hello pasan a ser unicast en IPv4",
+     "D": "El enlace recibe un costo menor"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "Which LSA does every OSPF router generate for each area it belongs to?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type 5, external LSA"
+    },
+    {
+     "id": "B",
+     "texto": "Type 2, network LSA"
+    },
+    {
+     "id": "C",
+     "texto": "Type 3, summary LSA"
+    },
+    {
+     "id": "D",
+     "texto": "Type 1, router LSA"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Describe sus enlaces y costos en esa área. No sale del área.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "LSA de un área",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué LSA genera todo router OSPF por cada área a la que pertenece?",
+    "opciones": {
+     "A": "Tipo 5, external LSA",
+     "B": "Tipo 2, network LSA",
+     "C": "Tipo 3, summary LSA",
+     "D": "Tipo 1, router LSA"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "What does a type 2 LSA contain?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The routers attached to a multiaccess segment"
+    },
+    {
+     "id": "B",
+     "texto": "The cost to reach a border router"
+    },
+    {
+     "id": "C",
+     "texto": "The routes imported from another protocol"
+    },
+    {
+     "id": "D",
+     "texto": "The networks that belong to another area"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La genera el DR y representa el segmento como un pseudonodo en el SPF.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "LSA de un área",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué contiene una LSA tipo 2?",
+    "opciones": {
+     "A": "Los routers conectados a un segmento multiacceso",
+     "B": "El costo para llegar a un router de borde",
+     "C": "Las rutas importadas de otro protocolo",
+     "D": "Las redes que pertenecen a otra área"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "On SR OS, the reference bandwidth is 100 Gb/s by default. What is the cost of a 10 Gb/s port?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "10"
+    },
+    {
+     "id": "B",
+     "texto": "100"
+    },
+    {
+     "id": "C",
+     "texto": "1"
+    },
+    {
+     "id": "D",
+     "texto": "1000"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "100 / 10 = 10. Un puerto de 100 Gb/s tiene costo 1.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "LSA de un área",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "En SR OS, la referencia de ancho de banda es 100 Gb/s por defecto. ¿Cuál es el costo de un puerto de 10 Gb/s?"
+   }
+  },
+  {
+   "id": "4A0-113-P-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Which condition must all areas of an OSPF domain meet?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They use the same address range"
+    },
+    {
+     "id": "B",
+     "texto": "They connect to area 0"
+    },
+    {
+     "id": "C",
+     "texto": "They have an ASBR of their own"
+    },
+    {
+     "id": "D",
+     "texto": "They have a different process"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El tráfico entre áreas pasa por el área 0. Un virtual link puede servir cuando no hay conexión física.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Multiárea",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué condición deben cumplir todas las áreas de un dominio OSPF?",
+    "opciones": {
+     "A": "Usan el mismo rango de direcciones",
+     "B": "Se conectan al área 0",
+     "C": "Tienen un ASBR propio",
+     "D": "Tienen un proceso distinto"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "Which router generates type 3 LSAs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Every router"
+    },
+    {
+     "id": "B",
+     "texto": "The ASBR"
+    },
+    {
+     "id": "C",
+     "texto": "The ABR"
+    },
+    {
+     "id": "D",
+     "texto": "The DR"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Anuncia en un área los prefijos de otra. Su cálculo entre áreas se parece a vector distancia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Multiárea",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué router genera las LSA tipo 3?",
+    "opciones": {
+     "A": "Todos",
+     "B": "El ASBR",
+     "C": "El ABR",
+     "D": "El DR"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "A link in area 5 flaps every minute. How can the ABR hide this from the rest of the network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By increasing its router priority"
+    },
+    {
+     "id": "B",
+     "texto": "By filtering type 1 LSAs to area 0"
+    },
+    {
+     "id": "C",
+     "texto": "By lowering the cost of the link"
+    },
+    {
+     "id": "D",
+     "texto": "By advertising a summary of area 5"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El sumario se anuncia mientras exista al menos un prefijo componente. En SR OS se usa area-range en el área.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Multiárea",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Un enlace del área 5 se cae cada minuto. ¿Cómo puede ocultarlo el ABR al resto de la red?",
+    "opciones": {
+     "A": "Aumentando su prioridad de router",
+     "B": "Filtrando las LSA tipo 1 hacia el área 0",
+     "C": "Bajando el costo del enlace",
+     "D": "Anunciando un sumario del área 5"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "Routers in area 2 have an external route but do not install it, because the ASBR in area 1 is not reachable for them. Which LSA gives them that information?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type 7"
+    },
+    {
+     "id": "B",
+     "texto": "Type 3"
+    },
+    {
+     "id": "C",
+     "texto": "Type 4"
+    },
+    {
+     "id": "D",
+     "texto": "Type 2"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La genera el ABR para indicar el costo hacia el ASBR de otra área.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Multiárea",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Routers del área 2 tienen una ruta externa, pero no la instalan porque no saben llegar al ASBR del área 1. ¿Qué LSA les da esa información?",
+    "opciones": {
+     "A": "Tipo 7",
+     "B": "Tipo 3",
+     "C": "Tipo 4",
+     "D": "Tipo 2"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "What is the difference between E1 and E2 external metrics?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "E1 adds the internal cost to the external one"
+    },
+    {
+     "id": "B",
+     "texto": "E2 is used only inside the backbone area"
+    },
+    {
+     "id": "C",
+     "texto": "E1 is used only for the default route"
+    },
+    {
+     "id": "D",
+     "texto": "E2 adds the internal cost to the external one"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En E2 la métrica externa es la misma en toda la red y el costo interno solo desempata. E1 se prefiere sobre E2.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Externas y tipos de área",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué diferencia hay entre las métricas externas E1 y E2?",
+    "opciones": {
+     "A": "E1 suma el costo interno al externo",
+     "B": "E2 se usa solo en el área backbone",
+     "C": "E1 se usa solo para la ruta por defecto",
+     "D": "E2 suma el costo interno al externo"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "On SR OS, what must be configured so that a router can inject external routes into OSPF, besides the export policy?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "overload under OSPF"
+    },
+    {
+     "id": "B",
+     "texto": "passive under the area"
+    },
+    {
+     "id": "C",
+     "texto": "asbr under OSPF"
+    },
+    {
+     "id": "D",
+     "texto": "stub under the area"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Habilita al router a originar LSA tipo 5 (o 7 en una NSSA). Sin este comando la política no tiene efecto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Externas y tipos de área",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "En SR OS, además de la política export, ¿qué se configura para que un router inyecte rutas externas en OSPF?",
+    "opciones": {
+     "A": "overload en OSPF",
+     "B": "passive en el área",
+     "C": "asbr en OSPF",
+     "D": "stub en el área"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Which LSA types are blocked in a stub area?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Types 1 and 2"
+    },
+    {
+     "id": "B",
+     "texto": "Types 2 and 3"
+    },
+    {
+     "id": "C",
+     "texto": "Types 4 and 5"
+    },
+    {
+     "id": "D",
+     "texto": "Types 1 and 3"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El ABR anuncia una ruta por defecto como tipo 3. Con no summaries se bloquean además las demás tipo 3.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Externas y tipos de área",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué tipos de LSA se bloquean en un área stub?",
+    "opciones": {
+     "A": "Tipos 1 y 2",
+     "B": "Tipos 2 y 3",
+     "C": "Tipos 4 y 5",
+     "D": "Tipos 1 y 3"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "A branch area must block external routes from the rest of the network and still import its own static routes. Which area type is required?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Totally stubby"
+    },
+    {
+     "id": "B",
+     "texto": "Backbone"
+    },
+    {
+     "id": "C",
+     "texto": "Stub"
+    },
+    {
+     "id": "D",
+     "texto": "NSSA"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El ASBR local genera LSA tipo 7 y el ABR las traduce a tipo 5 hacia el backbone.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Externas y tipos de área",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Un área de sucursal debe bloquear las externas del resto de la red e importar sus propias estáticas. ¿Qué tipo de área se necesita?"
+   }
+  },
+  {
+   "id": "4A0-113-P-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "In an NSSA with two ABRs, how many translate the type 7 LSAs to type 5?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "One, with the lowest router ID"
+    },
+    {
+     "id": "B",
+     "texto": "The two of them, at the same time"
+    },
+    {
+     "id": "C",
+     "texto": "One, with the highest router ID"
+    },
+    {
+     "id": "D",
+     "texto": "None, because the ASBR does it"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se elige el de router ID más alto. Si falla, el otro toma su lugar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Externas y tipos de área",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "En una NSSA con dos ABR, ¿cuántos traducen las LSA tipo 7 a tipo 5?",
+    "opciones": {
+     "A": "Uno, el de router ID más bajo",
+     "B": "Los dos, al mismo tiempo",
+     "C": "Uno, el de router ID más alto",
+     "D": "Ninguno, porque lo hace el ASBR"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "Area 3 is a stub on the ABR, but one internal router keeps the area as normal. What is the result?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The ABR changes the area to an NSSA"
+    },
+    {
+     "id": "B",
+     "texto": "That router receives all the type 5 LSAs"
+    },
+    {
+     "id": "C",
+     "texto": "The entire area becomes a normal area"
+    },
+    {
+     "id": "D",
+     "texto": "That router forms no adjacency with the ABR"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El tipo de área se indica en las opciones del hello y debe coincidir en todos los routers del área.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Externas y tipos de área",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "El área 3 es stub en el ABR, pero un router interno la tiene como normal. ¿Cuál es el resultado?",
+    "opciones": {
+     "A": "El ABR cambia el área a NSSA",
+     "B": "Ese router recibe todas las LSA tipo 5",
+     "C": "Toda el área pasa a ser normal",
+     "D": "Ese router no forma adyacencia con el ABR"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "Which command lists the neighbors of an SR OS router with their state in OSPF?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show router ospf routes"
+    },
+    {
+     "id": "B",
+     "texto": "show router ospf neighbor"
+    },
+    {
+     "id": "C",
+     "texto": "show router ospf database"
+    },
+    {
+     "id": "D",
+     "texto": "show router ospf range"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "show router ospf interface muestra DR, BDR, tipo y estado de cada interfaz.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Operación y OSPFv3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué comando lista los vecinos OSPF de un router SR OS con su estado?"
+   }
+  },
+  {
+   "id": "4A0-113-P-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "How can a router that is being upgraded avoid transit traffic while OSPF is running?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By changing its router ID to zero"
+    },
+    {
+     "id": "B",
+     "texto": "By leaving the DR election at once"
+    },
+    {
+     "id": "C",
+     "texto": "By advertising itself in overload"
+    },
+    {
+     "id": "D",
+     "texto": "By sending hellos less frequently"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Anuncia sus enlaces con la métrica máxima. Los demás lo evitan si tienen otro camino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Operación y OSPFv3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Cómo evita el tráfico de tránsito un router que se actualiza mientras OSPF sigue activo?",
+    "opciones": {
+     "A": "Cambiando su router ID a cero",
+     "B": "Dejando la elección de DR",
+     "C": "Anunciándose en overload",
+     "D": "Enviando hellos con menos frecuencia"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "What does the source address of OSPFv3 packets on a link normally look like?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A link-local address (fe80::/10)"
+    },
+    {
+     "id": "B",
+     "texto": "An IPv4 address in IPv6 format"
+    },
+    {
+     "id": "C",
+     "texto": "A unique local address (fc00::/7)"
+    },
+    {
+     "id": "D",
+     "texto": "A multicast address (ff02::5)"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "También se usa como next hop de las rutas. Los virtual links usan direcciones globales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Operación y OSPFv3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Cómo es normalmente la dirección de origen de los paquetes OSPFv3 en un enlace?",
+    "opciones": {
+     "A": "Una dirección link-local (fe80::/10)",
+     "B": "Una IPv4 en formato IPv6",
+     "C": "Una dirección unique local (fc00::/7)",
+     "D": "Una dirección multicast (ff02::5)"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "In OSPFv3, which LSA carries the IPv6 prefixes of a router inside its area?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Intra-area prefix LSA"
+    },
+    {
+     "id": "B",
+     "texto": "Router LSA"
+    },
+    {
+     "id": "C",
+     "texto": "Network LSA"
+    },
+    {
+     "id": "D",
+     "texto": "Link LSA"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La router LSA describe solo la topología. Así, un cambio de prefijo no obliga a recalcular todo el SPF.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Operación y OSPFv3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "En OSPFv3, ¿qué LSA lleva los prefijos IPv6 de un router dentro de su área?"
+   }
+  },
+  {
+   "id": "4A0-113-P-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "Which value identifies a router in OSPFv3?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Its EUI-64 interface ID"
+    },
+    {
+     "id": "B",
+     "texto": "Its global IPv6 address"
+    },
+    {
+     "id": "C",
+     "texto": "A 32-bit router ID"
+    },
+    {
+     "id": "D",
+     "texto": "A 128-bit router ID"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En una red solo IPv6 no se puede derivar de una interfaz IPv4 y hay que configurarlo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Operación y OSPFv3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué valor identifica a un router en OSPFv3?",
+    "opciones": {
+     "A": "Su interface ID EUI-64",
+     "B": "Su dirección IPv6 global",
+     "C": "Un router ID de 32 bits",
+     "D": "Un router ID de 128 bits"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "R1 has neighbor R2 as primary next hop to a destination and R3 as a loop-free alternate. When is R3 programmed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Before the failure, as an ECMP path in use"
+    },
+    {
+     "id": "B",
+     "texto": "After the failure, when SPF has finished"
+    },
+    {
+     "id": "C",
+     "texto": "After the failure, when R2 sends an LSA"
+    },
+    {
+     "id": "D",
+     "texto": "Before the failure, with the primary route"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IP fast reroute instala el respaldo junto con la ruta. Por eso la conmutación tarda milisegundos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "Operación y OSPFv3",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "R1 tiene a R2 como next hop primario hacia un destino y a R3 como loop-free alternate. ¿Cuándo se programa R3?",
+    "opciones": {
+     "A": "Antes de la falla, como camino ECMP en uso",
+     "B": "Después de la falla, cuando termina el SPF",
+     "C": "Después de la falla, cuando R2 envía una LSA",
+     "D": "Antes de la falla, junto con la ruta primaria"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "How often does an OSPF router refresh its own LSAs, and when does an LSA expire?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Refresh at 30 minutes, expiry at 60 minutes"
+    },
+    {
+     "id": "B",
+     "texto": "Refresh at 40 seconds, expiry at 2 minutes"
+    },
+    {
+     "id": "C",
+     "texto": "Refresh at 60 minutes, expiry at 24 hours"
+    },
+    {
+     "id": "D",
+     "texto": "Refresh at 20 minutes, expiry at 30 minutes"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La edad crece desde 0 y al llegar a MaxAge (3600 s) se elimina. El refresco es cada 1800 s.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Cada cuánto refresca un router OSPF sus propias LSA y cuándo expira una LSA?",
+    "opciones": {
+     "A": "Refresco a los 30 minutos, expira a los 60",
+     "B": "Refresco a los 40 segundos, expira a los 2 min",
+     "C": "Refresco a los 60 minutos, expira a las 24 h",
+     "D": "Refresco a los 20 minutos, expira a los 30"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "Area 7 is connected only to area 3, not to the backbone. Which temporary solution connects it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A second router ID in area 7"
+    },
+    {
+     "id": "B",
+     "texto": "A stub configuration in area 3"
+    },
+    {
+     "id": "C",
+     "texto": "A virtual link across area 3"
+    },
+    {
+     "id": "D",
+     "texto": "A summary of area 7 in area 3"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El virtual link une al ABR del área 7 con uno del área 0 a través del área 3, que no puede ser stub.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "El área 7 está conectada solo al área 3 y no al backbone. ¿Qué solución temporal la conecta?",
+    "opciones": {
+     "A": "Un segundo router ID en el área 7",
+     "B": "Configurar el área 3 como stub",
+     "C": "Un virtual link a través del área 3",
+     "D": "Un resumen del área 7 en el área 3"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "A router in area 0 receives a type 3 LSA for a prefix from an ABR. How does it compute the cost?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An SPF run over the topology of that area"
+    },
+    {
+     "id": "B",
+     "texto": "Only its own cost to the ABR of that area"
+    },
+    {
+     "id": "C",
+     "texto": "Only the cost that is announced in the LSA"
+    },
+    {
+     "id": "D",
+     "texto": "Its cost to the ABR plus the cost in the LSA"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El tratamiento inter-área es de vector distancia: no se conoce la topología de la otra área.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Un router del área 0 recibe de un ABR una LSA tipo 3 para un prefijo. ¿Cómo calcula el costo?",
+    "opciones": {
+     "A": "Un SPF sobre la topología de esa área",
+     "B": "Solo su costo hasta el ABR",
+     "C": "Solo el costo anunciado en la LSA",
+     "D": "Su costo hasta el ABR más el costo de la LSA"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "Which routers listen to the multicast address 224.0.0.6 on an Ethernet segment?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The DR and the BDR"
+    },
+    {
+     "id": "B",
+     "texto": "All the OSPF routers"
+    },
+    {
+     "id": "C",
+     "texto": "The ABRs of the segment"
+    },
+    {
+     "id": "D",
+     "texto": "Only the DROTHERs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los DROTHER envían ahí sus LSU y ACK. El DR vuelve a inundar hacia 224.0.0.5, que escuchan todos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué routers escuchan la dirección multicast 224.0.0.6 en un segmento Ethernet?",
+    "opciones": {
+     "A": "El DR y el BDR",
+     "B": "Todos los routers OSPF",
+     "C": "Los ABR del segmento",
+     "D": "Solo los DROTHER"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "OSPF has an intra-area route with cost 500 and an inter-area route with cost 20 to the same prefix. Which one is used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The inter-area route"
+    },
+    {
+     "id": "B",
+     "texto": "The one from the higher router ID"
+    },
+    {
+     "id": "C",
+     "texto": "The intra-area route"
+    },
+    {
+     "id": "D",
+     "texto": "The two routes with ECMP"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El orden es intra-área, inter-área, externa tipo 1 y externa tipo 2. El costo solo compara rutas del mismo tipo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "OSPF tiene una ruta intra-área de costo 500 y una inter-área de costo 20 al mismo prefijo. ¿Cuál usa?",
+    "opciones": {
+     "A": "La ruta inter-área",
+     "B": "La del router ID más alto",
+     "C": "La ruta intra-área",
+     "D": "Las dos rutas con ECMP"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "A totally stubby area is created on SR OS. What is configured on the ABR, besides stub?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "no area"
+    },
+    {
+     "id": "B",
+     "texto": "area-range suppress"
+    },
+    {
+     "id": "C",
+     "texto": "no summaries"
+    },
+    {
+     "id": "D",
+     "texto": "originate-default-route type-7"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con no summaries el ABR no envía LSA tipo 3 al área, salvo la ruta por defecto. Los internos solo necesitan stub.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Se crea un área totally stubby en SR OS. ¿Qué se configura en el ABR, además de stub?"
+   }
+  },
+  {
+   "id": "4A0-113-P-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "In an area, all the routers must have an identical database. What does a different database on one router cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An automatic reload of the smaller router"
+    },
+    {
+     "id": "B",
+     "texto": "A new election of the area border router"
+    },
+    {
+     "id": "C",
+     "texto": "A change of the area to stub by default"
+    },
+    {
+     "id": "D",
+     "texto": "Loops or black holes in the forwarding"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada router calcula su árbol en forma independiente. Si parten de datos distintos, los caminos pueden no coincidir.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "En un área, todos los routers deben tener una base idéntica. ¿Qué causa que un router tenga una base distinta?",
+    "opciones": {
+     "A": "Un reinicio automático del router menor",
+     "B": "Una nueva elección del ABR",
+     "C": "Un cambio del área a stub",
+     "D": "Bucles o agujeros negros en el reenvío"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "On a new Ethernet segment, R1 (priority 1, ID 10.10.10.1) and R2 (priority 1, ID 10.10.10.2) start together. Who becomes DR?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "R1, for its lower router ID"
+    },
+    {
+     "id": "B",
+     "texto": "The two, one for each area"
+    },
+    {
+     "id": "C",
+     "texto": "R2, for its higher router ID"
+    },
+    {
+     "id": "D",
+     "texto": "None until a third router joins"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con prioridades iguales gana el router ID más alto. No hay reemplazo si después entra uno mejor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "En un segmento Ethernet nuevo, R1 (prioridad 1, ID 10.10.10.1) y R2 (prioridad 1, ID 10.10.10.2) arrancan juntos. ¿Quién es DR?",
+    "opciones": {
+     "A": "R1, por su router ID más bajo",
+     "B": "Los dos, uno por área",
+     "C": "R2, por su router ID más alto",
+     "D": "Ninguno hasta que entre un tercero"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "A network runs OSPFv3 on SR OS. Which statement about the prefixes and the topology is correct?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They are carried in separate LSAs"
+    },
+    {
+     "id": "B",
+     "texto": "They are carried in the same router LSA"
+    },
+    {
+     "id": "C",
+     "texto": "The prefixes are carried in the hellos"
+    },
+    {
+     "id": "D",
+     "texto": "The topology is taken from OSPFv2"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un cambio de prefijo en OSPFv3 no obliga a un SPF completo, porque las LSA de router ya no llevan prefijos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Una red usa OSPFv3 en SR OS. ¿Qué afirmación sobre prefijos y topología es correcta?",
+    "opciones": {
+     "A": "Van en LSA separadas",
+     "B": "Van en la misma LSA de router",
+     "C": "Los prefijos van en los hellos",
+     "D": "La topología se toma de OSPFv2"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "An ABR has an area range 10.20.0.0/16 for area 2. All the component networks of the range go down. What happens with the summary?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The ABR keeps the summary active"
+    },
+    {
+     "id": "B",
+     "texto": "The ABR changes the area to a stub"
+    },
+    {
+     "id": "C",
+     "texto": "The ABR withdraws the summary"
+    },
+    {
+     "id": "D",
+     "texto": "The ABR sends it as an external route"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El resumen existe mientras haya al menos una ruta componente activa. Así no se atrae tráfico sin destino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. OSPF",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Un ABR tiene un area-range 10.20.0.0/16 para el área 2. Caen todas las redes que lo componen. ¿Qué pasa con el resumen?",
+    "opciones": {
+     "A": "El ABR mantiene el resumen",
+     "B": "El ABR cambia el área a stub",
+     "C": "El ABR retira el resumen",
+     "D": "El ABR lo envía como ruta externa"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "Two static default routes point to ISP A (preference 5) and ISP B (preference 200). When is the route to B in the forwarding table?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "When the route to A is not active"
+    },
+    {
+     "id": "B",
+     "texto": "When the link to A has more traffic"
+    },
+    {
+     "id": "C",
+     "texto": "Always, with load balancing with A"
+    },
+    {
+     "id": "D",
+     "texto": "When B announces a lower metric"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es una ruta flotante. Para detectar fallas más allá del enlace se agrega BFD o cpe-check.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Static Routes",
+   "subtema": "Rutas estáticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "Dos rutas estáticas por defecto apuntan al ISP A (preferencia 5) y al ISP B (preferencia 200). ¿Cuándo se usa la de B?",
+    "opciones": {
+     "A": "Cuando la ruta a A no está activa",
+     "B": "Cuando el enlace a A tiene más tráfico",
+     "C": "Siempre, balanceando con A",
+     "D": "Cuando B anuncia una métrica menor"
+    }
+   }
+  },
+  {
+   "id": "4A0-113-P-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "Which steps does a link-state router follow after a remote link fails, in the right order?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Run SPF, receive the update, flood it"
+    },
+    {
+     "id": "B",
+     "texto": "Receive the update, flood it, run SPF"
+    },
+    {
+     "id": "C",
+     "texto": "Flood it, run SPF, ask for the table"
+    },
+    {
+     "id": "D",
+     "texto": "Send the table to all, wait, run SPF"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El vecino del enlace origina la información nueva. Cada router la inunda de inmediato y después calcula.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Interior Gateway Protocols",
+   "subtema": "Protocolos IGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-113"
+   },
+   "es": {
+    "enunciado": "¿Qué pasos sigue un router de estado de enlace cuando falla un enlace remoto, en orden?",
+    "opciones": {
+     "A": "Ejecutar SPF, recibir el aviso, inundarlo",
+     "B": "Recibir el aviso, inundarlo, ejecutar SPF",
+     "C": "Inundarlo, ejecutar SPF, pedir la tabla",
+     "D": "Enviar la tabla a todos, esperar, SPF"
+    }
+   }
+  }
+ ]
+}

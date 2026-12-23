@@ -1,0 +1,1856 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "4A0-D01-P",
+  "titulo": "Nokia Data Center Fabric Fundamentals 4A0-D01 (banco propio según el temario)",
+  "fuente": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01",
+  "puntajeAprobacion": 80,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 40,
+  "nota": "El examen real tiene 40 preguntas y 90 minutos. Nokia no publica el puntaje de corte; se usa 80 % como referencia. No contiene preguntas de la práctica oficial.",
+  "temas": [
+   {
+    "tema": "1. Data Center Fabric",
+    "peso": 7
+   },
+   {
+    "tema": "2. SR Linux Configuration and Routing",
+    "peso": 17
+   },
+   {
+    "tema": "3. VXLAN and EVPN",
+    "peso": 4
+   },
+   {
+    "tema": "4. Logging and Filtering",
+    "peso": 4
+   },
+   {
+    "tema": "5. System Management",
+    "peso": 5
+   },
+   {
+    "tema": "6. EDA Introduction",
+    "peso": 3
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "4A0-D01-P-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "In a leaf-spine fabric, how many switches does traffic cross between servers on two different leafs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "2"
+    },
+    {
+     "id": "B",
+     "texto": "5"
+    },
+    {
+     "id": "C",
+     "texto": "1"
+    },
+    {
+     "id": "D",
+     "texto": "3"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Leaf de origen, un spine y leaf de destino. La distancia es siempre igual, lo que da una latencia predecible.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Data Center Fabric",
+   "subtema": "Fabric de centro de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "En un fabric leaf-spine, ¿cuántos switches cruza el tráfico entre servidores de dos leafs distintos?"
+   }
+  },
+  {
+   "id": "4A0-D01-P-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "To which devices does each leaf connect in a two-tier Clos fabric?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To every spine"
+    },
+    {
+     "id": "B",
+     "texto": "To one spine only"
+    },
+    {
+     "id": "C",
+     "texto": "To every other leaf"
+    },
+    {
+     "id": "D",
+     "texto": "To every border router"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los leafs no se unen entre sí ni los spines entre sí. Se agrega capacidad sumando spines.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Data Center Fabric",
+   "subtema": "Fabric de centro de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿A qué equipos se conecta cada leaf en un fabric Clos de dos niveles?",
+    "opciones": {
+     "A": "A todos los spines",
+     "B": "A un solo spine",
+     "C": "A todos los demás leafs",
+     "D": "A todos los routers de borde"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "What is the main advantage of a Layer 3 underlay over a Layer 2 fabric with spanning tree?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The frames no longer need a MAC address"
+    },
+    {
+     "id": "B",
+     "texto": "The switches do not need any configuration"
+    },
+    {
+     "id": "C",
+     "texto": "All links forward traffic at the same time"
+    },
+    {
+     "id": "D",
+     "texto": "Each server can use a public IP address"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con ECMP se reparten los flujos entre todos los spines. STP bloquearía los enlaces redundantes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Data Center Fabric",
+   "subtema": "Fabric de centro de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la principal ventaja de un underlay de capa 3 frente a un fabric de capa 2 con spanning tree?",
+    "opciones": {
+     "A": "Las tramas ya no necesitan dirección MAC",
+     "B": "Los switches no necesitan configuración",
+     "C": "Todos los enlaces reenvían a la vez",
+     "D": "Cada servidor puede usar una IP pública"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "In an eBGP underlay, which prefixes must the leafs learn for the VXLAN overlay to work?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The management addresses of the spines"
+    },
+    {
+     "id": "B",
+     "texto": "The MAC addresses of all the servers"
+    },
+    {
+     "id": "C",
+     "texto": "The subnets of every tenant"
+    },
+    {
+     "id": "D",
+     "texto": "The system addresses of the other leafs"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Esas direcciones son el origen y destino de los túneles VXLAN. Las redes de los clientes van en el overlay.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Data Center Fabric",
+   "subtema": "Fabric de centro de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "En un underlay eBGP, ¿qué prefijos deben aprender los leafs para que funcione el overlay VXLAN?",
+    "opciones": {
+     "A": "Las direcciones de gestión de los spines",
+     "B": "Las MAC de todos los servidores",
+     "C": "Las subredes de todos los clientes",
+     "D": "Las direcciones system de los otros leafs"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "Which roles do BGP EVPN and VXLAN have in the overlay?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "EVPN encrypts the frames, and VXLAN compresses them"
+    },
+    {
+     "id": "B",
+     "texto": "EVPN is the data plane, and VXLAN the control plane"
+    },
+    {
+     "id": "C",
+     "texto": "EVPN is the control plane, and VXLAN the data plane"
+    },
+    {
+     "id": "D",
+     "texto": "EVPN connects the spines, and VXLAN the servers"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EVPN anuncia MAC, IP y prefijos; VXLAN encapsula las tramas en UDP a través del underlay.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Data Center Fabric",
+   "subtema": "Fabric de centro de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Qué roles cumplen BGP EVPN y VXLAN en el overlay?",
+    "opciones": {
+     "A": "EVPN cifra las tramas y VXLAN las comprime",
+     "B": "EVPN es el plano de datos y VXLAN el de control",
+     "C": "EVPN es el plano de control y VXLAN el de datos",
+     "D": "EVPN une los spines y VXLAN los servidores"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "Two tenants use VLAN 10 with the same IP subnet on one leaf. How are they kept apart in the fabric?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By a different system address per tenant"
+    },
+    {
+     "id": "B",
+     "texto": "By a different spine for each tenant"
+    },
+    {
+     "id": "C",
+     "texto": "By a different MTU on each server port"
+    },
+    {
+     "id": "D",
+     "texto": "By a different network instance and VNI"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La VLAN tiene significado local en el puerto. El VNI identifica el servicio dentro del fabric.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Data Center Fabric",
+   "subtema": "Fabric de centro de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "Dos clientes usan la VLAN 10 y la misma subred en un leaf. ¿Cómo se los mantiene separados en el fabric?",
+    "opciones": {
+     "A": "Por una dirección system distinta por cliente",
+     "B": "Por un spine distinto por cliente",
+     "C": "Por un MTU distinto en cada puerto",
+     "D": "Por una network-instance y un VNI distintos"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "On which operating system and data modeling language is SR Linux based?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Linux and YANG"
+    },
+    {
+     "id": "B",
+     "texto": "Linux and SMI"
+    },
+    {
+     "id": "C",
+     "texto": "VxWorks and YANG"
+    },
+    {
+     "id": "D",
+     "texto": "FreeBSD and SMI"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Todas las aplicaciones definen su configuración y estado en YANG. CLI, gNMI y JSON-RPC usan esos mismos modelos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "CLI y configuración de SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿En qué sistema operativo y lenguaje de modelado se basa SR Linux?",
+    "opciones": {
+     "A": "Linux y YANG",
+     "B": "Linux y SMI",
+     "C": "VxWorks y YANG",
+     "D": "FreeBSD y SMI"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "In SR Linux, in which datastore are changes made before they take effect?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "running"
+    },
+    {
+     "id": "B",
+     "texto": "startup"
+    },
+    {
+     "id": "C",
+     "texto": "candidate"
+    },
+    {
+     "id": "D",
+     "texto": "state"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con commit los cambios pasan a running. state muestra el estado operativo y es de solo lectura.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "CLI y configuración de SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "En SR Linux, ¿en qué datastore se hacen los cambios antes de aplicarlos?"
+   }
+  },
+  {
+   "id": "4A0-D01-P-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "Which command enters configuration mode in SR Linux?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "edit global"
+    },
+    {
+     "id": "B",
+     "texto": "configure terminal"
+    },
+    {
+     "id": "C",
+     "texto": "enter candidate"
+    },
+    {
+     "id": "D",
+     "texto": "admin save"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "También existen los modos candidate private y candidate exclusive.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "CLI y configuración de SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Qué comando entra al modo de configuración en SR Linux?"
+   }
+  },
+  {
+   "id": "4A0-D01-P-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "Which command shows the difference between the candidate and the running configuration?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "info"
+    },
+    {
+     "id": "B",
+     "texto": "list"
+    },
+    {
+     "id": "C",
+     "texto": "diff"
+    },
+    {
+     "id": "D",
+     "texto": "tree"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es útil antes de commit. discard abandona los cambios.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "CLI y configuración de SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra la diferencia entre la configuración candidata y la activa?"
+   }
+  },
+  {
+   "id": "4A0-D01-P-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "An operator applies the changes with commit stay. What happens?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The changes wait in the queue until another user accepts them"
+    },
+    {
+     "id": "B",
+     "texto": "The changes are checked, and the session leaves candidate mode"
+    },
+    {
+     "id": "C",
+     "texto": "The changes are applied only until the next reboot of the node"
+    },
+    {
+     "id": "D",
+     "texto": "The changes are applied and the session stays in candidate mode"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "commit now aplica y sale del modo candidate. commit confirmed revierte si no se acepta a tiempo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "CLI y configuración de SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "Un operador aplica los cambios con commit stay. ¿Qué ocurre?",
+    "opciones": {
+     "A": "Los cambios esperan hasta que otro usuario los acepte",
+     "B": "Se revisan los cambios y la sesión sale del modo candidate",
+     "C": "Se aplican los cambios solo hasta el próximo reinicio",
+     "D": "Se aplican los cambios y la sesión sigue en modo candidate"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "An engineer changes a remote router and wants an automatic rollback if the connection is lost. Which SR Linux option is used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "commit stay"
+    },
+    {
+     "id": "B",
+     "texto": "commit validate"
+    },
+    {
+     "id": "C",
+     "texto": "commit now"
+    },
+    {
+     "id": "D",
+     "texto": "commit confirmed"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si no llega commit confirmed accept antes del plazo, se restaura la configuración anterior.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "CLI y configuración de SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "Un ingeniero cambia un router remoto y quiere un regreso automático si pierde la conexión. ¿Qué opción de SR Linux usa?"
+   }
+  },
+  {
+   "id": "4A0-D01-P-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "Which command displays operational data of an interface, not only its configuration?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "info from running interface ethernet-1/1"
+    },
+    {
+     "id": "B",
+     "texto": "info from candidate interface ethernet-1/1"
+    },
+    {
+     "id": "C",
+     "texto": "info from state interface ethernet-1/1"
+    },
+    {
+     "id": "D",
+     "texto": "diff interface ethernet-1/1"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "info from state incluye contadores y estado. info a secas muestra la configuración del contexto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "CLI y configuración de SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra datos operativos de una interfaz y no solo su configuración?"
+   }
+  },
+  {
+   "id": "4A0-D01-P-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "How can the output of an SR Linux command be converted to a format for scripts?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By adding | no-more"
+    },
+    {
+     "id": "B",
+     "texto": "By changing to bash first"
+    },
+    {
+     "id": "C",
+     "texto": "By adding | as json"
+    },
+    {
+     "id": "D",
+     "texto": "By enabling the SNMP agent"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "También existen as yaml y as table. Se puede combinar con filtros como grep.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "CLI y configuración de SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Cómo se convierte la salida de un comando de SR Linux a un formato para scripts?",
+    "opciones": {
+     "A": "Agregando | no-more",
+     "B": "Pasando antes a bash",
+     "C": "Agregando | as json",
+     "D": "Activando el agente SNMP"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "What is a configuration checkpoint for?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To return later to a saved configuration"
+    },
+    {
+     "id": "B",
+     "texto": "To block other users from the candidate"
+    },
+    {
+     "id": "C",
+     "texto": "To test the speed of the control plane"
+    },
+    {
+     "id": "D",
+     "texto": "To copy the software image to a peer"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se guarda con save checkpoint y se recupera con load checkpoint seguido de commit.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "CLI y configuración de SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirve un checkpoint de configuración?",
+    "opciones": {
+     "A": "Volver luego a una configuración guardada",
+     "B": "Impedir que otros usen la candidata",
+     "C": "Medir la velocidad del plano de control",
+     "D": "Copiar la imagen de software a un vecino"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "What does an alias do in the SR Linux CLI?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It copies the configuration of an interface"
+    },
+    {
+     "id": "B",
+     "texto": "It gives a short name to a longer command"
+    },
+    {
+     "id": "C",
+     "texto": "It hides a command from the other users"
+    },
+    {
+     "id": "D",
+     "texto": "It gives a second IP address to an interface"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es parte del entorno del usuario, que además permite cambiar el prompt y la barra inferior.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "CLI y configuración de SR Linux",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Qué hace un alias en la CLI de SR Linux?",
+    "opciones": {
+     "A": "Copia la configuración de una interfaz",
+     "B": "Da un nombre corto a un comando largo",
+     "C": "Oculta un comando a otros usuarios",
+     "D": "Da una segunda IP a una interfaz"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "What must be created on ethernet-1/1 before it can have an IP address or be used by a network instance?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A port channel"
+    },
+    {
+     "id": "B",
+     "texto": "A tunnel interface"
+    },
+    {
+     "id": "C",
+     "texto": "A subinterface"
+    },
+    {
+     "id": "D",
+     "texto": "A checkpoint"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se identifica como ethernet-1/1.0, por ejemplo. El tipo puede ser routed o bridged.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "Interfaces y network-instances",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Qué se debe crear en ethernet-1/1 para darle una IP o usarla en una network-instance?",
+    "opciones": {
+     "A": "Un port channel",
+     "B": "Una interfaz de túnel",
+     "C": "Una subinterfaz",
+     "D": "Un checkpoint"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Which network instance type forwards by MAC address?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "mac-vrf"
+    },
+    {
+     "id": "B",
+     "texto": "mgmt"
+    },
+    {
+     "id": "C",
+     "texto": "default"
+    },
+    {
+     "id": "D",
+     "texto": "ip-vrf"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "ip-vrf enruta con una tabla propia. default es la instancia global donde corre el underlay.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "Interfaces y network-instances",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de network-instance reenvía por dirección MAC?"
+   }
+  },
+  {
+   "id": "4A0-D01-P-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "A gateway is needed for the hosts of a MAC-VRF. Which interface joins the MAC-VRF with an IP-VRF?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A LAG member port"
+    },
+    {
+     "id": "B",
+     "texto": "A VXLAN interface"
+    },
+    {
+     "id": "C",
+     "texto": "An IRB subinterface"
+    },
+    {
+     "id": "D",
+     "texto": "A mgmt0 subinterface"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La misma subinterfaz irb0.N se asocia a las dos instancias.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "Interfaces y network-instances",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "Los equipos de una MAC-VRF necesitan puerta de enlace. ¿Qué interfaz une la MAC-VRF con una IP-VRF?",
+    "opciones": {
+     "A": "Un puerto miembro de un LAG",
+     "B": "Una interfaz VXLAN",
+     "C": "Una subinterfaz IRB",
+     "D": "Una subinterfaz mgmt0"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "In which network instance is the underlay BGP normally configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "default"
+    },
+    {
+     "id": "B",
+     "texto": "mgmt"
+    },
+    {
+     "id": "C",
+     "texto": "An IP-VRF per spine"
+    },
+    {
+     "id": "D",
+     "texto": "A MAC-VRF"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Allí están system0 y los enlaces hacia los spines. La gestión usa la instancia mgmt.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "Interfaces y network-instances",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿En qué network-instance se configura normalmente el BGP del underlay?",
+    "opciones": {
+     "C": "Una IP-VRF por spine",
+     "D": "Una MAC-VRF"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "How are the next hops of a static route defined in SR Linux?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In a MAC table entry of the interface"
+    },
+    {
+     "id": "B",
+     "texto": "In an ACL entry with action forward"
+    },
+    {
+     "id": "C",
+     "texto": "In a next-hop group that the route uses"
+    },
+    {
+     "id": "D",
+     "texto": "In a prefix set that the route matches"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La ruta apunta al grupo, que puede tener varios next hops para ECMP o ser de tipo blackhole.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "Interfaces y network-instances",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Cómo se definen los next hops de una ruta estática en SR Linux?",
+    "opciones": {
+     "A": "En una entrada MAC de la interfaz",
+     "B": "En una entrada ACL con acción forward",
+     "C": "En un next-hop group que usa la ruta",
+     "D": "En un prefix set que usa la ruta"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "On an SR Linux router, eBGP sessions are up but routes are neither accepted nor advertised. What is the likely cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The routers have different AS numbers"
+    },
+    {
+     "id": "B",
+     "texto": "The system0 interface has a /32 address"
+    },
+    {
+     "id": "C",
+     "texto": "The hosts are not sending any traffic"
+    },
+    {
+     "id": "D",
+     "texto": "No import or export policy is applied"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por defecto, eBGP rechaza todo si no hay política (ebgp-default-policy). Se crean políticas import y export.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "Interfaces y network-instances",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "En un router SR Linux las sesiones eBGP están activas, pero no se aceptan ni anuncian rutas. ¿Cuál es la causa probable?",
+    "opciones": {
+     "A": "Los routers tienen números de AS distintos",
+     "B": "La interfaz system0 tiene una dirección /32",
+     "C": "Los equipos no envían tráfico",
+     "D": "No hay políticas import ni export aplicadas"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "What does BFD add to the BGP sessions of the underlay?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Faster detection of a failed neighbor"
+    },
+    {
+     "id": "B",
+     "texto": "Authentication of the BGP messages"
+    },
+    {
+     "id": "C",
+     "texto": "More prefixes in each BGP update"
+    },
+    {
+     "id": "D",
+     "texto": "Automatic discovery of new spines"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los hello de BFD son muy frecuentes. Sin él hay que esperar el hold timer si la interfaz sigue activa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. SR Linux Configuration and Routing",
+   "subtema": "Interfaces y network-instances",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Qué agrega BFD a las sesiones BGP del underlay?",
+    "opciones": {
+     "A": "Detección más rápida de un vecino caído",
+     "B": "Autenticación de los mensajes BGP",
+     "C": "Más prefijos en cada update BGP",
+     "D": "Descubrimiento automático de spines nuevos"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "Which object in SR Linux holds the VNI that a MAC-VRF uses?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A next-hop group of the default instance"
+    },
+    {
+     "id": "B",
+     "texto": "A server profile of the TLS configuration"
+    },
+    {
+     "id": "C",
+     "texto": "A subinterface of the system0 interface"
+    },
+    {
+     "id": "D",
+     "texto": "A vxlan-interface of a tunnel-interface"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se crea en tunnel-interface vxlan1 con tipo bridged (MAC-VRF) o routed (IP-VRF) y se asocia a la instancia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VXLAN and EVPN",
+   "subtema": "VXLAN y EVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Qué objeto de SR Linux contiene el VNI que usa una MAC-VRF?",
+    "opciones": {
+     "A": "Un next-hop group de la instancia default",
+     "B": "Un perfil de servidor de la configuración TLS",
+     "C": "Una subinterfaz de la interfaz system0",
+     "D": "Una vxlan-interface de un tunnel-interface"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Which EVPN route tells a leaf to include another leaf in BUM flooding for a MAC-VRF?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Type 2, MAC/IP"
+    },
+    {
+     "id": "B",
+     "texto": "Type 3, IMET"
+    },
+    {
+     "id": "C",
+     "texto": "Type 5, IP prefix"
+    },
+    {
+     "id": "D",
+     "texto": "Type 4, Ethernet segment"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La ruta tipo 2 anuncia MAC/IP y la tipo 5, prefijos IP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VXLAN and EVPN",
+   "subtema": "VXLAN y EVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Qué ruta EVPN indica a un leaf que incluya a otro leaf en la inundación BUM de una MAC-VRF?",
+    "opciones": {
+     "A": "Tipo 2, MAC/IP",
+     "B": "Tipo 3, IMET",
+     "C": "Tipo 5, prefijo IP",
+     "D": "Tipo 4, Ethernet segment"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "In symmetric Layer 3 EVPN, which VNI carries routed traffic between two leafs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The VNI of the IP-VRF"
+    },
+    {
+     "id": "B",
+     "texto": "The VLAN of the source server"
+    },
+    {
+     "id": "C",
+     "texto": "The VNI of the default instance"
+    },
+    {
+     "id": "D",
+     "texto": "The VNI of the source MAC-VRF"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los dos leafs enrutan y usan el VNI de capa 3 de la IP-VRF. En asimétrico se usa el VNI de la MAC-VRF de destino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VXLAN and EVPN",
+   "subtema": "VXLAN y EVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "En EVPN de capa 3 simétrico, ¿qué VNI lleva el tráfico enrutado entre dos leafs?",
+    "opciones": {
+     "A": "El VNI de la IP-VRF",
+     "B": "La VLAN del servidor de origen",
+     "C": "El VNI de la instancia default",
+     "D": "El VNI de la MAC-VRF de origen"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "Which SR Linux function stops a loop that makes one MAC move repeatedly between ports of a MAC-VRF?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Capture filter"
+    },
+    {
+     "id": "B",
+     "texto": "Route dampening"
+    },
+    {
+     "id": "C",
+     "texto": "MAC duplication detection"
+    },
+    {
+     "id": "D",
+     "texto": "Anycast gateway"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al superar el número de movimientos en la ventana, se toma una acción como dejar de aprenderla.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VXLAN and EVPN",
+   "subtema": "VXLAN y EVPN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Qué función de SR Linux frena un bucle que hace que una MAC cambie todo el tiempo de puerto en una MAC-VRF?",
+    "opciones": {
+     "A": "Filtro de captura",
+     "B": "Damping de rutas",
+     "C": "Detección de MAC duplicadas",
+     "D": "Gateway anycast"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "Which daemon is the base of SR Linux logging?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "crond"
+    },
+    {
+     "id": "B",
+     "texto": "rsyslog"
+    },
+    {
+     "id": "C",
+     "texto": "snmpd"
+    },
+    {
+     "id": "D",
+     "texto": "telnetd"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Permite escribir en buffer, archivo, consola o servidor remoto, como en cualquier Linux.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Logging and Filtering",
+   "subtema": "Registro y filtros",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Qué demonio es la base del registro (logging) de SR Linux?"
+   }
+  },
+  {
+   "id": "4A0-D01-P-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "Which SR Linux filter protects the control plane from unwanted packets sent to the router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "cpm-filter"
+    },
+    {
+     "id": "B",
+     "texto": "capture-filter"
+    },
+    {
+     "id": "C",
+     "texto": "mac table filter"
+    },
+    {
+     "id": "D",
+     "texto": "interface egress filter"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Puede además limitar la tasa con policers. Los ACL de interfaz filtran el tráfico de una subinterfaz.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Logging and Filtering",
+   "subtema": "Registro y filtros",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Qué filtro de SR Linux protege el plano de control de paquetes no deseados dirigidos al router?",
+    "opciones": {
+     "C": "Filtro de tabla MAC",
+     "D": "Filtro egress de interfaz"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "What is the capture-filter used for?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To copy matching packets for analysis"
+    },
+    {
+     "id": "B",
+     "texto": "To count the routes from a neighbor"
+    },
+    {
+     "id": "C",
+     "texto": "To save the configuration in a file"
+    },
+    {
+     "id": "D",
+     "texto": "To drop matching packets in hardware"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Copia los paquetes elegidos al plano de control, donde se pueden ver con tcpdump. No detiene el tráfico.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Logging and Filtering",
+   "subtema": "Registro y filtros",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa el capture-filter?",
+    "opciones": {
+     "A": "Copiar los paquetes elegidos para analizarlos",
+     "B": "Contar las rutas de un vecino",
+     "C": "Guardar la configuración en un archivo",
+     "D": "Descartar los paquetes elegidos en hardware"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "An IPv4 filter with one drop entry for a host is applied inbound on a subinterface. What happens to traffic that matches no entry?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It is rate limited"
+    },
+    {
+     "id": "B",
+     "texto": "It is mirrored"
+    },
+    {
+     "id": "C",
+     "texto": "It is dropped"
+    },
+    {
+     "id": "D",
+     "texto": "It is accepted"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En SR Linux un ACL de interfaz sin coincidencia acepta el paquete. Si se quiere bloquear, se agrega una entrada final drop.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Logging and Filtering",
+   "subtema": "Registro y filtros",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "Un filtro IPv4 con una entrada drop para un equipo se aplica de entrada en una subinterfaz. ¿Qué pasa con el tráfico que no coincide con ninguna entrada?",
+    "opciones": {
+     "A": "Se limita su tasa",
+     "B": "Se copia",
+     "C": "Se descarta",
+     "D": "Se acepta"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "Which protocol lets a collector subscribe to on-change telemetry from SR Linux?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SNMPv2c"
+    },
+    {
+     "id": "B",
+     "texto": "gNMI"
+    },
+    {
+     "id": "C",
+     "texto": "JSON-RPC"
+    },
+    {
+     "id": "D",
+     "texto": "TFTP"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "gNMI corre sobre gRPC y ofrece Get, Set y Subscribe. JSON-RPC sirve para consultas y configuración por HTTP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. System Management",
+   "subtema": "Administración",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo permite a un colector suscribirse a telemetría on-change de SR Linux?"
+   }
+  },
+  {
+   "id": "4A0-D01-P-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "What must exist so that the gNMI server can use encrypted sessions?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A MAC-VRF for management"
+    },
+    {
+     "id": "B",
+     "texto": "An SNMP community"
+    },
+    {
+     "id": "C",
+     "texto": "A TLS server profile"
+    },
+    {
+     "id": "D",
+     "texto": "A capture-filter entry"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Contiene clave y certificado. El mismo perfil puede usarse para JSON-RPC por HTTPS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. System Management",
+   "subtema": "Administración",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Qué debe existir para que el servidor gNMI use sesiones cifradas?",
+    "opciones": {
+     "A": "Una MAC-VRF de gestión",
+     "B": "Una comunidad SNMP",
+     "C": "Un perfil de servidor TLS",
+     "D": "Una entrada capture-filter"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "How are the permissions of an SR Linux user limited to part of the configuration tree?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With a role that has rules by path"
+    },
+    {
+     "id": "B",
+     "texto": "With a shorter password lifetime"
+    },
+    {
+     "id": "C",
+     "texto": "With an ACL on the console port"
+    },
+    {
+     "id": "D",
+     "texto": "With a separate candidate datastore"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El rol define reglas read, write o deny por ruta y se asigna al usuario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. System Management",
+   "subtema": "Administración",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Cómo se limitan los permisos de un usuario de SR Linux a una parte del árbol de configuración?",
+    "opciones": {
+     "A": "Con un rol que tiene reglas por ruta",
+     "B": "Con una contraseña de menor duración",
+     "C": "Con un ACL en el puerto de consola",
+     "D": "Con un datastore candidate separado"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "In zero-touch provisioning, what does the DHCP server give to a new SR Linux switch, besides an address?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The list of the VNIs in the fabric"
+    },
+    {
+     "id": "B",
+     "texto": "The password of the EDA user"
+    },
+    {
+     "id": "C",
+     "texto": "The BGP routes of the spines"
+    },
+    {
+     "id": "D",
+     "texto": "The location of a provisioning script"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El script en Python indica qué imagen y configuración instalar. La URL llega en las opciones 66 y 67.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. System Management",
+   "subtema": "Administración",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "En zero-touch provisioning, ¿qué le da el servidor DHCP a un switch SR Linux nuevo, además de una dirección?",
+    "opciones": {
+     "A": "La lista de VNI del fabric",
+     "B": "La contraseña del usuario de EDA",
+     "C": "Las rutas BGP de los spines",
+     "D": "La URL de un script inicial"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "During ZTP a switch gets an address but never downloads the script. What should be checked first?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The DHCP options and access to the file server"
+    },
+    {
+     "id": "B",
+     "texto": "The EVPN route targets and the VNI of the leaf"
+    },
+    {
+     "id": "C",
+     "texto": "The user roles and the alias list of the CLI"
+    },
+    {
+     "id": "D",
+     "texto": "The ECMP value and the BFD timers of the spine"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin la URL o sin ruta al servidor, el proceso se reinicia una y otra vez.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. System Management",
+   "subtema": "Administración",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "Durante ZTP un switch obtiene dirección, pero nunca descarga el script. ¿Qué se revisa primero?",
+    "opciones": {
+     "A": "Las opciones DHCP y el acceso al servidor de archivos",
+     "B": "Los route targets EVPN y el VNI del leaf",
+     "C": "Los roles de usuario y los alias de la CLI",
+     "D": "El valor de ECMP y los temporizadores BFD del spine"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "What does an operator describe to EDA when it deploys a fabric?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The desired result, as an intent"
+    },
+    {
+     "id": "B",
+     "texto": "The SNMP OID of every interface"
+    },
+    {
+     "id": "C",
+     "texto": "The routing table of each spine"
+    },
+    {
+     "id": "D",
+     "texto": "Each CLI command, node by node"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EDA traduce la intención en la configuración de cada nodo y sigue comparando el estado real con ella.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. EDA Introduction",
+   "subtema": "Introducción a EDA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Qué describe un operador a EDA cuando despliega un fabric?",
+    "opciones": {
+     "A": "El resultado deseado, como una intención",
+     "B": "El OID SNMP de cada interfaz",
+     "C": "La tabla de rutas de cada spine",
+     "D": "Cada comando CLI, nodo por nodo"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "On which platform do the services of EDA run?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Kubernetes"
+    },
+    {
+     "id": "B",
+     "texto": "OpenStack"
+    },
+    {
+     "id": "C",
+     "texto": "VMware ESXi"
+    },
+    {
+     "id": "D",
+     "texto": "Apache Hadoop"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EDA usa microservicios y representa sus objetos como recursos del estilo de Kubernetes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. EDA Introduction",
+   "subtema": "Introducción a EDA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Sobre qué plataforma corren los servicios de EDA?"
+   }
+  },
+  {
+   "id": "4A0-D01-P-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "A fabric has 4 spines and a leaf has one equal-cost uplink to each. How does the leaf use them toward another leaf?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It changes the uplink every few seconds"
+    },
+    {
+     "id": "B",
+     "texto": "It sends a copy of each packet on the 4"
+    },
+    {
+     "id": "C",
+     "texto": "It shares the flows over the 4 uplinks"
+    },
+    {
+     "id": "D",
+     "texto": "It uses one uplink and keeps 3 as backup"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Debe permitirse ECMP en BGP (multipath). Si falla un spine se pierde un cuarto de la capacidad, no la conexión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Data Center Fabric",
+   "subtema": "Fabric de centro de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "Un fabric tiene 4 spines y un leaf tiene un uplink de igual costo a cada uno. ¿Cómo los usa hacia otro leaf?",
+    "opciones": {
+     "A": "Cambia de uplink cada pocos segundos",
+     "B": "Envía una copia de cada paquete por los 4",
+     "C": "Reparte los flujos entre los 4 uplinks",
+     "D": "Usa un uplink y deja 3 de respaldo"
+    }
+   }
+  },
+  {
+   "id": "4A0-D01-P-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "Which of these tasks is a typical use case of EDA in a data center?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Deploying services across leafs with one intent"
+    },
+    {
+     "id": "B",
+     "texto": "Replacing the optical modules of the spines"
+    },
+    {
+     "id": "C",
+     "texto": "Installing the operating system of the servers"
+    },
+    {
+     "id": "D",
+     "texto": "Assigning public domain names to web pages"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los usos principales son intenciones de fabric, intenciones de servicio y observabilidad de la red.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. EDA Introduction",
+   "subtema": "Introducción a EDA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-D01"
+   },
+   "es": {
+    "enunciado": "¿Cuál de estas tareas es un caso de uso típico de EDA en un centro de datos?",
+    "opciones": {
+     "A": "Desplegar servicios en los leafs con una intención",
+     "B": "Reemplazar los módulos ópticos de los spines",
+     "C": "Instalar el sistema operativo de los servidores",
+     "D": "Asignar nombres de dominio a páginas web"
+    }
+   }
+  }
+ ]
+}

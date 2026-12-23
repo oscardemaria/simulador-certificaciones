@@ -1,0 +1,1857 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "4A0-105-P",
+  "titulo": "Nokia Virtual Private LAN Services 4A0-105 (banco propio según el temario)",
+  "fuente": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105",
+  "puntajeAprobacion": 80,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 40,
+  "nota": "El examen real tiene 40 preguntas y 90 minutos. Nokia no publica el puntaje de corte; se usa 80 % como referencia. No contiene preguntas de la práctica oficial.",
+  "temas": [
+   {
+    "tema": "1. Service Fundamentals",
+    "peso": 6
+   },
+   {
+    "tema": "2. VPLS Operation",
+    "peso": 8
+   },
+   {
+    "tema": "3. VPLS Features",
+    "peso": 8
+   },
+   {
+    "tema": "4. Loop Avoidance",
+    "peso": 6
+   },
+   {
+    "tema": "5. Redundancy",
+    "peso": 5
+   },
+   {
+    "tema": "6. Large Scale VPLS",
+    "peso": 7
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "4A0-105-P-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "A customer port uses dot1q encapsulation and the customer sends VLAN 200. Which SAP identifies this traffic on port 1/1/3?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "200:1/1/3"
+    },
+    {
+     "id": "B",
+     "texto": "1/1/3:200"
+    },
+    {
+     "id": "C",
+     "texto": "1/1/3"
+    },
+    {
+     "id": "D",
+     "texto": "1/1/3:200.200"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En dot1q el valor tras los dos puntos es la VLAN. Con qinq se indican dos etiquetas, por ejemplo 1/1/3:200.10.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Service Fundamentals",
+   "subtema": "SAP y SDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "Un puerto de cliente usa encapsulación dot1q y el cliente envía la VLAN 200. ¿Qué SAP identifica ese tráfico en el puerto 1/1/3?"
+   }
+  },
+  {
+   "id": "4A0-105-P-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "What does an SDP represent in the Nokia service model?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A policy that limits the traffic of a SAP"
+    },
+    {
+     "id": "B",
+     "texto": "A logical path to a remote service router"
+    },
+    {
+     "id": "C",
+     "texto": "A list of the MAC addresses of a service"
+    },
+    {
+     "id": "D",
+     "texto": "A physical port that faces the customer"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un SDP lleva hacia un router remoto y puede ser usado por muchos servicios. El SAP es el punto donde entra el cliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Service Fundamentals",
+   "subtema": "SAP y SDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "¿Qué representa un SDP en el modelo de servicios de Nokia?",
+    "opciones": {
+     "A": "Una política que limita el tráfico de un SAP",
+     "B": "Un camino lógico hacia un router de servicio remoto",
+     "C": "Una lista de direcciones MAC de un servicio",
+     "D": "Un puerto físico que mira al cliente"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "Which protocol signals the service labels of a VPLS that is built with manually configured SDP bindings?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "OSPF-TE"
+    },
+    {
+     "id": "B",
+     "texto": "LACP"
+    },
+    {
+     "id": "C",
+     "texto": "RSVP-TE"
+    },
+    {
+     "id": "D",
+     "texto": "Targeted LDP"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "T-LDP establece una sesión con el router remoto aunque no sea vecino directo. BGP es una alternativa en BGP-VPLS (RFC 4761).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Service Fundamentals",
+   "subtema": "SAP y SDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "¿Qué protocolo señaliza las etiquetas de servicio de una VPLS con SDP bindings configurados a mano?",
+    "opciones": {
+     "D": "T-LDP"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "In an MPLS frame that crosses the core for a VPLS, what does the inner label identify?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The customer VLAN at the SAP"
+    },
+    {
+     "id": "B",
+     "texto": "The next P router in the path"
+    },
+    {
+     "id": "C",
+     "texto": "The service on the egress PE"
+    },
+    {
+     "id": "D",
+     "texto": "The port that faces the core"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La etiqueta externa lleva el paquete hasta el PE remoto. La interna le dice al PE a qué servicio pertenece.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Service Fundamentals",
+   "subtema": "SAP y SDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "En una trama MPLS que cruza el núcleo para una VPLS, ¿qué identifica la etiqueta interna?",
+    "opciones": {
+     "A": "La VLAN del cliente en el SAP",
+     "B": "El próximo router P del camino",
+     "C": "El servicio en el PE de salida",
+     "D": "El puerto que mira al núcleo"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "SAPs with different VLAN tags must share one VPLS. How does a pseudowire of type ether carry the service-delimiting tag by default?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It is kept and must match on all sites"
+    },
+    {
+     "id": "B",
+     "texto": "It is removed at the ingress SAP"
+    },
+    {
+     "id": "C",
+     "texto": "It is copied into the MPLS label"
+    },
+    {
+     "id": "D",
+     "texto": "It is replaced by the VC ID of the service"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El PE de entrada la quita y el de salida agrega la de su propio SAP, por lo que las VLAN de cada sitio pueden ser distintas. El tipo vlan sí transporta una etiqueta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Service Fundamentals",
+   "subtema": "SAP y SDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "SAP con VLAN distintas deben compartir una VPLS. ¿Cómo lleva por defecto un pseudowire de tipo ether la etiqueta que delimita el servicio?",
+    "opciones": {
+     "A": "Se conserva y debe coincidir en todos",
+     "B": "Se quita en el SAP de entrada",
+     "C": "Se copia en la etiqueta MPLS",
+     "D": "Se reemplaza por el VC ID del servicio"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "How does a VPLS appear to the customer devices that connect to it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "As a set of leased lines"
+    },
+    {
+     "id": "B",
+     "texto": "As a routed next hop"
+    },
+    {
+     "id": "C",
+     "texto": "As a private MPLS network"
+    },
+    {
+     "id": "D",
+     "texto": "As a single Ethernet switch"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es un servicio multipunto de capa 2. El cliente puede usar una misma subred en todos los sitios.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. VPLS Operation",
+   "subtema": "Funcionamiento de VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "¿Cómo ven una VPLS los equipos del cliente que se conectan a ella?",
+    "opciones": {
+     "A": "Como un conjunto de líneas dedicadas",
+     "B": "Como un next hop enrutado",
+     "C": "Como una red MPLS privada",
+     "D": "Como un único switch Ethernet"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "A PE receives a frame from a remote PE on a mesh SDP. The destination MAC is unknown. Where is the frame flooded?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To mesh SDPs only, and never to the SAPs"
+    },
+    {
+     "id": "B",
+     "texto": "To no port, because the frame is dropped"
+    },
+    {
+     "id": "C",
+     "texto": "To every SAP and SDP except the source"
+    },
+    {
+     "id": "D",
+     "texto": "To SAPs and spoke SDPs, not to mesh SDPs"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las tramas de un mesh SDP no se reenvían a otros mesh SDP (split horizon). La malla completa hace que el PE de origen ya las haya enviado a todos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. VPLS Operation",
+   "subtema": "Funcionamiento de VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "Un PE recibe una trama de un PE remoto por un mesh SDP. La MAC destino es desconocida. ¿Hacia dónde se inunda?",
+    "opciones": {
+     "A": "Solo a mesh SDP, nunca a los SAP",
+     "B": "A ningún puerto, porque se descarta",
+     "C": "A todo SAP y SDP salvo el de origen",
+     "D": "A SAP y spoke SDP, pero no a mesh SDP"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "Why does a VPLS core with mesh SDPs need a full mesh of pseudowires?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "PEs must elect one root bridge per service"
+    },
+    {
+     "id": "B",
+     "texto": "PEs do not relay frames between mesh SDPs"
+    },
+    {
+     "id": "C",
+     "texto": "PEs cannot learn MACs over a pseudowire"
+    },
+    {
+     "id": "D",
+     "texto": "PEs use a different VC ID for each customer"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El split horizon evita bucles sin STP en el núcleo, pero exige que cada PE llegue directamente a todos los demás.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. VPLS Operation",
+   "subtema": "Funcionamiento de VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "¿Por qué un núcleo VPLS con mesh SDP necesita una malla completa de pseudowires?",
+    "opciones": {
+     "A": "Los PE deben elegir un root bridge por servicio",
+     "B": "Los PE no retransmiten tramas entre mesh SDP",
+     "C": "Los PE no aprenden MAC por un pseudowire",
+     "D": "Los PE usan un VC ID distinto por cliente"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "On which type of SDP binding are frames from the core forwarded to other SDP bindings of the same VPLS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Null SDP"
+    },
+    {
+     "id": "B",
+     "texto": "Spoke SDP"
+    },
+    {
+     "id": "C",
+     "texto": "Backbone SDP"
+    },
+    {
+     "id": "D",
+     "texto": "Mesh SDP"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un spoke SDP se comporta como un puerto de switch o SAP. Por eso puede formar bucles y se usa en H-VPLS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. VPLS Operation",
+   "subtema": "Funcionamiento de VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "¿En qué tipo de SDP binding se reenvían las tramas del núcleo hacia otros SDP bindings de la misma VPLS?"
+   }
+  },
+  {
+   "id": "4A0-105-P-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "A full mesh VPLS has 5 PEs in total. How many pseudowires exist in the whole service?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "10"
+    },
+    {
+     "id": "B",
+     "texto": "25"
+    },
+    {
+     "id": "C",
+     "texto": "20"
+    },
+    {
+     "id": "D",
+     "texto": "5"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "n(n-1)/2 = 5 x 4 / 2 = 10. Con muchos PE este número motiva el uso de H-VPLS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. VPLS Operation",
+   "subtema": "Funcionamiento de VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "Una VPLS en malla completa tiene 5 PE en total. ¿Cuántos pseudowires existen en el servicio?"
+   }
+  },
+  {
+   "id": "4A0-105-P-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "PE2 receives a frame with an unknown source MAC on a pseudowire from PE1. What does it store in the FDB?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The MAC and the port of the first P router"
+    },
+    {
+     "id": "B",
+     "texto": "The MAC and the VLAN of the remote SAP"
+    },
+    {
+     "id": "C",
+     "texto": "The MAC and the SDP binding to PE1"
+    },
+    {
+     "id": "D",
+     "texto": "The MAC and the system address of PE2"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El aprendizaje se hace en el plano de datos. La MAC queda asociada al SDP binding por el que llegó.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. VPLS Operation",
+   "subtema": "Funcionamiento de VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "PE2 recibe por un pseudowire de PE1 una trama con MAC de origen desconocida. ¿Qué guarda en la FDB?",
+    "opciones": {
+     "A": "La MAC y el puerto del primer router P",
+     "B": "La MAC y la VLAN del SAP remoto",
+     "C": "La MAC y el SDP binding hacia PE1",
+     "D": "La MAC y la dirección system de PE2"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "The service MTU of a VPLS is 1514 on PE1 and 1600 on PE2. What happens to the pseudowire between them?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It fragments frames above 1514 bytes"
+    },
+    {
+     "id": "B",
+     "texto": "It uses the lower value of the two"
+    },
+    {
+     "id": "C",
+     "texto": "It comes up, but only for unicast frames"
+    },
+    {
+     "id": "D",
+     "texto": "It stays operationally down"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "T-LDP intercambia el MTU del servicio y debe ser igual en los dos extremos para que el pseudowire quede operativo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. VPLS Operation",
+   "subtema": "MTU",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "El MTU de servicio de una VPLS es 1514 en PE1 y 1600 en PE2. ¿Qué pasa con el pseudowire entre ellos?",
+    "opciones": {
+     "A": "Fragmenta las tramas de más de 1514 bytes",
+     "B": "Usa el menor de los dos valores",
+     "C": "Funciona, pero solo para tramas unicast",
+     "D": "Queda operativamente caído"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "An SDP has a path MTU of 1500 and a VPLS uses the default service MTU of 1514. What is the state of the SDP binding?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Up, because the frames are sent in two pieces"
+    },
+    {
+     "id": "B",
+     "texto": "Up, because the difference is under 18 bytes"
+    },
+    {
+     "id": "C",
+     "texto": "Down, because the path MTU must be exactly 1514"
+    },
+    {
+     "id": "D",
+     "texto": "Down, because the path MTU is too small"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El path MTU del SDP debe ser igual o mayor que el MTU de servicio. Se corrige subiendo el MTU de los puertos de red o bajando el del servicio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. VPLS Operation",
+   "subtema": "MTU",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "Un SDP tiene path MTU de 1500 y una VPLS usa el MTU de servicio por defecto, 1514. ¿En qué estado queda el SDP binding?",
+    "opciones": {
+     "A": "Activo, porque las tramas se envían en dos partes",
+     "B": "Activo, porque la diferencia es menor que 18 bytes",
+     "C": "Caído, porque el path MTU debe ser justo 1514",
+     "D": "Caído, porque el path MTU es insuficiente"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "A MAC address moves constantly between two SAPs of a VPLS because of a loop. Which feature detects this and can disable a SAP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "mac-move"
+    },
+    {
+     "id": "B",
+     "texto": "discard-unknown"
+    },
+    {
+     "id": "C",
+     "texto": "mac-pinning"
+    },
+    {
+     "id": "D",
+     "texto": "disable-aging"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "mac-move cuenta los cambios por segundo y apaga el SAP o spoke SDP al superar el límite. Es una protección, no un reemplazo de STP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPLS Features",
+   "subtema": "FDB",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "Una MAC cambia todo el tiempo entre dos SAP de una VPLS por un bucle. ¿Qué función lo detecta y puede desactivar un SAP?"
+   }
+  },
+  {
+   "id": "4A0-105-P-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "Which FDB setting stops a VPLS from flooding frames with an unknown destination?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "disable-learning"
+    },
+    {
+     "id": "B",
+     "texto": "mac-move"
+    },
+    {
+     "id": "C",
+     "texto": "discard-unknown"
+    },
+    {
+     "id": "D",
+     "texto": "mac-pinning"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Solo debe usarse si las MAC se conocen de antemano, por ejemplo con entradas estáticas, porque corta el descubrimiento normal.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPLS Features",
+   "subtema": "FDB",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "¿Qué ajuste de la FDB evita que una VPLS inunde tramas con destino desconocido?"
+   }
+  },
+  {
+   "id": "4A0-105-P-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "By default, how long does SR OS keep an idle MAC that was learned on a local SAP and one learned from a remote PE?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "60 seconds and 180 seconds"
+    },
+    {
+     "id": "B",
+     "texto": "300 seconds and 300 seconds"
+    },
+    {
+     "id": "C",
+     "texto": "300 seconds and 900 seconds"
+    },
+    {
+     "id": "D",
+     "texto": "900 seconds and 300 seconds"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los valores son local-age 300 y remote-age 900. Se pueden cambiar en cada servicio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPLS Features",
+   "subtema": "FDB",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "Por defecto, ¿cuánto conserva SR OS una MAC inactiva aprendida en un SAP local y otra aprendida de un PE remoto?",
+    "opciones": {
+     "A": "60 segundos y 180 segundos",
+     "B": "300 segundos y 300 segundos",
+     "C": "300 segundos y 900 segundos",
+     "D": "900 segundos y 300 segundos"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "A SAP must accept no more than 10 learned MAC addresses. Which parameter is configured on the SAP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The maximum number of learned MACs"
+    },
+    {
+     "id": "B",
+     "texto": "The MAC move frequency of the service"
+    },
+    {
+     "id": "C",
+     "texto": "The FDB high watermark of the service"
+    },
+    {
+     "id": "D",
+     "texto": "The remote aging timer of the SAP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Limita las entradas dinámicas de ese SAP y protege la FDB del servicio. El tamaño total se fija en el servicio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPLS Features",
+   "subtema": "FDB",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "Un SAP no debe aceptar más de 10 MAC aprendidas. ¿Qué parámetro se configura en el SAP?",
+    "opciones": {
+     "A": "El máximo de MAC aprendidas",
+     "B": "La frecuencia de mac-move del servicio",
+     "C": "El umbral alto de la FDB del servicio",
+     "D": "El temporizador remoto del SAP"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "A learned MAC must stay on its first SAP and not be relearned elsewhere while it is active. Which feature does this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "discard-unknown-source"
+    },
+    {
+     "id": "B",
+     "texto": "mac-move"
+    },
+    {
+     "id": "C",
+     "texto": "mac-pinning"
+    },
+    {
+     "id": "D",
+     "texto": "propagate-mac-flush"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "mac-pinning ata la MAC al SAP o SDP donde se aprendió hasta que expira. Ayuda contra la suplantación de MAC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPLS Features",
+   "subtema": "FDB",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "Una MAC aprendida debe quedar en su primer SAP y no reaprenderse en otro mientras esté activa. ¿Qué función lo hace?"
+   }
+  },
+  {
+   "id": "4A0-105-P-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "Which command displays the MAC addresses of VPLS 300, with the SAP or SDP where each was learned?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show service id 300 base"
+    },
+    {
+     "id": "B",
+     "texto": "show router 300 arp"
+    },
+    {
+     "id": "C",
+     "texto": "show service sdp 300 detail"
+    },
+    {
+     "id": "D",
+     "texto": "show service id 300 fdb detail"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La columna Source-Identifier indica el SAP o SDP, y Type/Age, si la entrada es aprendida, estática o de otro origen.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPLS Features",
+   "subtema": "FDB",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra las MAC de la VPLS 300 y el SAP o SDP donde se aprendió cada una?"
+   }
+  },
+  {
+   "id": "4A0-105-P-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "In a VPLS, web traffic from a SAP must be sent to a firewall that is connected to another SAP. Which technique is used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Policy-based forwarding with a filter"
+    },
+    {
+     "id": "B",
+     "texto": "A spanning tree with a higher cost"
+    },
+    {
+     "id": "C",
+     "texto": "A static route in the VPLS service"
+    },
+    {
+     "id": "D",
+     "texto": "A MAC move with a lower limit"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un filtro IP o MAC con acción forward hacia un SAP o SDP ignora la FDB para el tráfico elegido.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPLS Features",
+   "subtema": "Filtros y reenvío por políticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "En una VPLS, el tráfico web de un SAP debe enviarse a un firewall conectado a otro SAP. ¿Qué técnica se usa?",
+    "opciones": {
+     "A": "Reenvío por políticas con un filtro",
+     "B": "Un spanning tree con mayor costo",
+     "C": "Una ruta estática en la VPLS",
+     "D": "Un mac-move con un límite menor"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Many hosts in a VPLS receive multicast video although only a few asked for it. Which feature limits the flooding?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "MAC pinning"
+    },
+    {
+     "id": "B",
+     "texto": "PIM register"
+    },
+    {
+     "id": "C",
+     "texto": "Proxy ARP"
+    },
+    {
+     "id": "D",
+     "texto": "IGMP snooping"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El PE escucha los mensajes IGMP y reenvía cada grupo solo a los SAP y SDP con receptores o routers multicast.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. VPLS Features",
+   "subtema": "Filtros y reenvío por políticas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "Muchos equipos de una VPLS reciben video multicast aunque solo algunos lo pidieron. ¿Qué función limita la inundación?"
+   }
+  },
+  {
+   "id": "4A0-105-P-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "A customer switch connects to two PEs of the same VPLS without any redundancy protocol. What is the risk?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A Layer 2 loop through the customer site"
+    },
+    {
+     "id": "B",
+     "texto": "A duplicate system address in the core"
+    },
+    {
+     "id": "C",
+     "texto": "A mismatch of the service MTU at the SAPs"
+    },
+    {
+     "id": "D",
+     "texto": "A routing loop between the P routers"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El split horizon solo protege el núcleo. El bucle se cierra por el switch del cliente, así que hace falta STP, MC-LAG u otra solución.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Loop Avoidance",
+   "subtema": "Bucles y STP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "Un switch de cliente se conecta a dos PE de la misma VPLS sin protocolo de redundancia. ¿Cuál es el riesgo?",
+    "opciones": {
+     "A": "Un bucle de capa 2 a través del cliente",
+     "B": "Una dirección system duplicada en el núcleo",
+     "C": "Una diferencia de MTU de servicio en los SAP",
+     "D": "Un bucle de enrutamiento entre routers P"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "What is the function of a management VPLS (M-VPLS)?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It runs one STP that controls the SAPs of user VPLSs"
+    },
+    {
+     "id": "B",
+     "texto": "It keeps a copy of the FDB of every user VPLS"
+    },
+    {
+     "id": "C",
+     "texto": "It signals the labels of the user VPLS pseudowires"
+    },
+    {
+     "id": "D",
+     "texto": "It carries SNMP and SSH traffic for the PE routers"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El estado STP de sus SAP se aplica a los SAP de las VPLS de usuario en las VLAN administradas. Así no hace falta un STP por servicio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Loop Avoidance",
+   "subtema": "Bucles y STP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "¿Qué función cumple una VPLS de gestión (M-VPLS)?",
+    "opciones": {
+     "A": "Corre un STP que controla los SAP de las VPLS de usuario",
+     "B": "Guarda una copia de la FDB de cada VPLS de usuario",
+     "C": "Señaliza las etiquetas de los pseudowires de usuario",
+     "D": "Transporta el tráfico SNMP y SSH de los routers PE"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "Two M-VPLSs manage different VLAN ranges on the same pair of redundant ports. What is gained compared with only one?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A smaller FDB in each user service"
+    },
+    {
+     "id": "B",
+     "texto": "Load sharing between the two ports"
+    },
+    {
+     "id": "C",
+     "texto": "A direct tunnel between customer sites"
+    },
+    {
+     "id": "D",
+     "texto": "A higher service MTU on each port"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada M-VPLS puede bloquear un puerto distinto, así que los dos enlaces transportan tráfico de grupos distintos de servicios.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Loop Avoidance",
+   "subtema": "Bucles y STP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "Dos M-VPLS administran rangos de VLAN distintos en los mismos dos puertos redundantes. ¿Qué se gana frente a usar una sola?",
+    "opciones": {
+     "A": "Una FDB menor en cada servicio",
+     "B": "Reparto de carga entre los dos puertos",
+     "C": "Un túnel directo entre sitios de cliente",
+     "D": "Un MTU de servicio mayor en cada puerto"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "What must the VPLS do after an STP topology change moves a customer site to another PE?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "All the PEs must elect a new route reflector"
+    },
+    {
+     "id": "B",
+     "texto": "Remote PEs must restart their LDP sessions"
+    },
+    {
+     "id": "C",
+     "texto": "Remote PEs must flush the MACs of that site"
+    },
+    {
+     "id": "D",
+     "texto": "All the SAPs must change their VLAN values"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se envían mensajes LDP MAC withdraw a los PE remotos. Si no, seguirían enviando tráfico al PE anterior hasta que la entrada expire.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Loop Avoidance",
+   "subtema": "Bucles y STP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "¿Qué debe ocurrir en la VPLS cuando un cambio de topología STP mueve un sitio de cliente a otro PE?",
+    "opciones": {
+     "A": "Todos los PE deben elegir un route reflector nuevo",
+     "B": "Los PE remotos deben reiniciar sus sesiones LDP",
+     "C": "Los PE remotos deben borrar las MAC de ese sitio",
+     "D": "Todos los SAP deben cambiar su VLAN"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "In an RSTP topology, which port role gives a switch its best path toward the root bridge?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Designated port"
+    },
+    {
+     "id": "B",
+     "texto": "Alternate port"
+    },
+    {
+     "id": "C",
+     "texto": "Root port"
+    },
+    {
+     "id": "D",
+     "texto": "Backup port"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El designated reenvía hacia un segmento y el alternate es un respaldo del root port que queda descartando tramas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Loop Avoidance",
+   "subtema": "Bucles y STP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "En RSTP, ¿qué rol de puerto da a un switch su mejor camino hacia el root bridge?"
+   }
+  },
+  {
+   "id": "4A0-105-P-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "A CE connects with one LAG to two PEs that act as one LACP system. Which technology is used on the PEs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "RSTP"
+    },
+    {
+     "id": "B",
+     "texto": "VRRP"
+    },
+    {
+     "id": "C",
+     "texto": "MC-LAG"
+    },
+    {
+     "id": "D",
+     "texto": "H-VPLS"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los dos PE comparten system ID, prioridad y clave LACP, y sincronizan su estado. El CE no necesita ninguna función especial.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Redundancy",
+   "subtema": "Redundancia",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "Un CE se conecta con un solo LAG a dos PE que actúan como un único sistema LACP. ¿Qué tecnología usan los PE?"
+   }
+  },
+  {
+   "id": "4A0-105-P-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "In MC-LAG, how does the CE know that it must not use the links toward the standby PE?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "STP on the CE blocks the ports by cost"
+    },
+    {
+     "id": "B",
+     "texto": "BGP withdraws the MAC of the standby PE"
+    },
+    {
+     "id": "C",
+     "texto": "LDP removes the label of the standby PE"
+    },
+    {
+     "id": "D",
+     "texto": "LACP signals those ports as out of sync"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El PE en espera informa por LACP que sus puertos no están en sincronismo (out of sync). Otra opción es apagar el puerto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Redundancy",
+   "subtema": "Redundancia",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "En MC-LAG, ¿cómo sabe el CE que no debe usar los enlaces hacia el PE en espera?",
+    "opciones": {
+     "A": "STP en el CE bloquea los puertos por costo",
+     "B": "BGP retira la MAC del PE en espera",
+     "C": "LDP elimina la etiqueta del PE en espera",
+     "D": "LACP indica que esos puertos no están en sincronismo"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "Two spoke SDPs of a VPLS are placed in the same endpoint with precedence 1 and 2. Which one carries traffic?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The one with precedence 2"
+    },
+    {
+     "id": "B",
+     "texto": "The one with precedence 1"
+    },
+    {
+     "id": "C",
+     "texto": "The two of them, by MAC hash"
+    },
+    {
+     "id": "D",
+     "texto": "The one with the lowest SDP ID"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Solo uno del endpoint está activo, por lo que no se forma un bucle. El valor menor es preferido.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Redundancy",
+   "subtema": "Redundancia",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "Dos spoke SDP de una VPLS están en el mismo endpoint con precedencia 1 y 2. ¿Cuál lleva tráfico?",
+    "opciones": {
+     "A": "El de precedencia 2",
+     "B": "El de precedencia 1",
+     "C": "Los dos, según un hash de MAC",
+     "D": "El de menor SDP ID"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "How does a PE tell a remote PE that its end of a redundant pseudowire is in standby?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With pseudowire status bits in T-LDP"
+    },
+    {
+     "id": "B",
+     "texto": "With an RSVP path tear message"
+    },
+    {
+     "id": "C",
+     "texto": "With a topology change BPDU in STP"
+    },
+    {
+     "id": "D",
+     "texto": "With a higher metric in the IGP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "T-LDP lleva los bits de estado del pseudowire. El remoto deja de enviar por él sin necesidad de retirar la etiqueta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Redundancy",
+   "subtema": "Redundancia",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "¿Cómo avisa un PE al PE remoto que su extremo de un pseudowire redundante está en espera?",
+    "opciones": {
+     "A": "Con bits de estado del pseudowire en T-LDP",
+     "B": "Con un mensaje path tear de RSVP",
+     "C": "Con una BPDU de cambio de topología de STP",
+     "D": "Con una métrica mayor en el IGP"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Compared with STP, what is a benefit of active/standby pseudowires for a dual-homed access switch?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "No loop protocol has to run across the VPLS"
+    },
+    {
+     "id": "B",
+     "texto": "The two pseudowires forward at the same time"
+    },
+    {
+     "id": "C",
+     "texto": "MAC addresses are learned in the control plane"
+    },
+    {
+     "id": "D",
+     "texto": "The core no longer needs MPLS transport tunnels"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El nodo decide localmente qué pseudowire usa y no participa en un árbol común con otros proveedores o clientes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Redundancy",
+   "subtema": "Redundancia",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "Frente a STP, ¿qué ventaja dan los pseudowires activo/en espera para un switch de acceso con doble conexión?",
+    "opciones": {
+     "A": "No hace falta un protocolo antibucles en la VPLS",
+     "B": "Los dos pseudowires reenvían a la vez",
+     "C": "Las MAC se aprenden en el plano de control",
+     "D": "El núcleo ya no necesita túneles MPLS"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "Which problem does hierarchical VPLS mainly solve?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The lack of encryption between the PEs"
+    },
+    {
+     "id": "B",
+     "texto": "The number of VLANs that a port supports"
+    },
+    {
+     "id": "C",
+     "texto": "The number of pseudowires and replications"
+    },
+    {
+     "id": "D",
+     "texto": "The use of one IP subnet on all sites"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los nodos de acceso solo necesitan un spoke hacia un PE del núcleo. La malla completa queda limitada a los PE centrales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Large Scale VPLS",
+   "subtema": "H-VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "¿Qué problema resuelve principalmente la VPLS jerárquica?",
+    "opciones": {
+     "A": "La falta de cifrado entre los PE",
+     "B": "La cantidad de VLAN que admite un puerto",
+     "C": "La cantidad de pseudowires y replicaciones",
+     "D": "El uso de una sola subred en todos los sitios"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "In H-VPLS, which SDP binding normally connects an access MTU switch to its core PE?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A spoke SDP on the two sides"
+    },
+    {
+     "id": "B",
+     "texto": "A mesh SDP on the two sides"
+    },
+    {
+     "id": "C",
+     "texto": "A SAP with VLAN 0 on the core PE"
+    },
+    {
+     "id": "D",
+     "texto": "An RSVP bypass tunnel to the PE"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El PE debe reenviar entre el acceso y la malla. Con un mesh SDP el split horizon lo impediría.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Large Scale VPLS",
+   "subtema": "H-VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "En H-VPLS, ¿qué SDP binding une normalmente un equipo de acceso (MTU) con su PE del núcleo?",
+    "opciones": {
+     "A": "Un spoke SDP en los dos lados",
+     "B": "Un mesh SDP en los dos lados",
+     "C": "Un SAP con VLAN 0 en el PE",
+     "D": "Un túnel bypass RSVP hacia el PE"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "Which scaling problem remains in H-VPLS and motivates Provider Backbone Bridging?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Core PEs still run STP with each customer"
+    },
+    {
+     "id": "B",
+     "texto": "Core PEs still learn every customer MAC"
+    },
+    {
+     "id": "C",
+     "texto": "Access switches still need a full mesh"
+    },
+    {
+     "id": "D",
+     "texto": "Access switches still need a BGP session"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los PE del núcleo aún aprenden las MAC de todos los clientes. Con PBB el núcleo solo ve las MAC de los equipos del proveedor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Large Scale VPLS",
+   "subtema": "H-VPLS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "¿Qué problema de escala persiste en H-VPLS y motiva el uso de Provider Backbone Bridging?",
+    "opciones": {
+     "A": "Los PE del núcleo aún corren STP con cada cliente",
+     "B": "Los PE del núcleo aún aprenden toda MAC de cliente",
+     "C": "Los equipos de acceso aún necesitan malla completa",
+     "D": "Los equipos de acceso aún necesitan una sesión BGP"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "In PBB, which field identifies the customer service inside the backbone?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The 12-bit C-VLAN"
+    },
+    {
+     "id": "B",
+     "texto": "The 48-bit customer MAC"
+    },
+    {
+     "id": "C",
+     "texto": "The 24-bit I-SID"
+    },
+    {
+     "id": "D",
+     "texto": "The 20-bit transport label"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El I-SID tiene 24 bits, lo que supera el límite de 4094 VLAN. Va en la etiqueta I-TAG del encabezado PBB.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Large Scale VPLS",
+   "subtema": "PBB",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "En PBB, ¿qué campo identifica el servicio del cliente dentro del backbone?",
+    "opciones": {
+     "A": "La C-VLAN de 12 bits",
+     "B": "La MAC de cliente de 48 bits",
+     "C": "El I-SID de 24 bits",
+     "D": "La etiqueta de transporte de 20 bits"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "In a PBB VPLS deployment on SR OS, where are the SAPs of the customers configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In the B-VPLS"
+    },
+    {
+     "id": "B",
+     "texto": "In the I-VPLS"
+    },
+    {
+     "id": "C",
+     "texto": "In the M-VPLS"
+    },
+    {
+     "id": "D",
+     "texto": "In the VPRN"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada I-VPLS se asocia a una B-VPLS, que es la que atraviesa el núcleo y conoce solo las MAC de backbone.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Large Scale VPLS",
+   "subtema": "PBB",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "En una implementación PBB VPLS en SR OS, ¿dónde se configuran los SAP de los clientes?",
+    "opciones": {
+     "A": "En la B-VPLS",
+     "B": "En la I-VPLS",
+     "C": "En la M-VPLS",
+     "D": "En la VPRN"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "Why must the service MTU of the B-VPLS be larger than the MTU of its I-VPLS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "PBB encrypts the payload of each frame"
+    },
+    {
+     "id": "B",
+     "texto": "PBB joins several customer frames in one"
+    },
+    {
+     "id": "C",
+     "texto": "PBB replaces the MPLS labels in the core"
+    },
+    {
+     "id": "D",
+     "texto": "PBB adds a backbone header to each frame"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El encabezado PBB suma las dos MAC de backbone y el I-TAG, 18 bytes en total sin B-VLAN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Large Scale VPLS",
+   "subtema": "PBB",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "¿Por qué el MTU de servicio de la B-VPLS debe ser mayor que el de su I-VPLS?",
+    "opciones": {
+     "A": "PBB cifra la carga de cada trama",
+     "B": "PBB une varias tramas de cliente en una",
+     "C": "PBB reemplaza las etiquetas MPLS del núcleo",
+     "D": "PBB agrega un encabezado de backbone a cada trama"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Which signaling lets PEs find the other members of a VPLS automatically, while T-LDP still signals the pseudowires?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "OSPF opaque LSA"
+    },
+    {
+     "id": "B",
+     "texto": "BGP auto-discovery"
+    },
+    {
+     "id": "C",
+     "texto": "RSVP auto-mesh"
+    },
+    {
+     "id": "D",
+     "texto": "LACP discovery"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "BGP-AD anuncia la pertenencia con un RD y route targets, y luego T-LDP señaliza el pseudowire (FEC 129).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6. Large Scale VPLS",
+   "subtema": "PBB",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "¿Qué señalización permite a los PE descubrir solos a los demás miembros de una VPLS, mientras T-LDP señaliza los pseudowires?",
+    "opciones": {
+     "A": "LSA opaca de OSPF",
+     "B": "Autodescubrimiento por BGP (BGP-AD)",
+     "C": "Auto-mesh de RSVP",
+     "D": "Descubrimiento por LACP"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "In a VPLS, SAP 1/1/1:10 and a spoke SDP belong to the same split horizon group. What does this prevent?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The use of VLAN tags on the SAP port"
+    },
+    {
+     "id": "B",
+     "texto": "Frames going from either of them to the core"
+    },
+    {
+     "id": "C",
+     "texto": "Frames going from one of them to the other"
+    },
+    {
+     "id": "D",
+     "texto": "MAC learning on the SAP and on the spoke"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los miembros del grupo no se reenvían tramas entre sí, igual que los mesh SDP. Sí pueden hablar con el resto de la VPLS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Loop Avoidance",
+   "subtema": "Bucles y STP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "En una VPLS, el SAP 1/1/1:10 y un spoke SDP pertenecen al mismo split horizon group. ¿Qué evita esto?",
+    "opciones": {
+     "A": "El uso de VLAN en el puerto del SAP",
+     "B": "Que pasen tramas de ellos al núcleo",
+     "C": "Que pasen tramas de uno al otro",
+     "D": "El aprendizaje de MAC en el SAP y el spoke"
+    }
+   }
+  },
+  {
+   "id": "4A0-105-P-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "A VPLS and an Epipe use the same SDP between PE1 and PE2. How are their frames kept separate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "By a different service label for each one"
+    },
+    {
+     "id": "B",
+     "texto": "By a different transport label for each one"
+    },
+    {
+     "id": "C",
+     "texto": "By a different VLAN ID on the core links"
+    },
+    {
+     "id": "D",
+     "texto": "By a different system address for each one"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada SDP binding tiene su VC ID y su par de etiquetas de servicio. Un SDP puede servir a muchos servicios.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Service Fundamentals",
+   "subtema": "SAP y SDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-105"
+   },
+   "es": {
+    "enunciado": "Una VPLS y un Epipe usan el mismo SDP entre PE1 y PE2. ¿Cómo se mantienen separadas sus tramas?",
+    "opciones": {
+     "A": "Por una etiqueta de servicio distinta en cada uno",
+     "B": "Por una etiqueta de transporte distinta en cada uno",
+     "C": "Por una VLAN distinta en los enlaces del núcleo",
+     "D": "Por una dirección system distinta en cada uno"
+    }
+   }
+  }
+ ]
+}

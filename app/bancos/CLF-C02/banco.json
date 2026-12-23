@@ -1,0 +1,2990 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "CLF-C02",
+  "titulo": "AWS Certified Cloud Practitioner CLF-C02 (banco propio según el temario oficial)",
+  "fuente": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02",
+  "puntajeAprobacion": 70,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 65,
+  "nota": "Formato oficial: 65 preguntas (50 con puntaje), 90 minutos y 700 puntos en una escala de 100 a 1000; 70 % es una referencia, porque la escala no es un porcentaje directo. Pesos por dominio de la guía oficial. No contiene preguntas del examen real.",
+  "temas": [
+   {
+    "tema": "1. Cloud Concepts",
+    "peso": 24
+   },
+   {
+    "tema": "2. Security and Compliance",
+    "peso": 30
+   },
+   {
+    "tema": "3. Cloud Technology and Services",
+    "peso": 34
+   },
+   {
+    "tema": "4. Billing, Pricing, and Support",
+    "peso": 12
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "CLF-C02-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "A company replaces its own servers with cloud services and now pays only for what it consumes. Which benefit of the cloud does this describe?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Removing the need for a security strategy"
+    },
+    {
+     "id": "B",
+     "texto": "Trading fixed expense for variable expense"
+    },
+    {
+     "id": "C",
+     "texto": "Trading variable expense for fixed expense"
+    },
+    {
+     "id": "D",
+     "texto": "Guaranteeing the same bill every month"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La nube cambia gasto de capital (comprar equipos por adelantado) por gasto variable según el consumo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Cloud Concepts",
+   "subtema": "Beneficios de la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Una empresa reemplaza sus servidores propios por servicios en la nube y ahora paga solo lo que consume. ¿Qué beneficio de la nube describe esto?",
+    "opciones": {
+     "A": "Eliminar la necesidad de una estrategia de seguridad",
+     "B": "Cambiar gasto fijo por gasto variable",
+     "C": "Cambiar gasto variable por gasto fijo",
+     "D": "Garantizar la misma factura todos los meses"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "Which term describes the ability to add and remove resources automatically as demand changes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Durability"
+    },
+    {
+     "id": "B",
+     "texto": "Elasticity"
+    },
+    {
+     "id": "C",
+     "texto": "Fault isolation"
+    },
+    {
+     "id": "D",
+     "texto": "Data residency"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Elasticidad es crecer y también reducirse con la demanda. La durabilidad se refiere a no perder datos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Cloud Concepts",
+   "subtema": "Beneficios de la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué término describe la capacidad de agregar y quitar recursos automáticamente según cambia la demanda?",
+    "opciones": {
+     "A": "Durabilidad",
+     "B": "Elasticidad",
+     "C": "Aislamiento de fallas",
+     "D": "Residencia de datos"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "A startup wants to launch its site for users in Asia and Europe within the same day. Which advantage of AWS makes this possible?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Dedicated physical hosts"
+    },
+    {
+     "id": "B",
+     "texto": "Global reach in minutes"
+    },
+    {
+     "id": "C",
+     "texto": "Reserved capacity for three years"
+    },
+    {
+     "id": "D",
+     "texto": "Consolidated billing for accounts"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La infraestructura global de AWS permite desplegar en varias regiones en minutos, sin contratar centros de datos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Cloud Concepts",
+   "subtema": "Beneficios de la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Una startup quiere lanzar su sitio para usuarios de Asia y Europa en el mismo día. ¿Qué ventaja de AWS lo permite?",
+    "opciones": {
+     "A": "Hosts físicos dedicados",
+     "B": "Alcance global en minutos",
+     "C": "Capacidad reservada por tres años",
+     "D": "Facturación consolidada de cuentas"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Why can AWS offer lower variable costs than most companies can achieve on their own?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Because customers maintain the hardware"
+    },
+    {
+     "id": "B",
+     "texto": "Because it uses a single data center"
+    },
+    {
+     "id": "C",
+     "texto": "Because of economies of scale"
+    },
+    {
+     "id": "D",
+     "texto": "Because it does not encrypt data"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El uso agregado de muchos clientes genera economías de escala, que se trasladan a precios más bajos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Cloud Concepts",
+   "subtema": "Beneficios de la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Por qué AWS puede ofrecer costos variables más bajos que los que logra la mayoría de las empresas por su cuenta?",
+    "opciones": {
+     "A": "Porque los clientes mantienen el hardware",
+     "B": "Porque usa un solo centro de datos",
+     "C": "Por las economías de escala",
+     "D": "Porque no cifra los datos"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "Which Well-Architected pillar focuses on recovering from failures and meeting demand?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Sustainability"
+    },
+    {
+     "id": "B",
+     "texto": "Cost optimization"
+    },
+    {
+     "id": "C",
+     "texto": "Performance efficiency"
+    },
+    {
+     "id": "D",
+     "texto": "Reliability"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El pilar de confiabilidad cubre la recuperación ante fallas, la capacidad y la gestión de cambios.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Cloud Concepts",
+   "subtema": "Principios de diseño",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué pilar de Well-Architected se centra en recuperarse de las fallas y responder a la demanda?",
+    "opciones": {
+     "A": "Sostenibilidad",
+     "B": "Optimización de costos",
+     "C": "Eficiencia del rendimiento",
+     "D": "Confiabilidad"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0006",
+   "numero": 6,
+   "tipo": "multiple",
+   "enunciado": "Which are pillars of the AWS Well-Architected Framework? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Vendor diversity"
+    },
+    {
+     "id": "B",
+     "texto": "Sustainability"
+    },
+    {
+     "id": "C",
+     "texto": "Hardware ownership"
+    },
+    {
+     "id": "D",
+     "texto": "Operational excellence"
+    },
+    {
+     "id": "E",
+     "texto": "Manual provisioning"
+    }
+   ],
+   "correctas": [
+    "B",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Son seis: excelencia operativa, seguridad, confiabilidad, eficiencia del rendimiento, optimización de costos y sostenibilidad.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Cloud Concepts",
+   "subtema": "Principios de diseño",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Cuáles son pilares del AWS Well-Architected Framework? (Elige dos.)",
+    "opciones": {
+     "A": "Diversidad de proveedores",
+     "B": "Sostenibilidad",
+     "C": "Propiedad del hardware",
+     "D": "Excelencia operativa",
+     "E": "Aprovisionamiento manual"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "An application is split so that the order service keeps accepting orders when the email service is down. Which design principle is applied?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Loose coupling"
+    },
+    {
+     "id": "B",
+     "texto": "Single tenancy"
+    },
+    {
+     "id": "C",
+     "texto": "Vertical scaling"
+    },
+    {
+     "id": "D",
+     "texto": "Rightsizing"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El acoplamiento débil limita el impacto: la falla de un componente no se propaga a los demás.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Cloud Concepts",
+   "subtema": "Principios de diseño",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Una aplicación se divide para que el servicio de pedidos siga aceptando pedidos cuando cae el de correo. ¿Qué principio de diseño se aplica?",
+    "opciones": {
+     "A": "Acoplamiento débil",
+     "B": "Tenencia única",
+     "C": "Escalado vertical",
+     "D": "Ajuste de tamaño"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "Which practice best follows the principle \"design for failure\"?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Run the workload on the largest single instance"
+    },
+    {
+     "id": "B",
+     "texto": "Keep every backup on the same server as the data"
+    },
+    {
+     "id": "C",
+     "texto": "Run the workload in several Availability Zones"
+    },
+    {
+     "id": "D",
+     "texto": "Disable health checks to reduce network traffic"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Repartir la carga en varias zonas de disponibilidad elimina el punto único de falla del centro de datos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Cloud Concepts",
+   "subtema": "Principios de diseño",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué práctica sigue mejor el principio \"diseñar pensando en las fallas\"?",
+    "opciones": {
+     "A": "Ejecutar la carga en la instancia única más grande",
+     "B": "Guardar cada respaldo en el mismo servidor que los datos",
+     "C": "Ejecutar la carga en varias zonas de disponibilidad",
+     "D": "Desactivar los chequeos de salud para reducir tráfico"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "A company moves its virtual machines to Amazon EC2 with no changes to the application. Which migration strategy is this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Repurchase"
+    },
+    {
+     "id": "B",
+     "texto": "Refactor"
+    },
+    {
+     "id": "C",
+     "texto": "Rehost"
+    },
+    {
+     "id": "D",
+     "texto": "Retire"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Rehost (lift and shift) traslada la carga tal como está. Refactor rediseña la aplicación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Cloud Concepts",
+   "subtema": "Migración",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Una empresa mueve sus máquinas virtuales a Amazon EC2 sin cambiar la aplicación. ¿Qué estrategia de migración es?"
+   }
+  },
+  {
+   "id": "CLF-C02-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "During a migration, a company drops its own CRM and subscribes to a SaaS product. Which strategy is this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Relocate"
+    },
+    {
+     "id": "B",
+     "texto": "Replatform"
+    },
+    {
+     "id": "C",
+     "texto": "Repurchase"
+    },
+    {
+     "id": "D",
+     "texto": "Retain"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Repurchase es cambiar a otro producto, normalmente SaaS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Cloud Concepts",
+   "subtema": "Migración",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "En una migración, una empresa abandona su CRM propio y se suscribe a un producto SaaS. ¿Qué estrategia es?"
+   }
+  },
+  {
+   "id": "CLF-C02-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "Which framework gives guidance on business, people, governance, platform, security, and operations to prepare for cloud adoption?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Shared Responsibility Model"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Well-Architected Framework"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Cloud Adoption Framework"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Service Level Agreement"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El AWS Cloud Adoption Framework (CAF) organiza la guía en esas seis perspectivas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Cloud Concepts",
+   "subtema": "Migración",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué marco ofrece guía sobre negocio, personas, gobierno, plataforma, seguridad y operaciones para prepararse para adoptar la nube?"
+   }
+  },
+  {
+   "id": "CLF-C02-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "Which service helps move a database to AWS while the source database stays in operation?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Systems Manager"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Schema Conversion Tool"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Application Discovery Service"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Database Migration Service"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "DMS replica los cambios de forma continua, así que el origen sigue funcionando durante la migración.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Cloud Concepts",
+   "subtema": "Migración",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio ayuda a mover una base de datos a AWS mientras la base de origen sigue en operación?"
+   }
+  },
+  {
+   "id": "CLF-C02-0013",
+   "numero": 13,
+   "tipo": "multiple",
+   "enunciado": "Which costs disappear for the customer when a workload moves from its own data center to AWS? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Development of its applications"
+    },
+    {
+     "id": "B",
+     "texto": "Training of application users"
+    },
+    {
+     "id": "C",
+     "texto": "Classification of business data"
+    },
+    {
+     "id": "D",
+     "texto": "Replacement of failed disks"
+    },
+    {
+     "id": "E",
+     "texto": "Power and cooling of the servers"
+    }
+   ],
+   "correctas": [
+    "D",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "AWS asume edificio, energía, refrigeración y hardware. Las licencias, los datos y el personal de aplicaciones siguen siendo del cliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Cloud Concepts",
+   "subtema": "Economía de la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué costos desaparecen para el cliente cuando una carga pasa de su centro de datos a AWS? (Elige dos.)",
+    "opciones": {
+     "A": "Desarrollo de sus aplicaciones",
+     "B": "Capacitación de usuarios de la aplicación",
+     "C": "Clasificación de los datos del negocio",
+     "D": "Reemplazo de discos dañados",
+     "E": "Energía y refrigeración de los servidores"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "An EC2 instance uses 8% of its CPU all month. Which action applies the concept of rightsizing?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Add a second instance of the same size"
+    },
+    {
+     "id": "B",
+     "texto": "Buy a three-year reservation for that size"
+    },
+    {
+     "id": "C",
+     "texto": "Move it to another account in the organization"
+    },
+    {
+     "id": "D",
+     "texto": "Move it to a smaller instance type"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Rightsizing es elegir el tipo y tamaño que corresponden al uso real, al menor costo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Cloud Concepts",
+   "subtema": "Economía de la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Una instancia EC2 usa el 8 % de su CPU todo el mes. ¿Qué acción aplica el concepto de rightsizing?",
+    "opciones": {
+     "A": "Agregar otra instancia del mismo tamaño",
+     "B": "Reservar ese mismo tamaño por tres años",
+     "C": "Moverla a otra cuenta de la organización",
+     "D": "Pasarla a un tipo de instancia más chico"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "In the BYOL model, what does a company reuse on AWS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Data center leases signed before"
+    },
+    {
+     "id": "B",
+     "texto": "Backup tapes stored in its offices"
+    },
+    {
+     "id": "C",
+     "texto": "Software licenses that it already owns"
+    },
+    {
+     "id": "D",
+     "texto": "Physical servers that it already owns"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Bring Your Own License permite usar licencias de software ya compradas, si el contrato del fabricante lo admite.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Cloud Concepts",
+   "subtema": "Economía de la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "En el modelo BYOL, ¿qué reutiliza una empresa en AWS?",
+    "opciones": {
+     "A": "Contratos de centros de datos ya firmados",
+     "B": "Cintas de respaldo guardadas en sus oficinas",
+     "C": "Licencias de software que ya posee",
+     "D": "Servidores físicos que ya posee"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "Which activity is an example of the economic value of automation?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Creating environments from a template"
+    },
+    {
+     "id": "B",
+     "texto": "Approving each server by paper form"
+    },
+    {
+     "id": "C",
+     "texto": "Installing each server by hand"
+    },
+    {
+     "id": "D",
+     "texto": "Counting idle servers once a year"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con infraestructura como código los entornos se crean igual cada vez, con menos horas y menos errores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Cloud Concepts",
+   "subtema": "Economía de la nube",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué actividad ejemplifica el valor económico de la automatización?",
+    "opciones": {
+     "A": "Crear entornos desde una plantilla",
+     "B": "Aprobar cada servidor con un formulario en papel",
+     "C": "Instalar cada servidor a mano",
+     "D": "Contar los servidores ociosos una vez al año"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "According to the shared responsibility model, who patches the guest operating system of an Amazon EC2 instance?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The software reseller"
+    },
+    {
+     "id": "B",
+     "texto": "The AWS Region operator"
+    },
+    {
+     "id": "C",
+     "texto": "AWS"
+    },
+    {
+     "id": "D",
+     "texto": "The customer"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En EC2, el cliente administra el sistema operativo invitado, las aplicaciones y el grupo de seguridad. AWS cuida el host.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Responsabilidad compartida",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Según el modelo de responsabilidad compartida, ¿quién aplica los parches al sistema operativo invitado de una instancia Amazon EC2?",
+    "opciones": {
+     "A": "El revendedor del software",
+     "B": "El operador de la región",
+     "D": "El cliente"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Who patches the database engine's operating system in Amazon RDS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The AWS partner"
+    },
+    {
+     "id": "B",
+     "texto": "The database vendor"
+    },
+    {
+     "id": "C",
+     "texto": "AWS"
+    },
+    {
+     "id": "D",
+     "texto": "The customer"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RDS es administrado: AWS mantiene el sistema operativo y el motor. El cliente define la ventana de mantenimiento y protege el acceso y los datos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Responsabilidad compartida",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Quién aplica los parches al sistema operativo del motor de base de datos en Amazon RDS?",
+    "opciones": {
+     "A": "El partner de AWS",
+     "B": "El fabricante de la base",
+     "D": "El cliente"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0019",
+   "numero": 19,
+   "tipo": "multiple",
+   "enunciado": "Which tasks are always the customer's responsibility? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Guarding the data centers"
+    },
+    {
+     "id": "B",
+     "texto": "Managing user permissions"
+    },
+    {
+     "id": "C",
+     "texto": "Patching the hypervisor"
+    },
+    {
+     "id": "D",
+     "texto": "Destroying retired disks"
+    },
+    {
+     "id": "E",
+     "texto": "Classifying its data"
+    }
+   ],
+   "correctas": [
+    "B",
+    "E"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "El cliente responde siempre por sus datos y por quién accede a ellos. Lo físico y la virtualización son de AWS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Responsabilidad compartida",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué tareas son siempre responsabilidad del cliente? (Elige dos.)",
+    "opciones": {
+     "A": "Vigilar los centros de datos",
+     "B": "Administrar los permisos de los usuarios",
+     "C": "Aplicar parches al hipervisor",
+     "D": "Destruir los discos retirados",
+     "E": "Clasificar sus datos"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "A team moves code from EC2 to AWS Lambda. Which duty passes to AWS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Security of the function's code"
+    },
+    {
+     "id": "B",
+     "texto": "Operating system maintenance"
+    },
+    {
+     "id": "C",
+     "texto": "Permissions of the function's role"
+    },
+    {
+     "id": "D",
+     "texto": "Protection of the data it handles"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En Lambda, AWS administra el sistema operativo y el entorno de ejecución. El código, sus permisos y sus datos siguen siendo del cliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Responsabilidad compartida",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Un equipo pasa su código de EC2 a AWS Lambda. ¿Qué tarea pasa a ser de AWS?",
+    "opciones": {
+     "A": "Seguridad del código de la función",
+     "B": "Mantenimiento del sistema operativo",
+     "C": "Permisos del rol de la función",
+     "D": "Protección de los datos que maneja"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Where can a customer download AWS compliance reports such as SOC and ISO?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Config"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Artifact"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon Inspector"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Audit Manager"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "AWS Artifact da acceso a pedido a los informes de auditoría y a los acuerdos con AWS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Cumplimiento y gobierno",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Dónde puede un cliente descargar informes de cumplimiento de AWS, como SOC e ISO?"
+   }
+  },
+  {
+   "id": "CLF-C02-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "An auditor asks who deleted an S3 bucket last Tuesday. Which service has the answer?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Trusted Advisor"
+    },
+    {
+     "id": "B",
+     "texto": "AWS CloudTrail"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon CloudWatch"
+    },
+    {
+     "id": "D",
+     "texto": "AWS X-Ray"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "CloudTrail registra las llamadas a la API: quién, cuándo y desde dónde. CloudWatch se ocupa de métricas y logs.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Cumplimiento y gobierno",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Un auditor pregunta quién borró un bucket de S3 el martes pasado. ¿Qué servicio tiene la respuesta?"
+   }
+  },
+  {
+   "id": "CLF-C02-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "Which service records how the configuration of resources changes over time and checks it against rules?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Health Dashboard"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Config"
+    },
+    {
+     "id": "C",
+     "texto": "AWS CloudTrail"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Shield"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "AWS Config guarda el historial de configuración y evalúa el cumplimiento con reglas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Cumplimiento y gobierno",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio registra cómo cambia la configuración de los recursos y la evalúa contra reglas?"
+   }
+  },
+  {
+   "id": "CLF-C02-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "A company needs data to stay in one country. Which decision addresses this requirement first?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Choosing the Support plan"
+    },
+    {
+     "id": "B",
+     "texto": "Choosing the instance type"
+    },
+    {
+     "id": "C",
+     "texto": "Choosing the AWS Region"
+    },
+    {
+     "id": "D",
+     "texto": "Choosing the edge location"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El cliente elige la región donde se guardan los datos. AWS no los mueve a otra región sin que el cliente lo configure.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Cumplimiento y gobierno",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Una empresa necesita que los datos permanezcan en un país. ¿Qué decisión atiende primero ese requisito?",
+    "opciones": {
+     "A": "Elegir el plan de soporte",
+     "B": "Elegir el tipo de instancia",
+     "C": "Elegir la región de AWS",
+     "D": "Elegir la ubicación de borde"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Which task requires the root user of the account?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Reading Amazon CloudWatch metrics"
+    },
+    {
+     "id": "B",
+     "texto": "Creating an Amazon S3 bucket"
+    },
+    {
+     "id": "C",
+     "texto": "Closing a standalone AWS account"
+    },
+    {
+     "id": "D",
+     "texto": "Starting an Amazon EC2 instance"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cerrar la cuenta (una cuenta independiente) es de las pocas tareas que exigen al usuario raíz. Para el resto se usan roles o usuarios con permisos limitados.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Identidad y acceso",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué tarea requiere el usuario raíz de la cuenta?",
+    "opciones": {
+     "A": "Leer métricas de Amazon CloudWatch",
+     "B": "Crear un bucket de Amazon S3",
+     "C": "Cerrar una cuenta de AWS independiente",
+     "D": "Iniciar una instancia de Amazon EC2"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0026",
+   "numero": 26,
+   "tipo": "multiple",
+   "enunciado": "Which actions protect the root user? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Use it for the daily tasks of the account"
+    },
+    {
+     "id": "B",
+     "texto": "Enable multi-factor authentication"
+    },
+    {
+     "id": "C",
+     "texto": "Store its access keys in the source code"
+    },
+    {
+     "id": "D",
+     "texto": "Avoid creating access keys for it"
+    },
+    {
+     "id": "E",
+     "texto": "Share its password with the administrators"
+    }
+   ],
+   "correctas": [
+    "B",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Se recomienda MFA, no crear claves de acceso para el usuario raíz y no usarlo en tareas diarias.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Identidad y acceso",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué acciones protegen al usuario raíz? (Elige dos.)",
+    "opciones": {
+     "A": "Usarlo en las tareas diarias de la cuenta",
+     "B": "Activar la autenticación multifactor",
+     "C": "Guardar sus claves en el código fuente",
+     "D": "Evitar crearle claves de acceso",
+     "E": "Compartir su contraseña con los administradores"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "An application on EC2 must read from Amazon S3. What is the recommended way to give it access?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An IAM user's keys in a config file"
+    },
+    {
+     "id": "B",
+     "texto": "An IAM role attached to the instance"
+    },
+    {
+     "id": "C",
+     "texto": "The root user's keys in a variable"
+    },
+    {
+     "id": "D",
+     "texto": "A public policy applied to the bucket"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un rol entrega credenciales temporales que se renuevan solas. No hay claves guardadas en el servidor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Identidad y acceso",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Una aplicación en EC2 debe leer de Amazon S3. ¿Cuál es la forma recomendada de darle acceso?",
+    "opciones": {
+     "A": "Las claves de un usuario de IAM en un archivo",
+     "B": "Un rol de IAM asociado a la instancia",
+     "C": "Las claves del usuario raíz en una variable",
+     "D": "Una política pública aplicada al bucket"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "What does the principle of least privilege mean?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Granting the same permissions to the whole team"
+    },
+    {
+     "id": "B",
+     "texto": "Granting only the permissions that a task needs"
+    },
+    {
+     "id": "C",
+     "texto": "Granting access only to the root user of the account"
+    },
+    {
+     "id": "D",
+     "texto": "Granting full access and removing it after an audit"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se otorgan solo los permisos necesarios y se amplían si hace falta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Identidad y acceso",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué significa el principio de mínimo privilegio?",
+    "opciones": {
+     "A": "Otorgar los mismos permisos a todo el equipo",
+     "B": "Otorgar solo los permisos que una tarea necesita",
+     "C": "Otorgar acceso solo al usuario raíz de la cuenta",
+     "D": "Otorgar acceso total y quitarlo tras una auditoría"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "Employees need single sign-on to several AWS accounts with their corporate identities. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS IAM Identity Center"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon Cognito"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Secrets Manager"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Directory Service"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IAM Identity Center centraliza el acceso del personal a varias cuentas. Cognito se usa para los usuarios de una aplicación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Identidad y acceso",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Los empleados necesitan inicio de sesión único en varias cuentas de AWS con su identidad corporativa. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "CLF-C02-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "A mobile app needs sign-up and sign-in for its own customers. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon Cognito"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Artifact"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Organizations"
+    },
+    {
+     "id": "D",
+     "texto": "AWS IAM Identity Center"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cognito administra los usuarios de aplicaciones web y móviles, también con proveedores sociales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Identidad y acceso",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Una app móvil necesita registro e inicio de sesión para sus propios clientes. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "CLF-C02-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Which service analyzes logs continuously to detect threats such as unusual API calls or malicious IP addresses?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS WAF"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon Macie"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon Inspector"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon GuardDuty"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "GuardDuty detecta amenazas. Inspector busca vulnerabilidades y Macie busca datos sensibles.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Servicios de seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio analiza registros de forma continua para detectar amenazas, como llamadas a la API inusuales o IP maliciosas?"
+   }
+  },
+  {
+   "id": "CLF-C02-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "Which service finds personal data stored in Amazon S3?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Shield"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon Detective"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon Macie"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Firewall Manager"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Macie usa aprendizaje automático y patrones para descubrir datos sensibles en S3.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Servicios de seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio encuentra datos personales guardados en Amazon S3?"
+   }
+  },
+  {
+   "id": "CLF-C02-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "Which service scans EC2 instances and container images for known software vulnerabilities?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Artifact"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon GuardDuty"
+    },
+    {
+     "id": "C",
+     "texto": "AWS CloudHSM"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon Inspector"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Inspector evalúa EC2, imágenes en ECR y funciones Lambda contra vulnerabilidades conocidas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Servicios de seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio busca vulnerabilidades de software conocidas en instancias EC2 e imágenes de contenedores?"
+   }
+  },
+  {
+   "id": "CLF-C02-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "A web application receives SQL injection attempts. Which service filters those requests?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS WAF"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Shield Standard"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon Macie"
+    },
+    {
+     "id": "D",
+     "texto": "AWS KMS"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "AWS WAF inspecciona HTTP y HTTPS. Shield protege contra ataques DDoS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Servicios de seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Una aplicación web recibe intentos de inyección SQL. ¿Qué servicio filtra esas solicitudes?"
+   }
+  },
+  {
+   "id": "CLF-C02-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "Which protection against common DDoS attacks do all AWS customers receive at no extra charge?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Firewall Manager"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Shield Advanced"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon GuardDuty"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Shield Standard"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Shield Standard viene incluido. Shield Advanced es una suscripción paga con más funciones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Servicios de seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué protección contra ataques DDoS comunes reciben todos los clientes de AWS sin cargo adicional?"
+   }
+  },
+  {
+   "id": "CLF-C02-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "Which service creates and controls the keys that encrypt data in other AWS services?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon Cognito"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Certificate Manager"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Secrets Manager"
+    },
+    {
+     "id": "D",
+     "texto": "AWS KMS"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "KMS administra las claves de cifrado y se integra con S3, EBS, RDS y otros.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Security and Compliance",
+   "subtema": "Servicios de seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio crea y controla las claves que cifran datos en otros servicios de AWS?"
+   }
+  },
+  {
+   "id": "CLF-C02-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "Which service creates infrastructure from a template written as code?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS CloudFormation"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon CloudWatch"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Service Catalog"
+    },
+    {
+     "id": "D",
+     "texto": "AWS CloudTrail"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "CloudFormation crea y actualiza pilas de recursos desde plantillas YAML o JSON.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Despliegue y operación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio crea infraestructura a partir de una plantilla escrita como código?"
+   }
+  },
+  {
+   "id": "CLF-C02-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "A developer wants to upload web code and let AWS create the servers, the load balancer, and the scaling. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS CodeBuild"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Elastic Beanstalk"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon Lightsail"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Batch"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Elastic Beanstalk aprovisiona la infraestructura a partir del código y deja acceso a los recursos que crea.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Despliegue y operación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Un desarrollador quiere subir su código web y que AWS cree los servidores, el balanceador y el escalado. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "CLF-C02-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "A bank needs a private, dedicated link from its data center to AWS with steady bandwidth. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Site-to-Site VPN"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Direct Connect"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Client VPN"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon CloudFront"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Direct Connect no pasa por Internet. Site-to-Site VPN cifra el tráfico, pero viaja por Internet.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Despliegue y operación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Un banco necesita un enlace privado y dedicado desde su centro de datos a AWS, con ancho de banda estable. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "CLF-C02-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "What is an Availability Zone?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A cache site that is close to the end users"
+    },
+    {
+     "id": "B",
+     "texto": "A private subnet that spans several Regions"
+    },
+    {
+     "id": "C",
+     "texto": "One or more separate data centers in a Region"
+    },
+    {
+     "id": "D",
+     "texto": "A group of Regions on the same continent"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una AZ es uno o más centros de datos con energía y red redundantes, separados de las demás AZ de la región.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Infraestructura global",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué es una zona de disponibilidad?",
+    "opciones": {
+     "A": "Un sitio de caché cercano a los usuarios finales",
+     "B": "Una subred privada que abarca varias regiones",
+     "C": "Uno o más centros de datos separados en una región",
+     "D": "Un grupo de regiones en el mismo continente"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "Which locations does Amazon CloudFront use to deliver content with low latency?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Availability Zones"
+    },
+    {
+     "id": "B",
+     "texto": "Local Zones"
+    },
+    {
+     "id": "C",
+     "texto": "Edge locations"
+    },
+    {
+     "id": "D",
+     "texto": "Outposts racks"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "CloudFront guarda copias en ubicaciones de borde cercanas a los usuarios.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Infraestructura global",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué ubicaciones usa Amazon CloudFront para entregar contenido con baja latencia?",
+    "opciones": {
+     "A": "Zonas de disponibilidad",
+     "B": "Zonas locales",
+     "C": "Ubicaciones de borde",
+     "D": "Racks de Outposts"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "A company needs its system to survive the loss of an entire Region. What should it do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Spread the workload over three subnets"
+    },
+    {
+     "id": "B",
+     "texto": "Add edge locations in the same Region"
+    },
+    {
+     "id": "C",
+     "texto": "Use a bigger instance type in the Region"
+    },
+    {
+     "id": "D",
+     "texto": "Replicate the workload to a second Region"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Varias AZ protegen de la caída de un centro de datos. Para perder una región entera hace falta otra región.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Infraestructura global",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Una empresa necesita que su sistema sobreviva a la pérdida de una región completa. ¿Qué debe hacer?",
+    "opciones": {
+     "A": "Repartir la carga en tres subredes",
+     "B": "Agregar ubicaciones de borde en la región",
+     "C": "Usar un tipo de instancia mayor en la región",
+     "D": "Replicar la carga en una segunda región"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "Code must run for a few seconds each time a file arrives, with no servers to manage. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon Lightsail"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Lambda"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Outposts"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon EC2"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Lambda ejecuta código ante eventos y cobra por solicitudes y duración.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Cómputo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Un código debe ejecutarse unos segundos cada vez que llega un archivo, sin administrar servidores. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "CLF-C02-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "Which service runs containers without managing the EC2 instances below them?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon EC2 Auto Scaling"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon ECR"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Elastic Beanstalk"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Fargate"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Fargate es el cómputo sin servidor para ECS y EKS. ECR solo guarda imágenes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Cómputo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio ejecuta contenedores sin administrar las instancias EC2 que hay debajo?"
+   }
+  },
+  {
+   "id": "CLF-C02-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "An in-memory analytics workload needs a large amount of RAM. Which EC2 family fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Storage optimized"
+    },
+    {
+     "id": "B",
+     "texto": "Compute optimized"
+    },
+    {
+     "id": "C",
+     "texto": "General purpose"
+    },
+    {
+     "id": "D",
+     "texto": "Memory optimized"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las optimizadas para memoria tienen más RAM por vCPU.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Cómputo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Una carga de análisis en memoria necesita mucha RAM. ¿Qué familia de EC2 corresponde?",
+    "opciones": {
+     "A": "Optimizada para almacenamiento",
+     "B": "Optimizada para cómputo",
+     "C": "De uso general",
+     "D": "Optimizada para memoria"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "Which component distributes incoming traffic among several EC2 instances?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon EventBridge"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon EC2 Auto Scaling"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Direct Connect"
+    },
+    {
+     "id": "D",
+     "texto": "Elastic Load Balancing"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Elastic Load Balancing reparte el tráfico. Auto Scaling ajusta la cantidad de instancias.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Cómputo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué componente reparte el tráfico entrante entre varias instancias EC2?"
+   }
+  },
+  {
+   "id": "CLF-C02-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "Which database is a serverless key-value store with single-digit millisecond latency?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon Redshift"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon DynamoDB"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon Aurora"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon RDS"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "DynamoDB es NoSQL y administrada por completo. RDS y Aurora son relacionales y Redshift es un almacén de datos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Bases de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué base de datos es clave-valor, sin servidor y con latencia de pocos milisegundos?"
+   }
+  },
+  {
+   "id": "CLF-C02-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "A company wants a managed MySQL-compatible relational database built by AWS for high performance. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon DynamoDB"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon Neptune"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon Aurora"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon ElastiCache"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Aurora es compatible con MySQL y PostgreSQL, con almacenamiento replicado en tres AZ.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Bases de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Una empresa quiere una base relacional administrada, compatible con MySQL y creada por AWS para alto rendimiento. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "CLF-C02-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "Which database is designed for highly connected data, such as social networks?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon Redshift"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon RDS"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon Neptune"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon DocumentDB"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Neptune es una base de grafos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Bases de datos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué base de datos está pensada para datos muy conectados, como una red social?"
+   }
+  },
+  {
+   "id": "CLF-C02-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "Which service lets a customer define an isolated virtual network with its own subnets and route tables?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon Route 53"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Direct Connect"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon API Gateway"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon VPC"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La VPC es la red virtual del cliente dentro de una región.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio permite definir una red virtual aislada, con sus propias subredes y tablas de rutas?"
+   }
+  },
+  {
+   "id": "CLF-C02-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "Which statement about security groups and network ACLs is correct?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Security groups are stateful, and network ACLs are stateless"
+    },
+    {
+     "id": "B",
+     "texto": "Security groups have deny rules, and network ACLs only have allow rules"
+    },
+    {
+     "id": "C",
+     "texto": "Security groups are stateless, and network ACLs are stateful"
+    },
+    {
+     "id": "D",
+     "texto": "Security groups protect subnets, and network ACLs protect instances"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El grupo de seguridad guarda estado y se aplica a la interfaz. La ACL no guarda estado y se aplica a la subred.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre los grupos de seguridad y las ACL de red es correcta?",
+    "opciones": {
+     "A": "Los grupos de seguridad guardan estado y las ACL de red no",
+     "B": "Los grupos tienen reglas de denegar y las ACL de red solo de permitir",
+     "C": "Los grupos de seguridad no guardan estado y las ACL de red sí",
+     "D": "Los grupos protegen subredes y las ACL de red protegen instancias"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "Which service provides DNS and domain registration?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Transit Gateway"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon CloudFront"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon Route 53"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Global Accelerator"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Route 53 es el DNS administrado, y también registra dominios y hace chequeos de salud.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Redes",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio ofrece DNS y registro de dominios?"
+   }
+  },
+  {
+   "id": "CLF-C02-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "Which service stores objects such as images and backups with virtually unlimited capacity?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon EFS"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon S3"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon FSx"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon EBS"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "S3 es almacenamiento de objetos. EBS es de bloques y EFS es de archivos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Almacenamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio guarda objetos, como imágenes y respaldos, con capacidad prácticamente ilimitada?"
+   }
+  },
+  {
+   "id": "CLF-C02-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "Several Linux instances in different Availability Zones must share the same file system. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon EBS"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon EFS"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon S3 Glacier"
+    },
+    {
+     "id": "D",
+     "texto": "EC2 instance store"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EFS es un sistema de archivos NFS compartido y regional. Un volumen EBS vive en una sola AZ.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Almacenamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Varias instancias Linux en distintas zonas de disponibilidad deben compartir el mismo sistema de archivos. ¿Qué servicio corresponde?",
+    "opciones": {
+     "D": "Almacén de instancia de EC2"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "Records must be kept for seven years and are almost never read. A retrieval of 12 hours is fine. Which S3 class costs the least?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "S3 Glacier Deep Archive"
+    },
+    {
+     "id": "B",
+     "texto": "S3 Glacier Instant Retrieval"
+    },
+    {
+     "id": "C",
+     "texto": "S3 Intelligent-Tiering"
+    },
+    {
+     "id": "D",
+     "texto": "S3 Standard-Infrequent Access"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Glacier Deep Archive es la clase más barata, con recuperación estándar dentro de las 12 horas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "Almacenamiento",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Unos registros deben guardarse siete años y casi nunca se leen. Una recuperación de 12 horas es aceptable. ¿Qué clase de S3 cuesta menos?"
+   }
+  },
+  {
+   "id": "CLF-C02-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "Which service extracts text and form data from scanned documents?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon Lex"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon Textract"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon Transcribe"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon Polly"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Textract lee documentos. Transcribe pasa voz a texto y Polly texto a voz.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "IA, análisis e integración",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio extrae texto y datos de formularios de documentos escaneados?"
+   }
+  },
+  {
+   "id": "CLF-C02-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "An analyst wants to query files in Amazon S3 with SQL and without loading them into a database. Which service fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Glue"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon Athena"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon EMR"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon Kinesis"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Athena consulta directamente en S3 y cobra por los datos leídos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "IA, análisis e integración",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Un analista quiere consultar con SQL archivos en Amazon S3 sin cargarlos en una base. ¿Qué servicio corresponde?"
+   }
+  },
+  {
+   "id": "CLF-C02-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "Which service lets one component leave messages that another component processes later?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Amazon SQS"
+    },
+    {
+     "id": "B",
+     "texto": "Amazon SNS"
+    },
+    {
+     "id": "C",
+     "texto": "Amazon Connect"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Step Functions"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "SQS es una cola: el consumidor lee los mensajes cuando puede. SNS los envía de inmediato a los suscriptores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Cloud Technology and Services",
+   "subtema": "IA, análisis e integración",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué servicio permite que un componente deje mensajes que otro procesa más tarde?"
+   }
+  },
+  {
+   "id": "CLF-C02-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "A batch job can be interrupted and resumed at any time. Which EC2 purchase option costs the least?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Spot Instances"
+    },
+    {
+     "id": "B",
+     "texto": "Reserved Instances"
+    },
+    {
+     "id": "C",
+     "texto": "On-Demand Instances"
+    },
+    {
+     "id": "D",
+     "texto": "Dedicated Hosts"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Spot usa capacidad sobrante con grandes descuentos, y AWS puede recuperarla con un aviso de dos minutos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Billing, Pricing, and Support",
+   "subtema": "Modelos de precio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Un proceso por lotes puede interrumpirse y reanudarse en cualquier momento. ¿Qué opción de compra de EC2 cuesta menos?",
+    "opciones": {
+     "A": "Instancias Spot",
+     "B": "Instancias reservadas",
+     "C": "Instancias bajo demanda",
+     "D": "Hosts dedicados"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0060",
+   "numero": 60,
+   "tipo": "unica",
+   "enunciado": "A workload will run 24 hours a day for three years, and the team may change instance families and also use Fargate. Which option gives a discount with that flexibility?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Standard Reserved Instances"
+    },
+    {
+     "id": "B",
+     "texto": "EC2 Instance Savings Plans"
+    },
+    {
+     "id": "C",
+     "texto": "On-Demand Capacity Reservations"
+    },
+    {
+     "id": "D",
+     "texto": "Compute Savings Plans"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Compute Savings Plans aplica a EC2, Fargate y Lambda, sin importar familia ni región.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Billing, Pricing, and Support",
+   "subtema": "Modelos de precio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Una carga funcionará las 24 horas durante tres años, y el equipo podría cambiar de familia de instancia y usar Fargate. ¿Qué opción da un descuento con esa flexibilidad?"
+   }
+  },
+  {
+   "id": "CLF-C02-0061",
+   "numero": 61,
+   "tipo": "unica",
+   "enunciado": "Which data transfer is normally free of charge?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "From the internet into AWS"
+    },
+    {
+     "id": "B",
+     "texto": "From one Region to another Region"
+    },
+    {
+     "id": "C",
+     "texto": "From AWS out to the internet"
+    },
+    {
+     "id": "D",
+     "texto": "Between two Availability Zones"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La entrada desde Internet no se cobra. La salida a Internet y entre regiones sí.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Billing, Pricing, and Support",
+   "subtema": "Modelos de precio",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué transferencia de datos normalmente no se cobra?",
+    "opciones": {
+     "A": "Desde Internet hacia AWS",
+     "B": "De una región a otra región",
+     "C": "Desde AWS hacia Internet",
+     "D": "Entre dos zonas de disponibilidad"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0062",
+   "numero": 62,
+   "tipo": "unica",
+   "enunciado": "A manager wants an alert when the monthly cost is forecast to exceed 500 dollars. Which tool fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Compute Optimizer"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Pricing Calculator"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Budgets"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Cost Explorer"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "AWS Budgets avisa según el costo real o previsto. Cost Explorer sirve para analizar el gasto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Billing, Pricing, and Support",
+   "subtema": "Costos y presupuestos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Una gerencia quiere un aviso cuando se prevea que el costo mensual superará 500 dólares. ¿Qué herramienta corresponde?"
+   }
+  },
+  {
+   "id": "CLF-C02-0063",
+   "numero": 63,
+   "tipo": "unica",
+   "enunciado": "Which tool estimates the cost of an architecture before anything is deployed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Pricing Calculator"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Budgets"
+    },
+    {
+     "id": "C",
+     "texto": "AWS Cost and Usage Report"
+    },
+    {
+     "id": "D",
+     "texto": "AWS Cost Explorer"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Pricing Calculator hace estimaciones previas y no necesita una cuenta de AWS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Billing, Pricing, and Support",
+   "subtema": "Costos y presupuestos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta estima el costo de una arquitectura antes de desplegarla?"
+   }
+  },
+  {
+   "id": "CLF-C02-0064",
+   "numero": 64,
+   "tipo": "multiple",
+   "enunciado": "A company has 12 accounts in AWS Organizations. Which benefits does consolidated billing bring? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "One bill for all the accounts"
+    },
+    {
+     "id": "B",
+     "texto": "Free data transfer between accounts"
+    },
+    {
+     "id": "C",
+     "texto": "Free Enterprise Support in each account"
+    },
+    {
+     "id": "D",
+     "texto": "Volume discounts on combined usage"
+    },
+    {
+     "id": "E",
+     "texto": "Automatic encryption of each account"
+    }
+   ],
+   "correctas": [
+    "A",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Hay una sola factura, y el uso de las cuentas se suma para alcanzar descuentos por volumen.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Billing, Pricing, and Support",
+   "subtema": "Costos y presupuestos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "Una empresa tiene 12 cuentas en AWS Organizations. ¿Qué beneficios trae la facturación consolidada? (Elige dos.)",
+    "opciones": {
+     "A": "Una sola factura para todas las cuentas",
+     "B": "Transferencia gratuita entre cuentas",
+     "C": "Soporte Enterprise gratis en cada cuenta",
+     "D": "Descuentos por volumen con el uso sumado",
+     "E": "Cifrado automático de cada cuenta"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0065",
+   "numero": 65,
+   "tipo": "unica",
+   "enunciado": "How can a company see how much each project spends inside one account?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With cost allocation tags"
+    },
+    {
+     "id": "B",
+     "texto": "With AWS Shield reports"
+    },
+    {
+     "id": "C",
+     "texto": "With security group names"
+    },
+    {
+     "id": "D",
+     "texto": "With IAM password policies"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las etiquetas de asignación de costos, una vez activadas, aparecen en Cost Explorer y en los informes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Billing, Pricing, and Support",
+   "subtema": "Costos y presupuestos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Cómo puede una empresa ver cuánto gasta cada proyecto dentro de una misma cuenta?",
+    "opciones": {
+     "A": "Con etiquetas de asignación de costos",
+     "B": "Con informes de AWS Shield",
+     "C": "Con nombres de grupos de seguridad",
+     "D": "Con políticas de contraseñas de IAM"
+    }
+   }
+  },
+  {
+   "id": "CLF-C02-0066",
+   "numero": 66,
+   "tipo": "unica",
+   "enunciado": "Which AWS Support plan is the lowest one that includes a designated Technical Account Manager?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Basic Support"
+    },
+    {
+     "id": "B",
+     "texto": "Unified Operations"
+    },
+    {
+     "id": "C",
+     "texto": "Business Support+"
+    },
+    {
+     "id": "D",
+     "texto": "Enterprise Support"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Enterprise Support incluye un TAM designado. Business Support+ da acceso a ingenieros las 24 horas, pero sin TAM. Los planes cambiaron: Developer y Business dejan de ofrecerse el 1 de enero de 2027.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Billing, Pricing, and Support",
+   "subtema": "Soporte y recursos técnicos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Cuál es el plan de soporte de AWS más bajo que incluye un Technical Account Manager designado?"
+   }
+  },
+  {
+   "id": "CLF-C02-0067",
+   "numero": 67,
+   "tipo": "unica",
+   "enunciado": "Which tool reviews an account and recommends improvements in cost, security, performance, fault tolerance, and service limits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "AWS Health Dashboard"
+    },
+    {
+     "id": "B",
+     "texto": "AWS Trusted Advisor"
+    },
+    {
+     "id": "C",
+     "texto": "AWS License Manager"
+    },
+    {
+     "id": "D",
+     "texto": "Amazon Inspector"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Trusted Advisor hace esas verificaciones. El conjunto completo depende del plan de soporte.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Billing, Pricing, and Support",
+   "subtema": "Soporte y recursos técnicos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de la guía pública del examen AWS CLF-C02"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta revisa una cuenta y recomienda mejoras de costo, seguridad, rendimiento, tolerancia a fallas y límites de servicio?"
+   }
+  }
+ ]
+}

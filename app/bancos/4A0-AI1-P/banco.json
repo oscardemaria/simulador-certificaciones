@@ -1,0 +1,1162 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "4A0-AI1-P",
+  "titulo": "Nokia NSP IP Network Automation Professional 4A0-AI1 (banco propio según el temario)",
+  "fuente": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1",
+  "puntajeAprobacion": 80,
+  "tiempoMinutos": 38,
+  "preguntasExamen": 25,
+  "nota": "El examen real tiene 80 preguntas y 120 minutos. Nokia no publica el puntaje de corte; se usa 80 % como referencia. No contiene preguntas de la práctica oficial.",
+  "temas": [
+   {
+    "tema": "1. Network Automation",
+    "peso": 2
+   },
+   {
+    "tema": "2. REST, RESTCONF and Kafka",
+    "peso": 9
+   },
+   {
+    "tema": "3. Workflow Manager",
+    "peso": 8
+   },
+   {
+    "tema": "4. Intent Manager",
+    "peso": 6
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "4A0-AI1-P-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "What does \"source of truth\" mean in network automation?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The device that has the longest time in service"
+    },
+    {
+     "id": "B",
+     "texto": "The operator who approves changes in the network"
+    },
+    {
+     "id": "C",
+     "texto": "The reference that defines how the network must be"
+    },
+    {
+     "id": "D",
+     "texto": "The log server that keeps the oldest messages"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La automatización compara la red con esa referencia. Si cada herramienta tiene su propia versión, los cambios se pisan.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Network Automation",
+   "subtema": "Automatización con NSP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "¿Qué significa \"source of truth\" en automatización de redes?",
+    "opciones": {
+     "A": "El equipo que lleva más tiempo en servicio",
+     "B": "El operador que aprueba los cambios en la red",
+     "C": "La referencia que define cómo debe estar la red",
+     "D": "El servidor de logs con los mensajes más viejos"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "Which part of Nokia NSP designs and runs automated sequences of tasks?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Resource Administrator"
+    },
+    {
+     "id": "B",
+     "texto": "Developer Portal"
+    },
+    {
+     "id": "C",
+     "texto": "Intent Manager"
+    },
+    {
+     "id": "D",
+     "texto": "Workflow Manager"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Intent Manager mantiene un estado deseado. Workflow Manager ejecuta pasos, por ejemplo respaldar, actualizar y verificar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Network Automation",
+   "subtema": "Automatización con NSP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "¿Qué parte de Nokia NSP diseña y ejecuta secuencias de tareas automatizadas?",
+    "opciones": {
+     "A": "Resource Administrator"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "Which HTTP method is normally used in REST to read a resource without changing it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "GET"
+    },
+    {
+     "id": "B",
+     "texto": "PATCH"
+    },
+    {
+     "id": "C",
+     "texto": "DELETE"
+    },
+    {
+     "id": "D",
+     "texto": "POST"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "POST crea o ejecuta una operación, PUT reemplaza, PATCH modifica en parte y DELETE elimina.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. REST, RESTCONF and Kafka",
+   "subtema": "API REST y RESTCONF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "¿Qué método HTTP se usa normalmente en REST para leer un recurso sin modificarlo?"
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "A client sends a request to an NSP API and receives code 401. What should it do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Wait for the server to be repaired"
+    },
+    {
+     "id": "B",
+     "texto": "Change the URL of the resource"
+    },
+    {
+     "id": "C",
+     "texto": "Send the body in XML instead of JSON"
+    },
+    {
+     "id": "D",
+     "texto": "Get a new access token and try again"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El token vence después de un tiempo. 403 indicaría que está autenticado pero sin permiso, y 404, que el recurso no existe.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. REST, RESTCONF and Kafka",
+   "subtema": "API REST y RESTCONF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "Un cliente envía un pedido a una API de NSP y recibe el código 401. ¿Qué debe hacer?",
+    "opciones": {
+     "A": "Esperar a que se repare el servidor",
+     "B": "Cambiar la URL del recurso",
+     "C": "Enviar el cuerpo en XML y no en JSON",
+     "D": "Obtener un token nuevo y reintentar"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "In which HTTP header does a client send its NSP token?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Location"
+    },
+    {
+     "id": "B",
+     "texto": "Authorization"
+    },
+    {
+     "id": "C",
+     "texto": "Content-Type"
+    },
+    {
+     "id": "D",
+     "texto": "Accept"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Tiene la forma Authorization: Bearer <token>. Content-Type indica el formato del cuerpo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. REST, RESTCONF and Kafka",
+   "subtema": "API REST y RESTCONF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "¿En qué encabezado HTTP envía un cliente su token de NSP?"
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "What does it mean that REST is stateless?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The server cannot store any resource data"
+    },
+    {
+     "id": "B",
+     "texto": "Each request carries all the needed information"
+    },
+    {
+     "id": "C",
+     "texto": "The client receives no code in the response"
+    },
+    {
+     "id": "D",
+     "texto": "Each request must be sent two times"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El servidor no recuerda la sesión anterior del cliente. Esto facilita repartir pedidos entre servidores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. REST, RESTCONF and Kafka",
+   "subtema": "API REST y RESTCONF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "¿Qué significa que REST es stateless?",
+    "opciones": {
+     "A": "El servidor no puede guardar datos de recursos",
+     "B": "Cada pedido lleva toda la información necesaria",
+     "C": "El cliente no recibe código en la respuesta",
+     "D": "Cada pedido debe enviarse dos veces"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "What does RESTCONF add to the idea of REST?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A binary format for the CLI commands"
+    },
+    {
+     "id": "B",
+     "texto": "A graphical view of the network map"
+    },
+    {
+     "id": "C",
+     "texto": "Access over HTTP to data modeled in YANG"
+    },
+    {
+     "id": "D",
+     "texto": "Access over SSH to data modeled in SMI"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las URL y los datos siguen la estructura de los modelos YANG. Los datos se codifican en JSON o XML.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. REST, RESTCONF and Kafka",
+   "subtema": "API REST y RESTCONF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "¿Qué agrega RESTCONF a la idea de REST?",
+    "opciones": {
+     "A": "Un formato binario para comandos CLI",
+     "B": "Una vista gráfica del mapa de red",
+     "C": "Acceso por HTTP a datos modelados en YANG",
+     "D": "Acceso por SSH a datos modelados en SMI"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "Which statement about YANG and NETCONF is correct?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "YANG transports operations; NETCONF describes data"
+    },
+    {
+     "id": "B",
+     "texto": "YANG is for routers; NETCONF is only for servers"
+    },
+    {
+     "id": "C",
+     "texto": "YANG and NETCONF are two versions of SNMP"
+    },
+    {
+     "id": "D",
+     "texto": "YANG describes data; NETCONF transports operations"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "YANG describe la estructura y los tipos. NETCONF transporta operaciones como get-config y edit-config sobre SSH.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. REST, RESTCONF and Kafka",
+   "subtema": "API REST y RESTCONF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre YANG y NETCONF es correcta?",
+    "opciones": {
+     "A": "YANG transporta operaciones; NETCONF describe datos",
+     "B": "YANG es para routers; NETCONF solo para servidores",
+     "C": "YANG y NETCONF son dos versiones de SNMP",
+     "D": "YANG describe los datos; NETCONF transporta operaciones"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "An external application must react when an alarm is raised, without asking the NSP every few seconds. What does the NSP provide?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A daily file in CSV format by FTP"
+    },
+    {
+     "id": "B",
+     "texto": "A second token for the application"
+    },
+    {
+     "id": "C",
+     "texto": "A GET request with a longer timeout"
+    },
+    {
+     "id": "D",
+     "texto": "Notifications through Kafka topics"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La aplicación crea una suscripción y consume los mensajes del topic. Es más eficiente que el sondeo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. REST, RESTCONF and Kafka",
+   "subtema": "API REST y RESTCONF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "Una aplicación externa debe reaccionar ante una alarma sin consultar a NSP cada pocos segundos. ¿Qué ofrece NSP?",
+    "opciones": {
+     "A": "Un archivo CSV diario por FTP",
+     "B": "Un segundo token para la aplicación",
+     "C": "Un pedido GET con mayor tiempo de espera",
+     "D": "Notificaciones por topics de Kafka"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "In Kafka, what is a topic?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A rule that deletes the messages by date"
+    },
+    {
+     "id": "B",
+     "texto": "A named channel where messages are published"
+    },
+    {
+     "id": "C",
+     "texto": "A user account that can only read messages"
+    },
+    {
+     "id": "D",
+     "texto": "A server that keeps a copy of the messages"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los productores publican y los consumidores leen. Se divide en particiones para escalar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. REST, RESTCONF and Kafka",
+   "subtema": "API REST y RESTCONF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "En Kafka, ¿qué es un topic?",
+    "opciones": {
+     "A": "Una regla que borra mensajes por fecha",
+     "B": "Un canal con nombre donde se publican mensajes",
+     "C": "Una cuenta que solo puede leer mensajes",
+     "D": "Un servidor que guarda copia de los mensajes"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "What is Postman used for when working with NSP APIs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To replace the Kafka message server"
+    },
+    {
+     "id": "B",
+     "texto": "To compile the YANG models to binary"
+    },
+    {
+     "id": "C",
+     "texto": "To send and test API requests by hand"
+    },
+    {
+     "id": "D",
+     "texto": "To store the backups of the routers"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Permite guardar colecciones, variables y ejemplos del Developer Portal, antes de programar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. REST, RESTCONF and Kafka",
+   "subtema": "API REST y RESTCONF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa Postman al trabajar con las API de NSP?",
+    "opciones": {
+     "A": "Reemplazar al servidor Kafka",
+     "B": "Compilar los modelos YANG a binario",
+     "C": "Enviar y probar pedidos a la API a mano",
+     "D": "Guardar los respaldos de los routers"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "In which format is a workflow definition written in NSP Workflow Manager?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "CSV"
+    },
+    {
+     "id": "B",
+     "texto": "YANG"
+    },
+    {
+     "id": "C",
+     "texto": "XML"
+    },
+    {
+     "id": "D",
+     "texto": "YAML"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sigue el lenguaje de OpenStack Mistral (Mistral DSL). La sangría es parte de la sintaxis.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Workflow Manager",
+   "subtema": "Workflow Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "¿En qué formato se escribe la definición de un workflow en NSP Workflow Manager?"
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "In a workflow, what does the on-error transition of a task do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It deletes the workflow from the catalog"
+    },
+    {
+     "id": "B",
+     "texto": "It selects the next task when this one fails"
+    },
+    {
+     "id": "C",
+     "texto": "It repeats the whole workflow from the start"
+    },
+    {
+     "id": "D",
+     "texto": "It hides the failure from the execution log"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "on-success, on-error y on-complete definen la tarea siguiente según el resultado, por ejemplo para avisar o deshacer un cambio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Workflow Manager",
+   "subtema": "Workflow Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "En un workflow, ¿qué hace la transición on-error de una tarea?",
+    "opciones": {
+     "A": "Borra el workflow del catálogo",
+     "B": "Elige la tarea siguiente cuando esta falla",
+     "C": "Repite todo el workflow desde el inicio",
+     "D": "Oculta la falla en el registro de ejecución"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "Which parts define what a workflow receives and what it returns?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "tags and version"
+    },
+    {
+     "id": "B",
+     "texto": "input and output"
+    },
+    {
+     "id": "C",
+     "texto": "on-success and on-error"
+    },
+    {
+     "id": "D",
+     "texto": "tasks and actions"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "tasks contiene los pasos. Cada tarea puede llamar a una acción o a otro workflow.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Workflow Manager",
+   "subtema": "Workflow Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "¿Qué partes definen lo que recibe y lo que devuelve un workflow?",
+    "opciones": {
+     "A": "tags y version",
+     "B": "input y output",
+     "C": "on-success y on-error",
+     "D": "tasks y actions"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "A task must start another one only if it ended without errors. Which transition is used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "on-complete"
+    },
+    {
+     "id": "B",
+     "texto": "on-start"
+    },
+    {
+     "id": "C",
+     "texto": "on-success"
+    },
+    {
+     "id": "D",
+     "texto": "on-error"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "on-error se sigue ante una falla y on-complete, en cualquiera de los dos casos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Workflow Manager",
+   "subtema": "Workflow Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "Una tarea debe iniciar otra solo si terminó sin errores. ¿Qué transición se usa?"
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "How does a task pass a value from its result to later tasks?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With a new token for each task"
+    },
+    {
+     "id": "B",
+     "texto": "With an entry in the alarm list"
+    },
+    {
+     "id": "C",
+     "texto": "With publish, as a context variable"
+    },
+    {
+     "id": "D",
+     "texto": "With a comment in the YAML file"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "publish crea una variable en el contexto. Luego se lee con una expresión YAQL o Jinja2.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Workflow Manager",
+   "subtema": "Workflow Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "¿Cómo pasa una tarea un valor de su resultado a tareas posteriores?",
+    "opciones": {
+     "A": "Con un token nuevo por tarea",
+     "B": "Con una entrada en la lista de alarmas",
+     "C": "Con publish, como variable de contexto",
+     "D": "Con un comentario en el archivo YAML"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "A workflow must run on 30 routers, five at a time. Which task elements are used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "with-items and concurrency"
+    },
+    {
+     "id": "B",
+     "texto": "publish and output"
+    },
+    {
+     "id": "C",
+     "texto": "join and on-error"
+    },
+    {
+     "id": "D",
+     "texto": "retry and wait-before"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "with-items recorre la lista y concurrency limita las ejecuciones simultáneas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Workflow Manager",
+   "subtema": "Workflow Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "Un workflow debe correr en 30 routers, de a cinco. ¿Qué elementos de la tarea se usan?",
+    "opciones": {
+     "A": "with-items y concurrency",
+     "B": "publish y output",
+     "C": "join y on-error",
+     "D": "retry y wait-before"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "What is the use of a Jinja2 template in a workflow?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To draw the diagram of the tasks in the user interface"
+    },
+    {
+     "id": "B",
+     "texto": "To validate the certificate of the NSP server by HTTPS"
+    },
+    {
+     "id": "C",
+     "texto": "To generate text, such as a configuration, from variables"
+    },
+    {
+     "id": "D",
+     "texto": "To encrypt the password of the user that runs the workflow"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La misma plantilla sirve para muchos equipos con distintos valores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Workflow Manager",
+   "subtema": "Workflow Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "¿Para qué se usa una plantilla Jinja2 en un workflow?",
+    "opciones": {
+     "A": "Dibujar el diagrama de tareas en la interfaz",
+     "B": "Validar el certificado del servidor NSP por HTTPS",
+     "C": "Generar texto, como una configuración, a partir de variables",
+     "D": "Cifrar la contraseña del usuario que ejecuta el workflow"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "A workflow must start automatically when a specific alarm appears. What is configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A Kafka trigger"
+    },
+    {
+     "id": "B",
+     "texto": "A cron trigger"
+    },
+    {
+     "id": "C",
+     "texto": "An ad-hoc action"
+    },
+    {
+     "id": "D",
+     "texto": "An environment"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El disparador escucha un topic y aplica una condición. Para horarios fijos se usa un cron trigger.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Workflow Manager",
+   "subtema": "Workflow Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "Un workflow debe iniciarse solo cuando aparece una alarma determinada. ¿Qué se configura?",
+    "opciones": {
+     "A": "Un disparador Kafka",
+     "B": "Un disparador cron",
+     "C": "Una acción ad-hoc",
+     "D": "Un environment"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "What is the relationship between an intent type and an intent?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The intent type exists only after the audit"
+    },
+    {
+     "id": "B",
+     "texto": "The intent is an instance of the intent type"
+    },
+    {
+     "id": "C",
+     "texto": "The two are the same object with two names"
+    },
+    {
+     "id": "D",
+     "texto": "The intent type is an instance of the intent"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El tipo define el modelo, la lógica y el formulario. Cada intent aporta un objetivo (target) y sus valores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Intent Manager",
+   "subtema": "Intent Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "¿Qué relación hay entre un intent type y un intent?",
+    "opciones": {
+     "A": "El intent type existe solo tras la auditoría",
+     "B": "El intent es una instancia del intent type",
+     "C": "Son el mismo objeto con dos nombres",
+     "D": "El intent type es una instancia del intent"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "What does the audit operation of an intent do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It creates a new version of the type"
+    },
+    {
+     "id": "B",
+     "texto": "It pushes the intent to the network"
+    },
+    {
+     "id": "C",
+     "texto": "It deletes the intent from the network"
+    },
+    {
+     "id": "D",
+     "texto": "It compares the intent with the network"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Informa las diferencias sin corregirlas. Synchronize envía la configuración para alinearla.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Intent Manager",
+   "subtema": "Intent Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "¿Qué hace la operación audit de un intent?",
+    "opciones": {
+     "A": "Crea una versión nueva del tipo",
+     "B": "Aplica el intent en la red",
+     "C": "Elimina el intent de la red",
+     "D": "Compara el intent con la red"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "An audit shows that a router port does not match the intent. Which operation corrects the port?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Clone"
+    },
+    {
+     "id": "B",
+     "texto": "Audit"
+    },
+    {
+     "id": "C",
+     "texto": "Export"
+    },
+    {
+     "id": "D",
+     "texto": "Synchronize"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Vuelve a enviar la configuración deseada a los equipos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Intent Manager",
+   "subtema": "Intent Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "Una auditoría muestra que un puerto no coincide con el intent. ¿Qué operación lo corrige?"
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "Which element of an intent type defines the parameters that a user can enter and their data types?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The FreeMarker template"
+    },
+    {
+     "id": "B",
+     "texto": "The YANG module"
+    },
+    {
+     "id": "C",
+     "texto": "The list of tags"
+    },
+    {
+     "id": "D",
+     "texto": "The script file"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "A partir del modelo se genera el formulario (SchemaForm). El script contiene la lógica.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Intent Manager",
+   "subtema": "Intent Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "¿Qué elemento de un intent type define los parámetros que carga el usuario y sus tipos?",
+    "opciones": {
+     "A": "La plantilla FreeMarker",
+     "B": "El módulo YANG",
+     "C": "La lista de etiquetas",
+     "D": "El archivo de script"
+    }
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "In the Intent Manager, which technology is commonly used to build the device configuration from a template?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "YAQL"
+    },
+    {
+     "id": "B",
+     "texto": "FreeMarker"
+    },
+    {
+     "id": "C",
+     "texto": "Kafka"
+    },
+    {
+     "id": "D",
+     "texto": "Postman"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El script JavaScript carga la plantilla con los valores del intent. En Workflow Manager se usa Jinja2.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Intent Manager",
+   "subtema": "Intent Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "En Intent Manager, ¿qué tecnología se usa habitualmente para armar la configuración del equipo con una plantilla?"
+   }
+  },
+  {
+   "id": "4A0-AI1-P-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "Several intents need unique IP addresses and numbers. Which NSP function assigns them from pools?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Workflow environment"
+    },
+    {
+     "id": "B",
+     "texto": "Fault Management"
+    },
+    {
+     "id": "C",
+     "texto": "Resource Administrator"
+    },
+    {
+     "id": "D",
+     "texto": "Developer Portal"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Administra pools y avisa con umbrales cuando quedan pocos recursos libres.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Intent Manager",
+   "subtema": "Intent Manager",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-AI1"
+   },
+   "es": {
+    "enunciado": "Varios intents necesitan direcciones IP y números únicos. ¿Qué función de NSP los asigna desde pools?"
+   }
+  }
+ ]
+}

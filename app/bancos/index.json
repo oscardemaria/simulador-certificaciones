@@ -3,102 +3,269 @@
   "id": "200-301-v2",
   "ruta": "bancos/200-301-v2/",
   "titulo": "CCNA 200-301 v2.0 (banco propio según el temario oficial)",
-  "preguntas": 232
+  "preguntas": 238,
+  "laboratorios": 6
  },
  {
   "id": "350-401-v1.2",
   "ruta": "bancos/350-401-v1.2/",
   "titulo": "ENCOR 350-401 v1.2 (banco propio según el temario oficial)",
-  "preguntas": 227
+  "preguntas": 259,
+  "laboratorios": 4
  },
  {
   "id": "300-410-P",
   "ruta": "bancos/300-410-P/",
   "titulo": "ENARSI 300-410 (banco propio según el temario oficial)",
-  "preguntas": 74
+  "preguntas": 803,
+  "laboratorios": 6
  },
  {
   "id": "350-501-v1.1",
   "ruta": "bancos/350-501-v1.1/",
   "titulo": "Cisco 350-501 SPCOR (banco propio según el temario oficial)",
-  "preguntas": 75
+  "preguntas": 215,
+  "laboratorios": 3
  },
  {
   "id": "300-510-v1.1",
   "ruta": "bancos/300-510-v1.1/",
   "titulo": "Cisco 300-510 SPRI v1.1 (banco propio según el temario oficial)",
-  "preguntas": 111
+  "preguntas": 114,
+  "laboratorios": 3
  },
  {
   "id": "NSE4_FGT_AD-8.0",
   "ruta": "bancos/NSE4_FGT_AD-8.0/",
   "titulo": "NSE 4 - FortiOS 8.0 Administrator (banco propio según el temario)",
-  "preguntas": 259
+  "preguntas": 265,
+  "laboratorios": 6
  },
  {
   "id": "NSE7_FSN_AR-7.6",
   "ruta": "bancos/NSE7_FSN_AR-7.6/",
   "titulo": "NSE 7 - Secure Networking 7.6 Architect (banco propio según el temario)",
-  "preguntas": 92
+  "preguntas": 171,
+  "laboratorios": 4
  },
  {
   "id": "FCP_FMG_AD-7.6",
   "ruta": "bancos/FCP_FMG_AD-7.6/",
   "titulo": "Fortinet FCP - FortiManager Administrator (banco propio)",
-  "preguntas": 47
+  "preguntas": 91,
+  "laboratorios": 3
  },
  {
   "id": "JN0-106",
   "ruta": "bancos/JN0-106/",
   "titulo": "Juniper JNCIA-Junos JN0-106 (banco propio según los objetivos oficiales)",
-  "preguntas": 100
+  "preguntas": 103,
+  "laboratorios": 3
  },
  {
   "id": "JN0-352",
   "ruta": "bancos/JN0-352/",
   "titulo": "Juniper JNCIS-ENT JN0-352 (banco propio según los objetivos oficiales)",
-  "preguntas": 90
+  "preguntas": 94,
+  "laboratorios": 4
  },
  {
   "id": "4A0-100-P",
   "ruta": "bancos/4A0-100-P/",
   "titulo": "IP Networks and Services Fundamentals 4A0-100 (banco propio según el temario)",
-  "preguntas": 60
+  "preguntas": 64,
+  "laboratorios": 4
+ },
+ {
+  "id": "4A0-102-P",
+  "ruta": "bancos/4A0-102-P/",
+  "titulo": "Nokia Border Gateway Protocol for Internet Routing 4A0-102 (banco propio según el temario)",
+  "preguntas": 53
+ },
+ {
+  "id": "4A0-103-P",
+  "ruta": "bancos/4A0-103-P/",
+  "titulo": "Nokia Multiprotocol Label Switching 4A0-103 (banco propio según el temario)",
+  "preguntas": 52
+ },
+ {
+  "id": "4A0-104-P",
+  "ruta": "bancos/4A0-104-P/",
+  "titulo": "Nokia Services Architecture 4A0-104 (banco propio según el temario)",
+  "preguntas": 52
+ },
+ {
+  "id": "4A0-105-P",
+  "ruta": "bancos/4A0-105-P/",
+  "titulo": "Nokia Virtual Private LAN Services 4A0-105 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-106-P",
+  "ruta": "bancos/4A0-106-P/",
+  "titulo": "Nokia Virtual Private Routed Networks 4A0-106 (banco propio según el temario)",
+  "preguntas": 52
+ },
+ {
+  "id": "4A0-107-P",
+  "ruta": "bancos/4A0-107-P/",
+  "titulo": "Nokia Quality of Service 4A0-107 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-112-P",
+  "ruta": "bancos/4A0-112-P/",
+  "titulo": "Nokia IS-IS Routing Protocol 4A0-112 (banco propio según el temario)",
+  "preguntas": 52
+ },
+ {
+  "id": "4A0-113-P",
+  "ruta": "bancos/4A0-113-P/",
+  "titulo": "Nokia OSPF Routing Protocol 4A0-113 (banco propio según el temario)",
+  "preguntas": 52
+ },
+ {
+  "id": "4A0-114-P",
+  "ruta": "bancos/4A0-114-P/",
+  "titulo": "Nokia Border Gateway Protocol Fundamentals for Services 4A0-114 (banco propio según el temario)",
+  "preguntas": 25
+ },
+ {
+  "id": "4A0-115-P",
+  "ruta": "bancos/4A0-115-P/",
+  "titulo": "Nokia Ethernet Virtual Private Network Services 4A0-115 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-116-P",
+  "ruta": "bancos/4A0-116-P/",
+  "titulo": "Nokia Segment Routing 4A0-116 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-C02-P",
+  "ruta": "bancos/4A0-C02-P/",
+  "titulo": "Nokia SRA Composite Exam 4A0-C02 (banco propio según el temario)",
+  "preguntas": 185
+ },
+ {
+  "id": "4A0-C03-P",
+  "ruta": "bancos/4A0-C03-P/",
+  "titulo": "Nokia NRS II Composite Exam, IS-IS 4A0-C03 (banco propio según el temario)",
+  "preguntas": 181
+ },
+ {
+  "id": "4A0-C04-P",
+  "ruta": "bancos/4A0-C04-P/",
+  "titulo": "Nokia NRS II Composite Exam, OSPF 4A0-C04 (banco propio según el temario)",
+  "preguntas": 181
+ },
+ {
+  "id": "4A0-D01-P",
+  "ruta": "bancos/4A0-D01-P/",
+  "titulo": "Nokia Data Center Fabric Fundamentals 4A0-D01 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-D03-P",
+  "ruta": "bancos/4A0-D03-P/",
+  "titulo": "Nokia SR Linux EVPN and DCI 4A0-D03 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-D04-P",
+  "ruta": "bancos/4A0-D04-P/",
+  "titulo": "Nokia Event-Driven Automation Fundamentals 4A0-D04 (banco propio según el temario)",
+  "preguntas": 40
+ },
+ {
+  "id": "4A0-AI1-P",
+  "ruta": "bancos/4A0-AI1-P/",
+  "titulo": "Nokia NSP IP Network Automation Professional 4A0-AI1 (banco propio según el temario)",
+  "preguntas": 25
  },
  {
   "id": "H12-811_V2.0",
   "ruta": "bancos/H12-811_V2.0/",
   "titulo": "HCIA-Datacom V2.0 (banco propio según el temario)",
-  "preguntas": 107
+  "preguntas": 111,
+  "laboratorios": 4
  },
  {
   "id": "MTCNA",
   "ruta": "bancos/MTCNA/",
   "titulo": "MikroTik MTCNA (banco propio según el temario oficial del curso)",
-  "preguntas": 61
+  "preguntas": 65,
+  "laboratorios": 4
  },
  {
   "id": "MTCRE",
   "ruta": "bancos/MTCRE/",
   "titulo": "MikroTik MTCRE - Routing Engineer (banco propio según el temario oficial)",
-  "preguntas": 76
+  "preguntas": 79,
+  "laboratorios": 3
  },
  {
   "id": "MTCINE",
   "ruta": "bancos/MTCINE/",
   "titulo": "MikroTik MTCINE - Inter-Networking Engineer (banco propio según el temario oficial)",
-  "preguntas": 59
+  "preguntas": 62,
+  "laboratorios": 3
  },
  {
   "id": "UI-UWA",
   "ruta": "bancos/UI-UWA/",
   "titulo": "Ubiquiti UniFi Wireless Admin (UWA) (banco propio según el temario oficial del curso)",
-  "preguntas": 60
+  "preguntas": 62,
+  "laboratorios": 2
  },
  {
   "id": "UI-URSCA",
   "ruta": "bancos/UI-URSCA/",
   "titulo": "Ubiquiti UniFi Routing, Switching and Cybersecurity Admin (URSCA) (banco propio según el temario oficial del curso)",
+  "preguntas": 63,
+  "laboratorios": 3
+ },
+ {
+  "id": "CLF-C02",
+  "ruta": "bancos/CLF-C02/",
+  "titulo": "AWS Certified Cloud Practitioner CLF-C02 (banco propio según el temario oficial)",
+  "preguntas": 67
+ },
+ {
+  "id": "SAA-C03",
+  "ruta": "bancos/SAA-C03/",
+  "titulo": "AWS Certified Solutions Architect - Associate SAA-C03 (banco propio según el temario oficial)",
+  "preguntas": 65
+ },
+ {
+  "id": "AZ-900",
+  "ruta": "bancos/AZ-900/",
+  "titulo": "Microsoft Azure Fundamentals AZ-900 (banco propio según el temario oficial)",
+  "preguntas": 57
+ },
+ {
+  "id": "AZ-700",
+  "ruta": "bancos/AZ-700/",
+  "titulo": "Azure Network Engineer Associate AZ-700 (banco propio según el temario oficial)",
   "preguntas": 60
+ },
+ {
+  "id": "GCP-CDL",
+  "ruta": "bancos/GCP-CDL/",
+  "titulo": "Google Cloud Digital Leader (banco propio según el temario oficial)",
+  "preguntas": 58
+ },
+ {
+  "id": "GCP-PCNE",
+  "ruta": "bancos/GCP-PCNE/",
+  "titulo": "Google Cloud Professional Cloud Network Engineer (banco propio según el temario oficial)",
+  "preguntas": 64
+ },
+ {
+  "id": "XK0-006",
+  "ruta": "bancos/XK0-006/",
+  "titulo": "CompTIA Linux+ XK0-006 V8 (banco propio según el temario oficial)",
+  "preguntas": 108
  }
 ]

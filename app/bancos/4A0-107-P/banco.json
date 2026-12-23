@@ -1,0 +1,1890 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "4A0-107-P",
+  "titulo": "Nokia Quality of Service 4A0-107 (banco propio según el temario)",
+  "fuente": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107",
+  "puntajeAprobacion": 80,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 40,
+  "nota": "El examen real tiene 40 preguntas y 90 minutos. Nokia no publica el puntaje de corte; se usa 80 % como referencia. No contiene preguntas de la práctica oficial.",
+  "temas": [
+   {
+    "tema": "1. Introduction to QoS",
+    "peso": 7
+   },
+   {
+    "tema": "2. Traffic Classification",
+    "peso": 8
+   },
+   {
+    "tema": "3. Queues and Policers",
+    "peso": 17
+   },
+   {
+    "tema": "4. Hierarchical Bandwidth Allocation",
+    "peso": 5
+   },
+   {
+    "tema": "5. Marking",
+    "peso": 3
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "4A0-107-P-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "Which three measurements normally describe the quality that an application receives from the network, besides throughput?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "MTU, metric and hop count"
+    },
+    {
+     "id": "B",
+     "texto": "CBS, MBS and buffer size"
+    },
+    {
+     "id": "C",
+     "texto": "CIR, dot1p and port speed"
+    },
+    {
+     "id": "D",
+     "texto": "Delay, jitter and packet loss"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La voz y el video son sensibles al retardo y al jitter. Los datos toleran retardo, pero reducen su velocidad ante pérdidas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to QoS",
+   "subtema": "Conceptos de QoS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "Además del caudal, ¿qué tres medidas describen normalmente la calidad que recibe una aplicación?",
+    "opciones": {
+     "A": "MTU, métrica y cantidad de saltos",
+     "B": "CBS, MBS y tamaño del buffer",
+     "C": "CIR, dot1p y velocidad del puerto",
+     "D": "Retardo, jitter y pérdida de paquetes"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "What is jitter?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The variation of the delay between packets"
+    },
+    {
+     "id": "B",
+     "texto": "The time to put a packet on the physical link"
+    },
+    {
+     "id": "C",
+     "texto": "The time that a packet needs to reach its target"
+    },
+    {
+     "id": "D",
+     "texto": "The share of packets that the network drops"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se compensa en el receptor con un buffer, que a su vez agrega retardo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to QoS",
+   "subtema": "Conceptos de QoS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿Qué es el jitter?",
+    "opciones": {
+     "A": "La variación del retardo entre paquetes",
+     "B": "El tiempo de poner un paquete en el enlace",
+     "C": "El tiempo que tarda un paquete en llegar",
+     "D": "La proporción de paquetes que se descartan"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "How does DiffServ differ from IntServ?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It reserves bandwidth for each flow with signaling"
+    },
+    {
+     "id": "B",
+     "texto": "It guarantees the same delay to each application"
+    },
+    {
+     "id": "C",
+     "texto": "It treats classes of packets, without per-flow state"
+    },
+    {
+     "id": "D",
+     "texto": "It works only inside one Layer 2 broadcast domain"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IntServ reserva recursos por flujo con RSVP y cada router guarda estado. DiffServ marca paquetes y aplica un trato por clase en cada salto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to QoS",
+   "subtema": "Conceptos de QoS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿En qué se diferencia DiffServ de IntServ?",
+    "opciones": {
+     "A": "Reserva ancho de banda por flujo con señalización",
+     "B": "Garantiza el mismo retardo a cada aplicación",
+     "C": "Trata clases de paquetes, sin estado por flujo",
+     "D": "Funciona solo dentro de un dominio de capa 2"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "How many forwarding classes does SR OS use?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "8"
+    },
+    {
+     "id": "B",
+     "texto": "64"
+    },
+    {
+     "id": "C",
+     "texto": "16"
+    },
+    {
+     "id": "D",
+     "texto": "4"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Son nc, h1, ef, h2, l1, af, l2 y be. Todo paquete recibe una FC al entrar y la conserva dentro del router.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to QoS",
+   "subtema": "Conceptos de QoS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿Cuántas clases de reenvío (FC) usa SR OS?"
+   }
+  },
+  {
+   "id": "4A0-107-P-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "Which list contains only the high-priority forwarding classes of SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "nc, h1, ef and h2"
+    },
+    {
+     "id": "B",
+     "texto": "h1, h2, l1 and l2"
+    },
+    {
+     "id": "C",
+     "texto": "nc, l1, af and be"
+    },
+    {
+     "id": "D",
+     "texto": "ef, af, l2 and be"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "l1 y af son clases aseguradas; l2 y be son best effort.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to QoS",
+   "subtema": "Conceptos de QoS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿Qué lista contiene solo clases de reenvío de alta prioridad de SR OS?",
+    "opciones": {
+     "A": "nc, h1, ef y h2",
+     "B": "h1, h2, l1 y l2",
+     "C": "nc, l1, af y be",
+     "D": "ef, af, l2 y be"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "Inside an SR OS router, which two values travel with the packet to decide its queue and drop preference?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SAP ID and service ID"
+    },
+    {
+     "id": "B",
+     "texto": "VLAN ID and source MAC"
+    },
+    {
+     "id": "C",
+     "texto": "TTL and packet length"
+    },
+    {
+     "id": "D",
+     "texto": "Forwarding class and profile"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La FC elige la cola. El perfil (in u out) indica qué paquetes se descartan antes si hay congestión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to QoS",
+   "subtema": "Conceptos de QoS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "Dentro de un router SR OS, ¿qué dos valores acompañan al paquete para decidir su cola y su preferencia de descarte?",
+    "opciones": {
+     "A": "SAP ID y service ID",
+     "B": "VLAN y MAC de origen",
+     "C": "TTL y longitud del paquete",
+     "D": "Clase de reenvío y perfil"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "How many bits does the DSCP field have, and how many values does it allow?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "8 bits and 256 values"
+    },
+    {
+     "id": "B",
+     "texto": "6 bits and 64 values"
+    },
+    {
+     "id": "C",
+     "texto": "4 bits and 16 values"
+    },
+    {
+     "id": "D",
+     "texto": "3 bits and 8 values"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Ocupa los 6 bits altos del antiguo byte ToS. Los otros 2 bits son para ECN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Traffic Classification",
+   "subtema": "Clasificación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿Cuántos bits tiene el campo DSCP y cuántos valores permite?",
+    "opciones": {
+     "A": "8 bits y 256 valores",
+     "B": "6 bits y 64 valores",
+     "C": "4 bits y 16 valores",
+     "D": "3 bits y 8 valores"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "Which MPLS field is used to classify packets on a network interface?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TTL"
+    },
+    {
+     "id": "B",
+     "texto": "EXP"
+    },
+    {
+     "id": "C",
+     "texto": "Label value"
+    },
+    {
+     "id": "D",
+     "texto": "S bit"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Tiene 3 bits, igual que dot1p. También se lo llama TC (traffic class).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Traffic Classification",
+   "subtema": "Clasificación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿Qué campo de MPLS se usa para clasificar paquetes en una interfaz de red?",
+    "opciones": {
+     "C": "Valor de etiqueta",
+     "D": "Bit S"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "A SAP uses the default SAP-ingress policy. To which forwarding class is all traffic assigned?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ef"
+    },
+    {
+     "id": "B",
+     "texto": "nc"
+    },
+    {
+     "id": "C",
+     "texto": "be"
+    },
+    {
+     "id": "D",
+     "texto": "af"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La política 1 no confía en las marcas del cliente y usa una sola cola unicast. Para distinguir tráfico hay que crear otra política.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Traffic Classification",
+   "subtema": "Clasificación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "Un SAP usa la política SAP-ingress por defecto. ¿A qué clase de reenvío se asigna todo el tráfico?"
+   }
+  },
+  {
+   "id": "4A0-107-P-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "In a SAP-ingress policy, a packet matches a dot1p rule (af), a DSCP rule (ef) and an IP criteria entry (h2). Which class is used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ef, because DSCP has the most bits"
+    },
+    {
+     "id": "B",
+     "texto": "be, because the rules conflict"
+    },
+    {
+     "id": "C",
+     "texto": "h2, because IP criteria take precedence"
+    },
+    {
+     "id": "D",
+     "texto": "af, because dot1p is read first"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "De menor a mayor precedencia: default-fc, dot1p, IP precedence, DSCP y criterios IP o MAC.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Traffic Classification",
+   "subtema": "Clasificación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "En una política SAP-ingress, un paquete coincide con una regla dot1p (af), una DSCP (ef) y una entrada ip-criteria (h2). ¿Qué clase se usa?",
+    "opciones": {
+     "A": "ef, porque DSCP tiene más bits",
+     "B": "be, porque las reglas chocan",
+     "C": "h2, por los criterios IP",
+     "D": "af, porque dot1p se lee primero"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "Which statement describes the default network policy compared with the default SAP-ingress policy?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It classifies packets by the source MAC only"
+    },
+    {
+     "id": "B",
+     "texto": "It drops every packet that has no marking"
+    },
+    {
+     "id": "C",
+     "texto": "It sends every packet to the best-effort class"
+    },
+    {
+     "id": "D",
+     "texto": "It trusts the packet marking to select the class"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En el núcleo las marcas las puso un router propio, por eso se confía en ellas y se conserva la clase de extremo a extremo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Traffic Classification",
+   "subtema": "Clasificación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿Qué describe a la política de red por defecto frente a la SAP-ingress por defecto?",
+    "opciones": {
+     "A": "Clasifica solo por la MAC de origen",
+     "B": "Descarta todo paquete sin marca",
+     "C": "Envía cada paquete a la clase best effort",
+     "D": "Confía en la marca del paquete para elegir la clase"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "An IP phone and a PC share one SAP. The phone marks EF and the PC marks nothing. What is the simplest way to give voice its own class at ingress?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A larger MBS in the default queue"
+    },
+    {
+     "id": "B",
+     "texto": "A port scheduler on the network port"
+    },
+    {
+     "id": "C",
+     "texto": "A DSCP rule in the SAP-ingress policy"
+    },
+    {
+     "id": "D",
+     "texto": "A slope policy on the access port"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La regla dscp ef fc ef clasifica solo la voz. El resto queda en la clase por defecto de la política.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Traffic Classification",
+   "subtema": "Clasificación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "Un teléfono IP y una PC comparten un SAP. El teléfono marca EF y la PC no marca. ¿Cuál es la forma más simple de dar a la voz su clase en el ingreso?",
+    "opciones": {
+     "A": "Un MBS mayor en la cola por defecto",
+     "B": "Un port scheduler en el puerto de red",
+     "C": "Una regla DSCP en la política SAP-ingress",
+     "D": "Una slope policy en el puerto de acceso"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "Why might an operator reclassify traffic at SAP egress?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To select another BGP path toward the same customer"
+    },
+    {
+     "id": "B",
+     "texto": "To avoid the need for queues at the ingress SAP"
+    },
+    {
+     "id": "C",
+     "texto": "To change the VPN label of packets toward the core"
+    },
+    {
+     "id": "D",
+     "texto": "To use an egress queue different from the ingress class"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La clasificación de egreso cambia la FC solo para las colas y marcas de salida, por ejemplo cuando el origen llegó mal clasificado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Traffic Classification",
+   "subtema": "Clasificación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿Por qué un operador reclasificaría tráfico en SAP egress?",
+    "opciones": {
+     "A": "Para elegir otro camino BGP hacia el mismo cliente",
+     "B": "Para no necesitar colas en el SAP de ingreso",
+     "C": "Para cambiar la etiqueta VPN hacia el núcleo",
+     "D": "Para usar en egreso una cola distinta a la clase de ingreso"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "What is the difference between shaping and policing when traffic exceeds the rate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Shaping delays packets; policing drops or marks them"
+    },
+    {
+     "id": "B",
+     "texto": "Shaping counts packets; policing measures their delay"
+    },
+    {
+     "id": "C",
+     "texto": "Shaping works on MPLS; policing works only on Ethernet"
+    },
+    {
+     "id": "D",
+     "texto": "Shaping drops packets; policing stores them in a queue"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El shaper suaviza las ráfagas a costa de retardo. El policer no almacena, así que no agrega retardo, pero descarta o remarca.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Colas y shaping",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿En qué se diferencian shaping y policing cuando el tráfico supera la tasa?",
+    "opciones": {
+     "A": "Shaping demora paquetes; policing los descarta o marca",
+     "B": "Shaping cuenta paquetes; policing mide su retardo",
+     "C": "Shaping sirve en MPLS; policing solo en Ethernet",
+     "D": "Shaping descarta paquetes; policing los guarda en cola"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "A queue has CIR 10 Mb/s and PIR 30 Mb/s. What does PIR mean?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The maximum rate at which the queue is served"
+    },
+    {
+     "id": "B",
+     "texto": "The rate at which WRED starts to drop packets"
+    },
+    {
+     "id": "C",
+     "texto": "The rate that is guaranteed under congestion"
+    },
+    {
+     "id": "D",
+     "texto": "The minimum rate that the customer must send"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El CIR es la tasa comprometida, que recibe prioridad en el scheduler. Entre CIR y PIR se envía si hay ancho de banda libre.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Colas y shaping",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "Una cola tiene CIR de 10 Mb/s y PIR de 30 Mb/s. ¿Qué significa PIR?",
+    "opciones": {
+     "A": "La tasa máxima a la que se atiende la cola",
+     "B": "La tasa en la que WRED empieza a descartar",
+     "C": "La tasa garantizada con congestión",
+     "D": "La tasa mínima que debe enviar el cliente"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "Which queue parameter sets the maximum number of bytes that a queue can hold?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "MBS"
+    },
+    {
+     "id": "B",
+     "texto": "CIR"
+    },
+    {
+     "id": "C",
+     "texto": "CBS"
+    },
+    {
+     "id": "D",
+     "texto": "FIR"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al llegar al MBS se descartan los paquetes nuevos. CBS es la parte de buffer reservada para la cola.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Colas y shaping",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿Qué parámetro de cola fija la cantidad máxima de bytes que puede almacenar?"
+   }
+  },
+  {
+   "id": "4A0-107-P-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "A queue has less than its CBS in use. From which part of the buffer pool are its packets stored?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The slope area"
+    },
+    {
+     "id": "B",
+     "texto": "The hardware cache"
+    },
+    {
+     "id": "C",
+     "texto": "The reserved part"
+    },
+    {
+     "id": "D",
+     "texto": "The shared part"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La parte reservada protege a las colas de otras que están congestionadas. Al superar CBS compite por el espacio compartido.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Colas y shaping",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "Una cola usa menos que su CBS. ¿De qué parte del buffer pool toma espacio para sus paquetes?",
+    "opciones": {
+     "A": "El área de slopes",
+     "B": "La caché de hardware",
+     "C": "La parte reservada",
+     "D": "La parte compartida"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "With the default scheduler, which traffic is served first?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Best-effort queues above their CIR"
+    },
+    {
+     "id": "B",
+     "texto": "Expedited queues below their CIR"
+    },
+    {
+     "id": "C",
+     "texto": "Expedited queues above their CIR"
+    },
+    {
+     "id": "D",
+     "texto": "Best-effort queues below their CIR"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Luego siguen las colas best effort dentro de CIR, las expedited por encima de CIR y las best effort por encima de CIR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Colas y shaping",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "Con el scheduler por defecto, ¿qué tráfico se atiende primero?",
+    "opciones": {
+     "A": "Colas best effort por encima de su CIR",
+     "B": "Colas expedited por debajo de su CIR",
+     "C": "Colas expedited por encima de su CIR",
+     "D": "Colas best effort por debajo de su CIR"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "A queue of type auto-expedite has the classes ef and be mapped to it. How is it scheduled?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "As a policer without a buffer"
+    },
+    {
+     "id": "B",
+     "texto": "As two separate queues"
+    },
+    {
+     "id": "C",
+     "texto": "As an expedited queue"
+    },
+    {
+     "id": "D",
+     "texto": "As a best-effort queue"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Solo es expedited si todas las clases asignadas son de alta prioridad (nc, h1, ef, h2). Conviene no mezclar clases.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Colas y shaping",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "Una cola de tipo auto-expedite tiene asignadas las clases ef y be. ¿Cómo se la trata?",
+    "opciones": {
+     "A": "Como un policer sin buffer",
+     "B": "Como dos colas separadas",
+     "C": "Como una cola expedited",
+     "D": "Como una cola best effort"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "On a SAP ingress of a VPLS, which traffic uses the multipoint queue by default?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Traffic that exceeds the CIR"
+    },
+    {
+     "id": "B",
+     "texto": "Broadcast, unknown and multicast"
+    },
+    {
+     "id": "C",
+     "texto": "Known unicast with high priority"
+    },
+    {
+     "id": "D",
+     "texto": "Traffic without a VLAN tag"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El tráfico multipunto se replica hacia varios destinos, y por eso tiene colas propias. El unicast conocido usa la cola unicast.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Colas y shaping",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "En el ingreso de un SAP de una VPLS, ¿qué tráfico usa la cola multipoint por defecto?",
+    "opciones": {
+     "A": "Tráfico que supera el CIR",
+     "B": "Broadcast, desconocido y multicast",
+     "C": "Unicast conocido de alta prioridad",
+     "D": "Tráfico sin etiqueta de VLAN"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "A token bucket is filled at 8 Mb/s and has a depth of 10,000 bytes. What does the depth control?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The number of classes supported"
+    },
+    {
+     "id": "B",
+     "texto": "The average rate over a long time"
+    },
+    {
+     "id": "C",
+     "texto": "The size of the burst that conforms"
+    },
+    {
+     "id": "D",
+     "texto": "The delay added to each packet"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La tasa de llenado define el promedio. Con el cubo lleno puede pasar de una vez una ráfaga de hasta 10 000 bytes.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Token bucket y policers",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "Un token bucket se llena a 8 Mb/s y tiene una profundidad de 10 000 bytes. ¿Qué controla la profundidad?",
+    "opciones": {
+     "A": "La cantidad de clases admitidas",
+     "B": "La tasa promedio en el tiempo",
+     "C": "El tamaño de ráfaga admitido",
+     "D": "El retardo que se suma a cada paquete"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "Why are policers preferred over queues for voice at the ingress of a SAP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They encrypt the packets before the fabric"
+    },
+    {
+     "id": "B",
+     "texto": "They limit the rate without adding delay"
+    },
+    {
+     "id": "C",
+     "texto": "They accept any rate without a limit"
+    },
+    {
+     "id": "D",
+     "texto": "They store the packets for a longer time"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un policer decide de inmediato si reenvía o descarta. No hay espera en cola, así que no suma retardo ni jitter.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Token bucket y policers",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿Por qué se prefieren policers a colas para voz en el ingreso de un SAP?",
+    "opciones": {
+     "A": "Cifran los paquetes antes de la matriz",
+     "B": "Limitan la tasa sin agregar retardo",
+     "C": "Aceptan cualquier tasa sin límite",
+     "D": "Guardan los paquetes durante más tiempo"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "A policer forwards packets above CIR but below PIR. How are they normally marked internally?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In-profile"
+    },
+    {
+     "id": "B",
+     "texto": "Expedited"
+    },
+    {
+     "id": "C",
+     "texto": "Out-of-profile"
+    },
+    {
+     "id": "D",
+     "texto": "Multipoint"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los paquetes por debajo del CIR son in-profile. Los que superan el PIR se descartan.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Token bucket y policers",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "Un policer reenvía paquetes por encima del CIR y por debajo del PIR. ¿Cómo quedan marcados internamente?"
+   }
+  },
+  {
+   "id": "4A0-107-P-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "What does WRED avoid, compared with tail drop?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The global synchronization of TCP flows"
+    },
+    {
+     "id": "B",
+     "texto": "The replication of multicast packets"
+    },
+    {
+     "id": "C",
+     "texto": "The use of buffers in expedited queues"
+    },
+    {
+     "id": "D",
+     "texto": "The need to classify incoming packets"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al descartar algunos paquetes antes de llenar el buffer, no todas las sesiones TCP bajan su ventana a la vez.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Buffers y WRED",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿Qué evita WRED frente al tail drop?",
+    "opciones": {
+     "A": "La sincronización global de flujos TCP",
+     "B": "La replicación de paquetes multicast",
+     "C": "El uso de buffers en colas expedited",
+     "D": "La necesidad de clasificar los paquetes"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "In a slope policy, why does the low slope start at a lower buffer use than the high slope?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To discard out-of-profile packets earlier"
+    },
+    {
+     "id": "B",
+     "texto": "To increase the CIR of the lower queues"
+    },
+    {
+     "id": "C",
+     "texto": "To reserve buffers for multicast packets"
+    },
+    {
+     "id": "D",
+     "texto": "To discard in-profile packets earlier"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Así los paquetes out-of-profile o de baja prioridad se sacrifican antes, y queda lugar para los in-profile.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Buffers y WRED",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "En una slope policy, ¿por qué la pendiente low empieza con menor ocupación que la high?",
+    "opciones": {
+     "A": "Para descartar antes los paquetes out-of-profile",
+     "B": "Para aumentar el CIR de las colas bajas",
+     "C": "Para reservar buffers a paquetes multicast",
+     "D": "Para descartar antes los paquetes in-profile"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "A slope has start-avg 60, max-avg 80 and max-prob 50. What happens when the average use is 90 %?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "No packet of that slope is dropped"
+    },
+    {
+     "id": "B",
+     "texto": "Half of the packets of that slope are dropped"
+    },
+    {
+     "id": "C",
+     "texto": "One packet of every ten is dropped"
+    },
+    {
+     "id": "D",
+     "texto": "Every packet of that slope is dropped"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Entre 60 % y 80 % la probabilidad sube de 0 a 50 %. Por encima de max-avg es 100 %.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Buffers y WRED",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "Una slope tiene start-avg 60, max-avg 80 y max-prob 50. ¿Qué ocurre con una ocupación media de 90 %?",
+    "opciones": {
+     "A": "No se descarta ningún paquete",
+     "B": "Se descarta la mitad de los paquetes",
+     "C": "Se descarta uno de cada diez paquetes",
+     "D": "Se descarta todo paquete de esa slope"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "On a network port, which policy defines the queues and their rates?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The slope policy"
+    },
+    {
+     "id": "B",
+     "texto": "The network policy"
+    },
+    {
+     "id": "C",
+     "texto": "The network-queue policy"
+    },
+    {
+     "id": "D",
+     "texto": "The SAP-egress policy"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En SAP, las colas se definen en las políticas sap-ingress y sap-egress. La política network clasifica y marca.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Buffers y WRED",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "En un puerto de red, ¿qué política define las colas y sus tasas?",
+    "opciones": {
+     "A": "La slope policy",
+     "B": "La política network",
+     "C": "La política network-queue",
+     "D": "La política SAP-egress"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of a queue group on a port?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To give each packet its own queue"
+    },
+    {
+     "id": "B",
+     "texto": "To let several SAPs share one set of queues"
+    },
+    {
+     "id": "C",
+     "texto": "To copy the traffic to an analyzer"
+    },
+    {
+     "id": "D",
+     "texto": "To join several ports into one LAG"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Reduce la cantidad de colas usadas y permite aplicar un límite común. El tráfico se redirige desde la política del SAP o de la red.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Buffers y WRED",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirve un queue group en un puerto?",
+    "opciones": {
+     "A": "Dar a cada paquete su propia cola",
+     "B": "Que varios SAP compartan un conjunto de colas",
+     "C": "Copiar el tráfico a un analizador",
+     "D": "Unir varios puertos en un LAG"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "A customer has voice, video and data queues on one SAP and a total contract of 50 Mb/s. Which feature enforces the total and lets classes borrow bandwidth?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Hierarchical scheduling with a scheduler policy"
+    },
+    {
+     "id": "B",
+     "texto": "A slope policy with a steep curve per class"
+    },
+    {
+     "id": "C",
+     "texto": "One policer with the same rate for each class"
+    },
+    {
+     "id": "D",
+     "texto": "A network policy with one class per queue"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las colas son hijas de un scheduler con tasa de 50 Mb/s. Un límite fijo por cola desperdiciaría lo que otra clase no usa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Hierarchical Bandwidth Allocation",
+   "subtema": "Jerarquías",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "Un cliente tiene colas de voz, video y datos en un SAP y un contrato total de 50 Mb/s. ¿Qué función impone el total y deja que las clases compartan ancho de banda?",
+    "opciones": {
+     "A": "Planificación jerárquica con una scheduler policy",
+     "B": "Una slope policy con una curva abrupta por clase",
+     "C": "Un policer con la misma tasa para cada clase",
+     "D": "Una política network con una clase por cola"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "Two child queues have the same parent scheduler. Queue A is at level 5 and queue B at level 2. Who receives bandwidth first?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Queue B, because of its lower level"
+    },
+    {
+     "id": "B",
+     "texto": "The queue that has the larger MBS"
+    },
+    {
+     "id": "C",
+     "texto": "Queue A, because of its higher level"
+    },
+    {
+     "id": "D",
+     "texto": "The two queues, in a ratio of 5 to 2"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El nivel es prioridad estricta y el 8 es el más alto. El peso (weight) reparte solo entre hijas del mismo nivel.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Hierarchical Bandwidth Allocation",
+   "subtema": "Jerarquías",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "Dos colas hijas tienen el mismo scheduler padre. La A está en nivel 5 y la B en nivel 2. ¿Quién recibe ancho de banda primero?",
+    "opciones": {
+     "A": "La cola B, por su nivel más bajo",
+     "B": "La que tenga mayor MBS",
+     "C": "La cola A, por su nivel más alto",
+     "D": "Las dos, en proporción 5 a 2"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "Two queues at the same level have weights 3 and 1. The parent has 40 Mb/s for them and they are congested. How is it shared?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "30 Mb/s and 10 Mb/s"
+    },
+    {
+     "id": "B",
+     "texto": "35 Mb/s and 5 Mb/s"
+    },
+    {
+     "id": "C",
+     "texto": "40 Mb/s and 0 Mb/s"
+    },
+    {
+     "id": "D",
+     "texto": "20 Mb/s and 20 Mb/s"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "40 x 3/4 = 30 y 40 x 1/4 = 10.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Hierarchical Bandwidth Allocation",
+   "subtema": "Jerarquías",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "Dos colas del mismo nivel tienen pesos 3 y 1. El padre tiene 40 Mb/s para ellas y están congestionadas. ¿Cómo se reparte?",
+    "opciones": {
+     "A": "30 Mb/s y 10 Mb/s",
+     "B": "35 Mb/s y 5 Mb/s",
+     "C": "40 Mb/s y 0 Mb/s",
+     "D": "20 Mb/s y 20 Mb/s"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "What does class fair hierarchical policing (CFHP) use to combine several policers under a common rate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Slopes"
+    },
+    {
+     "id": "B",
+     "texto": "Arbiters"
+    },
+    {
+     "id": "C",
+     "texto": "Buffer pools"
+    },
+    {
+     "id": "D",
+     "texto": "Bridge domains"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se definen en una policer-control-policy, con un árbitro raíz y hasta dos niveles inferiores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Hierarchical Bandwidth Allocation",
+   "subtema": "Jerarquías",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿Qué usa CFHP para agrupar varios policers bajo una tasa común?",
+    "opciones": {
+     "A": "Slopes",
+     "B": "Árbitros",
+     "C": "Buffer pools",
+     "D": "Bridge domains"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "A port of 10 Gb/s is sold for more bandwidth than it has. Which function assigns the port bandwidth to queues of all SAPs by priority?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An ingress SAP policer"
+    },
+    {
+     "id": "B",
+     "texto": "An egress port scheduler"
+    },
+    {
+     "id": "C",
+     "texto": "A default network policy"
+    },
+    {
+     "id": "D",
+     "texto": "A shared multipoint queue"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El port scheduler tiene 8 niveles y toma en cuenta la tasa real del puerto. Un scheduler de SAP solo ve las colas de ese SAP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Hierarchical Bandwidth Allocation",
+   "subtema": "Jerarquías",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "Un puerto de 10 Gb/s se vendió por más ancho de banda del que tiene. ¿Qué función reparte el ancho de banda del puerto entre las colas de todos los SAP según prioridad?",
+    "opciones": {
+     "A": "Un policer de SAP ingress",
+     "B": "Un port scheduler de egreso",
+     "C": "Una política network por defecto",
+     "D": "Una cola multipoint compartida"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "Why does a PE mark the EXP bits when it sends a customer packet into the core?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "So that the CE can measure the one-way delay"
+    },
+    {
+     "id": "B",
+     "texto": "So that P routers can apply the same class"
+    },
+    {
+     "id": "C",
+     "texto": "So that LDP can choose a different label"
+    },
+    {
+     "id": "D",
+     "texto": "So that the packet can avoid fragmentation"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los routers P no ven el encabezado del cliente. Leen EXP y asignan la misma clase que dio el PE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Marking",
+   "subtema": "Marcado",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿Por qué un PE marca los bits EXP al enviar un paquete de cliente al núcleo?",
+    "opciones": {
+     "A": "Para que el CE mida el retardo en un sentido",
+     "B": "Para que los routers P apliquen la misma clase",
+     "C": "Para que LDP elija otra etiqueta",
+     "D": "Para que el paquete evite la fragmentación"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "A customer DSCP must arrive unchanged at the remote site, but the provider uses its own classes. How is this possible in an MPLS VPN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The provider copies the DSCP into the I-SID"
+    },
+    {
+     "id": "B",
+     "texto": "The provider disables queues for the VPN"
+    },
+    {
+     "id": "C",
+     "texto": "The provider sends the DSCP in a BGP update"
+    },
+    {
+     "id": "D",
+     "texto": "The provider marks only the outer headers"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El encabezado interno queda intacto si no se activa el remarcado en el SAP de egreso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Marking",
+   "subtema": "Marcado",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "El DSCP del cliente debe llegar sin cambios al sitio remoto, pero el proveedor usa sus propias clases. ¿Cómo es posible en una VPN MPLS?",
+    "opciones": {
+     "A": "El proveedor copia el DSCP en el I-SID",
+     "B": "El proveedor desactiva las colas de la VPN",
+     "C": "El proveedor envía el DSCP en un update BGP",
+     "D": "El proveedor marca solo los encabezados externos"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "Where is the marking of outgoing packets by class configured for a network interface?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In the slope policy of the network port"
+    },
+    {
+     "id": "B",
+     "texto": "In the egress section of the network policy"
+    },
+    {
+     "id": "C",
+     "texto": "In the scheduler policy of the service"
+    },
+    {
+     "id": "D",
+     "texto": "In the ingress section of the network policy"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La sección egress asigna a cada FC y perfil un valor de EXP, DSCP o dot1p. En un SAP se hace en la política sap-egress.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Marking",
+   "subtema": "Marcado",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿Dónde se configura el marcado por clase de los paquetes que salen por una interfaz de red?",
+    "opciones": {
+     "A": "En la slope policy del puerto de red",
+     "B": "En la sección egress de la política network",
+     "C": "En la scheduler policy del servicio",
+     "D": "En la sección ingress de la política network"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "On the core link, a packet arrives with EXP 5. The network policy maps EXP 5 to fc ef, profile in. What does the router do next?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It checks the customer DSCP to confirm the class"
+    },
+    {
+     "id": "B",
+     "texto": "It rewrites the VPN label with the value 5"
+    },
+    {
+     "id": "C",
+     "texto": "It places the packet in the queue of class ef"
+    },
+    {
+     "id": "D",
+     "texto": "It drops the packet if the profile is in"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La clasificación de ingreso define FC y perfil. Luego, la política network-queue indica qué cola atiende la clase ef.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Traffic Classification",
+   "subtema": "Clasificación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "En un enlace del núcleo llega un paquete con EXP 5. La política network asigna EXP 5 a fc ef, perfil in. ¿Qué hace el router después?",
+    "opciones": {
+     "A": "Revisa el DSCP del cliente para confirmar la clase",
+     "B": "Reescribe la etiqueta VPN con el valor 5",
+     "C": "Pone el paquete en la cola de la clase ef",
+     "D": "Descarta el paquete si el perfil es in"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Which type of delay depends on the packet size and on the speed of the link?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Queuing delay"
+    },
+    {
+     "id": "B",
+     "texto": "Propagation delay"
+    },
+    {
+     "id": "C",
+     "texto": "Serialization delay"
+    },
+    {
+     "id": "D",
+     "texto": "Jitter buffer delay"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un paquete de 1500 bytes tarda 1,2 ms a 10 Mb/s y 1,2 us a 10 Gb/s. El de propagación depende de la distancia y el de cola, de la congestión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Introduction to QoS",
+   "subtema": "Conceptos de QoS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de retardo depende del tamaño del paquete y de la velocidad del enlace?",
+    "opciones": {
+     "A": "Retardo de cola",
+     "B": "Retardo de propagación",
+     "C": "Retardo de serialización",
+     "D": "Retardo del buffer de jitter"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "In which situation does the queue configuration of a port make a visible difference?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "When the port is congested"
+    },
+    {
+     "id": "B",
+     "texto": "When the port is nearly empty"
+    },
+    {
+     "id": "C",
+     "texto": "When the port changes its MTU"
+    },
+    {
+     "id": "D",
+     "texto": "When the port has one single SAP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Sin congestión, los paquetes salen de inmediato. QoS no crea ancho de banda: decide quién espera o se descarta cuando falta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Colas y shaping",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "¿En qué situación se nota la configuración de colas de un puerto?",
+    "opciones": {
+     "A": "Cuando el puerto está congestionado",
+     "B": "Cuando el puerto está casi vacío",
+     "C": "Cuando el puerto cambia su MTU",
+     "D": "Cuando el puerto tiene un solo SAP"
+    }
+   }
+  },
+  {
+   "id": "4A0-107-P-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "Voice packets wait behind large data packets in the same queue. Which change reduces the voice delay the most?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A separate expedited queue for voice"
+    },
+    {
+     "id": "B",
+     "texto": "A second IP address for the voice server"
+    },
+    {
+     "id": "C",
+     "texto": "A lower PIR for the common queue"
+    },
+    {
+     "id": "D",
+     "texto": "A larger MBS for the common queue"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una cola propia de tipo expedited se atiende antes. Agrandar el buffer aumentaría la espera.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Queues and Policers",
+   "subtema": "Colas y shaping",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-107"
+   },
+   "es": {
+    "enunciado": "Los paquetes de voz esperan detrás de paquetes grandes de datos en la misma cola. ¿Qué cambio reduce más su retardo?",
+    "opciones": {
+     "A": "Una cola expedited separada para voz",
+     "B": "Una segunda IP para el servidor de voz",
+     "C": "Un PIR menor para la cola común",
+     "D": "Un MBS mayor para la cola común"
+    }
+   }
+  }
+ ]
+}

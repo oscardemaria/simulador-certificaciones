@@ -2838,6 +2838,102 @@
    "es": {
     "enunciado": "Se ingresaron cambios en la configuración candidata de la MD-CLI de un router Nokia SR OS. ¿Qué los activa?"
    }
+  },
+  {
+   "id": "4A0-100-P-LAB-01",
+   "numero": 61,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Interfaces and static routes in the MD-CLI\n\nR1 and R2 run SR OS with the MD-CLI. Ports are already enabled in network mode.\n\nTasks\n1. Configure the system address and the link between routers.\n2. Create a loopback on each router that simulates its LAN.\n3. Create static routes to the remote system address and LAN.\n4. Review the changes before applying them and verify with ping and traceroute.",
+   "imagenes": [
+    "img/lab-01.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### R1\n```\n[]\nA:admin@R1# edit-config private\n(pr)[]\n/configure router \"Base\" interface \"system\" ipv4 primary address 10.10.10.1 prefix-length 32\n/configure router \"Base\" interface \"a-R2\" port 1/1/1\n/configure router \"Base\" interface \"a-R2\" ipv4 primary address 10.0.12.1 prefix-length 30\n/configure router \"Base\" interface \"lan1\" loopback\n/configure router \"Base\" interface \"lan1\" ipv4 primary address 192.168.1.1 prefix-length 24\n/configure router \"Base\" static-routes route 10.10.10.2/32 route-type unicast next-hop \"10.0.12.2\" admin-state enable\n/configure router \"Base\" static-routes route 192.168.2.0/24 route-type unicast next-hop \"10.0.12.2\" admin-state enable\ncompare\nvalidate\ncommit\n```\n\n### R2\n```\n/configure router \"Base\" interface \"system\" ipv4 primary address 10.10.10.2 prefix-length 32\n/configure router \"Base\" interface \"a-R1\" port 1/1/1\n/configure router \"Base\" interface \"a-R1\" ipv4 primary address 10.0.12.2 prefix-length 30\n/configure router \"Base\" interface \"lan2\" loopback\n/configure router \"Base\" interface \"lan2\" ipv4 primary address 192.168.2.1 prefix-length 24\n/configure router \"Base\" static-routes route 10.10.10.1/32 route-type unicast next-hop \"10.0.12.1\" admin-state enable\n/configure router \"Base\" static-routes route 192.168.1.0/24 route-type unicast next-hop \"10.0.12.1\" admin-state enable\ncommit\n```\n\n### Verificación\n```\nshow router interface\nshow router route-table\nshow router static-route\nping 192.168.2.1 source-address 192.168.1.1\ntraceroute 192.168.2.1\n```\nLa candidata privada (\"edit-config private\") no se mezcla con los cambios de otros usuarios. \"compare\" muestra la diferencia con la configuración activa y \"discard\" la descarta.\nError típico: crear la ruta sin \"admin-state enable\" en el siguiente salto. En la MD-CLI queda deshabilitada y no aparece en la tabla.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. IP Routing",
+   "subtema": "Static routing",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Interfaces y rutas estáticas en la MD-CLI\n\nR1 y R2 usan SR OS con la MD-CLI. Los puertos ya están habilitados en modo network.\n\nTareas\n1. Configurar la dirección system y el enlace entre routers.\n2. Crear en cada router una loopback que simule su LAN.\n3. Crear rutas estáticas hacia la dirección system y la LAN remotas.\n4. Revisar los cambios antes de aplicarlos y verificar con ping y traceroute."
+   }
+  },
+  {
+   "id": "4A0-100-P-LAB-02",
+   "numero": 62,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: OSPF and LDP as the base for services\n\nPE1, P1 and PE2 are connected in a line. Their interfaces and system addresses are already configured.\n\nTasks\n1. Run OSPF area 0 on every link as point-to-point, including the system interface.\n2. Enable LDP on the links.\n3. Verify the label that PE1 uses to reach the system address of PE2.",
+   "imagenes": [
+    "img/lab-02.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### PE1 (PE2 es igual, con su dirección)\n```\n/configure router \"Base\" router-id 10.10.10.1\n/configure router \"Base\" ospf 0 admin-state enable\n/configure router \"Base\" ospf 0 area 0.0.0.0 interface \"system\"\n/configure router \"Base\" ospf 0 area 0.0.0.0 interface \"a-P1\" interface-type point-to-point\n/configure router \"Base\" ldp interface-parameters interface \"a-P1\" ipv4 admin-state enable\ncommit\n```\n\n### P1\n```\n/configure router \"Base\" router-id 10.10.10.3\n/configure router \"Base\" ospf 0 admin-state enable\n/configure router \"Base\" ospf 0 area 0.0.0.0 interface \"system\"\n/configure router \"Base\" ospf 0 area 0.0.0.0 interface \"a-PE1\" interface-type point-to-point\n/configure router \"Base\" ospf 0 area 0.0.0.0 interface \"a-PE2\" interface-type point-to-point\n/configure router \"Base\" ldp interface-parameters interface \"a-PE1\" ipv4 admin-state enable\n/configure router \"Base\" ldp interface-parameters interface \"a-PE2\" ipv4 admin-state enable\ncommit\n```\n\n### Verificación\n```\nshow router ospf neighbor                    (Full)\nshow router route-table 10.10.10.2/32\nshow router ldp session                      (Established)\nshow router ldp bindings active prefixes prefix 10.10.10.2/32\nshow router tunnel-table                     (10.10.10.2/32 con dueño ldp)\noam lsp-trace prefix 10.10.10.2/32\n```\nSR OS anuncia por LDP solo la dirección system, y con eso alcanza para los túneles de servicio.\nLa tunnel-table es la que consultan los servicios. Si PE2 no figura ahí, ningún SDP con LDP levanta.\nError típico: olvidar la interfaz system en OSPF. LDP forma la sesión contra la dirección system del vecino y no la encuentra.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. MPLS and Services",
+   "subtema": "OSPF / LDP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: OSPF y LDP como base para los servicios\n\nPE1, P1 y PE2 están conectados en línea. Sus interfaces y direcciones system ya están configuradas.\n\nTareas\n1. Usar OSPF área 0 en todos los enlaces como punto a punto, incluida la interfaz system.\n2. Habilitar LDP en los enlaces.\n3. Verificar la etiqueta que usa PE1 para llegar a la dirección system de PE2."
+   }
+  },
+  {
+   "id": "4A0-100-P-LAB-03",
+   "numero": 63,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: Epipe service between two PE routers\n\nOSPF and LDP already work between PE1 and PE2. A customer needs a point-to-point Ethernet circuit in VLAN 100.\n\nTasks\n1. Put customer port 1/1/3 in access mode with dot1q encapsulation.\n2. Create an MPLS SDP with LDP toward the other PE.\n3. Create Epipe 100 with a SAP in VLAN 100 and a spoke SDP.\n4. Verify each part of the service.",
+   "imagenes": [
+    "img/lab-03.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### PE1\n```\n/configure port 1/1/3 admin-state enable\n/configure port 1/1/3 ethernet mode access\n/configure port 1/1/3 ethernet encap-type dot1q\n/configure service sdp 12 admin-state enable\n/configure service sdp 12 delivery-type mpls\n/configure service sdp 12 ldp true\n/configure service sdp 12 far-end ip-address 10.10.10.2\n/configure service epipe \"CLIENTE-A\" admin-state enable\n/configure service epipe \"CLIENTE-A\" service-id 100\n/configure service epipe \"CLIENTE-A\" customer \"1\"\n/configure service epipe \"CLIENTE-A\" sap 1/1/3:100 admin-state enable\n/configure service epipe \"CLIENTE-A\" spoke-sdp 12:100 admin-state enable\ncommit\n```\n\n### PE2\n```\n/configure port 1/1/3 admin-state enable\n/configure port 1/1/3 ethernet mode access\n/configure port 1/1/3 ethernet encap-type dot1q\n/configure service sdp 21 admin-state enable\n/configure service sdp 21 delivery-type mpls\n/configure service sdp 21 ldp true\n/configure service sdp 21 far-end ip-address 10.10.10.1\n/configure service epipe \"CLIENTE-A\" admin-state enable\n/configure service epipe \"CLIENTE-A\" service-id 100\n/configure service epipe \"CLIENTE-A\" customer \"1\"\n/configure service epipe \"CLIENTE-A\" sap 1/1/3:100 admin-state enable\n/configure service epipe \"CLIENTE-A\" spoke-sdp 21:100 admin-state enable\ncommit\n```\n\n### Verificación\n```\nshow service sdp                             (Oper Up, Deliver MPLS, Signal TLDP)\nshow service id 100 base                     (SAP y SDP en Up)\nshow service id 100 sdp 12:100 detail        (Ingress y Egress Label)\noam sdp-ping 12\n```\nEl número de SDP (12 o 21) es local a cada router. Lo que debe coincidir en los dos extremos es el VC ID, el 100 después de los dos puntos.\nUn Epipe no aprende MAC: lo que entra por el SAP sale por el SDP.\nError típico: VC ID distintos. El SDP queda Up, pero el servicio queda Down con el indicador NoEgrVCLabel.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. MPLS and Services",
+   "subtema": "Epipe",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Servicio Epipe entre dos PE\n\nOSPF y LDP ya funcionan entre PE1 y PE2. Un cliente necesita un circuito Ethernet punto a punto en la VLAN 100.\n\nTareas\n1. Poner el puerto de cliente 1/1/3 en modo access con encapsulación dot1q.\n2. Crear un SDP MPLS con LDP hacia el otro PE.\n3. Crear el Epipe 100 con un SAP en la VLAN 100 y un spoke SDP.\n4. Verificar cada parte del servicio."
+   }
+  },
+  {
+   "id": "4A0-100-P-LAB-04",
+   "numero": 64,
+   "tipo": "laboratorio",
+   "enunciado": "LAB: VPRN service with MP-BGP\n\nOSPF and LDP already work. The customer has one LAN connected directly to each PE.\n\nTasks\n1. Establish iBGP in AS 65000 between the PE routers for the VPN-IPv4 family.\n2. Create VPRN 200 with route distinguisher and route target 65000:200.\n3. Resolve the VPN routes only through LDP tunnels.\n4. Configure the customer interface on 1/1/4:200 and test between LANs.",
+   "imagenes": [
+    "img/lab-04.png"
+   ],
+   "opciones": [],
+   "correctas": [],
+   "seleccionesRequeridas": 0,
+   "explicacion": "### PE1 (en PE2 cambian el vecino, 10.10.10.1, y la IP de la LAN, 192.168.2.1)\n```\n/configure router \"Base\" autonomous-system 65000\n/configure router \"Base\" bgp admin-state enable\n/configure router \"Base\" bgp group \"vpn\" peer-as 65000\n/configure router \"Base\" bgp group \"vpn\" family vpn-ipv4 true\n/configure router \"Base\" bgp neighbor \"10.10.10.2\" group \"vpn\"\n/configure port 1/1/4 admin-state enable\n/configure port 1/1/4 ethernet mode access\n/configure port 1/1/4 ethernet encap-type dot1q\n/configure service vprn \"CLIENTE-B\" admin-state enable\n/configure service vprn \"CLIENTE-B\" service-id 200\n/configure service vprn \"CLIENTE-B\" customer \"1\"\n/configure service vprn \"CLIENTE-B\" bgp-ipvpn mpls admin-state enable\n/configure service vprn \"CLIENTE-B\" bgp-ipvpn mpls route-distinguisher \"65000:200\"\n/configure service vprn \"CLIENTE-B\" bgp-ipvpn mpls vrf-target community \"target:65000:200\"\n/configure service vprn \"CLIENTE-B\" bgp-ipvpn mpls auto-bind-tunnel resolution filter\n/configure service vprn \"CLIENTE-B\" bgp-ipvpn mpls auto-bind-tunnel resolution-filter ldp true\n/configure service vprn \"CLIENTE-B\" interface \"lan\" ipv4 primary address 192.168.1.1 prefix-length 24\n/configure service vprn \"CLIENTE-B\" interface \"lan\" sap 1/1/4:200 admin-state enable\ncommit\n```\n\n### Verificación\n```\nshow router bgp summary                      (familia VpnIPv4)\nshow router bgp routes vpn-ipv4\nshow router 200 route-table                  (192.168.2.0/24, Remote, BGP VPN)\nping 192.168.2.1 router-instance \"CLIENTE-B\" source-address 192.168.1.1\n```\nEl route distinguisher hace únicas las rutas dentro de BGP; el route target decide en qué VPRN se importan.\nError típico: omitir auto-bind-tunnel. Las rutas VPN llegan por BGP, pero no se instalan en el VPRN porque no hay un túnel que las resuelva.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. MPLS and Services",
+   "subtema": "VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Laboratorio original escrito a partir del temario oficial"
+   },
+   "es": {
+    "enunciado": "LABORATORIO: Servicio VPRN con MP-BGP\n\nOSPF y LDP ya funcionan. El cliente tiene una LAN conectada directamente a cada PE.\n\nTareas\n1. Establecer iBGP en el AS 65000 entre los PE para la familia VPN-IPv4.\n2. Crear el VPRN 200 con route distinguisher y route target 65000:200.\n3. Resolver las rutas de la VPN solo por túneles LDP.\n4. Configurar la interfaz de cliente en 1/1/4:200 y probar entre las LAN."
+   }
   }
  ]
 }

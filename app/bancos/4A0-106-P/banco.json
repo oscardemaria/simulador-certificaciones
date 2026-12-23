@@ -1,0 +1,2403 @@
+{
+ "formato": "simulador-examenes/v1",
+ "examen": {
+  "codigo": "4A0-106-P",
+  "titulo": "Nokia Virtual Private Routed Networks 4A0-106 (banco propio según el temario)",
+  "fuente": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106",
+  "puntajeAprobacion": 80,
+  "tiempoMinutos": 90,
+  "preguntasExamen": 40,
+  "nota": "El examen real tiene 40 preguntas y 90 minutos. Nokia no publica el puntaje de corte; se usa 80 % como referencia. No contiene preguntas de la práctica oficial.",
+  "temas": [
+   {
+    "tema": "1. VPRN Architecture and Operation",
+    "peso": 23
+   },
+   {
+    "tema": "2. Advanced VPRN Topologies",
+    "peso": 12
+   },
+   {
+    "tema": "3. Inter-AS Models",
+    "peso": 10
+   },
+   {
+    "tema": "4. Carrier Supporting Carrier",
+    "peso": 7
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "id": "4A0-106-P-0001",
+   "numero": 1,
+   "tipo": "unica",
+   "enunciado": "Where are the customer routes of a VPRN kept in the provider network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In the global table of every P router"
+    },
+    {
+     "id": "B",
+     "texto": "In the label table of every P router"
+    },
+    {
+     "id": "C",
+     "texto": "In the VRF of the PEs that serve the customer"
+    },
+    {
+     "id": "D",
+     "texto": "In the VRF of all PEs and P routers"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los routers P solo necesitan llegar a los PE. Por eso el núcleo no crece con la cantidad de rutas de cliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Arquitectura VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿Dónde se guardan las rutas de cliente de una VPRN en la red del proveedor?",
+    "opciones": {
+     "A": "En la tabla global de cada router P",
+     "B": "En la tabla de etiquetas de cada router P",
+     "C": "En la VRF de los PE que atienden al cliente",
+     "D": "En la VRF de todos los PE y routers P"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0002",
+   "numero": 2,
+   "tipo": "unica",
+   "enunciado": "Two customers use 10.1.0.0/16. What lets MP-BGP carry the two prefixes as different routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The route distinguisher"
+    },
+    {
+     "id": "B",
+     "texto": "The transport label"
+    },
+    {
+     "id": "C",
+     "texto": "The site of origin"
+    },
+    {
+     "id": "D",
+     "texto": "The route target"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RD más prefijo IPv4 forma una dirección VPN-IPv4 única. El route target, en cambio, decide en qué VRF se importa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Arquitectura VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Dos clientes usan 10.1.0.0/16. ¿Qué permite que MP-BGP lleve los dos prefijos como rutas distintas?",
+    "opciones": {
+     "A": "El route distinguisher",
+     "B": "La etiqueta de transporte",
+     "C": "El site of origin",
+     "D": "El route target"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0003",
+   "numero": 3,
+   "tipo": "unica",
+   "enunciado": "How long is a VPN-IPv4 address?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "20 bytes"
+    },
+    {
+     "id": "B",
+     "texto": "16 bytes"
+    },
+    {
+     "id": "C",
+     "texto": "12 bytes"
+    },
+    {
+     "id": "D",
+     "texto": "8 bytes"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Son 8 bytes de RD más 4 bytes de IPv4.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Arquitectura VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿Qué longitud tiene una dirección VPN-IPv4?"
+   }
+  },
+  {
+   "id": "4A0-106-P-0004",
+   "numero": 4,
+   "tipo": "unica",
+   "enunciado": "Which element of an MP-BGP update tells the receiving PE the VRFs that should install a route?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The route distinguisher value"
+    },
+    {
+     "id": "B",
+     "texto": "The originator ID attribute"
+    },
+    {
+     "id": "C",
+     "texto": "The route target community"
+    },
+    {
+     "id": "D",
+     "texto": "The VPN label of the prefix"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es una community extendida. Cada VRF importa las rutas cuyo route target coincide con su vrf-target o su política de importación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Arquitectura VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿Qué elemento de un update MP-BGP indica al PE receptor en qué VRF instalar la ruta?",
+    "opciones": {
+     "A": "El valor de route distinguisher",
+     "B": "El atributo originator ID",
+     "C": "La community route target",
+     "D": "La etiqueta VPN del prefijo"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0005",
+   "numero": 5,
+   "tipo": "unica",
+   "enunciado": "In a VPRN packet that crosses the core over LDP, what does the P router look at?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The customer destination address"
+    },
+    {
+     "id": "B",
+     "texto": "The outer transport label only"
+    },
+    {
+     "id": "C",
+     "texto": "The inner VPN label only"
+    },
+    {
+     "id": "D",
+     "texto": "The route target of the packet"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El router P conmuta solo por la etiqueta externa. No conoce la etiqueta VPN ni las direcciones del cliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Arquitectura VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En un paquete de VPRN que cruza el núcleo sobre LDP, ¿qué mira el router P?",
+    "opciones": {
+     "A": "La dirección destino del cliente",
+     "B": "Solo la etiqueta externa de transporte",
+     "C": "Solo la etiqueta VPN interna",
+     "D": "El route target del paquete"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0006",
+   "numero": 6,
+   "tipo": "unica",
+   "enunciado": "Which address family must be enabled between PEs to exchange the IPv4 routes of VPRNs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ipv4"
+    },
+    {
+     "id": "B",
+     "texto": "l2-vpn"
+    },
+    {
+     "id": "C",
+     "texto": "vpn-ipv4"
+    },
+    {
+     "id": "D",
+     "texto": "label-ipv4"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En SR OS se configura family vpn-ipv4 en BGP del router base. Para IPv6 se agrega vpn-ipv6.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Arquitectura VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿Qué familia de direcciones se activa entre los PE para intercambiar las rutas IPv4 de las VPRN?"
+   }
+  },
+  {
+   "id": "4A0-106-P-0007",
+   "numero": 7,
+   "tipo": "unica",
+   "enunciado": "VPRN 10 uses vrf-target target:65000:10. What does this single command define?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The import and the export route target"
+    },
+    {
+     "id": "B",
+     "texto": "The import route target only"
+    },
+    {
+     "id": "C",
+     "texto": "The export route target and the RD"
+    },
+    {
+     "id": "D",
+     "texto": "The RD and the autonomous system"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con un solo valor se importa y exporta con ese route target. Para casos distintos se usan vrf-import y vrf-export o las opciones import/export.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Arquitectura VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "La VPRN 10 usa vrf-target target:65000:10. ¿Qué define este único comando?",
+    "opciones": {
+     "A": "El route target de importación y exportación",
+     "B": "Solo el route target de importación",
+     "C": "El route target de exportación y el RD",
+     "D": "El RD y el sistema autónomo"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0008",
+   "numero": 8,
+   "tipo": "unica",
+   "enunciado": "What does auto-bind-tunnel do in a VPRN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It copies the CE routes into the global table"
+    },
+    {
+     "id": "B",
+     "texto": "It resolves BGP next hops to existing tunnels"
+    },
+    {
+     "id": "C",
+     "texto": "It creates one new IPsec tunnel per customer"
+    },
+    {
+     "id": "D",
+     "texto": "It assigns the route distinguisher by itself"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Evita configurar un SDP por cada PE remoto. Con resolution-filter se limita a ciertos tipos, por ejemplo LDP, RSVP o SR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Arquitectura VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿Qué hace auto-bind-tunnel en una VPRN?",
+    "opciones": {
+     "A": "Copia las rutas del CE en la tabla global",
+     "B": "Resuelve los next hops BGP a túneles existentes",
+     "C": "Crea un túnel IPsec nuevo por cada cliente",
+     "D": "Asigna por sí solo el route distinguisher"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0009",
+   "numero": 9,
+   "tipo": "unica",
+   "enunciado": "By default, how does SR OS allocate VPN labels for a VPRN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "One label for each customer host"
+    },
+    {
+     "id": "B",
+     "texto": "One label for each VRF"
+    },
+    {
+     "id": "C",
+     "texto": "One label for each prefix"
+    },
+    {
+     "id": "D",
+     "texto": "One label for each remote PE"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con una etiqueta por VRF, el PE de salida busca el destino en la tabla de la VPRN. Existe la opción de etiqueta por next hop.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Arquitectura VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Por defecto, ¿cómo asigna SR OS las etiquetas VPN de una VPRN?",
+    "opciones": {
+     "A": "Una etiqueta por equipo de cliente",
+     "B": "Una etiqueta por VRF",
+     "C": "Una etiqueta por prefijo",
+     "D": "Una etiqueta por PE remoto"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0010",
+   "numero": 10,
+   "tipo": "unica",
+   "enunciado": "PE2 shows the VPN-IPv4 routes of PE1 in BGP, but VRF 10 does not have them. What should be checked first?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The route distinguisher of PE2"
+    },
+    {
+     "id": "B",
+     "texto": "The import route target of VPRN 10"
+    },
+    {
+     "id": "C",
+     "texto": "The IP address of the CE interface"
+    },
+    {
+     "id": "D",
+     "texto": "The OSPF area of the PE-CE link"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si la ruta llegó pero no entra en la VRF, los motivos típicos son route target distinto o next hop sin túnel.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Arquitectura VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "PE2 muestra en BGP las rutas VPN-IPv4 de PE1, pero la VRF 10 no las tiene. ¿Qué se revisa primero?",
+    "opciones": {
+     "A": "El route distinguisher de PE2",
+     "B": "El route target de importación de la VPRN 10",
+     "C": "La dirección IP de la interfaz del CE",
+     "D": "El área OSPF del enlace PE-CE"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0011",
+   "numero": 11,
+   "tipo": "unica",
+   "enunciado": "A VPN route is in the BGP table of PE2 as invalid, and its next hop is 10.10.10.1. Which condition explains it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "No transport tunnel exists to 10.10.10.1"
+    },
+    {
+     "id": "B",
+     "texto": "The prefix is already used by a second VPRN"
+    },
+    {
+     "id": "C",
+     "texto": "PE2 uses another RD for the same VPRN"
+    },
+    {
+     "id": "D",
+     "texto": "The CE does not answer ping to 10.10.10.1"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una ruta VPN necesita un túnel hacia el next hop, no solo una ruta IP. Se verifica con show router tunnel-table.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Arquitectura VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Una ruta VPN está en la tabla BGP de PE2 como no válida y su next hop es 10.10.10.1. ¿Qué condición lo explica?",
+    "opciones": {
+     "A": "No existe un túnel de transporte a 10.10.10.1",
+     "B": "El prefijo ya lo usa otra VPRN",
+     "C": "PE2 usa otro RD para la misma VPRN",
+     "D": "El CE no responde ping a 10.10.10.1"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0012",
+   "numero": 12,
+   "tipo": "unica",
+   "enunciado": "A PE learns remote VPN routes, but the CE, which runs eBGP with the PE, does not receive them. What is usually needed on SR OS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An import policy on the route reflector"
+    },
+    {
+     "id": "B",
+     "texto": "An export policy in the BGP of the VPRN"
+    },
+    {
+     "id": "C",
+     "texto": "A static route on the P routers"
+    },
+    {
+     "id": "D",
+     "texto": "A second RD in the same VPRN"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las rutas BGP-VPN no se anuncian al CE de forma automática: se necesita una política con from protocol bgp-vpn (y accept).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Enrutamiento PE-CE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Un PE aprende rutas VPN remotas, pero el CE, que usa eBGP con el PE, no las recibe. ¿Qué suele hacer falta en SR OS?",
+    "opciones": {
+     "A": "Una política import en el route reflector",
+     "B": "Una política export en el BGP de la VPRN",
+     "C": "Una ruta estática en los routers P",
+     "D": "Un segundo RD en la misma VPRN"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0013",
+   "numero": 13,
+   "tipo": "unica",
+   "enunciado": "All sites of a customer use AS 65100 with eBGP to the PEs. CE2 drops the routes of CE1. Which PE feature solves it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "prefix-limit"
+    },
+    {
+     "id": "B",
+     "texto": "damping"
+    },
+    {
+     "id": "C",
+     "texto": "as-override"
+    },
+    {
+     "id": "D",
+     "texto": "next-hop-self"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El PE reemplaza en el AS path el AS del cliente por el del proveedor. Así CE2 no ve su propio AS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Enrutamiento PE-CE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Todos los sitios de un cliente usan el AS 65100 con eBGP hacia los PE. CE2 descarta las rutas de CE1. ¿Qué función del PE lo resuelve?"
+   }
+  },
+  {
+   "id": "4A0-106-P-0014",
+   "numero": 14,
+   "tipo": "unica",
+   "enunciado": "After as-override was enabled, a dual-homed site receives its own routes through the second PE. Which community prevents this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Site of Origin"
+    },
+    {
+     "id": "B",
+     "texto": "no-export"
+    },
+    {
+     "id": "C",
+     "texto": "OSPF domain ID"
+    },
+    {
+     "id": "D",
+     "texto": "Route target"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El PE marca las rutas del sitio con SoO y no se las devuelve por otro enlace del mismo sitio.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Enrutamiento PE-CE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Tras activar as-override, un sitio con doble conexión recibe sus propias rutas por el segundo PE. ¿Qué community lo evita?"
+   }
+  },
+  {
+   "id": "4A0-106-P-0015",
+   "numero": 15,
+   "tipo": "unica",
+   "enunciado": "OSPF is used between PE and CE. Which bit protects against a PE learning again, from the CE side, a route that another PE sent?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The E bit"
+    },
+    {
+     "id": "B",
+     "texto": "The Partial bit"
+    },
+    {
+     "id": "C",
+     "texto": "The P bit"
+    },
+    {
+     "id": "D",
+     "texto": "The DN bit"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El PE activa el bit DN en las LSA que genera a partir de rutas VPN. Otro PE ignora las LSA con ese bit.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Enrutamiento PE-CE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Se usa OSPF entre PE y CE. ¿Qué bit evita que un PE vuelva a aprender del lado del CE una ruta que envió otro PE?",
+    "opciones": {
+     "A": "El bit E",
+     "B": "El bit Partial",
+     "C": "El bit P",
+     "D": "El bit DN"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0016",
+   "numero": 16,
+   "tipo": "unica",
+   "enunciado": "Two sites of a VPRN use OSPF in area 0 and the PEs have the same domain ID. How do remote intra-area routes appear at the other CE?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "As NSSA external routes"
+    },
+    {
+     "id": "B",
+     "texto": "As inter-area routes"
+    },
+    {
+     "id": "C",
+     "texto": "As intra-area routes"
+    },
+    {
+     "id": "D",
+     "texto": "As external type 1 routes"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El núcleo MPLS actúa como superbackbone. Si el domain ID fuera distinto, las vería como externas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Enrutamiento PE-CE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Dos sitios de una VPRN usan OSPF en el área 0 y los PE tienen el mismo domain ID. ¿Cómo ve el otro CE las rutas intraárea remotas?",
+    "opciones": {
+     "A": "Como externas NSSA",
+     "B": "Como rutas interárea",
+     "C": "Como rutas intraárea",
+     "D": "Como externas tipo 1"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0017",
+   "numero": 17,
+   "tipo": "unica",
+   "enunciado": "Two CEs have a private OSPF link in the same area as their VPRN sites. The customer wants to prefer the MPLS network. What is needed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A sham link between the PEs"
+    },
+    {
+     "id": "B",
+     "texto": "A stub area on the private link"
+    },
+    {
+     "id": "C",
+     "texto": "A lower LDP metric on the PEs"
+    },
+    {
+     "id": "D",
+     "texto": "A virtual link between the CEs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las rutas intraárea ganan a las interárea sin importar el costo. El sham link hace que el camino por MPLS también sea intraárea.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Enrutamiento PE-CE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Dos CE tienen un enlace OSPF privado en la misma área que sus sitios de la VPRN. El cliente quiere preferir la red MPLS. ¿Qué hace falta?",
+    "opciones": {
+     "A": "Un sham link entre los PE",
+     "B": "Un área stub en el enlace privado",
+     "C": "Una métrica LDP menor en los PE",
+     "D": "Un virtual link entre los CE"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0018",
+   "numero": 18,
+   "tipo": "unica",
+   "enunciado": "Which command displays the routing table of VPRN 10 on an SR OS router?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show route-table service 10"
+    },
+    {
+     "id": "B",
+     "texto": "show service vprn 10 fdb"
+    },
+    {
+     "id": "C",
+     "texto": "show router 10 route-table"
+    },
+    {
+     "id": "D",
+     "texto": "show router bgp routes 10"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En show router se indica la instancia. Sin ese número se muestra la tabla del router base.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Enrutamiento PE-CE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿Qué comando muestra la tabla de rutas de la VPRN 10 en un router SR OS?"
+   }
+  },
+  {
+   "id": "4A0-106-P-0019",
+   "numero": 19,
+   "tipo": "unica",
+   "enunciado": "Which OAM tool tests the path of a VPRN between PEs with the service label in the packet?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "cpe-ping"
+    },
+    {
+     "id": "B",
+     "texto": "vprn-ping"
+    },
+    {
+     "id": "C",
+     "texto": "mac-ping"
+    },
+    {
+     "id": "D",
+     "texto": "lsp-ping"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "lsp-ping solo prueba el túnel de transporte. vprn-ping llega hasta la VPRN del PE remoto.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Enrutamiento PE-CE",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿Qué herramienta OAM prueba el camino de una VPRN entre PE con la etiqueta de servicio en el paquete?"
+   }
+  },
+  {
+   "id": "4A0-106-P-0020",
+   "numero": 20,
+   "tipo": "unica",
+   "enunciado": "In a hub-and-spoke VPRN, spokes must talk only through the hub. How are route targets used at the spokes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They import the spoke RT and export the hub RT"
+    },
+    {
+     "id": "B",
+     "texto": "They import and export the same single RT"
+    },
+    {
+     "id": "C",
+     "texto": "They import every RT and export none of them"
+    },
+    {
+     "id": "D",
+     "texto": "They import the hub RT and export a spoke RT"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un spoke importa solo lo que exporta el hub y exporta con otro valor. Así ningún spoke instala rutas directas de otro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Advanced VPRN Topologies",
+   "subtema": "Topologías avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En una VPRN hub-and-spoke, los spokes deben hablar solo a través del hub. ¿Cómo se usan los route targets en los spokes?",
+    "opciones": {
+     "A": "Importan el RT de spoke y exportan el RT del hub",
+     "B": "Importan y exportan el mismo RT",
+     "C": "Importan todos los RT y no exportan ninguno",
+     "D": "Importan el RT del hub y exportan un RT de spoke"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0021",
+   "numero": 21,
+   "tipo": "unica",
+   "enunciado": "Companies A and B each have a VPRN, and one server subnet of A must be reachable from B. What is this design called?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Hub and spoke"
+    },
+    {
+     "id": "B",
+     "texto": "Carrier supporting carrier"
+    },
+    {
+     "id": "C",
+     "texto": "Extranet"
+    },
+    {
+     "id": "D",
+     "texto": "Inter-AS option C"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se exporta esa subred con un route target que B importa, y B exporta sus redes necesarias hacia A. No puede haber direcciones superpuestas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Advanced VPRN Topologies",
+   "subtema": "Topologías avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Las empresas A y B tienen cada una su VPRN, y una subred de servidores de A debe alcanzarse desde B. ¿Cómo se llama este diseño?"
+   }
+  },
+  {
+   "id": "4A0-106-P-0022",
+   "numero": 22,
+   "tipo": "unica",
+   "enunciado": "In an extranet, how is the export of only one subnet to the partner VPRN achieved?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With a static route in the partner CE"
+    },
+    {
+     "id": "B",
+     "texto": "With one vrf-target for the whole VPRN"
+    },
+    {
+     "id": "C",
+     "texto": "With a vrf-export policy that matches it"
+    },
+    {
+     "id": "D",
+     "texto": "With an equal RD in the two VPRNs"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La política agrega el route target adicional únicamente al prefijo permitido. vrf-target se aplicaría a todas las rutas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Advanced VPRN Topologies",
+   "subtema": "Topologías avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En una extranet, ¿cómo se logra exportar una sola subred a la VPRN del socio?",
+    "opciones": {
+     "A": "Con una ruta estática en el CE del socio",
+     "B": "Con un vrf-target para toda la VPRN",
+     "C": "Con una política vrf-export que la seleccione",
+     "D": "Con el mismo RD en las dos VPRN"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0023",
+   "numero": 23,
+   "tipo": "unica",
+   "enunciado": "A VPRN needs Internet access through the global routing table of the same PE, without a second interface to the CE. What does SR OS offer?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "GRT lookup and route leaking"
+    },
+    {
+     "id": "B",
+     "texto": "A management VPLS on the same port"
+    },
+    {
+     "id": "C",
+     "texto": "A split horizon group in the VPRN"
+    },
+    {
+     "id": "D",
+     "texto": "A sham link to the Internet PE"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si no hay ruta en la VRF, la búsqueda sigue en la tabla global (GRT). Se exporta al GRT el prefijo público del cliente para el retorno.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Advanced VPRN Topologies",
+   "subtema": "Topologías avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Una VPRN necesita acceso a Internet por la tabla global del mismo PE, sin otra interfaz hacia el CE. ¿Qué ofrece SR OS?",
+    "opciones": {
+     "A": "Búsqueda en la GRT y fuga de rutas",
+     "B": "Una VPLS de gestión en el mismo puerto",
+     "C": "Un split horizon group en la VPRN",
+     "D": "Un sham link al PE de Internet"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0024",
+   "numero": 24,
+   "tipo": "unica",
+   "enunciado": "A customer uses private addresses in its VPRN and receives Internet access from the provider. Which function is also required?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "NAT"
+    },
+    {
+     "id": "B",
+     "texto": "PBB"
+    },
+    {
+     "id": "C",
+     "texto": "BFD"
+    },
+    {
+     "id": "D",
+     "texto": "STP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las direcciones privadas no se enrutan en Internet. La traducción puede hacerse en el CE o en el PE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Advanced VPRN Topologies",
+   "subtema": "Topologías avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Un cliente usa direcciones privadas en su VPRN y recibe Internet del proveedor. ¿Qué función hace falta además?"
+   }
+  },
+  {
+   "id": "4A0-106-P-0025",
+   "numero": 25,
+   "tipo": "unica",
+   "enunciado": "A site is connected to two PEs, and remote PEs should balance traffic between them. A route reflector hides one path because the RD is the same. What is a common solution?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Use the same system IP on each PE"
+    },
+    {
+     "id": "B",
+     "texto": "Use the same label on each PE"
+    },
+    {
+     "id": "C",
+     "texto": "Use a different RT on each PE"
+    },
+    {
+     "id": "D",
+     "texto": "Use a different RD on each PE"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con RD distinto, las dos rutas VPN-IPv4 son diferentes y el reflector anuncia ambas. El route target sigue siendo el mismo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Advanced VPRN Topologies",
+   "subtema": "Topologías avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Un sitio está conectado a dos PE y los PE remotos deberían repartir el tráfico. Un route reflector oculta un camino porque el RD es igual. ¿Qué solución es habitual?",
+    "opciones": {
+     "A": "Usar la misma IP system en cada PE",
+     "B": "Usar la misma etiqueta en cada PE",
+     "C": "Usar un RT distinto en cada PE",
+     "D": "Usar un RD distinto en cada PE"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0026",
+   "numero": 26,
+   "tipo": "unica",
+   "enunciado": "How can a VPLS be connected to a VPRN on the same router without external cables?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With an M-VPLS bound to the system port"
+    },
+    {
+     "id": "B",
+     "texto": "With a routed VPLS bound to an IP interface"
+    },
+    {
+     "id": "C",
+     "texto": "With a B-VPLS bound to the route target"
+    },
+    {
+     "id": "D",
+     "texto": "With an Epipe bound to the base router"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La R-VPLS se asocia por nombre a una interfaz IP de la VPRN, que actúa como puerta de enlace de los equipos de la VPLS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Advanced VPRN Topologies",
+   "subtema": "Topologías avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿Cómo se conecta una VPLS con una VPRN en el mismo router sin cables externos?",
+    "opciones": {
+     "A": "Con una M-VPLS unida al puerto system",
+     "B": "Con una VPLS enrutada unida a una interfaz IP",
+     "C": "Con una B-VPLS unida al route target",
+     "D": "Con un Epipe unido al router base"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0027",
+   "numero": 27,
+   "tipo": "unica",
+   "enunciado": "In inter-AS model A, how do the two ASBRs see each other?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "As members of one common confederation"
+    },
+    {
+     "id": "B",
+     "texto": "As route reflectors for all the VPRNs"
+    },
+    {
+     "id": "C",
+     "texto": "As CE routers, one interface per VPRN"
+    },
+    {
+     "id": "D",
+     "texto": "As P routers that swap transport labels"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Hay una interfaz lógica y una sesión de enrutamiento por VPRN. Los paquetes cruzan el enlace como IP, sin etiquetas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Inter-AS Models",
+   "subtema": "Modelos inter-AS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En el modelo inter-AS A, ¿cómo se ven entre sí los dos ASBR?",
+    "opciones": {
+     "A": "Como miembros de una confederación común",
+     "B": "Como route reflectors de todas las VPRN",
+     "C": "Como routers CE, con una interfaz por VPRN",
+     "D": "Como routers P que cambian etiquetas"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0028",
+   "numero": 28,
+   "tipo": "unica",
+   "enunciado": "What is the main disadvantage of inter-AS model A?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It needs three labels on the link between ASBRs"
+    },
+    {
+     "id": "B",
+     "texto": "It needs configuration for every VPRN at the ASBRs"
+    },
+    {
+     "id": "C",
+     "texto": "It needs a multihop session between remote PEs"
+    },
+    {
+     "id": "D",
+     "texto": "It needs an LDP session between the two providers"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es el más simple y aislado, pero cada VPRN requiere configuración en los dos ASBR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Inter-AS Models",
+   "subtema": "Modelos inter-AS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la principal desventaja del modelo inter-AS A?",
+    "opciones": {
+     "A": "Requiere tres etiquetas en el enlace entre ASBR",
+     "B": "Requiere configurar cada VPRN en los ASBR",
+     "C": "Requiere una sesión multihop entre PE remotos",
+     "D": "Requiere una sesión LDP entre los dos proveedores"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0029",
+   "numero": 29,
+   "tipo": "unica",
+   "enunciado": "In inter-AS model B, what do the ASBRs exchange over their eBGP session?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only the system addresses"
+    },
+    {
+     "id": "B",
+     "texto": "LDP label mappings"
+    },
+    {
+     "id": "C",
+     "texto": "Labeled VPN-IPv4 routes"
+    },
+    {
+     "id": "D",
+     "texto": "Plain IPv4 customer routes"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los ASBR guardan las rutas VPN sin tener las VRF configuradas. Entre ellos viaja una sola etiqueta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Inter-AS Models",
+   "subtema": "Modelos inter-AS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En el modelo inter-AS B, ¿qué intercambian los ASBR por su sesión eBGP?",
+    "opciones": {
+     "A": "Solo las direcciones system",
+     "B": "Mapeos de etiquetas LDP",
+     "C": "Rutas VPN-IPv4 con etiqueta",
+     "D": "Rutas IPv4 de cliente sin etiqueta"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0030",
+   "numero": 30,
+   "tipo": "unica",
+   "enunciado": "In model B, what happens to the VPN label when an ASBR sets itself as next hop?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The ASBR sends it back to the source PE"
+    },
+    {
+     "id": "B",
+     "texto": "The ASBR keeps it and adds a third label"
+    },
+    {
+     "id": "C",
+     "texto": "The ASBR allocates a new one and swaps it"
+    },
+    {
+     "id": "D",
+     "texto": "The ASBR removes it and routes the packet"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al cambiar el next hop, el ASBR asigna otra etiqueta y la conmuta en el plano de datos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Inter-AS Models",
+   "subtema": "Modelos inter-AS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En el modelo B, ¿qué pasa con la etiqueta VPN cuando un ASBR se pone como next hop?",
+    "opciones": {
+     "A": "El ASBR la devuelve al PE de origen",
+     "B": "El ASBR la conserva y agrega una tercera",
+     "C": "El ASBR asigna una nueva y la conmuta",
+     "D": "El ASBR la quita y enruta el paquete"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0031",
+   "numero": 31,
+   "tipo": "unica",
+   "enunciado": "In inter-AS model C, which routers exchange the VPN-IPv4 routes between the two ASs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The P routers, by an extended LDP session"
+    },
+    {
+     "id": "B",
+     "texto": "The PEs or route reflectors, by multihop eBGP"
+    },
+    {
+     "id": "C",
+     "texto": "The CE routers, by a private eBGP session"
+    },
+    {
+     "id": "D",
+     "texto": "The ASBRs, by a directly connected session"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Usan una sesión eBGP multihop y conservan el next hop original. Los ASBR no guardan rutas VPN, por eso es el más escalable.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Inter-AS Models",
+   "subtema": "Modelos inter-AS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En el modelo inter-AS C, ¿qué routers intercambian las rutas VPN-IPv4 entre los dos AS?",
+    "opciones": {
+     "A": "Los routers P, por una sesión LDP extendida",
+     "B": "Los PE o route reflectors, por eBGP multihop",
+     "C": "Los CE, por una sesión eBGP privada",
+     "D": "Los ASBR, por una sesión directa"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0032",
+   "numero": 32,
+   "tipo": "unica",
+   "enunciado": "In model C, which routes must the ASBRs exchange with labels?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The addresses of the CE interfaces"
+    },
+    {
+     "id": "B",
+     "texto": "The default route of the Internet"
+    },
+    {
+     "id": "C",
+     "texto": "The customer routes of each VPRN"
+    },
+    {
+     "id": "D",
+     "texto": "The system addresses of the PEs"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se usa BGP con familia label-ipv4. Así existe un LSP de extremo a extremo entre PE de distintos AS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Inter-AS Models",
+   "subtema": "Modelos inter-AS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En el modelo C, ¿qué rutas deben intercambiar los ASBR con etiquetas?",
+    "opciones": {
+     "A": "Las direcciones de las interfaces CE",
+     "B": "La ruta por defecto de Internet",
+     "C": "Las rutas de cliente de cada VPRN",
+     "D": "Las direcciones system de los PE"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0033",
+   "numero": 33,
+   "tipo": "unica",
+   "enunciado": "Which inter-AS model gives the ASBRs no knowledge of VPN routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Model C"
+    },
+    {
+     "id": "B",
+     "texto": "Model A"
+    },
+    {
+     "id": "C",
+     "texto": "Models A and B"
+    },
+    {
+     "id": "D",
+     "texto": "Model B"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En A las tienen en VRF y en B, en la tabla BGP de VPN. En C solo conocen las direcciones de los PE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Inter-AS Models",
+   "subtema": "Modelos inter-AS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿En qué modelo inter-AS los ASBR no conocen las rutas VPN?",
+    "opciones": {
+     "A": "Modelo C",
+     "B": "Modelo A",
+     "C": "Modelos A y B",
+     "D": "Modelo B"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0034",
+   "numero": 34,
+   "tipo": "unica",
+   "enunciado": "What is the purpose of a carrier supporting carrier (CSC) VPRN?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To connect the MPLS sites of another provider"
+    },
+    {
+     "id": "B",
+     "texto": "To hide the P routers from the PE routers"
+    },
+    {
+     "id": "C",
+     "texto": "To give a second link to an enterprise CE"
+    },
+    {
+     "id": "D",
+     "texto": "To replace BGP by LDP between all the PEs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El cliente es otro proveedor. Su red MPLS se une a través del carrier principal como si fuera un único núcleo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Carrier Supporting Carrier",
+   "subtema": "Carrier supporting carrier",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿Para qué sirve una VPRN carrier supporting carrier (CSC)?",
+    "opciones": {
+     "A": "Conectar los sitios MPLS de otro proveedor",
+     "B": "Ocultar los routers P a los routers PE",
+     "C": "Dar un segundo enlace a un CE empresarial",
+     "D": "Reemplazar BGP por LDP entre los PE"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0035",
+   "numero": 35,
+   "tipo": "unica",
+   "enunciado": "In CSC, which routes of the customer carrier must the backbone carrier know?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Its default route and nothing else"
+    },
+    {
+     "id": "B",
+     "texto": "Its internal routes, such as PE addresses"
+    },
+    {
+     "id": "C",
+     "texto": "The MAC addresses of its end customers"
+    },
+    {
+     "id": "D",
+     "texto": "All the routes of its end customers"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Solo las de infraestructura. Las rutas de los clientes finales se intercambian entre los PE del carrier cliente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Carrier Supporting Carrier",
+   "subtema": "Carrier supporting carrier",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En CSC, ¿qué rutas del carrier cliente debe conocer el carrier principal?",
+    "opciones": {
+     "A": "Su ruta por defecto y nada más",
+     "B": "Sus rutas internas, como las de sus PE",
+     "C": "Las MAC de sus clientes finales",
+     "D": "Todas las rutas de sus clientes finales"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0036",
+   "numero": 36,
+   "tipo": "unica",
+   "enunciado": "What must the CSC-PE and the CSC-CE exchange, in addition to routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "MPLS labels for those routes"
+    },
+    {
+     "id": "B",
+     "texto": "LACP keys for the interface"
+    },
+    {
+     "id": "C",
+     "texto": "IPsec keys for the interface"
+    },
+    {
+     "id": "D",
+     "texto": "STP priorities for the service"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El paquete llega al CSC-PE ya etiquetado. SR OS usa BGP con rutas etiquetadas entre CSC-CE y CSC-PE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Carrier Supporting Carrier",
+   "subtema": "Carrier supporting carrier",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿Qué deben intercambiar el CSC-PE y el CSC-CE, además de rutas?",
+    "opciones": {
+     "A": "Etiquetas MPLS para esas rutas",
+     "B": "Claves LACP para la interfaz",
+     "C": "Claves IPsec para la interfaz",
+     "D": "Prioridades STP para el servicio"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0037",
+   "numero": 37,
+   "tipo": "unica",
+   "enunciado": "A customer carrier offers VPRNs to its own customers over a CSC backbone. Who keeps the end customer VRFs?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The PEs of the customer carrier"
+    },
+    {
+     "id": "B",
+     "texto": "The PEs of the backbone carrier"
+    },
+    {
+     "id": "C",
+     "texto": "The P routers of the two carriers"
+    },
+    {
+     "id": "D",
+     "texto": "The CSC-CE and CSC-PE routers"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El backbone solo transporta tráfico etiquetado entre los sitios. Esto le evita conocer a los clientes finales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Carrier Supporting Carrier",
+   "subtema": "Carrier supporting carrier",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Un carrier cliente ofrece VPRN a sus propios clientes sobre un backbone CSC. ¿Quién mantiene las VRF de los clientes finales?",
+    "opciones": {
+     "A": "Los PE del carrier cliente",
+     "B": "Los PE del carrier principal",
+     "C": "Los routers P de los dos carriers",
+     "D": "Los routers CSC-CE y CSC-PE"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0038",
+   "numero": 38,
+   "tipo": "unica",
+   "enunciado": "Which statement about the data path on the link between CSC-CE and CSC-PE is correct?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Packets cross it inside a GRE tunnel"
+    },
+    {
+     "id": "B",
+     "texto": "Packets cross it with MPLS labels"
+    },
+    {
+     "id": "C",
+     "texto": "Packets cross it as plain IP only"
+    },
+    {
+     "id": "D",
+     "texto": "Packets cross it with a PBB header"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En una VPRN común la interfaz del CE recibe paquetes IP. En CSC es una interfaz de red dentro de la VPRN y admite MPLS.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Carrier Supporting Carrier",
+   "subtema": "Carrier supporting carrier",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre el tráfico en el enlace entre CSC-CE y CSC-PE es correcta?",
+    "opciones": {
+     "A": "Los paquetes lo cruzan en un túnel GRE",
+     "B": "Los paquetes lo cruzan con etiquetas MPLS",
+     "C": "Los paquetes lo cruzan solo como IP",
+     "D": "Los paquetes lo cruzan con encabezado PBB"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0039",
+   "numero": 39,
+   "tipo": "unica",
+   "enunciado": "A route reflector serves the VPN-IPv4 family for 40 PEs. Does it need the customer VPRNs configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "No, because it converts them to IPv4 routes"
+    },
+    {
+     "id": "B",
+     "texto": "No, it only reflects the VPN routes"
+    },
+    {
+     "id": "C",
+     "texto": "Yes, but only the VPRNs with a hub site"
+    },
+    {
+     "id": "D",
+     "texto": "Yes, it needs one VRF for each customer"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un reflector guarda y refleja todas las rutas VPN aunque ninguna VRF local las importe.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Arquitectura VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Un route reflector atiende la familia VPN-IPv4 de 40 PE. ¿Necesita tener configuradas las VPRN de los clientes?",
+    "opciones": {
+     "A": "No, porque las convierte en rutas IPv4",
+     "B": "No, solo refleja las rutas VPN",
+     "C": "Sí, pero solo las VPRN con sitio hub",
+     "D": "Sí, necesita una VRF por cliente"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0040",
+   "numero": 40,
+   "tipo": "unica",
+   "enunciado": "One customer VRF receives far too many routes from its CE and consumes PE memory. Which VPRN setting limits the damage?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "label-mode"
+    },
+    {
+     "id": "B",
+     "texto": "auto-bind-tunnel"
+    },
+    {
+     "id": "C",
+     "texto": "maximum-ipv4-routes"
+    },
+    {
+     "id": "D",
+     "texto": "vrf-target"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Fija un tope de rutas en la VRF, con aviso o rechazo de las nuevas. Se complementa con prefix-limit en la sesión BGP con el CE.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Advanced VPRN Topologies",
+   "subtema": "Topologías avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "La VRF de un cliente recibe demasiadas rutas del CE y consume memoria del PE. ¿Qué ajuste de la VPRN limita el daño?"
+   }
+  },
+  {
+   "id": "4A0-106-P-0041",
+   "numero": 41,
+   "tipo": "unica",
+   "enunciado": "PE1 advertises VPN route 10.1.0.0/24 with label 131060. Which PE assigned this label, and who uses it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "PE1 assigned it and the remote PEs push it"
+    },
+    {
+     "id": "B",
+     "texto": "The route reflector assigned it for every PE"
+    },
+    {
+     "id": "C",
+     "texto": "The remote PEs assigned it and PE1 pushes it"
+    },
+    {
+     "id": "D",
+     "texto": "The P routers assigned it and the CE pushes it"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las etiquetas las asigna el router de salida. El remoto la coloca debajo de la de transporte.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Operación de VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "PE1 anuncia la ruta VPN 10.1.0.0/24 con la etiqueta 131060. ¿Quién asignó la etiqueta y quién la usa?",
+    "opciones": {
+     "A": "La asignó PE1 y la agregan los PE remotos",
+     "B": "La asignó el route reflector para cada PE",
+     "C": "La asignaron los PE remotos y la agrega PE1",
+     "D": "La asignaron los P y la agrega el CE"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0042",
+   "numero": 42,
+   "tipo": "unica",
+   "enunciado": "Which command checks on SR OS which VPN-IPv4 routes PE1 advertises to peer 10.10.10.2?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "show router bgp neighbor 10.10.10.2 vpn-ipv4 advertised-routes"
+    },
+    {
+     "id": "B",
+     "texto": "show service id 10 interface neighbor 10.10.10.2 detail"
+    },
+    {
+     "id": "C",
+     "texto": "show router bgp neighbor 10.10.10.2 vpn-ipv4 received-routes"
+    },
+    {
+     "id": "D",
+     "texto": "show router 10 route-table protocol bgp-vpn 10.10.10.2"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se ven RD, prefijo, etiqueta VPN y comunidades. received-routes muestra lo contrario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Operación de VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿Qué comando de SR OS verifica qué rutas VPN-IPv4 anuncia PE1 al vecino 10.10.10.2?"
+   }
+  },
+  {
+   "id": "4A0-106-P-0043",
+   "numero": 43,
+   "tipo": "unica",
+   "enunciado": "Traffic in VPRN 20 works from PE1 to PE2 but not in the other direction. The BGP routes are correct on the two PEs. What is the most likely cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "PE2 has no working LSP toward PE1"
+    },
+    {
+     "id": "B",
+     "texto": "PE2 has a different VPRN service ID"
+    },
+    {
+     "id": "C",
+     "texto": "PE1 and PE2 have a different RD value"
+    },
+    {
+     "id": "D",
+     "texto": "PE1 has the wrong import route target"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los LSP son unidireccionales. Cada PE necesita su propio túnel hacia el otro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. VPRN Architecture and Operation",
+   "subtema": "Operación de VPRN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "El tráfico del VPRN 20 funciona de PE1 a PE2, pero no en sentido contrario. Las rutas BGP son correctas en ambos. ¿Qué causa es la más probable?",
+    "opciones": {
+     "A": "PE2 no tiene un LSP que funcione hacia PE1",
+     "B": "PE2 tiene otro ID de servicio VPRN",
+     "C": "PE1 y PE2 tienen distinto RD",
+     "D": "PE1 tiene mal el route target de importación"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0044",
+   "numero": 44,
+   "tipo": "unica",
+   "enunciado": "Which extended community stops a PE from advertising a route back to the site where it was learned?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Site of origin"
+    },
+    {
+     "id": "B",
+     "texto": "Color"
+    },
+    {
+     "id": "C",
+     "texto": "Route target"
+    },
+    {
+     "id": "D",
+     "texto": "Domain ID"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es necesaria sobre todo en sitios con dos conexiones que usan as-override, porque el AS path ya no protege.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Advanced VPRN Topologies",
+   "subtema": "Topologías avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "¿Qué extended community evita que un PE anuncie una ruta de vuelta al sitio donde se aprendió?"
+   }
+  },
+  {
+   "id": "4A0-106-P-0045",
+   "numero": 45,
+   "tipo": "unica",
+   "enunciado": "In a hub-and-spoke VPRN with the hub site behind a CE, why does the hub PE often use two VRF interfaces?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To force spoke traffic through the hub CE"
+    },
+    {
+     "id": "B",
+     "texto": "To run OSPF and BGP on the same interface"
+    },
+    {
+     "id": "C",
+     "texto": "To give each spoke a separate Internet link"
+    },
+    {
+     "id": "D",
+     "texto": "To avoid the use of route targets in BGP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Una interfaz entrega el tráfico de los spokes al CE hub y la otra lo recibe de vuelta. Así todo pasa por el sitio hub.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Advanced VPRN Topologies",
+   "subtema": "Topologías avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En un VPRN hub-and-spoke con el sitio hub detrás de un CE, ¿por qué el PE del hub suele usar dos interfaces?",
+    "opciones": {
+     "A": "Para forzar el tráfico de spokes por el CE hub",
+     "B": "Para usar OSPF y BGP en la misma interfaz",
+     "C": "Para dar a cada spoke un enlace a Internet",
+     "D": "Para no usar route targets en BGP"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0046",
+   "numero": 46,
+   "tipo": "unica",
+   "enunciado": "In a VPRN, enable-grt is set under grt-lookup. What does the PE do with a packet that has no match in the VRF?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It looks up the global routing table"
+    },
+    {
+     "id": "B",
+     "texto": "It sends it to the route reflector"
+    },
+    {
+     "id": "C",
+     "texto": "It sends an ICMP redirect to the CE"
+    },
+    {
+     "id": "D",
+     "texto": "It floods the packet to all the PEs"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se consulta primero la VRF y luego la tabla global. Para el retorno, las rutas del cliente se deben filtrar hacia la tabla global.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Advanced VPRN Topologies",
+   "subtema": "Topologías avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En un VPRN se activa enable-grt dentro de grt-lookup. ¿Qué hace el PE con un paquete sin coincidencia en la VRF?",
+    "opciones": {
+     "A": "Consulta la tabla de rutas global",
+     "B": "Lo envía al route reflector",
+     "C": "Envía un ICMP redirect al CE",
+     "D": "Inunda el paquete a todos los PE"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0047",
+   "numero": 47,
+   "tipo": "unica",
+   "enunciado": "Two sites of a customer are in the same VPRN and one site also needs routes of a partner VPRN. What is changed on its PE?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The transport tunnel, shared with the partner"
+    },
+    {
+     "id": "B",
+     "texto": "A vrf-import policy that accepts the two targets"
+    },
+    {
+     "id": "C",
+     "texto": "The service ID, equal in the two of the VPRNs"
+    },
+    {
+     "id": "D",
+     "texto": "The route distinguisher, equal to the partner's"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con una política vrf-import se aceptan varios route targets. vrf-target solo permite un valor simple de importación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Advanced VPRN Topologies",
+   "subtema": "Topologías avanzadas",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Dos sitios de un cliente están en el mismo VPRN y uno necesita además rutas de un VPRN socio. ¿Qué se cambia en su PE?",
+    "opciones": {
+     "A": "El túnel de transporte, compartido con el socio",
+     "B": "Una política vrf-import que acepte ambos targets",
+     "C": "El ID de servicio, igual en los dos VPRN",
+     "D": "El route distinguisher, igual al del socio"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "In inter-AS model B, an ASBR does not have the customer VPRNs configured. What must it do to keep the VPN routes?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Create a VRF for each of the customers"
+    },
+    {
+     "id": "B",
+     "texto": "Enable the inter-AS VPN option in BGP"
+    },
+    {
+     "id": "C",
+     "texto": "Add static routes to every remote PE"
+    },
+    {
+     "id": "D",
+     "texto": "Run LDP with the CE of each customer"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un PE descarta por defecto rutas VPN sin route target de interés. enable-inter-as-vpn hace que las conserve y programe el swap de etiquetas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Inter-AS Models",
+   "subtema": "Inter-AS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En el modelo B, un ASBR no tiene configurados los VPRN de los clientes. ¿Qué debe hacer para conservar las rutas VPN?",
+    "opciones": {
+     "A": "Crear una VRF para cada cliente",
+     "B": "Activar la opción inter-AS VPN en BGP",
+     "C": "Agregar rutas estáticas a cada PE remoto",
+     "D": "Usar LDP con el CE de cada cliente"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "In model C with three labels, what does the middle label do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It identifies the remote PE, learned by BGP"
+    },
+    {
+     "id": "B",
+     "texto": "It identifies the customer VRF on the PE"
+    },
+    {
+     "id": "C",
+     "texto": "It takes the packet to the local ASBR"
+    },
+    {
+     "id": "D",
+     "texto": "It carries the QoS class of the packet"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La superior lleva al ASBR local, la del medio (BGP-LU) representa al PE remoto y la inferior es la de VPN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Inter-AS Models",
+   "subtema": "Inter-AS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En el modelo C con tres etiquetas, ¿qué hace la etiqueta del medio?",
+    "opciones": {
+     "A": "Identifica al PE remoto, aprendida por BGP",
+     "B": "Identifica la VRF del cliente en el PE",
+     "C": "Lleva el paquete al ASBR local",
+     "D": "Lleva la clase de QoS del paquete"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "Two providers do not trust each other and need filters and QoS per customer at the border. Which model fits best?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Model A"
+    },
+    {
+     "id": "B",
+     "texto": "Carrier supporting carrier"
+    },
+    {
+     "id": "C",
+     "texto": "Model C"
+    },
+    {
+     "id": "D",
+     "texto": "Model B"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Hay una interfaz IP por VPN sin etiquetas entre los AS, lo que da control por cliente a cambio de escalar peor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Inter-AS Models",
+   "subtema": "Inter-AS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Dos proveedores no confían entre sí y necesitan filtros y QoS por cliente en el borde. ¿Qué modelo conviene?",
+    "opciones": {
+     "A": "Modelo A",
+     "C": "Modelo C",
+     "D": "Modelo B"
+    }
+   }
+  },
+  {
+   "id": "4A0-106-P-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "A customer carrier runs its own MPLS network and provides VPRNs. How many labels does a packet have, at least, inside the backbone carrier's core?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "1"
+    },
+    {
+     "id": "B",
+     "texto": "5"
+    },
+    {
+     "id": "C",
+     "texto": "2"
+    },
+    {
+     "id": "D",
+     "texto": "3"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Transporte del backbone, VPN del CSC VPRN (que representa al PE remoto del cliente) y VPN del cliente final.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Carrier Supporting Carrier",
+   "subtema": "CSC",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "Un customer carrier usa su propia red MPLS y ofrece VPRN. ¿Cuántas etiquetas tiene, como mínimo, un paquete dentro del core del backbone?"
+   }
+  },
+  {
+   "id": "4A0-106-P-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "The backbone carrier does not see the routes of end customers in CSC. Why is this good for scaling?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Its VRF holds only the carrier's infrastructure"
+    },
+    {
+     "id": "B",
+     "texto": "Its VRF is replaced by a single static route"
+    },
+    {
+     "id": "C",
+     "texto": "Its P routers can remove the transport labels"
+    },
+    {
+     "id": "D",
+     "texto": "Its PEs do not need any BGP session to work"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las rutas de los clientes finales van por iBGP entre los PE del customer carrier.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Carrier Supporting Carrier",
+   "subtema": "CSC",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los objetivos públicos del curso y examen Nokia 4A0-106"
+   },
+   "es": {
+    "enunciado": "En CSC, el backbone carrier no ve las rutas de los clientes finales. ¿Por qué ayuda a escalar?",
+    "opciones": {
+     "A": "Su VRF guarda solo la infraestructura del carrier",
+     "B": "Su VRF se reemplaza por una ruta estática",
+     "C": "Sus P pueden quitar las etiquetas de transporte",
+     "D": "Sus PE no necesitan ninguna sesión BGP"
+    }
+   }
+  }
+ ]
+}
