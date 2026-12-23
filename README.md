@@ -76,7 +76,7 @@ Los lanzadores buscan la última versión en cada inicio con `git pull`. Si desc
    - **Modo estudio**: corrige y explica cada pregunta al pulsar Siguiente.
 3. Ajusta la cantidad de preguntas, los minutos, el porcentaje de aprobación y los temas, y pulsa **Comenzar**. Marca **Solo laboratorios** para practicarlos aparte, o **Incluir laboratorios y las de autoevaluación** para mezclarlos en el examen.
 
-![Una pregunta corregida en modo estudio](docs/pregunta.jpg)
+![Una pregunta sobre comunidades BGP corregida en modo estudio](docs/pregunta.jpg)
 
 Durante el examen puedes marcar preguntas, revisar las que faltan y cambiar entre inglés y español. Al final ves el resultado por tema y puedes reintentar solo las falladas.
 
