@@ -42,10 +42,22 @@ El avance y los bancos que cargues quedan en ese celular. En iPhone, la app inst
 
 ## Instalación
 
+**1. Descarga el simulador.** Con Git se actualiza solo en cada inicio:
+
 ```bash
 git clone https://github.com/oscardemaria/simulador-certificaciones.git
 cd simulador-certificaciones
 ```
+
+En Windows, si `git` no está instalado, ejecuta esto en PowerShell, cierra la ventana y abre otra:
+
+```powershell
+winget install --id Git.Git -e --source winget
+```
+
+Git es opcional: también puedes usar **Code → Download ZIP** en la página del repositorio y descomprimirlo.
+
+**2. Inícialo** con el archivo de tu sistema, dentro de la carpeta descargada:
 
 | Sistema | Cómo iniciarlo | Si no tienes Python |
 |---|---|---|
