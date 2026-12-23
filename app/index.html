@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Simulador de exámenes</title>
 <meta name="claude:search" content="Simulador de exámenes de certificación de redes. En la sección Examen se elige un banco por fabricante, el modo examen o entrenamiento, y se responde en una ventana al estilo de un reproductor de exámenes de escritorio. La portada es una topología de red oscura y animada donde cada nodo es un fabricante. Tiene resultados por tema y reintento de falladas. En la sección Cargar bancos se sube un PDF o un JSON de preguntas y queda listo para practicar. Parecido a un VCE player o test engine.">
+<meta name="theme-color" content="#06131b">
+<meta name="apple-mobile-web-app-title" content="Simulador">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -90,6 +95,7 @@ label{display:block}.mute{color:var(--mute)}.small{font-size:14px}
 .top>div,.band>div,.main{max-width:1240px;margin:0 auto;padding-inline:max(3vw,16px)}
 .top>div{display:flex;align-items:stretch;gap:8px 32px;flex-wrap:wrap;min-height:60px}
 nav{display:flex;gap:4px}
+.inst{margin-inline-start:auto;align-self:center;background:none;border-color:#4b93a8;color:var(--luz);font-weight:600}.inst:hover{background:#0f3f50}
 nav a{display:flex;align-items:center;min-height:48px;padding:0 16px;color:#9fb9c4;text-decoration:none;font-weight:600;border-bottom:2px solid transparent;border-top:2px solid transparent}
 nav a:hover{color:#fff}nav a[aria-current]{color:#fff;border-bottom-color:var(--luz)}
 .band{background:radial-gradient(circle at 74% 45%,#0f3f50 0,transparent 46%),var(--abismo);color:#fff}
@@ -164,7 +170,7 @@ summary{cursor:pointer;font-weight:600}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button[aria-pressed=true]{background:var(--blue);color:var(--onb);border-color:var(--blue)}
 #imgModal{cursor:zoom-out}#imgModal img{max-width:100%;max-height:100%;background:#fff}
 @media(max-width:860px){.band>div{grid-template-columns:minmax(0,1fr)}#topo{height:320px}.figs{margin-top:20px}.flow{justify-content:start}.cols{grid-template-columns:minmax(0,1fr)}.cfg{position:static}.cat{max-height:420px}.body.list{grid-template-columns:minmax(0,1fr)}.body.list .content{display:none}.verdict{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.top>div{padding-top:12px;gap:4px 32px}table.t th:nth-child(4),table.t td:has(.meter){display:none}.ex{grid-template-columns:1fr auto;gap:2px 12px}.ex>span:first-child{grid-column:1/-1}.ex>.n:nth-child(2){text-align:left}.title{grid-template-columns:1fr auto}.ttl{display:none}.subbar{grid-template-columns:auto 1fr;padding:8px 12px}.subbar .qn{min-width:0;text-align:right}.subbar .ref{display:block;white-space:normal;overflow-wrap:anywhere}.subbar .lang{grid-column:1;justify-self:start;margin:0}.lnk{grid-column:2;justify-self:end}.content{padding:14px}
+@media(max-width:600px){.top>div{padding-top:12px;gap:4px 8px}.top .logo{width:100%}nav a{padding:0 12px}.inst{padding:0 12px;min-height:38px}table.t th:nth-child(4),table.t td:has(.meter){display:none}.ex{grid-template-columns:1fr auto;gap:2px 12px}.ex>span:first-child{grid-column:1/-1}.ex>.n:nth-child(2){text-align:left}.title{grid-template-columns:1fr auto}.ttl{display:none}.subbar{grid-template-columns:auto 1fr;padding:8px 12px}.subbar .qn{min-width:0;text-align:right}.subbar .ref{display:block;white-space:normal;overflow-wrap:anywhere}.subbar .lang{grid-column:1;justify-self:start;margin:0}.lnk{grid-column:2;justify-self:end}.content{padding:14px}
  .btns,.foot{padding:8px 10px;gap:6px}.btns button,.foot button{flex:1 1 40%;min-width:0;padding:0 8px}.btns .sp{display:none}.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.content{scroll-behavior:smooth}}
 </style>
@@ -176,11 +182,12 @@ summary{cursor:pointer;font-weight:600}
   <header class="top"><div>
     <div class="logo"><svg viewBox="0 0 26 26" fill="none" stroke="#7fdcf0" stroke-width="1.6" aria-hidden="true"><path d="M13 5 5 19h16z"/><g fill="#06131b"><circle cx="13" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="21" cy="19" r="3"/></g></svg> Simulador de exámenes</div>
     <nav aria-label="Secciones"><a href="#examen" data-tab="examen">Examen</a><a href="#cargar" data-tab="cargar">Cargar bancos</a></nav>
+    <button class="inst hide" id="btnInstalar" aria-label="Instalar app">Instalar</button>
   </div></header>
 
   <section id="t-examen">
     <div class="band"><div>
-      <div><h1>Elige un examen y empieza</h1><p id="loadmsg">Cargando la lista de exámenes…</p><dl class="figs" id="figs"></dl></div>
+      <div><h1>Elige un examen y empieza</h1><p id="loadmsg">Cargando la lista de exámenes…</p><p class="small hide" id="offline" role="status"></p><dl class="figs" id="figs"></dl></div>
       <div id="topo" role="group" aria-label="Fabricantes, como nodos de una red"></div>
     </div></div>
     <div class="main"><div class="cols">
@@ -618,6 +625,7 @@ document.addEventListener('click',e=>{
     case'btnEnd':if(S.review)show('res');else endDlg();break;
     case'btnConfirmEnd':finish();break;
     case'btnHelp':dialog('Instrucciones',`<ul style="margin:0;padding-left:20px;display:grid;gap:6px"><li><b>Marcar</b> (tecla M) deja la pregunta señalada para revisarla luego.</li><li><b>Anterior / Siguiente</b> (flechas ← →) o escribe el número en “Pregunta N” y pulsa Enter.</li><li>Responde con las teclas <b>A–F</b> o con el ratón.</li><li><b>Revisar</b> abre la hoja de respuestas: todas, marcadas o sin responder.</li><li>En <b>modo estudio</b>, al pulsar <b>Siguiente</b> (o → / Enter) se corrige tu respuesta y aparece la explicación; vuelve a pulsar para pasar a la siguiente.</li><li><b>Mostrar respuesta</b> solo está disponible en modo estudio y en la revisión final.</li><li><b>Mostrar lista</b> abre el panel lateral con el estado de cada pregunta.</li><li><b>Guardar sesión</b> guarda tu avance en este navegador, incluido el tiempo restante.</li><li>Haz clic en una imagen para ampliarla. Los botones + y − cambian el tamaño del texto.</li></ul>`);break;
+    case'btnInstalar':instalar();break;
     case'dlgX':closeDlg();break;
     case'btnRetry':{const ids=summary().rows.filter(x=>x.g!==1).map(x=>x.q.id),k=ids.length/S.ids.length;start(ids,{modo:S.modo,min:S.min?Math.max(1,Math.ceil(S.min*k)):0,aprob:S.aprob});break}
     case'btnRevAll':S.review=true;S.i=0;S.filter=null;show('exam');break;
@@ -654,6 +662,25 @@ addEventListener('drop',e=>{if(!tieneArchivo(e))return;e.preventDefault();$('#dr
 const SAMPLE={formato:'simulador-examenes/v1',examen:{codigo:'DEMO',titulo:'Banco de ejemplo',puntajeAprobacion:80,tiempoMinutos:10},preguntas:[
   {id:'DEMO-1',tipo:'unica',enunciado:'Which protocol uses a 20-bit label?',opciones:[{id:'A',texto:'MPLS'},{id:'B',texto:'OSPF'},{id:'C',texto:'BGP'}],correctas:['A'],explicacion:'MPLS labels are 20 bits.',tema:'VPN'},
   {id:'DEMO-2',tipo:'multiple',enunciado:'Which two are link-state protocols? (Choose two.)',opciones:[{id:'A',texto:'OSPF'},{id:'B',texto:'IS-IS'},{id:'C',texto:'RIP'},{id:'D',texto:'EIGRP'}],correctas:['A','B'],seleccionesRequeridas:2,tema:'Routing'}]};
+
+/* ---------- app instalable y uso sin conexión ---------- */
+/* solo en una dirección https propia: dentro de Claude o en el servidor local no hace falta */
+const instalada=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+let avisoInst=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();avisoInst=e});
+addEventListener('appinstalled',()=>$('#btnInstalar').classList.add('hide'));
+async function instalar(){
+  if(avisoInst){const p=avisoInst;avisoInst=null;p.prompt();return}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+  dialog('Instalar en el celular',(ios?'<ol class="steps"><li>Toca <b>Compartir</b> en el navegador. Si no lo ves, está en el menú <b>⋯</b>.</li><li>Elige <b>Agregar a inicio</b>.</li><li>Confirma con <b>Agregar</b>.</li></ol>'
+    :'<ol class="steps"><li>Abre el menú <b>⋮</b> del navegador.</li><li>Elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li><li>Confirma con <b>Instalar</b>.</li></ol>')
+    +'<p class="small mute" style="margin:0">Queda con su ícono y funciona sin conexión.</p>')}
+if('serviceWorker'in navigator&&location.protocol==='https:'&&!window.claude){
+  $('#btnInstalar').classList.toggle('hide',instalada);
+  navigator.serviceWorker.addEventListener('message',e=>{const{listos,total}=e.data||{};if(!total)return;$('#offline').classList.remove('hide');
+    $('#offline').textContent=listos===total?'✓ Lista para usar sin conexión.':`Sin conexión puedes usar ${listos} de ${total} exámenes.`});
+  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage('sincronizar')).catch(()=>{});
+}
 
 /* ---------- arranque ---------- */
 /* si se publica una versión nueva con la página abierta, se conserva lo pegado (el examen en curso ya se autoguarda) */

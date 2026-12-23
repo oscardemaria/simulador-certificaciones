@@ -15,7 +15,7 @@
   "id": "300-410-P",
   "ruta": "bancos/300-410-P/",
   "titulo": "ENARSI 300-410 (banco propio según el temario oficial)",
-  "preguntas": 74
+  "preguntas": 338
  },
  {
   "id": "350-501-v1.1",
@@ -39,13 +39,13 @@
   "id": "NSE7_FSN_AR-7.6",
   "ruta": "bancos/NSE7_FSN_AR-7.6/",
   "titulo": "NSE 7 - Secure Networking 7.6 Architect (banco propio según el temario)",
-  "preguntas": 92
+  "preguntas": 167
  },
  {
   "id": "FCP_FMG_AD-7.6",
   "ruta": "bancos/FCP_FMG_AD-7.6/",
   "titulo": "Fortinet FCP - FortiManager Administrator (banco propio)",
-  "preguntas": 47
+  "preguntas": 88
  },
  {
   "id": "JN0-106",

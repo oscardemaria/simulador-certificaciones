@@ -1,8 +1,10 @@
 # Simulador de exámenes
 
-Simulador de exámenes de certificación que se usa en el navegador. Trae 17 bancos con 1790 preguntas originales sobre temarios de Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik y Ubiquiti, todas con explicación y versión en español. También permite cargar los tuyos desde un PDF o un JSON.
+Simulador de exámenes de certificación que se usa en el navegador. Trae 17 bancos con 2170 preguntas originales sobre temarios de Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik y Ubiquiti, todas con explicación y versión en español. También permite cargar los tuyos desde un PDF o un JSON.
 
-Funciona en Windows, macOS y Linux. Solo necesita Python 3.8 o superior, sin instalar paquetes.
+**Úsalo en el navegador o instálalo en el celular: [oscardemaria.github.io/simulador-certificaciones](https://oscardemaria.github.io/simulador-certificaciones/)**
+
+También puedes correrlo en tu equipo con Windows, macOS o Linux. Solo necesita Python 3.8 o superior, sin instalar paquetes.
 
 ![Pantalla para elegir un examen](docs/examen.jpg)
 
@@ -13,6 +15,7 @@ Funciona en Windows, macOS y Linux. Solo necesita Python 3.8 o superior, sin ins
 - **Resultado por tema.** Muestra qué temas repasar y permite reintentar solo las falladas.
 - **Carga de bancos propios.** Lee un PDF o un JSON en el navegador y muestra las preguntas antes de guardarlas.
 - **Inglés y español**, con cambio en cualquier pregunta.
+- **App para el celular.** Se instala desde el navegador, con su ícono, y funciona sin conexión.
 - **Tema claro u oscuro**, según la configuración de tu sistema, en computadora y celular.
 
 | Resultado del examen | Revisión de un PDF cargado |
@@ -21,7 +24,20 @@ Funciona en Windows, macOS y Linux. Solo necesita Python 3.8 o superior, sin ins
 | **Tema oscuro** | **En el celular** |
 | ![Portada en tema oscuro](docs/oscuro.jpg) | ![Portada y pregunta en el celular](docs/celular.jpg) |
 
-**Ir a:** [Instalación](#instalación) · [Uso](#uso) · [Cargar tus bancos](#cargar-tus-bancos) · [Formato JSON](#formato-json) · [Bancos incluidos](#bancos-incluidos) · [Servidor](#instalarlo-en-un-servidor)
+**Ir a:** [Celular](#en-el-celular) · [Instalación](#instalación) · [Uso](#uso) · [Cargar tus bancos](#cargar-tus-bancos) · [Formato JSON](#formato-json) · [Bancos incluidos](#bancos-incluidos) · [Servidor](#instalarlo-en-un-servidor)
+
+## En el celular
+
+Abre [oscardemaria.github.io/simulador-certificaciones](https://oscardemaria.github.io/simulador-certificaciones/) y toca **Instalar**.
+
+| Celular | Si el navegador no muestra el aviso de instalación |
+|---|---|
+| Android | Menú **⋮** → **Instalar app** o **Agregar a la pantalla principal** |
+| iPhone | **Compartir** → **Agregar a inicio** |
+
+Espera a ver "Lista para usar sin conexión" en la portada. Desde ahí todos los exámenes funcionan sin internet, y se actualizan solos cuando vuelve la conexión.
+
+El avance y los bancos que cargues quedan en ese celular. En iPhone, la app instalada guarda sus datos aparte de los de Safari: carga tus bancos desde la app.
 
 ## Instalación
 
@@ -186,6 +202,10 @@ En [`guias/`](guias) hay dos guías en PDF, con tablas de repaso y las preguntas
 ## Colaborar
 
 Puedes proponer preguntas nuevas o correcciones con un *pull request*. Solo se aceptan preguntas propias: nada copiado de exámenes reales, de volcados (*dumps*) ni de material con derechos de autor.
+
+## Publicación de la app web
+
+Cada cambio en `app/` que llega a `main` se publica en GitHub Pages con `.github/workflows/pages.yml`. En una copia del repositorio, actívalo una vez en **Settings → Pages → Source: GitHub Actions**.
 
 ## Aviso
 

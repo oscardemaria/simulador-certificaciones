@@ -96,7 +96,7 @@
     },
     {
      "id": "B",
-     "texto": "In small or medium campuses where separate core and distribution layers are not cost-justified"
+     "texto": "In campuses too small to justify separate core and distribution"
     },
     {
      "id": "C",
@@ -111,7 +111,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El núcleo colapsado combina núcleo y distribución; es ideal para sitios pequeños/medianos. Con muchos bloques de distribución conviene un núcleo dedicado.",
+   "explicacion": "El núcleo colapsado combina núcleo y distribución; es ideal para sitios pequeños/medianos. Con muchos bloques de distribución conviene un núcleo dedicado. Respuesta completa: En campus pequeños o medianos donde separar núcleo y distribución no se justifica por costo.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Architecture",
@@ -124,7 +124,7 @@
     "enunciado": "¿Cuándo es más apropiado un diseño de núcleo colapsado (dos niveles)?",
     "opciones": {
      "A": "Solo cuando se despliega SD-Access",
-     "B": "En campus pequeños o medianos donde separar núcleo y distribución no se justifica por costo",
+     "B": "En campus donde no se justifica separar núcleo y distribución",
      "C": "Solo en centros de datos con VXLAN",
      "D": "En campus muy grandes con muchos bloques de distribución"
     }
@@ -143,7 +143,7 @@
     },
     {
      "id": "B",
-     "texto": "Every leaf connects to every spine, giving predictable equal-cost paths between any two leaves"
+     "texto": "Every leaf connects to every spine, with equal-cost paths"
     },
     {
      "id": "C",
@@ -158,7 +158,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En spine-leaf cada leaf se conecta a todos los spines y no se conectan spines entre sí; cualquier par de leaves está a dos saltos con ECMP.",
+   "explicacion": "En spine-leaf cada leaf se conecta a todos los spines y no se conectan spines entre sí; cualquier par de leaves está a dos saltos con ECMP. Respuesta completa: Cada leaf se conecta a cada spine, dando caminos de igual costo y predecibles entre dos leaf cualesquiera.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Architecture",
@@ -171,7 +171,7 @@
     "enunciado": "¿Qué afirmación describe un diseño spine-and-leaf (fabric)?",
     "opciones": {
      "A": "Cada leaf se conecta a un solo spine por simplicidad",
-     "B": "Cada leaf se conecta a cada spine, dando caminos de igual costo y predecibles entre dos leaf cualesquiera",
+     "B": "Cada leaf se conecta a todos los spine, con caminos de igual costo",
      "C": "Los spine se conectan entre sí en malla completa",
      "D": "Depende de spanning tree para bloquear enlaces redundantes"
     }
@@ -190,7 +190,7 @@
     },
     {
      "id": "B",
-     "texto": "SSO (Stateful Switchover)"
+     "texto": "SSO"
     },
     {
      "id": "C",
@@ -205,7 +205,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "SSO sincroniza el estado entre supervisores; combinado con NSF, el reenvío continúa durante la conmutación.",
+   "explicacion": "SSO sincroniza el estado entre supervisores; combinado con NSF, el reenvío continúa durante la conmutación. Respuesta completa: SSO (Stateful Switchover).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Architecture",
@@ -374,14 +374,14 @@
     },
     {
      "id": "D",
-     "texto": "Internet transports do not provide end-to-end SLA guarantees, so SD-WAN must measure and steer traffic"
+     "texto": "SD-WAN cannot rely on an SLA from Internet links"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "SD-WAN puede usar MPLS, Internet y LTE con IPsec; como Internet no garantiza SLA, usa BFD/sondeos y políticas de aplicación para elegir camino.",
+   "explicacion": "SD-WAN puede usar MPLS, Internet y LTE con IPsec; como Internet no garantiza SLA, usa BFD/sondeos y políticas de aplicación para elegir camino. Respuesta completa: Los transportes de Internet no garantizan SLA de extremo a extremo, así que SD-WAN debe medir y dirigir el tráfico.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Architecture",
@@ -396,7 +396,7 @@
      "A": "SD-WAN no admite cifrado",
      "B": "SD-WAN requiere un solo transporte por sitio",
      "C": "SD-WAN no puede usar circuitos MPLS",
-     "D": "Los transportes de Internet no garantizan SLA de extremo a extremo, así que SD-WAN debe medir y dirigir el tráfico"
+     "D": "SD-WAN no tiene un SLA garantizado en Internet"
     }
    }
   },
@@ -589,7 +589,7 @@
     },
     {
      "id": "B",
-     "texto": "A strict-priority queue (LLQ) for voice, policed to 20% during congestion"
+     "texto": "A strict-priority queue policed to 20% in congestion"
     },
     {
      "id": "C",
@@ -604,7 +604,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "'priority' crea una cola LLQ de prioridad estricta con un policer implícito durante la congestión, para no ahogar otras clases.",
+   "explicacion": "'priority' crea una cola LLQ de prioridad estricta con un policer implícito durante la congestión, para no ahogar otras clases. Respuesta completa: Una cola de prioridad estricta (LLQ) para voz, limitada al 20 % durante la congestión.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Architecture",
@@ -617,7 +617,7 @@
     "enunciado": "Un policy-map contiene 'class VOICE / priority percent 20'. ¿Qué aporta esta configuración?",
     "opciones": {
      "A": "Una garantía mínima del 20 % sin prioridad",
-     "B": "Una cola de prioridad estricta (LLQ) para voz, limitada al 20 % durante la congestión",
+     "B": "Una cola de prioridad limitada al 20 % en congestión",
      "C": "Marcar los paquetes de voz con DSCP 20",
      "D": "Limitar (shaping) todo el tráfico al 20 % de la interfaz"
     }
@@ -673,7 +673,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Policing drops or re-marks excess traffic; shaping buffers excess traffic and delays it"
+     "texto": "Policing drops excess traffic; shaping buffers it"
     },
     {
      "id": "B",
@@ -692,7 +692,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El policing descarta o remarca lo que excede (entrada o salida); el shaping lo encola y suaviza la tasa (solo salida), con mayor latencia.",
+   "explicacion": "El policing descarta o remarca lo que excede (entrada o salida); el shaping lo encola y suaviza la tasa (solo salida), con mayor latencia. Respuesta completa: Policing descarta o remarca el exceso; shaping lo almacena en búfer y lo retrasa.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Architecture",
@@ -704,7 +704,7 @@
    "es": {
     "enunciado": "¿Cuál es la principal diferencia entre policing y shaping?",
     "opciones": {
-     "A": "Policing descarta o remarca el exceso; shaping lo almacena en búfer y lo retrasa",
+     "A": "Policing descarta el exceso; shaping lo almacena",
      "B": "Shaping descarta el exceso; policing lo almacena",
      "C": "Ambos almacenan tráfico pero en interfaces distintas",
      "D": "En Cisco, policing solo se aplica al tráfico entrante"
@@ -775,7 +775,7 @@
     },
     {
      "id": "C",
-     "texto": "As close to the source as possible, at the trust boundary"
+     "texto": "As close to the source as possible"
     },
     {
      "id": "D",
@@ -786,7 +786,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Se clasifica y marca lo más cerca del origen (frontera de confianza, por ejemplo en el switch de acceso o el teléfono IP).",
+   "explicacion": "Se clasifica y marca lo más cerca del origen (frontera de confianza, por ejemplo en el switch de acceso o el teléfono IP). Respuesta completa: Lo más cerca posible del origen, en el límite de confianza.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Architecture",
@@ -800,7 +800,7 @@
     "opciones": {
      "A": "En el host de destino",
      "B": "Solo en la capa de núcleo",
-     "C": "Lo más cerca posible del origen, en el límite de confianza",
+     "C": "Lo más cerca posible del origen",
      "D": "Solo en el borde WAN"
     }
    }
@@ -873,14 +873,14 @@
     },
     {
      "id": "D",
-     "texto": "It switches frames between virtual machine vNICs and the physical uplinks"
+     "texto": "It connects the VMs to the physical uplinks"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El switch virtual conecta las vNIC y las vincula a NIC físicas, con VLAN y políticas.",
+   "explicacion": "El switch virtual conecta las vNIC y las vincula a NIC físicas, con VLAN y políticas. Respuesta completa: Conmuta tramas entre las vNIC de las máquinas virtuales y los enlaces físicos.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Virtualization",
@@ -895,7 +895,7 @@
      "A": "Provee almacenamiento a las VM",
      "B": "Reemplaza al switch de acceso físico",
      "C": "Ejecuta los sistemas operativos de las VM",
-     "D": "Conmuta tramas entre las vNIC de las máquinas virtuales y los enlaces físicos"
+     "D": "Conecta las VM con los enlaces físicos"
     }
    }
   },
@@ -916,7 +916,7 @@
     },
     {
      "id": "C",
-     "texto": "It creates separate routing tables on one router without requiring MPLS"
+     "texto": "It keeps separate routing tables without MPLS"
     },
     {
      "id": "D",
@@ -927,7 +927,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "VRF-Lite separa tablas de enrutamiento en un mismo equipo; las interfaces se asignan a cada VRF. No requiere MPLS ni MP-BGP.",
+   "explicacion": "VRF-Lite separa tablas de enrutamiento en un mismo equipo; las interfaces se asignan a cada VRF. No requiere MPLS ni MP-BGP. Respuesta completa: Crea tablas de enrutamiento separadas en un router sin necesidad de MPLS.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Virtualization",
@@ -941,7 +941,7 @@
     "opciones": {
      "A": "Solo funciona con IPv6",
      "B": "Comparte una sola tabla de enrutamiento entre clientes",
-     "C": "Crea tablas de enrutamiento separadas en un router sin necesidad de MPLS",
+     "C": "Mantiene tablas de rutas separadas sin MPLS",
      "D": "Requiere MP-BGP para funcionar"
     }
    }
@@ -1043,7 +1043,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "GRE can carry multicast and routing protocols, while IPsec provides encryption"
+     "texto": "GRE carries multicast and IPsec adds encryption"
     },
     {
      "id": "B",
@@ -1062,7 +1062,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "GRE encapsula multicast/broadcast (por ejemplo OSPF), pero no cifra. IPsec cifra; GRE over IPsec combina ambas.",
+   "explicacion": "GRE encapsula multicast/broadcast (por ejemplo OSPF), pero no cifra. IPsec cifra; GRE over IPsec combina ambas. Respuesta completa: GRE puede transportar multicast y protocolos de enrutamiento, e IPsec aporta el cifrado.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Virtualization",
@@ -1074,7 +1074,7 @@
    "es": {
     "enunciado": "¿Por qué se suele combinar GRE con IPsec?",
     "opciones": {
-     "A": "GRE puede transportar multicast y protocolos de enrutamiento, e IPsec aporta el cifrado",
+     "A": "GRE transporta multicast e IPsec aporta el cifrado",
      "B": "IPsec puede transportar multicast pero GRE no",
      "C": "IPsec necesita GRE para establecer IKE",
      "D": "GRE aporta cifrado e IPsec el túnel"
@@ -1094,7 +1094,7 @@
     },
     {
      "id": "B",
-     "texto": "The tunnel destination is learned through the tunnel itself"
+     "texto": "The destination is learned via the tunnel"
     },
     {
      "id": "C",
@@ -1109,7 +1109,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Si la ruta hacia el destino del túnel se aprende por el propio túnel, se produce enrutamiento recursivo y el túnel cae.",
+   "explicacion": "Si la ruta hacia el destino del túnel se aprende por el propio túnel, se produce enrutamiento recursivo y el túnel cae. Respuesta completa: El destino del túnel se aprende a través del propio túnel.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Virtualization",
@@ -1122,7 +1122,7 @@
     "enunciado": "Una interfaz de túnel GRE oscila con el mensaje 'recursive routing'. ¿Cuál es la causa?",
     "opciones": {
      "A": "El origen del túnel es una loopback",
-     "B": "El destino del túnel se aprende a través del propio túnel",
+     "B": "El destino se aprende por el propio túnel",
      "C": "La clave del túnel no coincide",
      "D": "El MTU del túnel es demasiado grande"
     }
@@ -1178,7 +1178,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "The routing locator: the IP address of the tunnel router where an endpoint is reachable"
+     "texto": "The IP locator of a tunnel router"
     },
     {
      "id": "B",
@@ -1197,7 +1197,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "LISP separa identidad (EID) de ubicación (RLOC, la IP del xTR).",
+   "explicacion": "LISP separa identidad (EID) de ubicación (RLOC, la IP del xTR). Respuesta completa: El localizador de enrutamiento: la IP del router de túnel donde se alcanza un endpoint.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Virtualization",
@@ -1209,7 +1209,7 @@
    "es": {
     "enunciado": "En LISP, ¿qué es un RLOC?",
     "opciones": {
-     "A": "El localizador de enrutamiento: la IP del router de túnel donde se alcanza un endpoint",
+     "A": "La IP que localiza al router de túnel",
      "B": "Un ID de segmento VXLAN",
      "C": "El identificador de endpoint de un host",
      "D": "La base de datos del map-server"
@@ -1352,7 +1352,7 @@
     },
     {
      "id": "B",
-     "texto": "It encapsulates and decapsulates VXLAN traffic"
+     "texto": "It encapsulates VXLAN traffic"
     },
     {
      "id": "C",
@@ -1367,7 +1367,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El VTEP (VXLAN Tunnel Endpoint) encapsula las tramas L2 en UDP/IP y las desencapsula en el destino.",
+   "explicacion": "El VTEP (VXLAN Tunnel Endpoint) encapsula las tramas L2 en UDP/IP y las desencapsula en el destino. Respuesta completa: Encapsula y desencapsula el tráfico VXLAN.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Virtualization",
@@ -1380,7 +1380,7 @@
     "enunciado": "¿Cuál es la función de un VTEP?",
     "opciones": {
      "A": "Provee NTP a la fabric",
-     "B": "Encapsula y desencapsula el tráfico VXLAN",
+     "B": "Encapsula el tráfico VXLAN",
      "C": "Distribuye rutas OMP",
      "D": "Asigna SGT a los endpoints"
     }
@@ -1399,7 +1399,7 @@
     },
     {
      "id": "B",
-     "texto": "Frames in the native VLAN are sent untagged unless 'vlan dot1q tag native' is configured"
+     "texto": "Frames in the native VLAN are sent untagged by default"
     },
     {
      "id": "C",
@@ -1414,7 +1414,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Por defecto la VLAN nativa viaja sin etiqueta; 'vlan dot1q tag native' obliga a etiquetarla, mitigando double tagging.",
+   "explicacion": "Por defecto la VLAN nativa viaja sin etiqueta; 'vlan dot1q tag native' obliga a etiquetarla, mitigando double tagging. Respuesta completa: Las tramas de la VLAN nativa se envían sin etiqueta salvo que se configure 'vlan dot1q tag native'.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -1427,7 +1427,7 @@
     "enunciado": "¿Qué afirmación sobre la VLAN nativa 802.1Q en un trunk es correcta?",
     "opciones": {
      "A": "Las tramas de la VLAN nativa llevan una etiqueta de 12 bits en cero",
-     "B": "Las tramas de la VLAN nativa se envían sin etiqueta salvo que se configure 'vlan dot1q tag native'",
+     "B": "Las tramas de la VLAN nativa van sin etiqueta por defecto",
      "C": "Los switches Cisco no admiten VLAN nativa",
      "D": "La VLAN nativa siempre debe ser la VLAN 1"
     }
@@ -1542,14 +1542,14 @@
     },
     {
      "id": "D",
-     "texto": "It interacts with other regions and carries BPDUs for the region"
+     "texto": "It carries the BPDUs of the MST region"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La instancia 0 (IST) envía los BPDU de MST y representa a la región ante el resto (CST). Las VLAN no mapeadas quedan en la IST.",
+   "explicacion": "La instancia 0 (IST) envía los BPDU de MST y representa a la región ante el resto (CST). Las VLAN no mapeadas quedan en la IST. Respuesta completa: Interactúa con otras regiones y transporta los BPDU de la región.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -1564,7 +1564,7 @@
      "A": "Se usa solo para la VLAN 1",
      "B": "Desactiva spanning tree en las VLAN no asignadas",
      "C": "Reemplaza el CST por PVST+",
-     "D": "Interactúa con otras regiones y transporta los BPDU de la región"
+     "D": "Transporta los BPDU de la región"
     }
    }
   },
@@ -1643,14 +1643,14 @@
     },
     {
      "id": "D",
-     "texto": "Point-to-point link between switches running in full duplex"
+     "texto": "Full-duplex point-to-point link"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El handshake proposal/agreement funciona en enlaces point-to-point (full dúplex). En enlaces compartidos RSTP vuelve a los timers.",
+   "explicacion": "El handshake proposal/agreement funciona en enlaces point-to-point (full dúplex). En enlaces compartidos RSTP vuelve a los timers. Respuesta completa: Enlace punto a punto entre switches en full dúplex.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -1665,7 +1665,7 @@
      "A": "Un puerto con BPDU filter habilitado",
      "B": "Cualquier puerto conectado a un hub",
      "C": "Enlace compartido half dúplex",
-     "D": "Enlace punto a punto entre switches en full dúplex"
+     "D": "Enlace punto a punto full dúplex"
     }
    }
   },
@@ -1686,7 +1686,7 @@
     },
     {
      "id": "C",
-     "texto": "PortFast ports stop sending BPDUs; if a BPDU is received, the port loses PortFast status"
+     "texto": "PortFast ports stop sending BPDUs, unless they receive one"
     },
     {
      "id": "D",
@@ -1697,7 +1697,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Aplicado globalmente, BPDU filter no envía BPDUs en puertos PortFast, pero si recibe uno el puerto pierde PortFast y participa en STP. En interfaz ignora BPDUs por completo (riesgoso).",
+   "explicacion": "Aplicado globalmente, BPDU filter no envía BPDUs en puertos PortFast, pero si recibe uno el puerto pierde PortFast y participa en STP. En interfaz ignora BPDUs por completo (riesgoso). Respuesta completa: Los puertos PortFast dejan de enviar BPDU; si reciben uno, pierden el estado PortFast.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -1711,7 +1711,7 @@
     "opciones": {
      "A": "Filtra BPDU solo en trunks",
      "B": "Todos los puertos dejan de procesar BPDU para siempre",
-     "C": "Los puertos PortFast dejan de enviar BPDU; si reciben uno, pierden el estado PortFast",
+     "C": "Los puertos PortFast dejan de enviar BPDU, salvo que reciban uno",
      "D": "Los puertos PortFast quedan err-disabled al recibir un BPDU"
     }
    }
@@ -1825,7 +1825,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "K1 and K3 (bandwidth and delay)"
+     "texto": "K1 and K3"
     },
     {
      "id": "B",
@@ -1844,7 +1844,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Por defecto K1=1, K3=1 y K2=K4=K5=0: la métrica usa ancho de banda mínimo y retardo acumulado.",
+   "explicacion": "Por defecto K1=1, K3=1 y K2=K4=K5=0: la métrica usa ancho de banda mínimo y retardo acumulado. Respuesta completa: K1 y K3 (ancho de banda y retardo).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -1856,7 +1856,7 @@
    "es": {
     "enunciado": "¿Qué valores K usa EIGRP por defecto en la métrica compuesta?",
     "opciones": {
-     "A": "K1 y K3 (ancho de banda y retardo)",
+     "A": "K1 y K3",
      "B": "K1, K2 y K3",
      "C": "Los cinco valores K",
      "D": "K2 y K4"
@@ -2054,14 +2054,14 @@
     },
     {
      "id": "D",
-     "texto": "It runs per link and uses link-local addresses for neighbor communication"
+     "texto": "It forms neighbors with link-local addresses"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "OSPFv3 se habilita por interfaz, usa link-local y con address families puede transportar también IPv4.",
+   "explicacion": "OSPFv3 se habilita por interfaz, usa link-local y con address families puede transportar también IPv4. Respuesta completa: Funciona por enlace y usa direcciones link-local para comunicarse con los vecinos.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -2076,7 +2076,7 @@
      "A": "Solo admite IPv6 y nunca IPv4",
      "B": "Requiere un /64 en las loopback",
      "C": "Usa sentencias network dentro del proceso del router",
-     "D": "Funciona por enlace y usa direcciones link-local para comunicarse con los vecinos"
+     "D": "Forma vecinos con direcciones link-local"
     }
    }
   },
@@ -2242,14 +2242,14 @@
     },
     {
      "id": "D",
-     "texto": "neighbor x.x.x.x ebgp-multihop 2 and neighbor x.x.x.x update-source Loopback0"
+     "texto": "neighbor x.x.x.x ebgp-multihop 2 plus update-source"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "eBGP usa TTL 1 por defecto; con loopbacks se necesita ebgp-multihop (o disable-connected-check si son adyacentes) y update-source.",
+   "explicacion": "eBGP usa TTL 1 por defecto; con loopbacks se necesita ebgp-multihop (o disable-connected-check si son adyacentes) y update-source. Respuesta completa: neighbor x.x.x.x ebgp-multihop 2 y neighbor x.x.x.x update-source Loopback0.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -2261,7 +2261,7 @@
    "es": {
     "enunciado": "¿Qué configuración de vecino eBGP se necesita al establecer la sesión entre loopbacks a dos saltos de distancia?",
     "opciones": {
-     "D": "neighbor x.x.x.x ebgp-multihop 2 y neighbor x.x.x.x update-source Loopback0"
+     "D": "neighbor x.x.x.x ebgp-multihop 2 más update-source"
     }
    }
   },
@@ -2282,7 +2282,7 @@
     },
     {
      "id": "C",
-     "texto": "To forward packets based on criteria such as source address instead of only the destination"
+     "texto": "To forward packets by criteria such as source"
     },
     {
      "id": "D",
@@ -2293,7 +2293,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "PBR aplica un route-map en la interfaz de entrada para fijar el siguiente salto según origen, protocolo, etc.",
+   "explicacion": "PBR aplica un route-map en la interfaz de entrada para fijar el siguiente salto según origen, protocolo, etc. Respuesta completa: Para reenviar paquetes según criterios como la dirección de origen y no solo el destino.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -2307,7 +2307,7 @@
     "opciones": {
      "A": "Para redistribuir rutas entre protocolos",
      "B": "Para sumarizar rutas",
-     "C": "Para reenviar paquetes según criterios como la dirección de origen y no solo el destino",
+     "C": "Para reenviar según criterios como el origen",
      "D": "Para filtrar actualizaciones de enrutamiento"
     }
    }
@@ -2325,7 +2325,7 @@
     },
     {
      "id": "B",
-     "texto": "On the ingress interface with 'ip policy route-map'"
+     "texto": "On the ingress interface"
     },
     {
      "id": "C",
@@ -2340,7 +2340,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "PBR se aplica a los paquetes entrantes con 'ip policy route-map <nombre>' en la interfaz. Para el tráfico del propio router se usa 'ip local policy'.",
+   "explicacion": "PBR se aplica a los paquetes entrantes con 'ip policy route-map <nombre>' en la interfaz. Para el tráfico del propio router se usa 'ip local policy'. Respuesta completa: En la interfaz de entrada con 'ip policy route-map'.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -2353,7 +2353,7 @@
     "enunciado": "¿Dónde debe aplicarse un route-map de PBR?",
     "opciones": {
      "A": "Globalmente con 'ip route-map'",
-     "B": "En la interfaz de entrada con 'ip policy route-map'",
+     "B": "En la interfaz de entrada",
      "C": "En la interfaz de salida",
      "D": "Dentro del proceso del protocolo de enrutamiento"
     }
@@ -2372,7 +2372,7 @@
     },
     {
      "id": "B",
-     "texto": "PTP (IEEE 1588) provides sub-microsecond accuracy using hardware timestamping; NTP is typically accurate to milliseconds"
+     "texto": "PTP is more precise than NTP"
     },
     {
      "id": "C",
@@ -2387,7 +2387,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "PTP logra precisión de sub-microsegundos con timestamping por hardware (industria, audio/video, 5G). NTP llega a milisegundos.",
+   "explicacion": "PTP logra precisión de sub-microsegundos con timestamping por hardware (industria, audio/video, 5G). NTP llega a milisegundos. Respuesta completa: PTP (IEEE 1588) logra precisión submicrosegundo con marcas de tiempo por hardware; NTP suele ser preciso a milisegundos.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -2400,7 +2400,7 @@
     "enunciado": "¿Cuál es la principal diferencia entre NTP y PTP?",
     "opciones": {
      "A": "NTP usa solo multicast de capa 2",
-     "B": "PTP (IEEE 1588) logra precisión submicrosegundo con marcas de tiempo por hardware; NTP suele ser preciso a milisegundos",
+     "B": "PTP es más preciso que NTP",
      "C": "PTP solo funciona por Internet",
      "D": "NTP es más preciso que PTP"
     }
@@ -2738,7 +2738,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "To forward multicast only to ports that have interested receivers"
+     "texto": "To send multicast only to interested ports"
     },
     {
      "id": "B",
@@ -2757,7 +2757,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "IGMP snooping escucha los joins/leaves y limita el multicast a los puertos con receptores, en lugar de inundar la VLAN.",
+   "explicacion": "IGMP snooping escucha los joins/leaves y limita el multicast a los puertos con receptores, en lugar de inundar la VLAN. Respuesta completa: Reenviar multicast solo a los puertos con receptores interesados.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -2769,7 +2769,7 @@
    "es": {
     "enunciado": "¿Cuál es la finalidad de IGMP snooping en un switch?",
     "opciones": {
-     "A": "Reenviar multicast solo a los puertos con receptores interesados",
+     "A": "Limitar el multicast a los interesados",
      "B": "Traducir IGMP a MLD",
      "C": "Elegir el rendezvous point",
      "D": "Enrutar multicast entre VLAN"
@@ -2873,7 +2873,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "It enables NAT for traffic matched by the route-map"
+     "texto": "It can vary by outgoing interface"
     },
     {
      "id": "B",
@@ -2885,7 +2885,7 @@
     },
     {
      "id": "D",
-     "texto": "It allows different translations depending on the outgoing interface or next hop"
+     "texto": "It matches traffic by route-map"
     },
     {
      "id": "E",
@@ -2897,7 +2897,7 @@
     "D"
    ],
    "seleccionesRequeridas": 2,
-   "explicacion": "Con route-map, NAT puede elegir la traducción según interfaz de salida/siguiente salto (útil con dos ISP).",
+   "explicacion": "Con route-map, NAT puede elegir la traducción según interfaz de salida/siguiente salto (útil con dos ISP). Respuesta completa: Permite traducciones distintas según la interfaz de salida o el siguiente salto; Habilita NAT para el tráfico que coincide con el route-map.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -2909,10 +2909,10 @@
    "es": {
     "enunciado": "¿Qué dos afirmaciones sobre el comando ip nat inside source con la palabra clave route-map son correctas? (Elige dos.)",
     "opciones": {
-     "A": "Habilita NAT para el tráfico que coincide con el route-map",
+     "A": "Puede variar según la interfaz de salida",
      "B": "Solo se usa para NAT estático",
      "C": "Requiere una VRF",
-     "D": "Permite traducciones distintas según la interfaz de salida o el siguiente salto",
+     "D": "Selecciona el tráfico con el route-map",
      "E": "Desactiva PAT"
     }
    }
@@ -2926,7 +2926,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "They can consume high CPU and impact device operation"
+     "texto": "They can overload the CPU of the device"
     },
     {
      "id": "B",
@@ -2945,7 +2945,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Los debug consumen CPU; se recomienda filtrarlos (ACL, condicional), enviar a buffer y desactivarlos ('undebug all') al terminar.",
+   "explicacion": "Los debug consumen CPU; se recomienda filtrarlos (ACL, condicional), enviar a buffer y desactivarlos ('undebug all') al terminar. Respuesta completa: Pueden consumir mucha CPU y afectar el funcionamiento del equipo.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Assurance",
@@ -2957,7 +2957,7 @@
    "es": {
     "enunciado": "¿Por qué deben usarse con cuidado los comandos 'debug' en un router de producción?",
     "opciones": {
-     "A": "Pueden consumir mucha CPU y afectar el funcionamiento del equipo",
+     "A": "Pueden sobrecargar la CPU del equipo",
      "B": "Solo están disponibles en ROMMON",
      "C": "Borran la configuración en ejecución",
      "D": "Desactivan el logging"
@@ -2981,7 +2981,7 @@
     },
     {
      "id": "C",
-     "texto": "debug ip packet <acl> with an ACL matching the host"
+     "texto": "debug ip packet with a host ACL"
     },
     {
      "id": "D",
@@ -2992,7 +2992,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "'debug ip packet <número-ACL>' limita la salida a lo que coincide con la ACL (y requiere que el tráfico sea process-switched).",
+   "explicacion": "'debug ip packet <número-ACL>' limita la salida a lo que coincide con la ACL (y requiere que el tráfico sea process-switched). Respuesta completa: debug ip packet <acl> con una ACL que coincida con el host.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Assurance",
@@ -3004,7 +3004,7 @@
    "es": {
     "enunciado": "¿Qué comando limita la salida de debug al tráfico de un host específico?",
     "opciones": {
-     "C": "debug ip packet <acl> con una ACL que coincida con el host"
+     "C": "debug ip packet con una ACL del host"
     }
    }
   },
@@ -3146,7 +3146,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "A dedicated VLAN configured with the remote-span command and carried on trunks between switches"
+     "texto": "A remote-span VLAN carried on the trunks"
     },
     {
      "id": "B",
@@ -3165,7 +3165,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "RSPAN usa una VLAN marcada 'remote-span' que transporta el tráfico copiado entre switches.",
+   "explicacion": "RSPAN usa una VLAN marcada 'remote-span' que transporta el tráfico copiado entre switches. Respuesta completa: Una VLAN dedicada configurada con el comando remote-span y transportada por los trunks entre switches.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Assurance",
@@ -3177,7 +3177,7 @@
    "es": {
     "enunciado": "¿Qué se necesita para configurar RSPAN?",
     "opciones": {
-     "A": "Una VLAN dedicada configurada con el comando remote-span y transportada por los trunks entre switches",
+     "A": "Una VLAN remote-span permitida en los trunks",
      "B": "Una dirección IP en el puerto de destino",
      "C": "Un túnel GRE entre switches",
      "D": "Exportar NetFlow al analizador"
@@ -3322,7 +3322,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "It correlates streaming telemetry and events into health scores and suggested actions"
+     "texto": "It turns telemetry into health scores and suggestions"
     },
     {
      "id": "B",
@@ -3341,7 +3341,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Assurance usa telemetría, syslog, NetFlow, etc., y la correlaciona en puntajes de salud y sugerencias de causa raíz.",
+   "explicacion": "Assurance usa telemetría, syslog, NetFlow, etc., y la correlaciona en puntajes de salud y sugerencias de causa raíz. Respuesta completa: Correlaciona telemetría en streaming y eventos en puntajes de salud y acciones sugeridas.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Assurance",
@@ -3353,7 +3353,7 @@
    "es": {
     "enunciado": "¿Qué ventaja tiene Catalyst Center Assurance frente al sondeo SNMP tradicional?",
     "opciones": {
-     "A": "Correlaciona telemetría en streaming y eventos en puntajes de salud y acciones sugeridas",
+     "A": "Convierte la telemetría en puntajes y sugerencias",
      "B": "Reemplaza los protocolos de enrutamiento",
      "C": "Elimina la necesidad de credenciales de los equipos",
      "D": "Solo funciona con SNMPv1"
@@ -3604,14 +3604,14 @@
     },
     {
      "id": "D",
-     "texto": "To protect the route processor by rate-limiting traffic destined to the control plane"
+     "texto": "To rate-limit traffic sent to the route processor"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "CoPP aplica una política MQC al plano de control para limitar tráfico como ICMP, SSH, SNMP o protocolos de enrutamiento hacia la CPU.",
+   "explicacion": "CoPP aplica una política MQC al plano de control para limitar tráfico como ICMP, SSH, SNMP o protocolos de enrutamiento hacia la CPU. Respuesta completa: Proteger el procesador de rutas limitando la tasa del tráfico dirigido al plano de control.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -3626,7 +3626,7 @@
      "A": "Limitar el tráfico de usuarios en interfaces WAN",
      "B": "Marcar la voz con EF",
      "C": "Cifrar las actualizaciones de enrutamiento",
-     "D": "Proteger el procesador de rutas limitando la tasa del tráfico dirigido al plano de control"
+     "D": "Limitar el tráfico dirigido al procesador de rutas"
     }
    }
   },
@@ -3639,7 +3639,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Under 'control-plane' with 'service-policy input'"
+     "texto": "Under the control-plane section"
     },
     {
      "id": "B",
@@ -3658,7 +3658,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Se aplica con 'control-plane' → 'service-policy input <nombre>'.",
+   "explicacion": "Se aplica con 'control-plane' → 'service-policy input <nombre>'. Respuesta completa: Dentro de 'control-plane' con 'service-policy input'.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -3670,7 +3670,7 @@
    "es": {
     "enunciado": "¿Dónde se aplica una service-policy de CoPP?",
     "opciones": {
-     "A": "Dentro de 'control-plane' con 'service-policy input'",
+     "A": "En la sección control-plane",
      "B": "Dentro del proceso de enrutamiento",
      "C": "En las líneas VTY",
      "D": "En cada interfaz física en sentido saliente"
@@ -3792,14 +3792,14 @@
     },
     {
      "id": "D",
-     "texto": "It adds application awareness, IPS and URL filtering to stateful inspection"
+     "texto": "It adds application control and IPS"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Un NGFW identifica aplicaciones y usuarios, integra IPS, filtrado URL y protección contra malware.",
+   "explicacion": "Un NGFW identifica aplicaciones y usuarios, integra IPS, filtrado URL y protección contra malware. Respuesta completa: Suma reconocimiento de aplicaciones, IPS y filtrado de URL a la inspección con estado.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -3814,7 +3814,7 @@
      "A": "Solo filtra por dirección IP y puerto",
      "B": "Elimina la necesidad de VPN",
      "C": "Reemplaza los protocolos de enrutamiento",
-     "D": "Suma reconocimiento de aplicaciones, IPS y filtrado de URL a la inspección con estado"
+     "D": "Suma control de aplicaciones e IPS"
     }
    }
   },
@@ -3872,7 +3872,7 @@
     },
     {
      "id": "B",
-     "texto": "Hop-by-hop Layer 2 encryption and integrity on Ethernet links"
+     "texto": "Hop-by-hop Layer 2 link encryption"
     },
     {
      "id": "C",
@@ -3887,7 +3887,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "MACsec cifra y protege la integridad salto a salto entre dispositivos Ethernet. 802.1X es la autenticación de puerto.",
+   "explicacion": "MACsec cifra y protege la integridad salto a salto entre dispositivos Ethernet. 802.1X es la autenticación de puerto. Respuesta completa: Cifrado e integridad de capa 2 salto a salto en enlaces Ethernet.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -3900,7 +3900,7 @@
     "enunciado": "¿Qué brinda MACsec (IEEE 802.1AE)?",
     "opciones": {
      "A": "Autenticación de protocolos de enrutamiento",
-     "B": "Cifrado e integridad de capa 2 salto a salto en enlaces Ethernet",
+     "B": "Cifrado de capa 2 salto a salto",
      "C": "Cifrado de extremo a extremo entre aplicaciones",
      "D": "Solo autenticación basada en puerto"
     }
@@ -3974,14 +3974,14 @@
     },
     {
      "id": "D",
-     "texto": "MAB (MAC Authentication Bypass)"
+     "texto": "MAB"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "MAB envía la MAC al RADIUS como credencial cuando el equipo no responde a EAP.",
+   "explicacion": "MAB envía la MAC al RADIUS como credencial cuando el equipo no responde a EAP. Respuesta completa: MAC Authentication Bypass.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -3995,8 +3995,7 @@
     "opciones": {
      "A": "Solo WebAuth",
      "B": "EAP-TLS",
-     "C": "Port security",
-     "D": "MAB (MAC Authentication Bypass)"
+     "C": "Port security"
     }
    }
   },
@@ -4099,7 +4098,7 @@
     },
     {
      "id": "C",
-     "texto": "To inspect traffic inline and block exploits based on signatures and anomalies"
+     "texto": "To block exploits inline using signatures"
     },
     {
      "id": "D",
@@ -4110,7 +4109,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Un IPS se ubica inline y bloquea; un IDS solo detecta y alerta (copia del tráfico).",
+   "explicacion": "Un IPS se ubica inline y bloquea; un IDS solo detecta y alerta (copia del tráfico). Respuesta completa: Inspeccionar el tráfico en línea y bloquear exploits por firmas y anomalías.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -4124,7 +4123,7 @@
     "opciones": {
      "A": "Dar DHCP a los clientes",
      "B": "Autenticar administradores",
-     "C": "Inspeccionar el tráfico en línea y bloquear exploits por firmas y anomalías",
+     "C": "Bloquear exploits en línea por firmas",
      "D": "Hacer NAT"
     }
    }
@@ -4193,7 +4192,7 @@
     },
     {
      "id": "C",
-     "texto": "Which source addresses can open Telnet/SSH sessions to the device"
+     "texto": "Which source addresses can open VTY sessions"
     },
     {
      "id": "D",
@@ -4204,7 +4203,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "access-class en las líneas VTY filtra quién puede conectarse a la gestión del equipo.",
+   "explicacion": "access-class en las líneas VTY filtra quién puede conectarse a la gestión del equipo. Respuesta completa: Qué direcciones de origen pueden abrir sesiones Telnet/SSH al equipo.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -4218,7 +4217,7 @@
     "opciones": {
      "A": "Qué gestores SNMP pueden consultar el equipo",
      "B": "Qué tráfico se enruta a través del equipo",
-     "C": "Qué direcciones de origen pueden abrir sesiones Telnet/SSH al equipo",
+     "C": "Qué orígenes pueden abrir sesiones VTY",
      "D": "Qué usuarios pueden entrar al modo enable"
     }
    }
@@ -4279,7 +4278,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "No user or device is trusted by default; access is verified continuously based on identity and posture"
+     "texto": "Every access is verified, whatever its network location"
     },
     {
      "id": "B",
@@ -4298,7 +4297,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Zero Trust verifica identidad, postura y contexto en cada acceso y aplica mínimo privilegio, sin confiar en la ubicación de red.",
+   "explicacion": "Zero Trust verifica identidad, postura y contexto en cada acceso y aplica mínimo privilegio, sin confiar en la ubicación de red. Respuesta completa: No se confía por defecto en ningún usuario ni equipo; el acceso se verifica de forma continua según identidad y postura.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -4310,7 +4309,7 @@
    "es": {
     "enunciado": "¿Qué afirmación sobre el enfoque Zero Trust en redes empresariales es correcta?",
     "opciones": {
-     "A": "No se confía por defecto en ningún usuario ni equipo; el acceso se verifica de forma continua según identidad y postura",
+     "A": "Todo acceso se verifica, sin importar su ubicación en la red",
      "B": "Los equipos dentro del perímetro son confiables automáticamente",
      "C": "Elimina la autenticación para usuarios internos",
      "D": "Depende solo de los firewalls perimetrales"
@@ -4953,14 +4952,14 @@
     },
     {
      "id": "D",
-     "texto": "The controller pushes changes over existing protocols such as SSH or APIs, without software on the device"
+     "texto": "Changes are pushed over SSH or APIs without an agent"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Agentless = push sobre SSH/NETCONF/APIs sin instalar software en el equipo gestionado.",
+   "explicacion": "Agentless = push sobre SSH/NETCONF/APIs sin instalar software en el equipo gestionado. Respuesta completa: El controlador envía los cambios por protocolos existentes como SSH o API, sin software en el equipo.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "6.0 Automation and AI",
@@ -4975,7 +4974,7 @@
      "A": "Requiere un agente Ruby en los equipos de red",
      "B": "Cada equipo debe consultar periódicamente al servidor maestro",
      "C": "Solo funciona en servidores Linux",
-     "D": "El controlador envía los cambios por protocolos existentes como SSH o API, sin software en el equipo"
+     "D": "Los cambios se envían por SSH o API, sin agente"
     }
    }
   },
@@ -5498,7 +5497,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Two switches are combined into one logical switch with a single control plane, so downstream devices can use multichassis EtherChannel"
+     "texto": "Two switches act as one logical switch with one control plane"
     },
     {
      "id": "B",
@@ -5517,7 +5516,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "StackWise Virtual une dos switches por enlaces Ethernet (SVL) en uno lógico con un plano de control activo y otro en standby. Permite MEC hacia los equipos de abajo y elimina bloqueos de STP.",
+   "explicacion": "StackWise Virtual une dos switches por enlaces Ethernet (SVL) en uno lógico con un plano de control activo y otro en standby. Permite MEC hacia los equipos de abajo y elimina bloqueos de STP. Respuesta completa: Une dos switches en uno lógico con un único plano de control, así los equipos de abajo pueden usar EtherChannel multichasis.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Architecture",
@@ -5529,7 +5528,7 @@
    "es": {
     "enunciado": "¿Qué afirmación sobre StackWise Virtual en switches Catalyst 9000 es verdadera?",
     "opciones": {
-     "A": "Une dos switches en uno lógico con un único plano de control, así los equipos de abajo pueden usar EtherChannel multichasis",
+     "A": "Dos switches actúan como uno lógico con un solo plano de control",
      "B": "Requiere un cable de stack dedicado en el panel trasero",
      "C": "Solo funciona en switches de acceso de capa 2",
      "D": "Cada switch conserva su propio plano de control y corre HSRP"
@@ -5721,7 +5720,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Routing protocols and per-interface features can run over the tunnel interface directly"
+     "texto": "It can run routing protocols directly"
     },
     {
      "id": "B",
@@ -5740,7 +5739,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La VTI es una interfaz enrutable: se puede correr OSPF/EIGRP/BGP sobre ella y aplicar QoS o ACL por interfaz, sin definir ACL de tráfico interesante.",
+   "explicacion": "La VTI es una interfaz enrutable: se puede correr OSPF/EIGRP/BGP sobre ella y aplicar QoS o ACL por interfaz, sin definir ACL de tráfico interesante. Respuesta completa: Se pueden correr protocolos de enrutamiento y aplicar funciones por interfaz directamente sobre el túnel.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Virtualization",
@@ -5752,7 +5751,7 @@
    "es": {
     "enunciado": "Se arma un túnel IPsec con una VTI estática. ¿Qué ventaja tiene frente a un crypto map?",
     "opciones": {
-     "A": "Se pueden correr protocolos de enrutamiento y aplicar funciones por interfaz directamente sobre el túnel",
+     "A": "Soporta protocolos de enrutamiento",
      "B": "Solo soporta multicast",
      "C": "No cifra el tráfico",
      "D": "No necesita IKE"
@@ -5772,7 +5771,7 @@
     },
     {
      "id": "B",
-     "texto": "It receives packets from local hosts, looks up the destination EID mapping and encapsulates them toward the RLOC"
+     "texto": "It encapsulates local packets toward the destination RLOC"
     },
     {
      "id": "C",
@@ -5787,7 +5786,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El ITR (Ingress Tunnel Router) consulta el mapeo EID a RLOC y encapsula. El ETR desencapsula y entrega, y el map-server guarda los registros.",
+   "explicacion": "El ITR (Ingress Tunnel Router) consulta el mapeo EID a RLOC y encapsula. El ETR desencapsula y entrega, y el map-server guarda los registros. Respuesta completa: Recibe paquetes de los hosts locales, busca el mapeo del EID destino y los encapsula hacia el RLOC.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Virtualization",
@@ -5800,7 +5799,7 @@
     "enunciado": "En LISP, ¿qué función cumple un ITR?",
     "opciones": {
      "A": "Autentica a los endpoints",
-     "B": "Recibe paquetes de los hosts locales, busca el mapeo del EID destino y los encapsula hacia el RLOC",
+     "B": "Encapsula los paquetes locales hacia el RLOC de destino",
      "C": "Guarda todos los mapeos EID a RLOC",
      "D": "Desencapsula los paquetes que llegan del núcleo"
     }
@@ -5909,14 +5908,14 @@
     },
     {
      "id": "D",
-     "texto": "The original WLC becomes the anchor and the new WLC tunnels the traffic back to it"
+     "texto": "The original WLC becomes the anchor for its traffic"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En el roaming de capa 3 el WLC original queda como anchor y el nuevo como foreign: el tráfico se tuneliza al anchor, así el cliente conserva su IP.",
+   "explicacion": "En el roaming de capa 3 el WLC original queda como anchor y el nuevo como foreign: el tráfico se tuneliza al anchor, así el cliente conserva su IP. Respuesta completa: El WLC original queda como anchor y el nuevo WLC le tuneliza el tráfico.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -5931,7 +5930,7 @@
      "A": "El AP hace NAT",
      "B": "El cliente siempre recibe una dirección DHCP nueva",
      "C": "El nuevo WLC cambia el gateway del cliente",
-     "D": "El WLC original queda como anchor y el nuevo WLC le tuneliza el tráfico"
+     "D": "El WLC original queda como anchor de su tráfico"
     }
    }
   },
@@ -6200,7 +6199,7 @@
     },
     {
      "id": "B",
-     "texto": "The WLAN is mapped to the wrong interface or VLAN on the WLC"
+     "texto": "The WLAN is mapped to the wrong VLAN"
     },
     {
      "id": "C",
@@ -6215,7 +6214,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Si el cliente se asocia y recibe IP de otra subred, el problema es el mapeo de la WLAN a la interfaz/VLAN (o una VLAN asignada por AAA). Con PSK erróneo directamente no se asociaría.",
+   "explicacion": "Si el cliente se asocia y recibe IP de otra subred, el problema es el mapeo de la WLAN a la interfaz/VLAN (o una VLAN asignada por AAA). Con PSK erróneo directamente no se asociaría. Respuesta completa: La WLAN está asociada a la interfaz o VLAN equivocada en el WLC.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -6228,7 +6227,7 @@
     "enunciado": "¿Qué problema es más probable cuando un cliente inalámbrico se conecta pero recibe una IP de la VLAN equivocada?",
     "opciones": {
      "A": "El AP está en modo monitor",
-     "B": "La WLAN está asociada a la interfaz o VLAN equivocada en el WLC",
+     "B": "La WLAN está asociada a otra VLAN",
      "C": "La PSK es incorrecta",
      "D": "El cliente no soporta 5 GHz"
     }
@@ -6255,14 +6254,14 @@
     },
     {
      "id": "D",
-     "texto": "The two interfaces are configured in different OSPF areas"
+     "texto": "The interfaces are in different OSPF areas"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Los vecinos deben estar en la misma área en ese enlace. Router ID duplicado y MTU distinta producen otros síntomas (mensajes de duplicado, EXSTART).",
+   "explicacion": "Los vecinos deben estar en la misma área en ese enlace. Router ID duplicado y MTU distinta producen otros síntomas (mensajes de duplicado, EXSTART). Respuesta completa: Las dos interfaces están configuradas en áreas OSPF distintas.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -6277,7 +6276,7 @@
      "A": "Los router ID están duplicados",
      "B": "La MTU es distinta",
      "C": "Falta el comando passive-interface",
-     "D": "Las dos interfaces están configuradas en áreas OSPF distintas"
+     "D": "Las interfaces están en áreas OSPF distintas"
     }
    }
   },
@@ -6335,7 +6334,7 @@
     },
     {
      "id": "B",
-     "texto": "E1 adds the internal cost to reach the ASBR to the external metric; E2 uses only the external metric"
+     "texto": "E1 adds the internal cost; E2 does not"
     },
     {
      "id": "C",
@@ -6350,7 +6349,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "E2 (el tipo por defecto) mantiene la métrica externa fija en todo el dominio. E1 suma el costo interno hasta el ASBR, útil cuando hay varios puntos de salida.",
+   "explicacion": "E2 (el tipo por defecto) mantiene la métrica externa fija en todo el dominio. E1 suma el costo interno hasta el ASBR, útil cuando hay varios puntos de salida. Respuesta completa: E1 suma a la métrica externa el costo interno hasta el ASBR; E2 usa solo la métrica externa.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -6363,7 +6362,7 @@
     "enunciado": "¿Cuál es la diferencia entre las rutas externas OSPF E1 y E2?",
     "opciones": {
      "A": "E2 suma el costo interno y E1 no",
-     "B": "E1 suma a la métrica externa el costo interno hasta el ASBR; E2 usa solo la métrica externa",
+     "B": "E1 suma el costo interno; E2 no",
      "C": "E2 solo se usa en IPv6",
      "D": "Las rutas E1 nunca se instalan"
     }
@@ -6587,7 +6586,7 @@
     },
     {
      "id": "B",
-     "texto": "Object tracking (track) with standby track decrement"
+     "texto": "Object tracking"
     },
     {
      "id": "C",
@@ -6602,7 +6601,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con 'track N interface X line-protocol' y 'standby 1 track N decrement 20', el router baja su prioridad si cae el uplink y, con preempt en el otro, cede el rol activo.",
+   "explicacion": "Con 'track N interface X line-protocol' y 'standby 1 track N decrement 20', el router baja su prioridad si cae el uplink y, con preempt en el otro, cede el rol activo. Respuesta completa: Object tracking (track) with standby track decrement.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -6829,7 +6828,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Model-driven streaming telemetry"
+     "texto": "Model-driven telemetry"
     },
     {
      "id": "B",
@@ -6848,7 +6847,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En la telemetría por streaming el equipo envía datos (modelados en YANG) al colector según una suscripción periódica o por cambio, sin esperar consultas.",
+   "explicacion": "En la telemetría por streaming el equipo envía datos (modelados en YANG) al colector según una suscripción periódica o por cambio, sin esperar consultas. Respuesta completa: Telemetría en streaming basada en modelos, con suscripción.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Assurance",
@@ -6916,7 +6915,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "In dial-in the collector opens the session to the device; in dial-out the device initiates the connection to the collector"
+     "texto": "In dial-in the collector starts the session"
     },
     {
      "id": "B",
@@ -6935,7 +6934,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Dial-in (dinámica) la crea el colector conectándose al equipo; se pierde si cae la sesión. Dial-out (configurada) está en la configuración y el equipo se conecta al receptor.",
+   "explicacion": "Dial-in (dinámica) la crea el colector conectándose al equipo; se pierde si cae la sesión. Dial-out (configurada) está en la configuración y el equipo se conecta al receptor. Respuesta completa: En dial-in el colector abre la sesión hacia el equipo; en dial-out el equipo inicia la conexión hacia el colector.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Assurance",
@@ -6947,7 +6946,7 @@
    "es": {
     "enunciado": "¿Qué diferencia hay entre una suscripción de telemetría dial-in y una dial-out?",
     "opciones": {
-     "A": "En dial-in el colector abre la sesión hacia el equipo; en dial-out el equipo inicia la conexión hacia el colector",
+     "A": "En dial-in la sesión la abre el colector",
      "B": "No hay diferencia",
      "C": "Dial-in usa SNMP y dial-out usa syslog",
      "D": "Dial-out requiere un cable de consola"
@@ -7176,7 +7175,7 @@
     },
     {
      "id": "C",
-     "texto": "ERSPAN carries mirrored traffic in GRE over a routed network"
+     "texto": "ERSPAN carries the mirrored traffic in GRE"
     },
     {
      "id": "D",
@@ -7187,7 +7186,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "ERSPAN encapsula la copia en GRE y puede atravesar una red de capa 3. RSPAN usa una VLAN especial de capa 2 transportada por trunks.",
+   "explicacion": "ERSPAN encapsula la copia en GRE y puede atravesar una red de capa 3. RSPAN usa una VLAN especial de capa 2 transportada por trunks. Respuesta completa: ERSPAN transporta el tráfico copiado en GRE sobre una red enrutada.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Assurance",
@@ -7201,7 +7200,7 @@
     "opciones": {
      "A": "ERSPAN usa una VLAN remota especial",
      "B": "ERSPAN requiere un trunk hasta el destino",
-     "C": "ERSPAN transporta el tráfico copiado en GRE sobre una red enrutada",
+     "C": "ERSPAN lleva el tráfico copiado en GRE",
      "D": "ERSPAN solo funciona en el mismo switch"
     }
    }
@@ -7305,7 +7304,7 @@
     },
     {
      "id": "C",
-     "texto": "It separates authentication, authorization and accounting and can authorize each command"
+     "texto": "It can authorize each command separately"
     },
     {
      "id": "D",
@@ -7316,7 +7315,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "TACACS+ (TCP 49) cifra todo el cuerpo del paquete y permite autorizar comando por comando. RADIUS (UDP 1812/1813) combina autenticación y autorización y cifra solo la contraseña.",
+   "explicacion": "TACACS+ (TCP 49) cifra todo el cuerpo del paquete y permite autorizar comando por comando. RADIUS (UDP 1812/1813) combina autenticación y autorización y cifra solo la contraseña. Respuesta completa: Separa autenticación, autorización y contabilidad y puede autorizar cada comando.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -7330,7 +7329,7 @@
     "opciones": {
      "A": "Cifra solo la contraseña",
      "B": "Usa UDP 1812",
-     "C": "Separa autenticación, autorización y contabilidad y puede autorizar cada comando",
+     "C": "Puede autorizar cada comando por separado",
      "D": "Es un estándar abierto del IEEE"
     }
    }
@@ -7467,7 +7466,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Classify routing protocols and management traffic into separate classes, rate-limit each and police the default class"
+     "texto": "Use separate classes with their own rate limits"
     },
     {
      "id": "B",
@@ -7486,7 +7485,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Se clasifica el tráfico hacia la CPU (enrutamiento, gestión, ICMP, resto) y se limita cada clase, para que un ataque no deje sin CPU a los protocolos críticos.",
+   "explicacion": "Se clasifica el tráfico hacia la CPU (enrutamiento, gestión, ICMP, resto) y se limita cada clase, para que un ataque no deje sin CPU a los protocolos críticos. Respuesta completa: Clasificar los protocolos de enrutamiento y la gestión en clases separadas, limitar cada una y aplicar policer a la clase por defecto.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -7498,7 +7497,7 @@
    "es": {
     "enunciado": "¿Qué diseño de política CoPP se recomienda?",
     "opciones": {
-     "A": "Clasificar los protocolos de enrutamiento y la gestión en clases separadas, limitar cada una y aplicar policer a la clase por defecto",
+     "A": "Usar clases separadas, cada una con su límite",
      "B": "Aplicar la política solo al plano de datos",
      "C": "Descartar todo el tráfico hacia el plano de control",
      "D": "Permitir todo pero registrarlo"
@@ -7514,7 +7513,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Protected Management Frames (802.11w)"
+     "texto": "802.11w (PMF)"
     },
     {
      "id": "B",
@@ -7533,7 +7532,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "802.11w (PMF) firma y protege las tramas de gestión, evitando ataques de desautenticación falsificada. Es obligatorio en WPA3.",
+   "explicacion": "802.11w (PMF) firma y protege las tramas de gestión, evitando ataques de desautenticación falsificada. Es obligatorio en WPA3. Respuesta completa: Protected Management Frames, estándar 802.11w.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -7559,7 +7558,7 @@
     },
     {
      "id": "B",
-     "texto": "802.11r (Fast BSS Transition)"
+     "texto": "802.11r"
     },
     {
      "id": "C",
@@ -7574,7 +7573,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "802.11r precalcula las claves para el nuevo AP y evita repetir el EAP completo. 802.11k da listas de vecinos y 802.11v ayuda con la gestión de transición.",
+   "explicacion": "802.11r precalcula las claves para el nuevo AP y evita repetir el EAP completo. 802.11k da listas de vecinos y 802.11v ayuda con la gestión de transición. Respuesta completa: Fast BSS Transition, estándar 802.11r.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -7596,7 +7595,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "The switch or WLC that controls the port or WLAN"
+     "texto": "The switch or WLC in the access path"
     },
     {
      "id": "B",
@@ -7615,7 +7614,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El suplicante es el endpoint, el autenticador es el switch o WLC (que pasa EAP sobre RADIUS) y el servidor de autenticación es ISE.",
+   "explicacion": "El suplicante es el endpoint, el autenticador es el switch o WLC (que pasa EAP sobre RADIUS) y el servidor de autenticación es ISE. Respuesta completa: El switch o WLC que controla el puerto o la WLAN.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -7627,7 +7626,7 @@
    "es": {
     "enunciado": "En un despliegue 802.1X con ISE, ¿qué componente es el autenticador?",
     "opciones": {
-     "A": "El switch o WLC que controla el puerto o la WLAN",
+     "A": "El switch o WLC que da el acceso",
      "B": "El servidor ISE",
      "C": "El endpoint con el suplicante",
      "D": "El Active Directory"
@@ -7737,14 +7736,14 @@
     },
     {
      "id": "D",
-     "texto": "Secure Network Analytics (Stealthwatch)"
+     "texto": "Secure Network Analytics"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Secure Network Analytics analiza NetFlow/IPFIX y detecta comportamientos anómalos (exfiltración, escaneos, malware) dentro de la red.",
+   "explicacion": "Secure Network Analytics analiza NetFlow/IPFIX y detecta comportamientos anómalos (exfiltración, escaneos, malware) dentro de la red. Respuesta completa: Secure Network Analytics (Stealthwatch).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -7766,7 +7765,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "It identifies malware in encrypted traffic without decrypting it by analyzing flow metadata"
+     "texto": "It finds malware in flow metadata without decryption"
     },
     {
      "id": "B",
@@ -7785,7 +7784,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "ETA usa metadatos (secuencia de tamaños y tiempos de paquetes, datos iniciales del TLS) exportados por NetFlow para detectar malware sin descifrar.",
+   "explicacion": "ETA usa metadatos (secuencia de tamaños y tiempos de paquetes, datos iniciales del TLS) exportados por NetFlow para detectar malware sin descifrar. Respuesta completa: Identifica malware en tráfico cifrado sin descifrarlo, analizando metadatos de los flujos.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -7797,7 +7796,7 @@
    "es": {
     "enunciado": "¿Qué afirmación sobre Encrypted Traffic Analytics (ETA) es verdadera?",
     "opciones": {
-     "A": "Identifica malware en tráfico cifrado sin descifrarlo, analizando metadatos de los flujos",
+     "A": "Detecta malware en los metadatos, sin descifrar",
      "B": "Solo funciona con protocolos sin cifrar",
      "C": "Elimina la necesidad de un firewall",
      "D": "Descifra todo el tráfico TLS en el switch"
@@ -8059,7 +8058,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "It provides a REST-like HTTPS interface to YANG-modeled data, encoded in JSON or XML"
+     "texto": "It offers HTTPS access to YANG-modeled data"
     },
     {
      "id": "B",
@@ -8078,7 +8077,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "RESTCONF (RFC 8040) expone los modelos YANG por HTTPS con métodos GET, POST, PUT, PATCH y DELETE, y codifica en JSON o XML.",
+   "explicacion": "RESTCONF (RFC 8040) expone los modelos YANG por HTTPS con métodos GET, POST, PUT, PATCH y DELETE, y codifica en JSON o XML. Respuesta completa: Ofrece una interfaz tipo REST por HTTPS a datos modelados en YANG, codificados en JSON o XML.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "6.0 Automation and AI",
@@ -8090,7 +8089,7 @@
    "es": {
     "enunciado": "¿Qué afirmación sobre RESTCONF es verdadera?",
     "opciones": {
-     "A": "Ofrece una interfaz tipo REST por HTTPS a datos modelados en YANG, codificados en JSON o XML",
+     "A": "Da acceso por HTTPS a datos modelados en YANG",
      "B": "Solo soporta XML y Telnet",
      "C": "Solo funciona por SSH en el puerto 830",
      "D": "No usa modelos YANG"
@@ -8398,7 +8397,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Review the generated code, test it in a lab and keep credentials out of the prompts"
+     "texto": "Review the code and test it in a lab before using it"
     },
     {
      "id": "B",
@@ -8417,7 +8416,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El código generado por IA puede tener errores o supuestos falsos. Se revisa, se prueba en laboratorio y no se envían secretos ni datos sensibles en los prompts.",
+   "explicacion": "El código generado por IA puede tener errores o supuestos falsos. Se revisa, se prueba en laboratorio y no se envían secretos ni datos sensibles en los prompts. Respuesta completa: Revisar el código generado, probarlo en laboratorio y no poner credenciales en los prompts.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "6.0 Automation and AI",
@@ -8429,7 +8428,7 @@
    "es": {
     "enunciado": "¿Qué práctica es responsable al usar IA para generar scripts de automatización de red?",
     "opciones": {
-     "A": "Revisar el código generado, probarlo en laboratorio y no poner credenciales en los prompts",
+     "A": "Revisar el código y probarlo en laboratorio",
      "B": "Ejecutarlo directo en todos los equipos de producción",
      "C": "Desactivar los logs durante la ejecución",
      "D": "Darle al modelo las contraseñas de los equipos para mejorar la precisión"
@@ -8453,7 +8452,7 @@
     },
     {
      "id": "C",
-     "texto": "Grounding the model's answers in the organization's own documentation and data"
+     "texto": "Grounding answers in internal data"
     },
     {
      "id": "D",
@@ -8464,7 +8463,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "RAG busca primero en fuentes propias (documentación, configuraciones, tickets) y entrega ese contexto al modelo, lo que reduce respuestas inventadas.",
+   "explicacion": "RAG busca primero en fuentes propias (documentación, configuraciones, tickets) y entrega ese contexto al modelo, lo que reduce respuestas inventadas. Respuesta completa: Para basar las respuestas del modelo en la documentación y los datos propios de la organización.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "6.0 Automation and AI",
@@ -8478,7 +8477,7 @@
     "opciones": {
      "A": "Para reducir la latencia de los enlaces",
      "B": "Para reemplazar los protocolos de enrutamiento",
-     "C": "Para basar las respuestas del modelo en la documentación y los datos propios de la organización",
+     "C": "Basar las respuestas en datos propios",
      "D": "Para cifrar la salida del modelo"
     }
    }
@@ -8592,7 +8591,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Live migration (for example vMotion)"
+     "texto": "Live migration"
     },
     {
      "id": "B",
@@ -8611,7 +8610,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La migración en vivo copia la memoria de la VM al otro host y la pasa sin cortar el servicio. Requiere almacenamiento compartido o migración de almacenamiento.",
+   "explicacion": "La migración en vivo copia la memoria de la VM al otro host y la pasa sin cortar el servicio. Requiere almacenamiento compartido o migración de almacenamiento. Respuesta completa: Migración en vivo (por ejemplo vMotion).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Virtualization",
@@ -8623,7 +8622,7 @@
    "es": {
     "enunciado": "¿Qué función del hipervisor mueve una VM en ejecución a otro host sin interrupción?",
     "opciones": {
-     "A": "Migración en vivo (por ejemplo vMotion)",
+     "A": "Migración en vivo",
      "B": "Espejado de puertos",
      "C": "Thin provisioning",
      "D": "Snapshot"
@@ -8692,14 +8691,14 @@
     },
     {
      "id": "D",
-     "texto": "Through DHCP option 43 or a DNS lookup of CISCO-CAPWAP-CONTROLLER"
+     "texto": "Through DHCP option 43 or a DNS lookup"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Un AP en otra subred aprende la IP del WLC por la opción 43 de DHCP, por DNS (CISCO-CAPWAP-CONTROLLER.dominio) o por configuración previa. El broadcast solo sirve en la misma subred.",
+   "explicacion": "Un AP en otra subred aprende la IP del WLC por la opción 43 de DHCP, por DNS (CISCO-CAPWAP-CONTROLLER.dominio) o por configuración previa. El broadcast solo sirve en la misma subred. Respuesta completa: Por la opción 43 de DHCP o una consulta DNS de CISCO-CAPWAP-CONTROLLER.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -8714,7 +8713,7 @@
      "A": "Leyendo la configuración del switch",
      "B": "Solo por broadcast de capa 2",
      "C": "Por CDP desde el WLC",
-     "D": "Por la opción 43 de DHCP o una consulta DNS de CISCO-CAPWAP-CONTROLLER"
+     "D": "Por la opción 43 de DHCP o por DNS"
     }
    }
   },
@@ -8768,7 +8767,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "It combines the core and distribution layers to reduce cost in smaller campuses"
+     "texto": "It merges core and distribution to reduce cost"
     },
     {
      "id": "B",
@@ -8787,7 +8786,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El collapsed core une core y distribución en un mismo par de equipos; es habitual en campus medianos o chicos.",
+   "explicacion": "El collapsed core une core y distribución en un mismo par de equipos; es habitual en campus medianos o chicos. Respuesta completa: Une las capas core y distribución para bajar costos en campus más chicos.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Architecture",
@@ -8799,7 +8798,7 @@
    "es": {
     "enunciado": "¿Cuál es la principal ventaja de un diseño collapsed core?",
     "opciones": {
-     "A": "Une las capas core y distribución para bajar costos en campus más chicos",
+     "A": "Une core y distribución para bajar costos",
      "B": "Exige capa 2 entre todas las capas",
      "C": "Elimina la capa de acceso",
      "D": "Agrega una capa core separada para redes muy grandes"
@@ -8823,7 +8822,7 @@
     },
     {
      "id": "C",
-     "texto": "It uses a FIB built from the routing table and an adjacency table with Layer 2 rewrite information"
+     "texto": "It uses a FIB and an adjacency table to forward packets"
     },
     {
      "id": "D",
@@ -8834,7 +8833,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "CEF precalcula la FIB (desde la RIB) y la tabla de adyacencias (encabezados L2), lo que permite reenviar en hardware sin búsquedas por paquete.",
+   "explicacion": "CEF precalcula la FIB (desde la RIB) y la tabla de adyacencias (encabezados L2), lo que permite reenviar en hardware sin búsquedas por paquete. Respuesta completa: Usa una FIB construida desde la tabla de rutas y una tabla de adyacencias con la reescritura de capa 2.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Architecture",
@@ -8848,7 +8847,7 @@
     "opciones": {
      "A": "Reemplaza a la tabla de rutas",
      "B": "Solo cachea el primer paquete de cada flujo",
-     "C": "Usa una FIB construida desde la tabla de rutas y una tabla de adyacencias con la reescritura de capa 2",
+     "C": "Reenvía con una FIB y una tabla de adyacencias",
      "D": "Procesa cada paquete en software con búsqueda de ruta"
     }
    }
@@ -8866,7 +8865,7 @@
     },
     {
      "id": "B",
-     "texto": "NSF (Nonstop Forwarding)"
+     "texto": "NSF"
     },
     {
      "id": "C",
@@ -8881,7 +8880,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "SSO sincroniza el estado entre supervisores y NSF mantiene el reenvío con la FIB mientras los protocolos se recuperan con graceful restart.",
+   "explicacion": "SSO sincroniza el estado entre supervisores y NSF mantiene el reenvío con la FIB mientras los protocolos se recuperan con graceful restart. Respuesta completa: Nonstop Forwarding.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Architecture",
@@ -8894,7 +8893,6 @@
     "enunciado": "¿Qué función ligada a SSO permite seguir reenviando paquetes durante un cambio de supervisor mientras se reinician los protocolos?",
     "opciones": {
      "A": "BFD",
-     "B": "NSF (Nonstop Forwarding)",
      "C": "HSRP",
      "D": "GLBP"
     }
@@ -8956,7 +8954,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "A mapping database between endpoint identifiers (EID) and routing locators (RLOC)"
+     "texto": "The EID-to-RLOC mapping database"
     },
     {
      "id": "B",
@@ -8975,7 +8973,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "LISP separa identidad (EID) de ubicación (RLOC). Los xTR registran y consultan los mapeos EID-RLOC en el map server/resolver. Es el plano de control de SD-Access.",
+   "explicacion": "LISP separa identidad (EID) de ubicación (RLOC). Los xTR registran y consultan los mapeos EID-RLOC en el map server/resolver. Es el plano de control de SD-Access. Respuesta completa: Una base de mapeo entre identificadores de endpoint (EID) y localizadores (RLOC).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Virtualization",
@@ -8987,7 +8985,7 @@
    "es": {
     "enunciado": "En LISP, ¿qué ofrece el map server/map resolver?",
     "opciones": {
-     "A": "Una base de mapeo entre identificadores de endpoint (EID) y localizadores (RLOC)",
+     "A": "La base de mapeo de EID a RLOC",
      "B": "Elección del root de spanning tree",
      "C": "Encapsulación VXLAN",
      "D": "Direcciones DHCP a los endpoints"
@@ -9015,14 +9013,14 @@
     },
     {
      "id": "D",
-     "texto": "Type 1 runs directly on hardware; type 2 runs on top of a host operating system"
+     "texto": "Type 1 runs on bare metal; type 2 runs on a host OS"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Tipo 1 (bare metal: ESXi, KVM) corre sobre el hardware; tipo 2 (VirtualBox, Workstation) corre sobre un sistema operativo.",
+   "explicacion": "Tipo 1 (bare metal: ESXi, KVM) corre sobre el hardware; tipo 2 (VirtualBox, Workstation) corre sobre un sistema operativo. Respuesta completa: El tipo 1 corre directo sobre el hardware; el tipo 2 sobre un sistema operativo.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Virtualization",
@@ -9037,7 +9035,7 @@
      "A": "El tipo 1 corre sobre un SO; el tipo 2 sobre el hardware",
      "B": "No hay diferencia",
      "C": "El tipo 2 solo se usa para contenedores",
-     "D": "El tipo 1 corre directo sobre el hardware; el tipo 2 sobre un sistema operativo"
+     "D": "El tipo 1 corre sobre el hardware; el tipo 2, sobre un SO"
     }
    }
   },
@@ -9058,7 +9056,7 @@
     },
     {
      "id": "C",
-     "texto": "GRE carries multicast and routing protocol traffic, and IPsec adds encryption"
+     "texto": "GRE carries multicast and IPsec adds encryption"
     },
     {
      "id": "D",
@@ -9069,7 +9067,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "GRE encapsula multicast y protocolos de enrutamiento pero no cifra; IPsec protege el túnel GRE. GRE es el protocolo IP 47.",
+   "explicacion": "GRE encapsula multicast y protocolos de enrutamiento pero no cifra; IPsec protege el túnel GRE. GRE es el protocolo IP 47. Respuesta completa: GRE lleva multicast y protocolos de enrutamiento, e IPsec agrega cifrado.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Virtualization",
@@ -9083,7 +9081,7 @@
     "opciones": {
      "A": "GRE requiere TCP",
      "B": "IPsec solo lleva multicast de OSPF en todos los modos",
-     "C": "GRE lleva multicast y protocolos de enrutamiento, e IPsec agrega cifrado",
+     "C": "GRE lleva multicast e IPsec agrega cifrado",
      "D": "GRE solo ya cifra el tráfico"
     }
    }
@@ -9144,7 +9142,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "A backup route whose reported distance is lower than the feasible distance of the successor"
+     "texto": "A loop-free backup route that meets the feasibility condition"
     },
     {
      "id": "B",
@@ -9163,7 +9161,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La condición de factibilidad (RD < FD) garantiza que el camino de respaldo no tiene bucles y puede usarse de inmediato si cae el successor.",
+   "explicacion": "La condición de factibilidad (RD < FD) garantiza que el camino de respaldo no tiene bucles y puede usarse de inmediato si cae el successor. Respuesta completa: Una ruta de respaldo cuya distancia reportada es menor que la distancia factible del successor.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -9175,7 +9173,7 @@
    "es": {
     "enunciado": "En EIGRP, ¿qué es un feasible successor?",
     "opciones": {
-     "A": "Una ruta de respaldo cuya distancia reportada es menor que la distancia factible del successor",
+     "A": "Una ruta de respaldo que cumple la condición de factibilidad",
      "B": "La ruta con mayor métrica",
      "C": "Una ruta aprendida de otro protocolo",
      "D": "Cualquier ruta con la misma métrica que el successor"
@@ -9332,7 +9330,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Switches must match all three to be in the same MST region"
+     "texto": "It defines which region a switch joins"
     },
     {
      "id": "B",
@@ -9351,7 +9349,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Para pertenecer a la misma región MST deben coincidir nombre, número de revisión y mapeo de VLAN a instancias.",
+   "explicacion": "Para pertenecer a la misma región MST deben coincidir nombre, número de revisión y mapeo de VLAN a instancias. Respuesta completa: Los switches deben coincidir en las tres cosas para estar en la misma región MST.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -9363,7 +9361,7 @@
    "es": {
     "enunciado": "¿Para qué sirve la configuración de región MST (nombre, revisión y mapeo de VLAN a instancia)?",
     "opciones": {
-     "A": "Los switches deben coincidir en las tres cosas para estar en la misma región MST",
+     "A": "Define a qué región pertenece el switch",
      "B": "Habilita PortFast",
      "C": "Elige el root bridge",
      "D": "Define la VLAN nativa"
@@ -9473,7 +9471,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "It is the shared root where sources and receivers meet before switching to the shortest path tree"
+     "texto": "It is the shared tree root for multicast groups"
     },
     {
      "id": "B",
@@ -9492,7 +9490,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En PIM-SM los receptores se unen al RP (árbol compartido *,G) y luego pueden pasar al árbol de camino más corto (S,G).",
+   "explicacion": "En PIM-SM los receptores se unen al RP (árbol compartido *,G) y luego pueden pasar al árbol de camino más corto (S,G). Respuesta completa: Es la raíz compartida donde se encuentran fuentes y receptores antes de pasar al árbol más corto.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -9504,7 +9502,7 @@
    "es": {
     "enunciado": "En PIM sparse mode, ¿cuál es el rol del rendezvous point?",
     "opciones": {
-     "A": "Es la raíz compartida donde se encuentran fuentes y receptores antes de pasar al árbol más corto",
+     "A": "Es la raíz del árbol compartido de los grupos",
      "B": "Inunda multicast por todas las interfaces",
      "C": "Corre IGMP snooping",
      "D": "Asigna direcciones de grupo"
@@ -9524,7 +9522,7 @@
     },
     {
      "id": "B",
-     "texto": "PTP provides much higher precision (sub-microsecond) using hardware timestamping"
+     "texto": "PTP is more precise than NTP"
     },
     {
      "id": "C",
@@ -9539,7 +9537,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "PTP (IEEE 1588) logra precisión de sub-microsegundos con marcas de tiempo en hardware; NTP da precisión de milisegundos.",
+   "explicacion": "PTP (IEEE 1588) logra precisión de sub-microsegundos con marcas de tiempo en hardware; NTP da precisión de milisegundos. Respuesta completa: PTP da mucha más precisión (sub-microsegundo) con marcas de tiempo en hardware.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -9552,7 +9550,7 @@
     "enunciado": "¿Cuál es la principal diferencia entre NTP y PTP?",
     "opciones": {
      "A": "PTP solo funciona por Wi-Fi",
-     "B": "PTP da mucha más precisión (sub-microsegundo) con marcas de tiempo en hardware",
+     "B": "PTP es más preciso que NTP",
      "C": "NTP es más preciso que PTP",
      "D": "NTP solo usa multicast"
     }
@@ -9571,7 +9569,7 @@
     },
     {
      "id": "B",
-     "texto": "Layer 3 (inter-controller) roaming with anchor/foreign tunneling"
+     "texto": "Layer 3 inter-controller roaming"
     },
     {
      "id": "C",
@@ -9586,7 +9584,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En el roaming L3 el controlador original queda como anchor y el nuevo como foreign; el tráfico se tuneliza para que el cliente conserve su IP.",
+   "explicacion": "En el roaming L3 el controlador original queda como anchor y el nuevo como foreign; el tráfico se tuneliza para que el cliente conserve su IP. Respuesta completa: Roaming de capa 3 entre controladores con túnel anchor/foreign.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 Infrastructure",
@@ -9599,7 +9597,7 @@
     "enunciado": "Un cliente inalámbrico pasa entre AP de controladores distintos en subredes distintas y conserva su IP. ¿Qué tipo de roaming es?",
     "opciones": {
      "A": "Roaming de capa 2 en el mismo controlador",
-     "B": "Roaming de capa 3 entre controladores con túnel anchor/foreign",
+     "B": "Roaming de capa 3 entre controladores",
      "C": "Roaming de AP autónomos",
      "D": "No hay roaming"
     }
@@ -9716,7 +9714,7 @@
     },
     {
      "id": "C",
-     "texto": "An IP SLA operation is tracked by a track object, and the static route is installed only while the track is up"
+     "texto": "The static route depends on a track of the IP SLA operation"
     },
     {
      "id": "D",
@@ -9727,7 +9725,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Se crea la operación IP SLA (por ejemplo icmp-echo), un track ip sla N reachability y la ruta con track N; si falla, se retira y entra la de respaldo.",
+   "explicacion": "Se crea la operación IP SLA (por ejemplo icmp-echo), un track ip sla N reachability y la ruta con track N; si falla, se retira y entra la de respaldo. Respuesta completa: Un track sigue la operación IP SLA y la ruta estática solo se instala mientras el track está arriba.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Assurance",
@@ -9741,7 +9739,7 @@
     "opciones": {
      "A": "IP SLA reemplaza a la tabla de rutas",
      "B": "IP SLA cambia sola la distancia administrativa",
-     "C": "Un track sigue la operación IP SLA y la ruta estática solo se instala mientras el track está arriba",
+     "C": "La ruta estática depende de un track de la operación IP SLA",
      "D": "La ruta debe apuntar al responder IP SLA"
     }
    }
@@ -9908,14 +9906,14 @@
     },
     {
      "id": "D",
-     "texto": "Traffic on a link at Layer 2, hop by hop, with encryption and integrity"
+     "texto": "Layer 2 traffic on each link, hop by hop"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "MACsec cifra y protege la integridad de las tramas entre dos equipos directamente conectados (salto a salto).",
+   "explicacion": "MACsec cifra y protege la integridad de las tramas entre dos equipos directamente conectados (salto a salto). Respuesta completa: El tráfico de un enlace en capa 2, salto a salto, con cifrado e integridad.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -9930,7 +9928,7 @@
      "A": "Solo los datos de aplicación extremo a extremo",
      "B": "Solo las actualizaciones de enrutamiento",
      "C": "Solo las tramas de gestión inalámbricas",
-     "D": "El tráfico de un enlace en capa 2, salto a salto, con cifrado e integridad"
+     "D": "El tráfico de capa 2, salto a salto"
     }
    }
   },
@@ -9947,7 +9945,7 @@
     },
     {
      "id": "B",
-     "texto": "To protect the route processor by rate-limiting traffic destined to the control plane"
+     "texto": "To rate-limit traffic to the route processor"
     },
     {
      "id": "C",
@@ -9962,7 +9960,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "CoPP aplica una política MQC al plano de control para limitar el tráfico hacia la CPU (por ejemplo ICMP o SSH) y proteger el equipo.",
+   "explicacion": "CoPP aplica una política MQC al plano de control para limitar el tráfico hacia la CPU (por ejemplo ICMP o SSH) y proteger el equipo. Respuesta completa: Para proteger el procesador limitando el tráfico destinado al plano de control.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 Security",
@@ -9975,7 +9973,7 @@
     "enunciado": "¿Para qué sirve Control Plane Policing (CoPP)?",
     "opciones": {
      "A": "Para limitar el tráfico de usuarios entre VLAN",
-     "B": "Para proteger el procesador limitando el tráfico destinado al plano de control",
+     "B": "Limitar el tráfico dirigido al procesador",
      "C": "Para cifrar el tráfico de gestión",
      "D": "Para filtrar actualizaciones de enrutamiento"
     }

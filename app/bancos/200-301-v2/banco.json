@@ -284,7 +284,7 @@
     },
     {
      "id": "C",
-     "texto": "Type 1 runs directly on the hardware; Type 2 runs on top of a host operating system"
+     "texto": "Type 1 runs on the hardware; Type 2 runs on a host OS"
     },
     {
      "id": "D",
@@ -295,7 +295,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Type 1 (bare-metal, por ejemplo ESXi) corre directamente sobre el hardware; Type 2 (hosted, por ejemplo VirtualBox) corre como aplicación sobre un sistema operativo.",
+   "explicacion": "Type 1 (bare-metal, por ejemplo ESXi) corre directamente sobre el hardware; Type 2 (hosted, por ejemplo VirtualBox) corre como aplicación sobre un sistema operativo. Respuesta completa: El tipo 1 corre directamente sobre el hardware; el tipo 2 corre sobre un sistema operativo anfitrión.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Network Infrastructure and Connectivity",
@@ -309,7 +309,7 @@
     "opciones": {
      "A": "El tipo 2 solo lo usan los proveedores de nube pública",
      "B": "El tipo 1 necesita contenedores para funcionar",
-     "C": "El tipo 1 corre directamente sobre el hardware; el tipo 2 corre sobre un sistema operativo anfitrión",
+     "C": "El tipo 1 corre sobre el hardware; el tipo 2, sobre un SO",
      "D": "El tipo 1 solo admite invitados Linux"
     }
    }
@@ -382,14 +382,14 @@
     },
     {
      "id": "D",
-     "texto": "It connects virtual machine NICs to each other and to the physical network"
+     "texto": "It connects VMs to each other and to the network"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El vSwitch conmuta tráfico entre las vNIC de las VM y hacia las NIC físicas (uplinks) del host, normalmente con soporte de VLAN.",
+   "explicacion": "El vSwitch conmuta tráfico entre las vNIC de las VM y hacia las NIC físicas (uplinks) del host, normalmente con soporte de VLAN. Respuesta completa: Conecta las NIC de las máquinas virtuales entre sí y con la red física.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Network Infrastructure and Connectivity",
@@ -404,7 +404,7 @@
      "A": "Reemplaza el planificador del hipervisor",
      "B": "Enruta tráfico entre sistemas autónomos",
      "C": "Provee almacenamiento a las máquinas virtuales",
-     "D": "Conecta las NIC de las máquinas virtuales entre sí y con la red física"
+     "D": "Conecta las VM entre sí y con la red física"
     }
    }
   },
@@ -926,7 +926,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "It is the name that identifies a wireless network (WLAN)"
+     "texto": "It is the name of a wireless network"
     },
     {
      "id": "B",
@@ -945,7 +945,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El SSID es el nombre lógico de la WLAN. El BSSID es la MAC de la radio del AP; el cifrado lo dan WPA2/WPA3.",
+   "explicacion": "El SSID es el nombre lógico de la WLAN. El BSSID es la MAC de la radio del AP; el cifrado lo dan WPA2/WPA3. Respuesta completa: Es el nombre que identifica una red inalámbrica (WLAN).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Network Infrastructure and Connectivity",
@@ -957,7 +957,7 @@
    "es": {
     "enunciado": "¿Cuál es la finalidad del SSID en una LAN inalámbrica?",
     "opciones": {
-     "A": "Es el nombre que identifica una red inalámbrica (WLAN)",
+     "A": "Es el nombre de la red inalámbrica",
      "B": "Cifra el tráfico entre el cliente y el AP",
      "C": "Define el canal de RF",
      "D": "Es la dirección MAC de la radio del AP"
@@ -1014,7 +1014,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "The default gateway is not on the client's subnet"
+     "texto": "The gateway is in another subnet"
     },
     {
      "id": "B",
@@ -1033,7 +1033,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El gateway 192.168.1.1 no pertenece a 192.168.10.0/24, así que el cliente no puede alcanzarlo para salir de su red local.",
+   "explicacion": "El gateway 192.168.1.1 no pertenece a 192.168.10.0/24, así que el cliente no puede alcanzarlo para salir de su red local. Respuesta completa: El gateway predeterminado no está en la subred del cliente.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Network Infrastructure and Connectivity",
@@ -1045,7 +1045,7 @@
    "es": {
     "enunciado": "Un cliente Windows no llega a ninguna red remota pero sí hace ping a hosts de su propia subred. Su configuración es 192.168.10.25/24 con gateway 192.168.1.1. ¿Cuál es el problema?",
     "opciones": {
-     "A": "El gateway predeterminado no está en la subred del cliente",
+     "A": "El gateway está en otra subred",
      "B": "El cliente tiene una dirección APIPA",
      "C": "La máscara de subred es incorrecta",
      "D": "No hay DNS configurado"
@@ -1384,14 +1384,14 @@
     },
     {
      "id": "D",
-     "texto": "CDP reports a native VLAN mismatch and untagged traffic leaks between VLAN 1 and VLAN 99"
+     "texto": "A mismatch is logged and VLANs 1 and 99 leak into each other"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con VLAN nativa distinta, el tráfico sin etiqueta sale en una VLAN y entra en otra. CDP avisa 'native VLAN mismatch'; el trunk sigue arriba.",
+   "explicacion": "Con VLAN nativa distinta, el tráfico sin etiqueta sale en una VLAN y entra en otra. CDP avisa 'native VLAN mismatch'; el trunk sigue arriba. Respuesta completa: CDP informa un desajuste de VLAN nativa y el tráfico sin etiqueta se filtra entre la VLAN 1 y la 99.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Switching and Network Access",
@@ -1406,7 +1406,7 @@
      "A": "El trunk cae de forma permanente",
      "B": "Todas las VLAN etiquetadas dejan de reenviar",
      "C": "Los switches negocian automáticamente la VLAN nativa 1",
-     "D": "CDP informa un desajuste de VLAN nativa y el tráfico sin etiqueta se filtra entre la VLAN 1 y la 99"
+     "D": "Hay aviso de desajuste y las VLAN 1 y 99 se mezclan"
     }
    }
   },
@@ -1460,7 +1460,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "The command replaced the allowed list instead of adding VLAN 40"
+     "texto": "The command replaced the list of allowed VLANs"
     },
     {
      "id": "B",
@@ -1479,7 +1479,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Sin la palabra 'add', el comando reemplaza toda la lista. Lo correcto era 'switchport trunk allowed vlan add 40'.",
+   "explicacion": "Sin la palabra 'add', el comando reemplaza toda la lista. Lo correcto era 'switchport trunk allowed vlan add 40'. Respuesta completa: El comando reemplazó la lista permitida en lugar de añadir la VLAN 40.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Switching and Network Access",
@@ -1491,7 +1491,7 @@
    "es": {
     "enunciado": "Un ingeniero agrega la VLAN 40 a un trunk existente con 'switchport trunk allowed vlan 40'. Los usuarios de las VLAN 10 y 20 pierden conectividad a través del trunk. ¿Por qué?",
     "opciones": {
-     "A": "El comando reemplazó la lista permitida en lugar de añadir la VLAN 40",
+     "A": "El comando reemplazó la lista de VLAN permitidas",
      "B": "El trunk superó el número máximo de VLAN",
      "C": "La VLAN 40 pasó a ser la VLAN nativa",
      "D": "DTP renegoció el trunk a modo acceso"
@@ -1507,7 +1507,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "switchport mode access, switchport access vlan 10, switchport voice vlan 110"
+     "texto": "switchport access vlan 10 and switchport voice vlan 110"
     },
     {
      "id": "B",
@@ -1526,7 +1526,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El puerto se deja en acceso con una VLAN de datos (PC, sin etiqueta) y una voice VLAN (teléfono, etiquetada 802.1Q, anunciada por CDP/LLDP).",
+   "explicacion": "El puerto se deja en acceso con una VLAN de datos (PC, sin etiqueta) y una voice VLAN (teléfono, etiquetada 802.1Q, anunciada por CDP/LLDP). Respuesta completa: switchport mode access, switchport access vlan 10, switchport voice vlan 110.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Switching and Network Access",
@@ -1538,7 +1538,7 @@
    "es": {
     "enunciado": "¿Qué configuración se recomienda para un puerto conectado a un teléfono IP con una PC conectada detrás?",
     "opciones": {
-     "A": "switchport mode access, switchport access vlan 10, switchport voice vlan 110",
+     "A": "switchport access vlan 10 y switchport voice vlan 110",
      "B": "switchport access vlan 10 y switchport access vlan 110",
      "C": "switchport mode trunk con VLAN nativa 110",
      "D": "switchport mode dynamic desirable"
@@ -1741,7 +1741,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Different allowed VLAN list on the member interface"
+     "texto": "Different allowed VLAN list"
     },
     {
      "id": "B",
@@ -1760,7 +1760,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Los miembros deben coincidir en velocidad, dúplex, modo (acceso/trunk), VLAN de acceso o nativa y VLAN permitidas. La descripción o CDP no influyen.",
+   "explicacion": "Los miembros deben coincidir en velocidad, dúplex, modo (acceso/trunk), VLAN de acceso o nativa y VLAN permitidas. La descripción o CDP no influyen. Respuesta completa: Distinta lista de VLAN permitidas en la interfaz miembro.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Switching and Network Access",
@@ -1772,7 +1772,7 @@
    "es": {
     "enunciado": "Un EtherChannel no agrupa uno de sus enlaces miembro. ¿Qué diferencia puede impedir que se una al port-channel?",
     "opciones": {
-     "A": "Distinta lista de VLAN permitidas en la interfaz miembro",
+     "A": "Distinta lista de VLAN permitidas",
      "B": "Distintos temporizadores CDP",
      "C": "Distinto tiempo de envejecimiento de port security",
      "D": "Distinta descripción de interfaz"
@@ -1792,7 +1792,7 @@
     },
     {
      "id": "B",
-     "texto": "Subinterfaces G0/0.10 and G0/0.20 with encapsulation dot1Q 10 and 20 and an IP address each"
+     "texto": "One subinterface per VLAN, with encapsulation dot1Q and an IP"
     },
     {
      "id": "C",
@@ -1807,7 +1807,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Router-on-a-stick usa una subinterfaz por VLAN con 'encapsulation dot1Q <vlan>' y la IP de gateway de esa VLAN.",
+   "explicacion": "Router-on-a-stick usa una subinterfaz por VLAN con 'encapsulation dot1Q <vlan>' y la IP de gateway de esa VLAN. Respuesta completa: Subinterfaces G0/0.10 y G0/0.20 con encapsulation dot1Q 10 y 20 y una dirección IP cada una.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Switching and Network Access",
@@ -1820,7 +1820,7 @@
     "enunciado": "La interfaz G0/0 de un router se conecta a un trunk de switch y debe enrutar las VLAN 10 y 20. ¿Qué configuración se requiere en el router?",
     "opciones": {
      "A": "Dos interfaces físicas en la misma subred",
-     "B": "Subinterfaces G0/0.10 y G0/0.20 con encapsulation dot1Q 10 y 20 y una dirección IP cada una",
+     "B": "Una subinterfaz por VLAN, con encapsulation dot1Q e IP",
      "C": "Una sola SVI para la VLAN 1",
      "D": "Una dirección IP en G0/0 y 'switchport trunk' en el router"
     }
@@ -1896,7 +1896,7 @@
     },
     {
      "id": "C",
-     "texto": "No active access or trunk port is carrying VLAN 30"
+     "texto": "No active port is carrying VLAN 30"
     },
     {
      "id": "D",
@@ -1907,7 +1907,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Una SVI sube solo si la VLAN existe y hay al menos un puerto en forwarding en esa VLAN (autostate). 'ip routing' no afecta el estado de la SVI.",
+   "explicacion": "Una SVI sube solo si la VLAN existe y hay al menos un puerto en forwarding en esa VLAN (autostate). 'ip routing' no afecta el estado de la SVI. Respuesta completa: Ningún puerto de acceso o trunk activo transporta la VLAN 30.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Switching and Network Access",
@@ -1921,7 +1921,7 @@
     "opciones": {
      "A": "La SVI no tiene descripción",
      "B": "VTP está en modo transparente",
-     "C": "Ningún puerto de acceso o trunk activo transporta la VLAN 30",
+     "C": "Ningún puerto activo lleva la VLAN 30",
      "D": "ip routing está desactivado"
     }
    }
@@ -2246,7 +2246,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Bridge ID (priority + extended system ID + MAC address), lowest wins"
+     "texto": "Lowest bridge ID"
     },
     {
      "id": "B",
@@ -2265,7 +2265,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Gana el Bridge ID más bajo: prioridad (múltiplos de 4096, con el VLAN ID sumado) y, en empate, la MAC más baja.",
+   "explicacion": "Gana el Bridge ID más bajo: prioridad (múltiplos de 4096, con el VLAN ID sumado) y, en empate, la MAC más baja. Respuesta completa: Bridge ID (prioridad + extended system ID + MAC); gana el más bajo.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Switching and Network Access",
@@ -2277,7 +2277,7 @@
    "es": {
     "enunciado": "¿Qué valor se compara primero para elegir el root bridge de STP?",
     "opciones": {
-     "A": "Bridge ID (prioridad + extended system ID + MAC); gana el más bajo",
+     "A": "Bridge ID más bajo",
      "B": "La IP más alta",
      "C": "El menor costo de puerto",
      "D": "La MAC más alta"
@@ -2392,7 +2392,7 @@
     },
     {
      "id": "B",
-     "texto": "The port is placed in a root-inconsistent (blocking) state until superior BPDUs stop"
+     "texto": "The port goes to root-inconsistent (blocking) state"
     },
     {
      "id": "C",
@@ -2407,7 +2407,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Root guard impide que el puerto se vuelva root port: pasa a root-inconsistent y se recupera solo cuando dejan de llegar BPDUs superiores.",
+   "explicacion": "Root guard impide que el puerto se vuelva root port: pasa a root-inconsistent y se recupera solo cuando dejan de llegar BPDUs superiores. Respuesta completa: El puerto pasa a estado root-inconsistent (bloqueo) hasta que dejan de llegar BPDU superiores.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Switching and Network Access",
@@ -2420,7 +2420,7 @@
     "enunciado": "Un puerto con root guard recibe un BPDU superior. ¿Qué ocurre?",
     "opciones": {
      "A": "El puerto se convierte en el nuevo root port",
-     "B": "El puerto pasa a estado root-inconsistent (bloqueo) hasta que dejan de llegar BPDU superiores",
+     "B": "El puerto pasa a root-inconsistent (bloqueo)",
      "C": "El switch reinicia STP en todas las VLAN",
      "D": "El puerto queda err-disabled de forma permanente"
     }
@@ -2517,7 +2517,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "It requires the 'spanning-tree portfast trunk' form and should be used only toward hosts such as hypervisors"
+     "texto": "It needs the 'portfast trunk' form of the command"
     },
     {
      "id": "B",
@@ -2536,7 +2536,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "PortFast en trunk exige 'spanning-tree portfast trunk' (o 'edge trunk') y solo debe usarse hacia servidores/hipervisores, nunca hacia otro switch.",
+   "explicacion": "PortFast en trunk exige 'spanning-tree portfast trunk' (o 'edge trunk') y solo debe usarse hacia servidores/hipervisores, nunca hacia otro switch. Respuesta completa: Requiere la forma 'spanning-tree portfast trunk' y solo debe usarse hacia hosts como hipervisores.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Switching and Network Access",
@@ -2548,7 +2548,7 @@
    "es": {
     "enunciado": "¿Qué afirmación sobre PortFast en un puerto trunk es correcta?",
     "opciones": {
-     "A": "Requiere la forma 'spanning-tree portfast trunk' y solo debe usarse hacia hosts como hipervisores",
+     "A": "Requiere la forma 'portfast trunk' del comando",
      "B": "Se aplica automáticamente a todos los trunks",
      "C": "Desactiva el etiquetado 802.1Q",
      "D": "No es compatible con switches Cisco"
@@ -3217,14 +3217,14 @@
     },
     {
      "id": "D",
-     "texto": "Highest IPv4 address on a loopback interface, otherwise highest address on an active physical interface"
+     "texto": "Highest IPv4 address, loopbacks first"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Orden: comando router-id; si no, la IP más alta de una loopback activa; si no, la IP más alta de una interfaz física activa.",
+   "explicacion": "Orden: comando router-id; si no, la IP más alta de una loopback activa; si no, la IP más alta de una interfaz física activa. Respuesta completa: La IPv4 más alta de una interfaz loopback; si no hay, la más alta de una interfaz física activa.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 IP Routing",
@@ -3239,7 +3239,7 @@
      "A": "Al azar en el arranque",
      "B": "La MAC de la primera interfaz",
      "C": "La IPv4 más baja de cualquier interfaz",
-     "D": "La IPv4 más alta de una interfaz loopback; si no hay, la más alta de una interfaz física activa"
+     "D": "La IPv4 más alta, primero las loopback"
     }
    }
   },
@@ -3475,14 +3475,14 @@
     },
     {
      "id": "D",
-     "texto": "This is normal; DROTHERs form full adjacencies only with the DR and BDR"
+     "texto": "This is normal between DROTHERs"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En redes multiacceso, los DROTHER quedan en 2-WAY entre sí y en FULL con el DR y el BDR.",
+   "explicacion": "En redes multiacceso, los DROTHER quedan en 2-WAY entre sí y en FULL con el DR y el BDR. Respuesta completa: Es normal: los DROTHER forman adyacencia completa solo con el DR y el BDR.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 IP Routing",
@@ -3497,7 +3497,7 @@
      "A": "Falló la autenticación",
      "B": "Hay un desajuste de MTU",
      "C": "Los Area ID no coinciden",
-     "D": "Es normal: los DROTHER forman adyacencia completa solo con el DR y el BDR"
+     "D": "Es normal entre dos DROTHER"
     }
    }
   },
@@ -4121,7 +4121,7 @@
     },
     {
      "id": "C",
-     "texto": "The public address that represents an inside host to the outside network"
+     "texto": "The public address that represents an inside host"
     },
     {
      "id": "D",
@@ -4132,7 +4132,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Inside local = IP privada del host interno; inside global = IP pública con la que se lo ve desde afuera.",
+   "explicacion": "Inside local = IP privada del host interno; inside global = IP pública con la que se lo ve desde afuera. Respuesta completa: La dirección pública que representa a un host interno ante la red externa.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Services and Security",
@@ -4146,7 +4146,7 @@
     "opciones": {
      "A": "La dirección de un host externo vista desde adentro",
      "B": "La dirección de la interfaz interna del router NAT",
-     "C": "La dirección pública que representa a un host interno ante la red externa",
+     "C": "La dirección pública que representa a un host interno",
      "D": "La dirección privada asignada a un host interno"
     }
    }
@@ -4205,7 +4205,7 @@
     },
     {
      "id": "B",
-     "texto": "The ip nat inside and ip nat outside commands are missing on the interfaces"
+     "texto": "The interfaces lack ip nat inside and outside"
     },
     {
      "id": "C",
@@ -4220,7 +4220,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Si las interfaces no están marcadas como inside/outside, el router nunca traduce y la tabla queda vacía.",
+   "explicacion": "Si las interfaces no están marcadas como inside/outside, el router nunca traduce y la tabla queda vacía. Respuesta completa: Faltan los comandos ip nat inside e ip nat outside en las interfaces.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Services and Security",
@@ -4233,7 +4233,7 @@
     "enunciado": "Tras configurar NAT, los usuarios no llegan a Internet y 'show ip nat translations' está vacío. ¿Cuál es una causa probable?",
     "opciones": {
      "A": "El router tiene ruta predeterminada",
-     "B": "Faltan los comandos ip nat inside e ip nat outside en las interfaces",
+     "B": "Falta ip nat inside/outside en interfaces",
      "C": "La ACL permite la red interna",
      "D": "Está configurado overload"
     }
@@ -4248,7 +4248,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "It creates a permanent one-to-one mapping and allows connections initiated from outside"
+     "texto": "It maps one-to-one and allows inbound connections"
     },
     {
      "id": "B",
@@ -4267,7 +4267,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "NAT estática mapea 1:1 de forma permanente, útil para publicar servidores internos.",
+   "explicacion": "NAT estática mapea 1:1 de forma permanente, útil para publicar servidores internos. Respuesta completa: Crea un mapeo permanente uno a uno y permite conexiones iniciadas desde afuera.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Services and Security",
@@ -4279,7 +4279,7 @@
    "es": {
     "enunciado": "¿Qué afirmación sobre NAT estático es correcta?",
     "opciones": {
-     "A": "Crea un mapeo permanente uno a uno y permite conexiones iniciadas desde afuera",
+     "A": "Mapea uno a uno y permite conexiones entrantes",
      "B": "Requiere un pool de direcciones",
      "C": "Solo funciona para conexiones salientes",
      "D": "Comparte una dirección pública entre muchos hosts"
@@ -4377,7 +4377,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "ip name-server 8.8.8.8 (with ip domain-lookup enabled)"
+     "texto": "ip name-server 8.8.8.8"
     },
     {
      "id": "B",
@@ -4396,7 +4396,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "'ip name-server' define el servidor DNS del propio router; 'ip domain-lookup' (activo por defecto) habilita la resolución. 'dns-server' en un pool solo se entrega a los clientes.",
+   "explicacion": "'ip name-server' define el servidor DNS del propio router; 'ip domain-lookup' (activo por defecto) habilita la resolución. 'dns-server' en un pool solo se entrega a los clientes. Respuesta completa: ip name-server 8.8.8.8 (con ip domain-lookup habilitado).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Services and Security",
@@ -4408,7 +4408,6 @@
    "es": {
     "enunciado": "¿Qué comando de IOS permite que el propio router resuelva nombres usando un servidor DNS en 8.8.8.8?",
     "opciones": {
-     "A": "ip name-server 8.8.8.8 (con ip domain-lookup habilitado)",
      "B": "ip dns server 8.8.8.8",
      "C": "ip host 8.8.8.8",
      "D": "dns-server 8.8.8.8 en un pool DHCP"
@@ -4512,7 +4511,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "To authenticate the peers and build a secure management tunnel"
+     "texto": "To authenticate peers and protect IKE"
     },
     {
      "id": "B",
@@ -4531,7 +4530,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "IKE fase 1 autentica a los pares y crea la SA de ISAKMP/IKE; la fase 2 negocia las SA de IPsec que cifran los datos.",
+   "explicacion": "IKE fase 1 autentica a los pares y crea la SA de ISAKMP/IKE; la fase 2 negocia las SA de IPsec que cifran los datos. Respuesta completa: Autenticar a los pares y construir un túnel seguro de gestión.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Services and Security",
@@ -4543,7 +4542,7 @@
    "es": {
     "enunciado": "¿Cuál es la finalidad de la fase 1 de IKE en una VPN IPsec?",
     "opciones": {
-     "A": "Autenticar a los pares y construir un túnel seguro de gestión",
+     "A": "Autenticar a los pares y proteger la gestión",
      "B": "Intercambiar actualizaciones de enrutamiento",
      "C": "Asignar direcciones IP a los clientes",
      "D": "Cifrar los datos del usuario"
@@ -4784,11 +4783,11 @@
     },
     {
      "id": "C",
-     "texto": "Ports toward legitimate DHCP servers must be configured as trusted"
+     "texto": "Ports toward DHCP servers must be trusted"
     },
     {
      "id": "D",
-     "texto": "It builds a binding table used by Dynamic ARP Inspection"
+     "texto": "It builds a table that DAI uses"
     },
     {
      "id": "E",
@@ -4800,7 +4799,7 @@
     "D"
    ],
    "seleccionesRequeridas": 2,
-   "explicacion": "DHCP snooping bloquea DHCPOFFER/ACK en puertos no confiables (todos por defecto) y crea la tabla de bindings que usan DAI e IP Source Guard.",
+   "explicacion": "DHCP snooping bloquea DHCPOFFER/ACK en puertos no confiables (todos por defecto) y crea la tabla de bindings que usan DAI e IP Source Guard. Respuesta completa: Los puertos hacia servidores DHCP legítimos deben configurarse como trusted (confiables); Construye una tabla de asociaciones que usa Dynamic ARP Inspection.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Services and Security",
@@ -4814,8 +4813,8 @@
     "opciones": {
      "A": "Cifra los mensajes DHCP",
      "B": "Todos los puertos son confiables por defecto",
-     "C": "Los puertos hacia servidores DHCP legítimos deben configurarse como trusted (confiables)",
-     "D": "Construye una tabla de asociaciones que usa Dynamic ARP Inspection",
+     "C": "Los puertos hacia servidores DHCP van como trusted",
+     "D": "Crea una tabla que usa DAI",
      "E": "Elimina la necesidad de un servidor DHCP"
     }
    }
@@ -4876,11 +4875,11 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Use an unused VLAN as the native VLAN on trunks"
+     "texto": "Disable DTP on the access ports"
     },
     {
      "id": "B",
-     "texto": "Disable DTP and configure access ports statically"
+     "texto": "Use an unused VLAN as the native VLAN"
     },
     {
      "id": "C",
@@ -4900,7 +4899,7 @@
     "B"
    ],
    "seleccionesRequeridas": 2,
-   "explicacion": "Contra switch spoofing: puertos en acceso estático y 'switchport nonegotiate'. Contra double tagging: VLAN nativa sin usar (o etiquetar la nativa).",
+   "explicacion": "Contra switch spoofing: puertos en acceso estático y 'switchport nonegotiate'. Contra double tagging: VLAN nativa sin usar (o etiquetar la nativa). Respuesta completa: Desactivar DTP y configurar los puertos de acceso de forma estática; Usar una VLAN sin uso como VLAN nativa en los trunks.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Services and Security",
@@ -4912,8 +4911,8 @@
    "es": {
     "enunciado": "¿Qué medidas mitigan los ataques de VLAN hopping? (Elige dos.)",
     "opciones": {
-     "A": "Usar una VLAN sin uso como VLAN nativa en los trunks",
-     "B": "Desactivar DTP y configurar los puertos de acceso de forma estática",
+     "A": "Desactivar DTP en los puertos de acceso",
+     "B": "Usar una VLAN sin uso como nativa",
      "C": "Habilitar PortFast en los puertos trunk",
      "D": "Usar la VLAN 1 para tráfico de usuarios",
      "E": "Habilitar CDP en todos los puertos"
@@ -4941,14 +4940,14 @@
     },
     {
      "id": "D",
-     "texto": "It can plan and take multi-step actions using tools, such as querying devices and opening tickets, toward a goal"
+     "texto": "It can plan and run multi-step actions with tools"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Un agente de IA combina un modelo con herramientas (APIs, CLI, tickets) y planifica pasos para cumplir un objetivo. Igual se recomiendan permisos limitados y supervisión humana para cambios.",
+   "explicacion": "Un agente de IA combina un modelo con herramientas (APIs, CLI, tickets) y planifica pasos para cumplir un objetivo. Igual se recomiendan permisos limitados y supervisión humana para cambios. Respuesta completa: Puede planificar y ejecutar acciones de varios pasos con herramientas, como consultar equipos y abrir tickets, para cumplir un objetivo.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 AI, and Network Operations and Management",
@@ -4963,7 +4962,7 @@
      "A": "Reemplaza el plano de control de la red",
      "B": "Por diseño no requiere supervisión humana",
      "C": "Solo puede responder con lo que aprendió en su entrenamiento",
-     "D": "Puede planificar y ejecutar acciones de varios pasos con herramientas, como consultar equipos y abrir tickets, para cumplir un objetivo"
+     "D": "Puede planificar y ejecutar acciones con herramientas"
     }
    }
   },
@@ -4976,7 +4975,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "A prompt that states the role, the device outputs, the expected behavior and asks for step-by-step reasoning with verification commands"
+     "texto": "A prompt with device outputs, expected behavior and a request for verification steps"
     },
     {
      "id": "B",
@@ -4995,7 +4994,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Un buen prompt da contexto (rol, salidas reales, objetivo), restricciones y formato esperado, y pide comandos de verificación. La salida siempre se valida antes de aplicar cambios.",
+   "explicacion": "Un buen prompt da contexto (rol, salidas reales, objetivo), restricciones y formato esperado, y pide comandos de verificación. La salida siempre se valida antes de aplicar cambios. Respuesta completa: Un prompt que indica el rol, las salidas de los equipos, el comportamiento esperado y pide razonamiento paso a paso con comandos de verificación.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 AI, and Network Operations and Management",
@@ -5007,7 +5006,7 @@
    "es": {
     "enunciado": "¿Qué prompt tiene más probabilidades de producir una respuesta útil y verificable de un asistente de IA generativa al diagnosticar OSPF?",
     "opciones": {
-     "A": "Un prompt que indica el rol, las salidas de los equipos, el comportamiento esperado y pide razonamiento paso a paso con comandos de verificación",
+     "A": "Un prompt con las salidas, el comportamiento esperado y un pedido de comandos de verificación",
      "B": "Un prompt de una palabra: 'OSPF?'",
      "C": "Un prompt que oculta los mensajes de error para evitar sesgos",
      "D": "Un prompt que pide a la IA aplicar cambios directamente en producción sin revisión"
@@ -5031,7 +5030,7 @@
     },
     {
      "id": "C",
-     "texto": "Leakage of sensitive data such as passwords, keys and IP plans"
+     "texto": "Leakage of passwords, keys and IP plans"
     },
     {
      "id": "D",
@@ -5042,7 +5041,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Las configuraciones contienen secretos y datos internos; hay que sanearlas o usar servicios aprobados por la organización.",
+   "explicacion": "Las configuraciones contienen secretos y datos internos; hay que sanearlas o usar servicios aprobados por la organización. Respuesta completa: Filtración de datos sensibles como contraseñas, claves y planes de direccionamiento.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 AI, and Network Operations and Management",
@@ -5056,7 +5055,7 @@
     "opciones": {
      "A": "Pérdida de la configuración en ejecución",
      "B": "Bajadas automáticas de firmware",
-     "C": "Filtración de datos sensibles como contraseñas, claves y planes de direccionamiento",
+     "C": "Filtración de contraseñas, claves y planes IP",
      "D": "Mayor uso de CPU en el router"
     }
    }
@@ -5078,7 +5077,7 @@
     },
     {
      "id": "C",
-     "texto": "A centralized controller provides the management plane and pushes policy through northbound and southbound APIs"
+     "texto": "A central controller applies policy through APIs"
     },
     {
      "id": "D",
@@ -5089,7 +5088,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En redes con controlador (por ejemplo Catalyst Center), la gestión y la política se centralizan; las apps hablan con el controlador por APIs northbound y este con los equipos por southbound (NETCONF, RESTCONF, etc.).",
+   "explicacion": "En redes con controlador (por ejemplo Catalyst Center), la gestión y la política se centralizan; las apps hablan con el controlador por APIs northbound y este con los equipos por southbound (NETCONF, RESTCONF, etc.). Respuesta completa: Un controlador centralizado aporta el plano de gestión y aplica políticas mediante API northbound y southbound.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 AI, and Network Operations and Management",
@@ -5103,7 +5102,7 @@
     "opciones": {
      "A": "Ya no se necesitan protocolos de enrutamiento en ningún lado",
      "B": "El plano de datos se traslada por completo a la nube",
-     "C": "Un controlador centralizado aporta el plano de gestión y aplica políticas mediante API northbound y southbound",
+     "C": "Un controlador central aplica políticas mediante API",
      "D": "Cada equipo se configura individualmente solo por CLI"
     }
    }
@@ -5393,7 +5392,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "So that timestamps are accurate and events can be correlated across devices"
+     "texto": "So that events can be correlated by time"
     },
     {
      "id": "B",
@@ -5412,7 +5411,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con relojes sincronizados, los timestamps de syslog permiten correlacionar eventos entre equipos.",
+   "explicacion": "Con relojes sincronizados, los timestamps de syslog permiten correlacionar eventos entre equipos. Respuesta completa: Para que las marcas de tiempo sean exactas y se puedan correlacionar eventos entre equipos.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 AI, and Network Operations and Management",
@@ -5424,7 +5423,7 @@
    "es": {
     "enunciado": "¿Por qué conviene configurar NTP en todos los equipos de red que envían syslog?",
     "opciones": {
-     "A": "Para que las marcas de tiempo sean exactas y se puedan correlacionar eventos entre equipos",
+     "A": "Para correlacionar eventos por su hora",
      "B": "Para cifrar los mensajes syslog",
      "C": "Porque syslog necesita NTP para transmitir",
      "D": "Para reducir la cantidad de mensajes"
@@ -5661,7 +5660,7 @@
     },
     {
      "id": "B",
-     "texto": "It floods the frame out all ports in the same VLAN except the receiving port"
+     "texto": "It floods the frame to the other ports in the VLAN"
     },
     {
      "id": "C",
@@ -5676,7 +5675,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Una trama unicast desconocida se inunda por todos los puertos de la VLAN menos el de entrada. Cuando el destino responde, el switch aprende su MAC.",
+   "explicacion": "Una trama unicast desconocida se inunda por todos los puertos de la VLAN menos el de entrada. Cuando el destino responde, el switch aprende su MAC. Respuesta completa: La inunda por todos los puertos de la misma VLAN menos el de entrada.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Network Infrastructure and Connectivity",
@@ -5689,7 +5688,7 @@
     "enunciado": "Un switch recibe una trama cuya MAC destino no está en su tabla de direcciones MAC. ¿Qué hace el switch?",
     "opciones": {
      "A": "Descarta la trama",
-     "B": "La inunda por todos los puertos de la misma VLAN menos el de entrada",
+     "B": "La inunda por los demás puertos de la VLAN",
      "C": "Envía una petición ARP por esa MAC",
      "D": "La reenvía solo al puerto del gateway por defecto"
     }
@@ -5849,7 +5848,7 @@
     },
     {
      "id": "B",
-     "texto": "802.3bt (PoE++/Type 4)"
+     "texto": "802.3bt"
     },
     {
      "id": "C",
@@ -5864,7 +5863,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "802.3af da hasta 15,4 W, 802.3at (PoE+) 30 W y 802.3bt (Type 3/4) hasta 60 o 90 W en el PSE. 802.3ad es agregación de enlaces.",
+   "explicacion": "802.3af da hasta 15,4 W, 802.3at (PoE+) 30 W y 802.3bt (Type 3/4) hasta 60 o 90 W en el PSE. 802.3ad es agregación de enlaces. Respuesta completa: 802.3bt (PoE++/Type 4).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Network Infrastructure and Connectivity",
@@ -5894,7 +5893,7 @@
     },
     {
      "id": "C",
-     "texto": "A two-tier or three-tier hierarchical design with dual uplinks"
+     "texto": "A hierarchical design with dual uplinks"
     },
     {
      "id": "D",
@@ -5905,7 +5904,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En el diseño jerárquico cada switch de acceso tiene dos uplinks, uno a cada switch de distribución, para que la caída de uno no aísle a los usuarios.",
+   "explicacion": "En el diseño jerárquico cada switch de acceso tiene dos uplinks, uno a cada switch de distribución, para que la caída de uno no aísle a los usuarios. Respuesta completa: Un diseño jerárquico de dos o tres capas con uplinks dobles.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Network Infrastructure and Connectivity",
@@ -5919,7 +5918,7 @@
     "opciones": {
      "A": "Una cadena de switches de acceso",
      "B": "Una topología de bus",
-     "C": "Un diseño jerárquico de dos o tres capas con uplinks dobles",
+     "C": "Un diseño jerárquico con uplinks dobles",
      "D": "Un único enlace punto a punto"
     }
    }
@@ -6316,7 +6315,7 @@
     },
     {
      "id": "C",
-     "texto": "Nearby APs using the same channel within range of each other"
+     "texto": "Nearby APs using the same channel"
     },
     {
      "id": "D",
@@ -6327,7 +6326,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Si dos AP cercanos usan el mismo canal, comparten el tiempo de aire y compiten entre sí. Se reduce planificando canales y potencia.",
+   "explicacion": "Si dos AP cercanos usan el mismo canal, comparten el tiempo de aire y compiten entre sí. Se reduce planificando canales y potencia. Respuesta completa: AP cercanos usando el mismo canal dentro del alcance unos de otros.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Network Infrastructure and Connectivity",
@@ -6341,7 +6340,7 @@
     "opciones": {
      "A": "AP usando canales que no se solapan",
      "B": "Clientes usando distintos SSID",
-     "C": "AP cercanos usando el mismo canal dentro del alcance unos de otros",
+     "C": "AP cercanos que usan el mismo canal",
      "D": "Usar WPA3 en lugar de WPA2"
     }
    }
@@ -6355,7 +6354,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "It offers more non-overlapping channels but has shorter range"
+     "texto": "It has more channels but shorter range"
     },
     {
      "id": "B",
@@ -6374,7 +6373,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "5 GHz tiene muchos más canales sin solapamiento (más capacidad) pero atenúa más con la distancia y las paredes que 2,4 GHz.",
+   "explicacion": "5 GHz tiene muchos más canales sin solapamiento (más capacidad) pero atenúa más con la distancia y las paredes que 2,4 GHz. Respuesta completa: Ofrece más canales sin solapamiento pero tiene menor alcance.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1.0 Network Infrastructure and Connectivity",
@@ -6386,7 +6385,7 @@
    "es": {
     "enunciado": "¿Qué afirmación sobre la banda de 5 GHz comparada con la de 2,4 GHz es verdadera?",
     "opciones": {
-     "A": "Ofrece más canales sin solapamiento pero tiene menor alcance",
+     "A": "Tiene más canales pero menor alcance",
      "B": "Tiene menos canales sin solapamiento",
      "C": "Solo la usan clientes 802.11b",
      "D": "Atraviesa mejor las paredes"
@@ -6866,7 +6865,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "The IP phone tags voice traffic with the voice VLAN while the attached PC sends untagged data in the access VLAN"
+     "texto": "The phone tags voice traffic and the PC sends untagged data"
     },
     {
      "id": "B",
@@ -6885,7 +6884,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El switch indica la VLAN de voz al teléfono por CDP/LLDP. El teléfono etiqueta la voz y el PC conectado detrás usa la VLAN de acceso sin etiquetar.",
+   "explicacion": "El switch indica la VLAN de voz al teléfono por CDP/LLDP. El teléfono etiqueta la voz y el PC conectado detrás usa la VLAN de acceso sin etiquetar. Respuesta completa: El teléfono IP etiqueta la voz con la VLAN de voz y el PC conectado envía los datos sin etiquetar en la VLAN de acceso.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Switching and Network Access",
@@ -6897,7 +6896,7 @@
    "es": {
     "enunciado": "¿Qué afirmación sobre la VLAN de voz en un puerto de switch Cisco es verdadera?",
     "opciones": {
-     "A": "El teléfono IP etiqueta la voz con la VLAN de voz y el PC conectado envía los datos sin etiquetar en la VLAN de acceso",
+     "A": "El teléfono etiqueta la voz y el PC envía datos sin etiqueta",
      "B": "Tanto el teléfono como el PC deben enviar tramas etiquetadas",
      "C": "La VLAN de voz requiere que el puerto sea un trunk completo",
      "D": "La VLAN de voz solo se anuncia con VTP"
@@ -7136,7 +7135,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Enter 'shutdown' followed by 'no shutdown' on the interface"
+     "texto": "Enter 'shutdown' and then 'no shutdown'"
     },
     {
      "id": "B",
@@ -7155,7 +7154,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Un puerto err-disabled se recupera con shutdown/no shutdown (después de corregir la causa) o automáticamente con 'errdisable recovery cause'.",
+   "explicacion": "Un puerto err-disabled se recupera con shutdown/no shutdown (después de corregir la causa) o automáticamente con 'errdisable recovery cause'. Respuesta completa: Ejecutar 'shutdown' y luego 'no shutdown' en la interfaz.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Switching and Network Access",
@@ -7167,7 +7166,7 @@
    "es": {
     "enunciado": "Un puerto de capa 2 aparece 'err-disabled' por port security. ¿Qué método lo recupera manualmente?",
     "opciones": {
-     "A": "Ejecutar 'shutdown' y luego 'no shutdown' en la interfaz",
+     "A": "Ejecutar 'shutdown' y luego 'no shutdown'",
      "B": "Recargar la base de datos de VLAN",
      "C": "Ejecutar 'clear mac address-table dynamic'",
      "D": "Quitar la VLAN nativa"
@@ -7461,7 +7460,7 @@
     },
     {
      "id": "C",
-     "texto": "The network on G0/1 is still advertised, but no hellos are sent or neighbors formed on that interface"
+     "texto": "G0/1 is still advertised, but forms no neighbors"
     },
     {
      "id": "D",
@@ -7472,7 +7471,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Una interfaz pasiva sigue anunciando su red, pero no envía hellos, así que no forma vecinos. Se usa en interfaces hacia usuarios.",
+   "explicacion": "Una interfaz pasiva sigue anunciando su red, pero no envía hellos, así que no forma vecinos. Se usa en interfaces hacia usuarios. Respuesta completa: La red de G0/1 se sigue anunciando, pero no se envían hellos ni se forman vecinos en esa interfaz.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 IP Routing",
@@ -7486,7 +7485,7 @@
     "opciones": {
      "A": "La interfaz se apaga",
      "B": "OSPF deja de anunciar la red de G0/1",
-     "C": "La red de G0/1 se sigue anunciando, pero no se envían hellos ni se forman vecinos en esa interfaz",
+     "C": "La red de G0/1 se anuncia, pero no forma vecinos",
      "D": "La interfaz se convierte en DR"
     }
    }
@@ -7549,7 +7548,7 @@
     },
     {
      "id": "C",
-     "texto": "Normal operation; DROTHERs only become fully adjacent with the DR and BDR"
+     "texto": "Normal operation between DROTHERs"
     },
     {
      "id": "D",
@@ -7560,7 +7559,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En redes broadcast los DROTHER solo llegan a FULL con DR y BDR. Entre ellos se quedan en 2WAY, y es lo normal.",
+   "explicacion": "En redes broadcast los DROTHER solo llegan a FULL con DR y BDR. Entre ellos se quedan en 2WAY, y es lo normal. Respuesta completa: Funcionamiento normal: los DROTHER solo forman adyacencia completa con el DR y el BDR.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 IP Routing",
@@ -7574,7 +7573,7 @@
     "opciones": {
      "A": "Una diferencia de MTU",
      "B": "Un fallo de autenticación",
-     "C": "Funcionamiento normal: los DROTHER solo forman adyacencia completa con el DR y el BDR",
+     "C": "Funcionamiento normal entre DROTHER",
      "D": "Una diferencia de temporizadores hello"
     }
    }
@@ -7811,14 +7810,14 @@
     },
     {
      "id": "D",
-     "texto": "The router must ARP for every destination and relies on proxy ARP on the next router"
+     "texto": "The router must send ARP for every destination"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En un enlace multiacceso, una ruta solo con interfaz hace que el router trate cada destino como conectado y haga ARP por cada uno, dependiendo del proxy ARP. Conviene indicar también el siguiente salto.",
+   "explicacion": "En un enlace multiacceso, una ruta solo con interfaz hace que el router trate cada destino como conectado y haga ARP por cada uno, dependiendo del proxy ARP. Conviene indicar también el siguiente salto. Respuesta completa: El router debe hacer ARP por cada destino y depende del proxy ARP del siguiente router.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 IP Routing",
@@ -7833,7 +7832,7 @@
      "A": "La ruta nunca se instala",
      "B": "La ruta no sirve para IPv4",
      "C": "La ruta tiene distancia administrativa 255",
-     "D": "El router debe hacer ARP por cada destino y depende del proxy ARP del siguiente router"
+     "D": "El router debe hacer ARP por cada destino"
     }
    }
   },
@@ -7981,14 +7980,14 @@
     },
     {
      "id": "D",
-     "texto": "To prioritize delay-sensitive traffic such as voice over bulk data"
+     "texto": "To prioritize traffic such as voice"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "QoS no agrega ancho de banda: decide qué tráfico sale primero cuando hay congestión, para proteger voz y video del retardo y el jitter.",
+   "explicacion": "QoS no agrega ancho de banda: decide qué tráfico sale primero cuando hay congestión, para proteger voz y video del retardo y el jitter. Respuesta completa: Priorizar el tráfico sensible al retardo, como la voz, sobre los datos masivos.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Services and Security",
@@ -8003,7 +8002,7 @@
      "A": "Aumentar el ancho de banda físico",
      "B": "Cifrar el tráfico",
      "C": "Traducir direcciones",
-     "D": "Priorizar el tráfico sensible al retardo, como la voz, sobre los datos masivos"
+     "D": "Priorizar tráfico como la voz"
     }
    }
   },
@@ -8333,7 +8332,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "It uses SAE to protect against offline dictionary attacks on the passphrase"
+     "texto": "It uses SAE against dictionary attacks"
     },
     {
      "id": "B",
@@ -8352,7 +8351,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "WPA3-Personal reemplaza el PSK de WPA2 por SAE (Simultaneous Authentication of Equals), que impide ataques de diccionario offline y da secreto perfecto hacia adelante.",
+   "explicacion": "WPA3-Personal reemplaza el PSK de WPA2 por SAE (Simultaneous Authentication of Equals), que impide ataques de diccionario offline y da secreto perfecto hacia adelante. Respuesta completa: Usa SAE para proteger la frase de paso de ataques de diccionario offline.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Services and Security",
@@ -8364,7 +8363,7 @@
    "es": {
     "enunciado": "¿Qué afirmación sobre WPA3-Personal es verdadera?",
     "opciones": {
-     "A": "Usa SAE para proteger la frase de paso de ataques de diccionario offline",
+     "A": "Usa SAE contra ataques de diccionario",
      "B": "Usa cifrado TKIP",
      "C": "Requiere un servidor RADIUS",
      "D": "Envía la frase de paso en texto claro"
@@ -9025,7 +9024,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "An AI assistant integrated with the network management platform"
+     "texto": "An AI assistant in the platform"
     },
     {
      "id": "B",
@@ -9044,7 +9043,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Las plataformas actuales integran asistentes de IA que interpretan preguntas en lenguaje natural sobre la telemetría y proponen causas probables. Sus sugerencias deben verificarse antes de aplicarlas.",
+   "explicacion": "Las plataformas actuales integran asistentes de IA que interpretan preguntas en lenguaje natural sobre la telemetría y proponen causas probables. Sus sugerencias deben verificarse antes de aplicarlas. Respuesta completa: Un asistente de IA integrado en la plataforma de gestión de red.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 AI, and Network Operations and Management",
@@ -9056,7 +9055,7 @@
    "es": {
     "enunciado": "¿Qué función permite que un ingeniero haga preguntas en lenguaje natural para obtener sugerencias de diagnóstico a partir de la telemetría recolectada?",
     "opciones": {
-     "A": "Un asistente de IA integrado en la plataforma de gestión de red",
+     "A": "Un asistente de IA en la plataforma",
      "B": "Una tabla de rutas estática",
      "C": "Consultas SNMPv1",
      "D": "Un cable de consola"
@@ -9076,7 +9075,7 @@
     },
     {
      "id": "B",
-     "texto": "It analyzes historical telemetry to anticipate failures or capacity problems before they occur"
+     "texto": "It anticipates failures from historical telemetry"
     },
     {
      "id": "C",
@@ -9091,7 +9090,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La IA predictiva aprende de datos históricos (errores, uso, tendencias) para anticipar fallas o saturación. No reemplaza los protocolos ni garantiza cero errores.",
+   "explicacion": "La IA predictiva aprende de datos históricos (errores, uso, tendencias) para anticipar fallas o saturación. No reemplaza los protocolos ni garantiza cero errores. Respuesta completa: Analiza la telemetría histórica para anticipar fallas o problemas de capacidad antes de que ocurran.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5.0 AI, and Network Operations and Management",
@@ -9104,7 +9103,7 @@
     "enunciado": "¿Cuál es un beneficio clave de la IA predictiva en la operación de redes?",
     "opciones": {
      "A": "Garantiza cero errores de configuración",
-     "B": "Analiza la telemetría histórica para anticipar fallas o problemas de capacidad antes de que ocurran",
+     "B": "Anticipa fallas con la telemetría histórica",
      "C": "Elimina la necesidad de protocolos de enrutamiento",
      "D": "Cifra el tráfico de gestión"
     }
@@ -9452,7 +9451,7 @@
     },
     {
      "id": "B",
-     "texto": "Dynamically learned secure MAC addresses are added to the running configuration"
+     "texto": "It saves learned MACs in the running configuration"
     },
     {
      "id": "C",
@@ -9467,7 +9466,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "sticky convierte las MAC aprendidas en entradas de la running-config; hay que guardar la configuración para que sobrevivan a un reinicio.",
+   "explicacion": "sticky convierte las MAC aprendidas en entradas de la running-config; hay que guardar la configuración para que sobrevivan a un reinicio. Respuesta completa: Agrega a la running-config las MAC seguras aprendidas dinámicamente.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Switching and Network Access",
@@ -9480,7 +9479,7 @@
     "enunciado": "¿Qué hace el comando switchport port-security mac-address sticky?",
     "opciones": {
      "A": "Desactiva el aprendizaje de MAC",
-     "B": "Agrega a la running-config las MAC seguras aprendidas dinámicamente",
+     "B": "Agrega las MAC aprendidas a la running-config",
      "C": "Permite MAC ilimitadas",
      "D": "Hace la tabla MAC permanente en NVRAM automáticamente"
     }
@@ -9499,7 +9498,7 @@
     },
     {
      "id": "B",
-     "texto": "Ports facing legitimate DHCP servers and uplinks toward them"
+     "texto": "Ports toward legitimate DHCP servers"
     },
     {
      "id": "C",
@@ -9514,7 +9513,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Solo los puertos hacia servidores DHCP legítimos (o uplinks hacia ellos) son trusted; en los untrusted se descartan las respuestas DHCP (OFFER/ACK).",
+   "explicacion": "Solo los puertos hacia servidores DHCP legítimos (o uplinks hacia ellos) son trusted; en los untrusted se descartan las respuestas DHCP (OFFER/ACK). Respuesta completa: Los que van hacia servidores DHCP legítimos y los uplinks hacia ellos.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2.0 Switching and Network Access",
@@ -9527,7 +9526,7 @@
     "enunciado": "Con DHCP snooping habilitado, ¿qué puertos deben ser trusted?",
     "opciones": {
      "A": "Solo los de usuarios finales",
-     "B": "Los que van hacia servidores DHCP legítimos y los uplinks hacia ellos",
+     "B": "Los que van hacia servidores DHCP legítimos",
      "C": "Todos los puertos de acceso",
      "D": "Ninguno; todos deben ser untrusted"
     }
@@ -9824,7 +9823,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "A static route with a higher administrative distance that is used only if the primary route disappears"
+     "texto": "A backup static route with a higher administrative distance"
     },
     {
      "id": "B",
@@ -9843,7 +9842,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Se configura con AD mayor que la ruta principal (por ejemplo ip route 0.0.0.0 0.0.0.0 192.0.2.1 200) y solo entra si la principal se retira.",
+   "explicacion": "Se configura con AD mayor que la ruta principal (por ejemplo ip route 0.0.0.0 0.0.0.0 192.0.2.1 200) y solo entra si la principal se retira. Respuesta completa: Una estática con mayor distancia administrativa que solo se usa si desaparece la principal.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3.0 IP Routing",
@@ -9855,7 +9854,7 @@
    "es": {
     "enunciado": "¿Qué es una ruta estática flotante?",
     "opciones": {
-     "A": "Una estática con mayor distancia administrativa que solo se usa si desaparece la principal",
+     "A": "Una estática de respaldo con mayor distancia",
      "B": "Una ruta por defecto aprendida del ISP",
      "C": "Una estática que apunta a un gateway DHCP",
      "D": "Una ruta que cambia de interfaz sola"
@@ -10012,7 +10011,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "ip helper-address with the DHCP server address"
+     "texto": "ip helper-address"
     },
     {
      "id": "B",
@@ -10031,7 +10030,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "ip helper-address convierte el broadcast DHCP en unicast hacia el servidor (DHCP relay).",
+   "explicacion": "ip helper-address convierte el broadcast DHCP en unicast hacia el servidor (DHCP relay). Respuesta completa: ip helper-address con la IP del servidor DHCP.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Services and Security",
@@ -10043,7 +10042,6 @@
    "es": {
     "enunciado": "Los usuarios de una VLAN reciben IP de un servidor DHCP en otra subred. ¿Qué se configura en la interfaz gateway de la VLAN?",
     "opciones": {
-     "A": "ip helper-address con la IP del servidor DHCP",
      "B": "ip default-gateway",
      "C": "ip nat inside",
      "D": "ip dhcp excluded-address"
@@ -10153,11 +10151,11 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Configure a hostname and domain name and generate RSA keys"
+     "texto": "Set a hostname and domain and generate RSA keys"
     },
     {
      "id": "B",
-     "texto": "Configure transport input ssh and login local on the VTY lines with a local user"
+     "texto": "Set transport input ssh with a local login"
     },
     {
      "id": "C",
@@ -10173,7 +10171,7 @@
     "B"
    ],
    "seleccionesRequeridas": 2,
-   "explicacion": "Hace falta hostname, ip domain-name, crypto key generate rsa (mínimo 768, recomendado 2048), un usuario local y en las VTY login local y transport input ssh.",
+   "explicacion": "Hace falta hostname, ip domain-name, crypto key generate rsa (mínimo 768, recomendado 2048), un usuario local y en las VTY login local y transport input ssh. Respuesta completa: Configurar hostname y dominio y generar claves RSA; Configurar transport input ssh y login local en las VTY con un usuario local.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4.0 Network Services and Security",
@@ -10185,8 +10183,8 @@
    "es": {
     "enunciado": "¿Qué pasos son necesarios para habilitar SSH en un router Cisco? (Elige dos.)",
     "opciones": {
-     "A": "Configurar hostname y dominio y generar claves RSA",
-     "B": "Configurar transport input ssh y login local en las VTY con un usuario local",
+     "A": "Definir hostname y dominio y crear claves RSA",
+     "B": "Usar transport input ssh con login local",
      "C": "Configurar una comunidad SNMP",
      "D": "Habilitar telnet en las VTY"
     }

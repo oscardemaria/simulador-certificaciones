@@ -88,7 +88,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "port1 192.168.1.99/24 with HTTPS and SSH, user admin with no password"
+     "texto": "port1 192.168.1.99/24 with HTTPS and SSH"
     },
     {
      "id": "B",
@@ -107,7 +107,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "De fábrica port1 tiene 192.168.1.99/24 con HTTPS y SSH; el usuario admin no tiene contraseña y se pide crearla al entrar.",
+   "explicacion": "De fábrica port1 tiene 192.168.1.99/24 con HTTPS y SSH; el usuario admin no tiene contraseña y se pide crearla al entrar. Respuesta completa: port1 192.168.1.99/24 con HTTPS y SSH, usuario admin sin contraseña.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Administration",
@@ -119,7 +119,7 @@
    "es": {
     "enunciado": "¿Cuáles son los ajustes de gestión de fábrica de FortiManager?",
     "opciones": {
-     "A": "port1 192.168.1.99/24 con HTTPS y SSH, usuario admin sin contraseña",
+     "A": "port1 192.168.1.99/24 con HTTPS y SSH",
      "B": "port1 10.0.0.1/24 solo con HTTP",
      "C": "port2 192.168.0.1 con Telnet",
      "D": "Cliente DHCP en todos los puertos"
@@ -139,7 +139,7 @@
     },
     {
      "id": "B",
-     "texto": "They are disabled by default and only a Super_User administrator can enable them"
+     "texto": "Only a Super_User administrator can enable them"
     },
     {
      "id": "C",
@@ -154,7 +154,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Los ADOM vienen deshabilitados; solo un Super_User los habilita. La cantidad máxima depende del modelo o la licencia.",
+   "explicacion": "Los ADOM vienen deshabilitados; solo un Super_User los habilita. La cantidad máxima depende del modelo o la licencia. Respuesta completa: Vienen deshabilitados y solo un administrador Super_User puede habilitarlos.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Administration",
@@ -167,7 +167,7 @@
     "enunciado": "¿Qué afirmación sobre los ADOM de FortiManager es correcta?",
     "opciones": {
      "A": "Cualquier administrador puede habilitarlos",
-     "B": "Vienen deshabilitados y solo un administrador Super_User puede habilitarlos",
+     "B": "Solo un administrador Super_User puede habilitarlos",
      "C": "Vienen habilitados por defecto",
      "D": "Solo se habilitan desde FortiGate"
     }
@@ -186,7 +186,7 @@
     },
     {
      "id": "B",
-     "texto": "The ADOM type and firmware version must match the managed devices"
+     "texto": "The ADOM type and version must match the devices"
     },
     {
      "id": "C",
@@ -201,7 +201,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El tipo (FortiGate, FortiCarrier, etc.) y la versión del ADOM deben coincidir con los equipos. Un ADOM soporta su versión y versiones cercanas (por ejemplo, ADOM 7.4 gestiona 7.2 y 7.4).",
+   "explicacion": "El tipo (FortiGate, FortiCarrier, etc.) y la versión del ADOM deben coincidir con los equipos. Un ADOM soporta su versión y versiones cercanas (por ejemplo, ADOM 7.4 gestiona 7.2 y 7.4). Respuesta completa: El tipo y la versión de firmware del ADOM deben coincidir con los equipos.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Administration",
@@ -214,7 +214,7 @@
     "enunciado": "¿Qué debe coincidir al crear un ADOM para un grupo de FortiGate?",
     "opciones": {
      "A": "El nombre del ADOM con el hostname",
-     "B": "El tipo y la versión de firmware del ADOM deben coincidir con los equipos",
+     "B": "El tipo y la versión, con los equipos",
      "C": "Nada; cualquier versión sirve",
      "D": "La contraseña de admin"
     }
@@ -224,7 +224,7 @@
    "id": "FCP_FMG_AD-7.6-0005",
    "numero": 5,
    "tipo": "unica",
-   "enunciado": "Which FortiGate firmware versions can a version 7.4 ADOM manage?",
+   "enunciado": "On FortiManager 7.4, according to its study guide, which FortiGate firmware versions can a version 7.4 ADOM manage?",
    "imagenes": [],
    "opciones": [
     {
@@ -248,7 +248,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Según la guía 7.4: ADOM 7.0 gestiona 7.0 y 7.2; ADOM 7.2 gestiona 7.0, 7.2 y 7.4; ADOM 7.4 gestiona 7.2 y 7.4. Lo recomendado es agrupar equipos por versión.",
+   "explicacion": "Según la guía 7.4: ADOM 7.0 gestiona 7.0 y 7.2; ADOM 7.2 gestiona 7.0, 7.2 y 7.4; ADOM 7.4 gestiona 7.2 y 7.4. En FortiManager 7.6 recientes el soporte es más amplio (7.6.6: ADOM 7.2, 7.4 y 7.6 con FortiOS 7.0 a 7.6). Lo recomendado es agrupar equipos por versión.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Administration",
@@ -258,7 +258,7 @@
     "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
    },
    "es": {
-    "enunciado": "¿Qué versiones de firmware de FortiGate puede gestionar un ADOM versión 7.4?",
+    "enunciado": "En FortiManager 7.4, según su guía, ¿qué versiones de firmware de FortiGate puede gestionar un ADOM versión 7.4?",
     "opciones": {
      "A": "7.0, 7.2 y 7.4",
      "B": "7.2 y 7.4",
@@ -280,7 +280,7 @@
     },
     {
      "id": "B",
-     "texto": "Normal keeps a FortiGate and all its VDOMs in one ADOM; Advanced lets VDOMs of the same FortiGate be in different ADOMs"
+     "texto": "Only Advanced can split the VDOMs of a device across ADOMs"
     },
     {
      "id": "C",
@@ -295,7 +295,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En Normal (por defecto) el FortiGate y sus VDOM van al mismo ADOM; Advanced permite repartir VDOM entre ADOM y aplica a todos los ADOM. Con Advanced no hay device lock.",
+   "explicacion": "En Normal (por defecto) el FortiGate y sus VDOM van al mismo ADOM; Advanced permite repartir VDOM entre ADOM y aplica a todos los ADOM. Con Advanced no hay device lock. Respuesta completa: Normal mantiene un FortiGate y todos sus VDOM en un ADOM; Advanced permite poner VDOM del mismo equipo en distintos ADOM.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Administration",
@@ -308,7 +308,7 @@
     "enunciado": "¿Qué diferencia hay entre los modos de dispositivo Normal y Advanced de los ADOM?",
     "opciones": {
      "A": "Normal admite un solo equipo",
-     "B": "Normal mantiene un FortiGate y todos sus VDOM en un ADOM; Advanced permite poner VDOM del mismo equipo en distintos ADOM",
+     "B": "Solo Advanced permite repartir los VDOM de un equipo entre ADOM",
      "C": "Normal es solo lectura y Advanced lectura/escritura",
      "D": "Advanced desactiva los policy packages"
     }
@@ -323,7 +323,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Devices are managed read-only, and changes from FortiManager can be made only with scripts"
+     "texto": "Devices are read-only, except for scripts"
     },
     {
      "id": "B",
@@ -342,7 +342,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En modo Backup el FortiManager solo guarda revisiones; los cambios se hacen en el FortiGate o con scripts. Normal (por defecto) es lectura/escritura.",
+   "explicacion": "En modo Backup el FortiManager solo guarda revisiones; los cambios se hacen en el FortiGate o con scripts. Normal (por defecto) es lectura/escritura. Respuesta completa: Gestiona los equipos en solo lectura y los cambios desde FortiManager solo se hacen con scripts.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Administration",
@@ -354,7 +354,7 @@
    "es": {
     "enunciado": "¿Qué hace el modo de operación Backup de un ADOM?",
     "opciones": {
-     "A": "Gestiona los equipos en solo lectura y los cambios desde FortiManager solo se hacen con scripts",
+     "A": "Los equipos quedan en solo lectura, salvo por scripts",
      "B": "Gestiona por completo con policy packages",
      "C": "Desactiva FGFM",
      "D": "Respalda los logs de FortiGate"
@@ -378,7 +378,7 @@
     },
     {
      "id": "C",
-     "texto": "Restricted_User (restricted administrator)"
+     "texto": "Restricted_User"
     },
     {
      "id": "D",
@@ -389,7 +389,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El administrador restringido solo puede editar perfiles de IPS, web filter y application control, e instalarlos.",
+   "explicacion": "El administrador restringido solo puede editar perfiles de IPS, web filter y application control, e instalarlos. Respuesta completa: Restricted_User (administrador restringido).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Administration",
@@ -403,7 +403,6 @@
     "opciones": {
      "A": "Super_User",
      "B": "Package_User",
-     "C": "Restricted_User (administrador restringido)",
      "D": "Standard_User"
     }
    }
@@ -421,7 +420,7 @@
     },
     {
      "id": "B",
-     "texto": "To let administrators lock an ADOM, policy package or device so concurrent changes do not conflict"
+     "texto": "To prevent conflicts between administrators"
     },
     {
      "id": "C",
@@ -436,7 +435,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Workspace (deshabilitado por defecto) obliga a bloquear antes de editar; solo quien bloquea escribe. Modos: normal, per-adom o workflow, en config system global.",
+   "explicacion": "Workspace (deshabilitado por defecto) obliga a bloquear antes de editar; solo quien bloquea escribe. Modos: normal, per-adom o workflow, en config system global. Respuesta completa: Para que los administradores bloqueen un ADOM, paquete o equipo y los cambios concurrentes no choquen.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Administration",
@@ -449,7 +448,7 @@
     "enunciado": "¿Por qué habilitar el modo workspace en FortiManager?",
     "opciones": {
      "A": "Para respaldar la base",
-     "B": "Para que los administradores bloqueen un ADOM, paquete o equipo y los cambios concurrentes no choquen",
+     "B": "Para evitar conflictos entre administradores",
      "C": "Para habilitar funciones de FortiAnalyzer",
      "D": "Para aumentar la cantidad de ADOM"
     }
@@ -476,14 +475,14 @@
     },
     {
      "id": "D",
-     "texto": "The session must be submitted and approved by an authorized approver"
+     "texto": "An approver must approve the session"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En workflow la aprobación es obligatoria y en orden de creación; el aprobador debe estar en el grupo y tener derechos sobre el ADOM. Una sesión rechazada se repara antes de seguir.",
+   "explicacion": "En workflow la aprobación es obligatoria y en orden de creación; el aprobador debe estar en el grupo y tener derechos sobre el ADOM. Una sesión rechazada se repara antes de seguir. Respuesta completa: Enviar la sesión y que la apruebe un aprobador autorizado.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Administration",
@@ -498,7 +497,7 @@
      "A": "Reiniciar FortiManager",
      "B": "Nada; se instalan al guardar",
      "C": "Que un admin de FortiGate los acepte localmente",
-     "D": "Enviar la sesión y que la apruebe un aprobador autorizado"
+     "D": "Un aprobador debe aprobar la sesión"
     }
    }
   },
@@ -515,7 +514,7 @@
     },
     {
      "id": "B",
-     "texto": "Upgrade the managed devices first, then the ADOM (and the Global ADOM first if global objects are used)"
+     "texto": "Upgrade the devices first, then the ADOM"
     },
     {
      "id": "C",
@@ -530,7 +529,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Primero se actualizan los FortiGate y luego el ADOM; si se usan objetos globales, el Global ADOM primero.",
+   "explicacion": "Primero se actualizan los FortiGate y luego el ADOM; si se usan objetos globales, el Global ADOM primero. Respuesta completa: Primero los equipos y luego el ADOM (y antes el Global ADOM si hay objetos globales).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Administration",
@@ -543,7 +542,7 @@
     "enunciado": "¿Qué orden se recomienda al actualizar equipos y ADOM?",
     "opciones": {
      "A": "Borrar el ADOM antes de actualizar",
-     "B": "Primero los equipos y luego el ADOM (y antes el Global ADOM si hay objetos globales)",
+     "B": "Primero los equipos y luego el ADOM",
      "C": "Ambos a la vez",
      "D": "Primero el ADOM y luego los equipos"
     }
@@ -618,14 +617,14 @@
     },
     {
      "id": "D",
-     "texto": "FortiManager reboots and offline mode is enabled by default, stopping FGFM communication"
+     "texto": "It reboots and stays in offline mode"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Restaurar reinicia y deja offline mode activo (corta FGFM, TCP 541) para revisar antes de que hable con los equipos.",
+   "explicacion": "Restaurar reinicia y deja offline mode activo (corta FGFM, TCP 541) para revisar antes de que hable con los equipos. Respuesta completa: FortiManager se reinicia y queda en offline mode, cortando la comunicación FGFM.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Administration",
@@ -640,7 +639,7 @@
      "A": "Nada; sigue sin reiniciar",
      "B": "Se borran todos los ADOM",
      "C": "Los equipos se reinstalan solos",
-     "D": "FortiManager se reinicia y queda en offline mode, cortando la comunicación FGFM"
+     "D": "Se reinicia y queda en offline mode"
     }
    }
   },
@@ -706,14 +705,14 @@
     },
     {
      "id": "D",
-     "texto": "JSON-RPC over HTTPS POST to /jsonrpc"
+     "texto": "JSON-RPC over HTTPS"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La API JSON-RPC se usa con POST a https://<IP>/jsonrpc; el admin necesita rpc-permit read-write.",
+   "explicacion": "La API JSON-RPC se usa con POST a https://<IP>/jsonrpc; el admin necesita rpc-permit read-write. Respuesta completa: JSON-RPC por POST HTTPS a /jsonrpc.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Administration",
@@ -728,7 +727,7 @@
      "A": "SOAP en el puerto 8080",
      "B": "Solo REST sobre HTTP",
      "C": "NETCONF sobre SSH",
-     "D": "JSON-RPC por POST HTTPS a /jsonrpc"
+     "D": "JSON-RPC sobre HTTPS"
     }
    }
   },
@@ -935,14 +934,14 @@
     },
     {
      "id": "D",
-     "texto": "The cluster is seen as one device; HA settings are read-only and do not cause out-of-sync"
+     "texto": "The cluster is managed as one device"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El cluster se gestiona como un solo equipo; los ajustes HA son de solo lectura en FortiManager. diagnose dvm device list muestra los miembros.",
+   "explicacion": "El cluster se gestiona como un solo equipo; los ajustes HA son de solo lectura en FortiManager. diagnose dvm device list muestra los miembros. Respuesta completa: Lo ve como un equipo; los ajustes HA son de solo lectura y no causan out-of-sync.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Device Registration",
@@ -957,7 +956,7 @@
      "A": "Gestiona cada miembro por separado",
      "B": "Los cambios siempre generan conflicto",
      "C": "Hay que desactivar HA primero",
-     "D": "Lo ve como un equipo; los ajustes HA son de solo lectura y no causan out-of-sync"
+     "D": "El clúster se gestiona como un solo equipo"
     }
    }
   },
@@ -1066,7 +1065,7 @@
     },
     {
      "id": "B",
-     "texto": "The configuration was changed both on FortiManager and locally on the FortiGate without being synchronized"
+     "texto": "Both sides were changed without synchronizing"
     },
     {
      "id": "C",
@@ -1081,7 +1080,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Conflict: hubo cambios en ambos lados sin sincronizar. Modified: cambios en FortiManager sin instalar. Auto-updated: cambios locales tomados por FortiManager.",
+   "explicacion": "Conflict: hubo cambios en ambos lados sin sincronizar. Modified: cambios en FortiManager sin instalar. Auto-updated: cambios locales tomados por FortiManager. Respuesta completa: La configuración se cambió en FortiManager y localmente en el FortiGate sin sincronizar.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Device-Level Configuration and Installation",
@@ -1094,7 +1093,7 @@
     "enunciado": "¿Qué significa el estado de configuración Conflict de un equipo?",
     "opciones": {
      "A": "La configuración coincide",
-     "B": "La configuración se cambió en FortiManager y localmente en el FortiGate sin sincronizar",
+     "B": "Ambos lados cambiaron sin sincronizarse",
      "C": "El equipo está desconectado",
      "D": "Falló un script"
     }
@@ -1168,14 +1167,14 @@
     },
     {
      "id": "D",
-     "texto": "It updates the device-level revision, but the policy package is not updated"
+     "texto": "It updates only the device-level revision"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Los cambios locales se reflejan en la revisión del equipo (Auto-updated), pero no en el policy package; hay que importar la política.",
+   "explicacion": "Los cambios locales se reflejan en la revisión del equipo (Auto-updated), pero no en el policy package; hay que importar la política. Respuesta completa: Actualiza la revisión a nivel de equipo, pero no el policy package.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Device-Level Configuration and Installation",
@@ -1190,7 +1189,7 @@
      "A": "Lo ignora por completo",
      "B": "Actualiza también el policy package",
      "C": "Revierte el cambio de inmediato",
-     "D": "Actualiza la revisión a nivel de equipo, pero no el policy package"
+     "D": "Actualiza solo la revisión a nivel de equipo"
     }
    }
   },
@@ -1352,7 +1351,7 @@
     },
     {
      "id": "C",
-     "texto": "Remove its members (empty the group)"
+     "texto": "Remove its members"
     },
     {
      "id": "D",
@@ -1363,7 +1362,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Hay que vaciar el grupo antes de borrarlo, y borrar los grupos antes de borrar el ADOM.",
+   "explicacion": "Hay que vaciar el grupo antes de borrarlo, y borrar los grupos antes de borrar el ADOM. Respuesta completa: Quitar sus miembros (vaciar el grupo).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Device-Level Configuration and Installation",
@@ -1377,7 +1376,7 @@
     "opciones": {
      "A": "Reiniciar FortiManager",
      "B": "Borrar el ADOM",
-     "C": "Quitar sus miembros (vaciar el grupo)",
+     "C": "Quitar sus miembros",
      "D": "Desactivar FGFM"
     }
    }
@@ -1442,7 +1441,7 @@
     },
     {
      "id": "B",
-     "texto": "An object with per-device mapped values, falling back to a default when no mapping exists"
+     "texto": "An object with different values per device"
     },
     {
      "id": "C",
@@ -1457,7 +1456,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Un objeto dinámico toma un valor distinto según el equipo (por ejemplo, la subred LAN de cada sucursal); si no hay mapeo, usa el valor por defecto.",
+   "explicacion": "Un objeto dinámico toma un valor distinto según el equipo (por ejemplo, la subred LAN de cada sucursal); si no hay mapeo, usa el valor por defecto. Respuesta completa: Un objeto con valores mapeados por equipo que usa un valor por defecto si no hay mapeo.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Policy and Objects",
@@ -1470,7 +1469,7 @@
     "enunciado": "¿Qué es un objeto dinámico en FortiManager?",
     "opciones": {
      "A": "Un objeto aprendido de FortiGuard",
-     "B": "Un objeto con valores mapeados por equipo que usa un valor por defecto si no hay mapeo",
+     "B": "Un objeto con valores distintos por equipo",
      "C": "Un objeto que cambia cada hora",
      "D": "Un objeto usado solo en scripts"
     }
@@ -1497,14 +1496,14 @@
     },
     {
      "id": "D",
-     "texto": "The object is replaced by none, which blocks that traffic"
+     "texto": "The object is replaced by none"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Si se borra un objeto en uso, la política queda con none y bloquea ese tráfico; conviene revisar Where Used antes.",
+   "explicacion": "Si se borra un objeto en uso, la política queda con none y bloquea ese tráfico; conviene revisar Where Used antes. Respuesta completa: Se reemplaza por none, que bloquea ese tráfico.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Policy and Objects",
@@ -1519,7 +1518,7 @@
      "A": "Se rechaza el borrado",
      "B": "Se borra la política",
      "C": "Se reemplaza por all",
-     "D": "Se reemplaza por none, que bloquea ese tráfico"
+     "D": "Se reemplaza por none"
     }
    }
   },
@@ -1583,7 +1582,7 @@
     },
     {
      "id": "B",
-     "texto": "Those policies are deleted from the FortiGate"
+     "texto": "They are deleted from the FortiGate"
     },
     {
      "id": "C",
@@ -1598,7 +1597,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Lo que no está en el paquete se borra del FortiGate al instalar, igual que los objetos huérfanos. Por eso importa bien antes.",
+   "explicacion": "Lo que no está en el paquete se borra del FortiGate al instalar, igual que los objetos huérfanos. Por eso importa bien antes. Respuesta completa: Esas políticas se borran del FortiGate.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Policy and Objects",
@@ -1611,7 +1610,7 @@
     "enunciado": "Algunas políticas no se importaron a FortiManager al agregar el equipo. ¿Qué pasa en la próxima instalación del policy package?",
     "opciones": {
      "A": "Se mantienen sin cambios",
-     "B": "Esas políticas se borran del FortiGate",
+     "B": "Se borran del FortiGate",
      "C": "Se importan automáticamente",
      "D": "La instalación falla"
     }
@@ -1630,7 +1629,7 @@
     },
     {
      "id": "B",
-     "texto": "A previous successful installation of the policy package"
+     "texto": "A previous package installation"
     },
     {
      "id": "C",
@@ -1645,7 +1644,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Re-install reinstala el paquete ya asignado; requiere que antes haya habido una instalación.",
+   "explicacion": "Re-install reinstala el paquete ya asignado; requiere que antes haya habido una instalación. Respuesta completa: Una instalación previa exitosa del policy package.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Policy and Objects",
@@ -1658,7 +1657,7 @@
     "enunciado": "¿Qué se necesita antes de usar Re-install Policy en un equipo?",
     "opciones": {
      "A": "El modo workflow",
-     "B": "Una instalación previa exitosa del policy package",
+     "B": "Una instalación previa del paquete",
      "C": "Una ADOM revision",
      "D": "Reiniciar el FortiGate"
     }
@@ -1720,7 +1719,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Header policies above and footer policies below the local policies"
+     "texto": "Headers above and footers below them"
     },
     {
      "id": "B",
@@ -1739,7 +1738,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Las políticas globales header van arriba y las footer abajo del paquete local. Se asignan a cada ADOM y hay que instalar para que se apliquen; no se editan desde el ADOM.",
+   "explicacion": "Las políticas globales header van arriba y las footer abajo del paquete local. Se asignan a cada ADOM y hay que instalar para que se apliquen; no se editan desde el ADOM. Respuesta completa: Las header arriba y las footer abajo de las políticas locales.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Policy and Objects",
@@ -1751,7 +1750,7 @@
    "es": {
     "enunciado": "¿Dónde se ubican las políticas globales header y footer en el policy package de un equipo?",
     "opciones": {
-     "A": "Las header arriba y las footer abajo de las políticas locales",
+     "A": "Las header arriba y las footer abajo",
      "B": "Ambas abajo",
      "C": "La header en el medio",
      "D": "Reemplazan las locales"
@@ -1814,7 +1813,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "The FortiGate, including its configuration checksum and IPS version"
+     "texto": "The FortiGate, with its config checksum"
     },
     {
      "id": "B",
@@ -1833,7 +1832,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Solo el FortiGate envía keepalive con el checksum de configuración y versión de IPS; así FortiManager detecta cambios.",
+   "explicacion": "Solo el FortiGate envía keepalive con el checksum de configuración y versión de IPS; así FortiManager detecta cambios. Respuesta completa: El FortiGate, con el checksum de configuración y la versión de IPS.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. Troubleshooting and Additional Configuration",
@@ -1845,7 +1844,7 @@
    "es": {
     "enunciado": "¿Qué equipo envía los keepalive FGFM y qué llevan?",
     "opciones": {
-     "A": "El FortiGate, con el checksum de configuración y la versión de IPS",
+     "A": "El FortiGate, con el checksum de su configuración",
      "B": "FortiManager, con los policy packages",
      "C": "Ambos, con logs",
      "D": "FortiAnalyzer, con estado de logs"
@@ -1869,7 +1868,7 @@
     },
     {
      "id": "C",
-     "texto": "It rolls back the changes after 15 minutes if it cannot reconnect to FortiManager"
+     "texto": "It rolls back the changes after 15 minutes"
     },
     {
      "id": "D",
@@ -1880,7 +1879,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Si tras instalar se pierde la conexión con FortiManager, el FortiGate revierte los cambios a los 15 minutos (fijo). El reinicio opcional se habilita con rollback-allow-reboot.",
+   "explicacion": "Si tras instalar se pierde la conexión con FortiManager, el FortiGate revierte los cambios a los 15 minutos (fijo). El reinicio opcional se habilita con rollback-allow-reboot. Respuesta completa: Revierte los cambios a los 15 minutos si no puede reconectar con FortiManager.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. Troubleshooting and Additional Configuration",
@@ -1894,7 +1893,7 @@
     "opciones": {
      "A": "Vuelve a valores de fábrica",
      "B": "Nada; se recupera a mano",
-     "C": "Revierte los cambios a los 15 minutos si no puede reconectar con FortiManager",
+     "C": "Revierte los cambios a los 15 minutos",
      "D": "Se reinicia de inmediato"
     }
    }
@@ -1920,14 +1919,14 @@
     },
     {
      "id": "D",
-     "texto": "execute device replace sn <device> <new serial>"
+     "texto": "execute device replace sn <device> <serial>"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con execute device replace sn se cambia el serial registrado para que el nuevo equipo herede la configuración; la contraseña se cambia con execute device replace pw.",
+   "explicacion": "Con execute device replace sn se cambia el serial registrado para que el nuevo equipo herede la configuración; la contraseña se cambia con execute device replace pw. Respuesta completa: execute device replace sn <device> <new serial>.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. Troubleshooting and Additional Configuration",
@@ -2190,14 +2189,14 @@
     },
     {
      "id": "D",
-     "texto": "The public FortiGuard servers, unless a server list is configured under central-management"
+     "texto": "The public FortiGuard servers"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Por defecto usa FortiGuard público; para usar FortiManager como FDS se define server-list en config system central-management (include-default-servers viene habilitado).",
+   "explicacion": "Por defecto usa FortiGuard público; para usar FortiManager como FDS se define server-list en config system central-management (include-default-servers viene habilitado). Respuesta completa: Los públicos de FortiGuard, salvo que se configure una server-list en central-management.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. Troubleshooting and Additional Configuration",
@@ -2212,7 +2211,1872 @@
      "A": "No puede actualizar",
      "B": "Solo FortiAnalyzer",
      "C": "Solo FortiManager",
-     "D": "Los públicos de FortiGuard, salvo que se configure una server-list en central-management"
+     "D": "Los servidores públicos de FortiGuard"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0048",
+   "numero": 48,
+   "tipo": "unica",
+   "enunciado": "On FortiManager 7.6.6, which FortiOS versions can a version 7.6 ADOM manage?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "7.4 and 7.6"
+    },
+    {
+     "id": "B",
+     "texto": "Only 7.6"
+    },
+    {
+     "id": "C",
+     "texto": "6.4 to 7.6"
+    },
+    {
+     "id": "D",
+     "texto": "7.0, 7.2, 7.4 and 7.6"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Desde FortiManager 7.6.3 un ADOM 7.6 admite FortiOS 7.0 a 7.6. Aun así, Fortinet recomienda que los equipos tengan la misma versión que el ADOM.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Administration",
+   "subtema": "ADOM versions",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "En FortiManager 7.6.6, ¿qué versiones de FortiOS puede gestionar un ADOM versión 7.6?",
+    "opciones": {
+     "A": "7.4 y 7.6",
+     "B": "Solo 7.6",
+     "C": "6.4 a 7.6",
+     "D": "7.0, 7.2, 7.4 y 7.6"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0049",
+   "numero": 49,
+   "tipo": "unica",
+   "enunciado": "Why does Fortinet recommend keeping managed devices on the same version as their ADOM?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Conversion between versions is best effort"
+    },
+    {
+     "id": "B",
+     "texto": "Logs are deleted when versions differ"
+    },
+    {
+     "id": "C",
+     "texto": "The license of the ADOM depends on the version"
+    },
+    {
+     "id": "D",
+     "texto": "FGFM only works between equal versions"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "FortiManager convierte la sintaxis entre versiones cuando puede. Una diferencia puede causar incompatibilidades o bloquear plantillas con sintaxis más nueva.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Administration",
+   "subtema": "ADOM versions",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Por qué recomienda Fortinet mantener los equipos en la misma versión que su ADOM?",
+    "opciones": {
+     "A": "La conversión entre versiones no está garantizada",
+     "B": "Se borran los logs si difieren",
+     "C": "La licencia del ADOM depende de la versión",
+     "D": "FGFM solo funciona entre versiones iguales"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0050",
+   "numero": 50,
+   "tipo": "unica",
+   "enunciado": "Which administrator profile gives read-write access to device and policy settings but not to system settings?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Package_User"
+    },
+    {
+     "id": "B",
+     "texto": "Super_User"
+    },
+    {
+     "id": "C",
+     "texto": "Restricted_User"
+    },
+    {
+     "id": "D",
+     "texto": "Standard_User"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Standard_User no tiene acceso a la configuración del sistema, pero sí lectura y escritura sobre equipos. Super_User tiene todo. Package_User gestiona políticas y objetos, con lectura en equipos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Administration",
+   "subtema": "Administrator profiles",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué perfil da lectura y escritura sobre equipos y políticas, pero no sobre los ajustes del sistema?"
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0051",
+   "numero": 51,
+   "tipo": "unica",
+   "enunciado": "How can administrator access to FortiManager be limited to certain source addresses?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Enable workspace mode"
+    },
+    {
+     "id": "B",
+     "texto": "Configure trusted hosts on the account"
+    },
+    {
+     "id": "C",
+     "texto": "Use a restricted administrator profile"
+    },
+    {
+     "id": "D",
+     "texto": "Create an ADOM for each address"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los trusted hosts limitan desde qué IP o subred puede entrar cada administrador, por GUI y por SSH.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Administration",
+   "subtema": "Administrators",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Cómo se limita el acceso de administradores a FortiManager a ciertas direcciones de origen?",
+    "opciones": {
+     "A": "Con el modo workspace",
+     "B": "Con trusted hosts en la cuenta del administrador",
+     "C": "Con un perfil restringido",
+     "D": "Con un ADOM por dirección"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0052",
+   "numero": 52,
+   "tipo": "unica",
+   "enunciado": "An administrator should work only on two of ten ADOMs. Where is this restriction set?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In each managed FortiGate"
+    },
+    {
+     "id": "B",
+     "texto": "In the policy package installation targets"
+    },
+    {
+     "id": "C",
+     "texto": "In the global database"
+    },
+    {
+     "id": "D",
+     "texto": "In the administrator account settings"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En la cuenta se elige All ADOMs, All ADOMs except... o ADOMs específicos. El perfil define los permisos y la cuenta define el alcance.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Administration",
+   "subtema": "Administrators",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "Un administrador debe trabajar solo en dos de diez ADOM. ¿Dónde se define la restricción?",
+    "opciones": {
+     "A": "En cada FortiGate gestionado",
+     "B": "En los installation targets",
+     "C": "En la base global",
+     "D": "En la cuenta del administrador"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0053",
+   "numero": 53,
+   "tipo": "unica",
+   "enunciado": "In normal workspace mode, an administrator edits a policy package and wants others to see the changes. What is required?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Install the package on all devices"
+    },
+    {
+     "id": "B",
+     "texto": "Submit the session for approval"
+    },
+    {
+     "id": "C",
+     "texto": "Create an ADOM revision"
+    },
+    {
+     "id": "D",
+     "texto": "Save the changes while holding the lock"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En workspace normal hay que bloquear, editar y guardar. Al desbloquear sin guardar, los cambios se pierden. La aprobación es solo del modo workflow.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Administration",
+   "subtema": "Workspace mode",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "En modo workspace normal, un administrador edita un policy package y quiere que los demás vean los cambios. ¿Qué hace falta?",
+    "opciones": {
+     "A": "Instalar el paquete en todos los equipos",
+     "B": "Enviar la sesión para aprobación",
+     "C": "Crear una ADOM revision",
+     "D": "Guardar los cambios mientras tiene el bloqueo"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0054",
+   "numero": 54,
+   "tipo": "unica",
+   "enunciado": "Which setting makes FortiManager reject FGFM requests from devices whose serial number is not in its database?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "set adom-mode advanced"
+    },
+    {
+     "id": "B",
+     "texto": "set fgfm-deny-unknown enable"
+    },
+    {
+     "id": "C",
+     "texto": "set workspace-mode workflow"
+    },
+    {
+     "id": "D",
+     "texto": "set unreg-dev-opt add_no_service"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con fgfm-deny-unknown enable (config system global), un FortiGate desconocido no aparece como no autorizado. Antes hay que agregarlo, por ejemplo como model device.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Administration",
+   "subtema": "Security hardening",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué ajuste hace que FortiManager rechace pedidos FGFM de equipos cuyo número de serie no está en su base?"
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0055",
+   "numero": 55,
+   "tipo": "unica",
+   "enunciado": "Which TCP port must be allowed from the managed FortiGate devices to FortiManager for the management tunnel?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "443"
+    },
+    {
+     "id": "B",
+     "texto": "8013"
+    },
+    {
+     "id": "C",
+     "texto": "514"
+    },
+    {
+     "id": "D",
+     "texto": "541"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "FGFM usa TCP 541 sobre TLS. 514 es para logs, 8013 para la Security Fabric y 443 para la GUI y la API.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Administration",
+   "subtema": "FGFM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué puerto TCP hay que permitir desde los FortiGate hacia FortiManager para el túnel de gestión?"
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0056",
+   "numero": 56,
+   "tipo": "unica",
+   "enunciado": "What does enabling the FortiAnalyzer features on FortiManager provide?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Logging, reports and event handling on the same unit"
+    },
+    {
+     "id": "B",
+     "texto": "A larger number of ADOMs"
+    },
+    {
+     "id": "C",
+     "texto": "Automatic HA with a FortiAnalyzer"
+    },
+    {
+     "id": "D",
+     "texto": "Direct policy import from FortiAnalyzer"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con esas funciones FortiManager recibe logs y ofrece FortiView, informes y eventos. Consume más recursos, y no se admite cuando el equipo está en HA.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1. Administration",
+   "subtema": "Initial configuration",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué ofrece activar las funciones de FortiAnalyzer en FortiManager?",
+    "opciones": {
+     "A": "Logs, informes y eventos en la misma unidad",
+     "B": "Más cantidad de ADOM",
+     "C": "HA automática con un FortiAnalyzer",
+     "D": "Importación directa de políticas"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0057",
+   "numero": 57,
+   "tipo": "unica",
+   "enunciado": "What does the Import Configuration wizard create after a FortiGate is added?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A policy package and its objects in the ADOM database"
+    },
+    {
+     "id": "B",
+     "texto": "A backup file on the FortiGate"
+    },
+    {
+     "id": "C",
+     "texto": "A CLI template with the full configuration"
+    },
+    {
+     "id": "D",
+     "texto": "A new ADOM for the device"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La importación lee políticas y objetos de la device database y los pone en la base del ADOM como policy package. También mapea interfaces.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Device Registration",
+   "subtema": "Import",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué crea el asistente Import Configuration después de agregar un FortiGate?",
+    "opciones": {
+     "A": "Un policy package y sus objetos en la base del ADOM",
+     "B": "Un archivo de backup en el FortiGate",
+     "C": "Una CLI template con toda la configuración",
+     "D": "Un ADOM nuevo para el equipo"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0058",
+   "numero": 58,
+   "tipo": "unica",
+   "enunciado": "A new branch FortiGate must receive its configuration automatically when it first connects. How is it added to FortiManager?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "With a CSV export from FortiGuard"
+    },
+    {
+     "id": "B",
+     "texto": "With Discover, after installing it manually"
+    },
+    {
+     "id": "C",
+     "texto": "As an unauthorized device in the global ADOM"
+    },
+    {
+     "id": "D",
+     "texto": "As a model device, using its serial number"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El model device permite preparar plantillas y políticas antes de que llegue el equipo. Cuando el FortiGate real se conecta, se vincula y recibe la configuración.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Device Registration",
+   "subtema": "Model devices",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "Un FortiGate nuevo de sucursal debe recibir su configuración solo al conectarse por primera vez. ¿Cómo se agrega a FortiManager?",
+    "opciones": {
+     "A": "Con un CSV de FortiGuard",
+     "B": "Con Discover, tras instalarlo a mano",
+     "C": "Como no autorizado en el ADOM global",
+     "D": "Como model device, con su número de serie"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0059",
+   "numero": 59,
+   "tipo": "unica",
+   "enunciado": "What does a device blueprint provide when model devices are added?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A copy of the FortiGate firmware"
+    },
+    {
+     "id": "B",
+     "texto": "A diagram of the network topology"
+    },
+    {
+     "id": "C",
+     "texto": "A list of blocked serial numbers"
+    },
+    {
+     "id": "D",
+     "texto": "Common settings reused for many devices"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El blueprint reúne ajustes comunes: versión, grupo, policy package y plantillas. Es útil para dar de alta muchos equipos, también con un CSV.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Device Registration",
+   "subtema": "Model devices",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué ofrece un device blueprint al agregar model devices?",
+    "opciones": {
+     "A": "Una copia del firmware",
+     "B": "Un diagrama de la topología",
+     "C": "Una lista de series bloqueadas",
+     "D": "Ajustes comunes para muchos equipos"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0060",
+   "numero": 60,
+   "tipo": "unica",
+   "enunciado": "A FortiGate cannot register because its management interface does not accept FortiManager connections. Which access must be enabled on that interface?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "FMG-Access"
+    },
+    {
+     "id": "B",
+     "texto": "PING"
+    },
+    {
+     "id": "C",
+     "texto": "FTM"
+    },
+    {
+     "id": "D",
+     "texto": "SNMP"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En la interfaz del FortiGate debe estar fgfm en allowaccess para que FortiManager pueda iniciar la conexión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Device Registration",
+   "subtema": "Registration methods",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "Un FortiGate no se registra porque su interfaz de gestión no acepta conexiones de FortiManager. ¿Qué acceso hay que activar?"
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0061",
+   "numero": 61,
+   "tipo": "unica",
+   "enunciado": "From which releases does FortiManager block FortiGate VM platforms over FGFM by default, unless fgfm-allow-vm is enabled?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "7.6.0 only"
+    },
+    {
+     "id": "B",
+     "texto": "6.4.0 and 7.0.0"
+    },
+    {
+     "id": "C",
+     "texto": "7.0.0 and 7.2.0"
+    },
+    {
+     "id": "D",
+     "texto": "7.4.7 and 7.6.3"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Desde 7.4.7 y 7.6.3 las VM se rechazan por defecto. Se permiten con set fgfm-allow-vm enable en config system global.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2. Device Registration",
+   "subtema": "Registration methods",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Desde qué versiones FortiManager bloquea por defecto las FortiGate VM por FGFM, salvo que se active fgfm-allow-vm?",
+    "opciones": {
+     "A": "Solo 7.6.0",
+     "B": "6.4.0 y 7.0.0",
+     "C": "7.0.0 y 7.2.0",
+     "D": "7.4.7 y 7.6.3"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0062",
+   "numero": 62,
+   "tipo": "unica",
+   "enunciado": "Which device configuration status means that changes were made on FortiManager but have not been installed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Auto-update"
+    },
+    {
+     "id": "B",
+     "texto": "Out of Sync"
+    },
+    {
+     "id": "C",
+     "texto": "Unknown"
+    },
+    {
+     "id": "D",
+     "texto": "Modified"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Modified: cambios en FortiManager sin instalar. Out of Sync: cambios en el equipo que no se sincronizaron. Auto-update: cambios del equipo ya tomados por FortiManager.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Device-Level Configuration and Installation",
+   "subtema": "Device status",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué estado de configuración indica que hay cambios en FortiManager que todavía no se instalaron?"
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0063",
+   "numero": 63,
+   "tipo": "unica",
+   "enunciado": "A newly added model device has the configuration status Unknown. What is the reason?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Its firmware is not supported"
+    },
+    {
+     "id": "B",
+     "texto": "Its policy package is modified"
+    },
+    {
+     "id": "C",
+     "texto": "Its license has expired"
+    },
+    {
+     "id": "D",
+     "texto": "It has no configuration revision yet"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Unknown aparece si no hay conexión con el equipo o si todavía no existe ninguna revisión, como en un model device recién creado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Device-Level Configuration and Installation",
+   "subtema": "Device status",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "Un model device recién agregado tiene el estado Unknown. ¿Por qué?",
+    "opciones": {
+     "A": "Su firmware no está soportado",
+     "B": "Su policy package está modificado",
+     "C": "Venció su licencia",
+     "D": "Todavía no tiene ninguna revisión de configuración"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0064",
+   "numero": 64,
+   "tipo": "unica",
+   "enunciado": "Apart from unsynchronized changes on both sides, what else can cause the Conflict status?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A new ADOM revision"
+    },
+    {
+     "id": "B",
+     "texto": "A successful retrieve"
+    },
+    {
+     "id": "C",
+     "texto": "A failed installation"
+    },
+    {
+     "id": "D",
+     "texto": "An expired administrator session"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Conflict aparece si falló una instalación o si hubo cambios en los dos lados sin auto-update. Se revisa el log de instalación y se decide entre instalar o recuperar (retrieve).",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Device-Level Configuration and Installation",
+   "subtema": "Device status",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "Además de cambios sin sincronizar en ambos lados, ¿qué otra cosa puede causar el estado Conflict?",
+    "opciones": {
+     "A": "Una ADOM revision nueva",
+     "B": "Un retrieve correcto",
+     "C": "Una instalación fallida",
+     "D": "Una sesión de administrador vencida"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0065",
+   "numero": 65,
+   "tipo": "unica",
+   "enunciado": "What does the Retrieve Config action do?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It installs the last revision on the FortiGate"
+    },
+    {
+     "id": "B",
+     "texto": "It saves the FortiGate configuration as a revision"
+    },
+    {
+     "id": "C",
+     "texto": "It restores the FortiManager backup"
+    },
+    {
+     "id": "D",
+     "texto": "It imports the policies into the ADOM database"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Retrieve trae la configuración actual del equipo a la device database como revisión nueva. No actualiza el policy package: para eso se importa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Device-Level Configuration and Installation",
+   "subtema": "Revision history",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué hace la acción Retrieve Config?",
+    "opciones": {
+     "A": "Instala la última revisión en el FortiGate",
+     "B": "Guarda la configuración del FortiGate como revisión",
+     "C": "Restaura el backup de FortiManager",
+     "D": "Importa las políticas a la base del ADOM"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0066",
+   "numero": 66,
+   "tipo": "multiple",
+   "enunciado": "Which two templates are part of the FortiManager provisioning templates? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ADOM template"
+    },
+    {
+     "id": "B",
+     "texto": "Administrator password template"
+    },
+    {
+     "id": "C",
+     "texto": "BGP template"
+    },
+    {
+     "id": "D",
+     "texto": "IPsec tunnel template"
+    },
+    {
+     "id": "E",
+     "texto": "Antivirus signature template"
+    }
+   ],
+   "correctas": [
+    "C",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Entre las provisioning templates están system, IPsec tunnel, SD-WAN, SD-WAN overlay, static route, BGP, certificate, threat weight y CLI.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Device-Level Configuration and Installation",
+   "subtema": "Provisioning templates",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué dos plantillas forman parte de las provisioning templates de FortiManager? (Elige dos.)"
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0067",
+   "numero": 67,
+   "tipo": "unica",
+   "enunciado": "In which order does FortiManager process the policy package and the CLI templates during installation?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The policy package first and the CLI templates last"
+    },
+    {
+     "id": "B",
+     "texto": "The CLI templates first and the policy package last"
+    },
+    {
+     "id": "C",
+     "texto": "Both at the same time"
+    },
+    {
+     "id": "D",
+     "texto": "The order depends on the alphabetical name"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Al completar la device database se procesan las plantillas (system, IPsec, rutas, BGP, SD-WAN...), después el policy package y al final las CLI templates.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Device-Level Configuration and Installation",
+   "subtema": "Installation",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿En qué orden procesa FortiManager el policy package y las CLI templates en una instalación?",
+    "opciones": {
+     "A": "Primero el policy package y al final las CLI templates",
+     "B": "Primero las CLI templates y al final el policy package",
+     "C": "Los dos a la vez",
+     "D": "Según el orden alfabético"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0068",
+   "numero": 68,
+   "tipo": "unica",
+   "enunciado": "Which type of command is not supported in a FortiManager CLI template?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "config router static"
+    },
+    {
+     "id": "B",
+     "texto": "config firewall address"
+    },
+    {
+     "id": "C",
+     "texto": "execute and diagnose commands"
+    },
+    {
+     "id": "D",
+     "texto": "Commands with metadata variables"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las CLI templates solo llevan configuración: no admiten execute, diagnose, config global ni config vdom. Para esos casos se usa un script ejecutado directamente en el equipo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Device-Level Configuration and Installation",
+   "subtema": "Provisioning templates",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué tipo de comando no se admite en una CLI template de FortiManager?",
+    "opciones": {
+     "A": "config router static",
+     "B": "config firewall address",
+     "C": "Los comandos execute y diagnose",
+     "D": "Los comandos con metadata variables"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0069",
+   "numero": 69,
+   "tipo": "unica",
+   "enunciado": "Several CLI templates must be assigned together to the same devices. What should be used?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A policy block"
+    },
+    {
+     "id": "B",
+     "texto": "An ADOM revision"
+    },
+    {
+     "id": "C",
+     "texto": "A global policy package"
+    },
+    {
+     "id": "D",
+     "texto": "A CLI template group"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El grupo reúne varias CLI templates y se asigna como una sola unidad a equipos o grupos de equipos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Device-Level Configuration and Installation",
+   "subtema": "Provisioning templates",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "Hay que asignar juntas varias CLI templates a los mismos equipos. ¿Qué conviene usar?",
+    "opciones": {
+     "A": "Un policy block",
+     "B": "Una ADOM revision",
+     "C": "Un policy package global",
+     "D": "Un CLI template group"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0070",
+   "numero": 70,
+   "tipo": "unica",
+   "enunciado": "A script is run on the device database. What must be done for the change to reach the FortiGate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Import the policy package"
+    },
+    {
+     "id": "B",
+     "texto": "Install the device settings"
+    },
+    {
+     "id": "C",
+     "texto": "Nothing, it is applied immediately"
+    },
+    {
+     "id": "D",
+     "texto": "Reboot the FortiGate"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un script sobre la device database solo cambia la copia de FortiManager; el estado pasa a Modified y hay que instalar. Ejecutado directo en el FortiGate se aplica al momento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3. Device-Level Configuration and Installation",
+   "subtema": "Scripts",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "Se ejecuta un script sobre la device database. ¿Qué falta para que el cambio llegue al FortiGate?",
+    "opciones": {
+     "A": "Importar el policy package",
+     "B": "Instalar los ajustes del equipo",
+     "C": "Nada, se aplica al momento",
+     "D": "Reiniciar el FortiGate"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0071",
+   "numero": 71,
+   "tipo": "unica",
+   "enunciado": "Which policy package status means that policies or objects were changed locally on the managed device?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Installed"
+    },
+    {
+     "id": "B",
+     "texto": "Modified"
+    },
+    {
+     "id": "C",
+     "texto": "Out of Sync"
+    },
+    {
+     "id": "D",
+     "texto": "Never Installed"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Out of Sync: el cambio se hizo en el equipo. Modified: el cambio se hizo en FortiManager.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Policy and Objects",
+   "subtema": "Policy package status",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué estado del policy package indica que se cambiaron políticas u objetos localmente en el equipo?"
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0072",
+   "numero": 72,
+   "tipo": "unica",
+   "enunciado": "A policy package shows the status Never Installed. What does it mean?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It was deleted from the ADOM"
+    },
+    {
+     "id": "B",
+     "texto": "It contains only disabled policies"
+    },
+    {
+     "id": "C",
+     "texto": "Its installation failed three times"
+    },
+    {
+     "id": "D",
+     "texto": "It was assigned but not installed yet"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El paquete asignado no viene de una importación de ese equipo y no se instaló desde que se asignó.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Policy and Objects",
+   "subtema": "Policy package status",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "Un policy package muestra el estado Never Installed. ¿Qué significa?",
+    "opciones": {
+     "A": "Se borró del ADOM",
+     "B": "Solo tiene políticas deshabilitadas",
+     "C": "Falló tres veces su instalación",
+     "D": "Se asignó, pero no se instaló todavía"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0073",
+   "numero": 73,
+   "tipo": "unica",
+   "enunciado": "What does the FortiManager Policy Check tool detect?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Malware in the logs"
+    },
+    {
+     "id": "B",
+     "texto": "Shadowed, overlapping or duplicate policies"
+    },
+    {
+     "id": "C",
+     "texto": "Differences between two firmware versions"
+    },
+    {
+     "id": "D",
+     "texto": "Expired FortiGuard licenses"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El policy consistency check busca duplicación, shadowing, solapamiento y objetos huérfanos. Mira interfaces, direcciones, servicios y horarios.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Policy and Objects",
+   "subtema": "Policy check",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué detecta la herramienta Policy Check de FortiManager?",
+    "opciones": {
+     "A": "Malware en los logs",
+     "B": "Políticas tapadas, solapadas o duplicadas",
+     "C": "Diferencias entre dos versiones de firmware",
+     "D": "Licencias FortiGuard vencidas"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0074",
+   "numero": 74,
+   "tipo": "unica",
+   "enunciado": "Policy A is above policy B and fully covers the traffic of policy B. How does the policy check report this?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Conflict"
+    },
+    {
+     "id": "B",
+     "texto": "Orphaning"
+    },
+    {
+     "id": "C",
+     "texto": "Duplication"
+    },
+    {
+     "id": "D",
+     "texto": "Shadowing"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Shadowing: una política de mayor prioridad cubre por completo a otra, que nunca se usa. Si la cubre en parte es overlap.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Policy and Objects",
+   "subtema": "Policy check",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "La política A está por encima de la B y cubre todo su tráfico. ¿Cómo lo informa el policy check?",
+    "opciones": {
+     "A": "Conflict",
+     "B": "Orphaning",
+     "C": "Duplication",
+     "D": "Shadowing"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0075",
+   "numero": 75,
+   "tipo": "unica",
+   "enunciado": "The policy check is set to run automatically at each installation. Which policies does it examine?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "All policies in all ADOMs"
+    },
+    {
+     "id": "B",
+     "texto": "Only the added or modified policies"
+    },
+    {
+     "id": "C",
+     "texto": "Only the global policies"
+    },
+    {
+     "id": "D",
+     "texto": "Only the policies with security profiles"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La comprobación automática, activada en los ajustes del ADOM, solo mira políticas nuevas o modificadas. La manual revisa todo el paquete.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Policy and Objects",
+   "subtema": "Policy check",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "El policy check está configurado para correr en cada instalación. ¿Qué políticas examina?",
+    "opciones": {
+     "A": "Todas las de todos los ADOM",
+     "B": "Solo las agregadas o modificadas",
+     "C": "Solo las globales",
+     "D": "Solo las que tienen perfiles de seguridad"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0076",
+   "numero": 76,
+   "tipo": "unica",
+   "enunciado": "A set of policies must appear in several policy packages of the same ADOM and be edited in one place. Which feature fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Device groups"
+    },
+    {
+     "id": "B",
+     "texto": "Policy blocks"
+    },
+    {
+     "id": "C",
+     "texto": "ADOM revisions"
+    },
+    {
+     "id": "D",
+     "texto": "Per-device mapping"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un policy block es un conjunto de políticas que se inserta en varios paquetes del ADOM. Las políticas globales sirven para varios ADOM.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Policy and Objects",
+   "subtema": "Policy packages",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "Un grupo de políticas debe estar en varios policy packages del mismo ADOM y editarse en un solo lugar. ¿Qué función sirve?"
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0077",
+   "numero": 77,
+   "tipo": "unica",
+   "enunciado": "How can one policy in a shared package be installed only on some of the devices?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Move the policy to the global database"
+    },
+    {
+     "id": "B",
+     "texto": "Disable the policy on FortiGate"
+    },
+    {
+     "id": "C",
+     "texto": "Create an ADOM for those devices"
+    },
+    {
+     "id": "D",
+     "texto": "Set Install On for that policy"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La columna Install On limita una política a ciertos equipos entre los installation targets del paquete. Por defecto se instala en todos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Policy and Objects",
+   "subtema": "Policy packages",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Cómo se instala una política de un paquete compartido solo en algunos equipos?",
+    "opciones": {
+     "A": "Pasándola a la base global",
+     "B": "Deshabilitándola en el FortiGate",
+     "C": "Creando un ADOM para esos equipos",
+     "D": "Con Install On en esa política"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0078",
+   "numero": 78,
+   "tipo": "unica",
+   "enunciado": "Which object setting lets the address object LAN have a different subnet on each branch FortiGate?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Object revision"
+    },
+    {
+     "id": "B",
+     "texto": "Global object assignment"
+    },
+    {
+     "id": "C",
+     "texto": "Per-device mapping"
+    },
+    {
+     "id": "D",
+     "texto": "Policy block"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con per-device mapping el mismo objeto toma un valor por equipo. Así un solo policy package sirve para todas las sucursales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Policy and Objects",
+   "subtema": "Dynamic objects",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué ajuste permite que el objeto de dirección LAN tenga una subred distinta en cada FortiGate de sucursal?"
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0079",
+   "numero": 79,
+   "tipo": "unica",
+   "enunciado": "Before a policy package is installed, a normalized interface used in it has no mapping for the target device. What happens?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The policy is moved to the end"
+    },
+    {
+     "id": "B",
+     "texto": "The interface is created on the FortiGate"
+    },
+    {
+     "id": "C",
+     "texto": "The policy is installed with the interface any"
+    },
+    {
+     "id": "D",
+     "texto": "The installation fails with an interface mapping error"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Cada interfaz normalizada necesita un mapeo por equipo o por plataforma. Si falta, la validación de la instalación da error y hay que agregar el mapeo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Policy and Objects",
+   "subtema": "Normalized interfaces",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "Una interfaz normalizada usada en un policy package no tiene mapeo para el equipo destino. ¿Qué pasa al instalar?",
+    "opciones": {
+     "A": "La política pasa al final",
+     "B": "La interfaz se crea en el FortiGate",
+     "C": "La política se instala con la interfaz any",
+     "D": "La instalación falla con un error de mapeo de interfaz"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0080",
+   "numero": 80,
+   "tipo": "unica",
+   "enunciado": "How are changes to global header and footer policies applied to the managed devices?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Import them from each FortiGate"
+    },
+    {
+     "id": "B",
+     "texto": "They are applied immediately on all devices"
+    },
+    {
+     "id": "C",
+     "texto": "Restore an ADOM revision on each ADOM"
+    },
+    {
+     "id": "D",
+     "texto": "Assign them to the ADOMs, then install"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La base global se asigna a los ADOM (o a paquetes concretos) y después se instala en los equipos. En la asignación se puede pedir la instalación automática.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4. Policy and Objects",
+   "subtema": "Global database",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Cómo llegan a los equipos los cambios de las políticas globales header y footer?",
+    "opciones": {
+     "A": "Se importan desde cada FortiGate",
+     "B": "Se aplican al momento en todos los equipos",
+     "C": "Se restaura una ADOM revision",
+     "D": "Se asignan a los ADOM y después se instala"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0081",
+   "numero": 81,
+   "tipo": "unica",
+   "enunciado": "Which FortiGate command shows its registration status with FortiManager?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "diagnose sys csf upstream"
+    },
+    {
+     "id": "B",
+     "texto": "diagnose fdsm central-mgmt-status"
+    },
+    {
+     "id": "C",
+     "texto": "get system performance status"
+    },
+    {
+     "id": "D",
+     "texto": "diagnose dvm device list"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "diagnose fdsm central-mgmt-status se ejecuta en el FortiGate y muestra conexión y registro. diagnose dvm device list se usa en FortiManager.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Troubleshooting and Additional Configuration",
+   "subtema": "FGFM troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué comando de FortiGate muestra su estado de registro con FortiManager?"
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0082",
+   "numero": 82,
+   "tipo": "unica",
+   "enunciado": "Which FortiManager command re-establishes the FGFM tunnel with a managed device?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "diagnose dvm task reset"
+    },
+    {
+     "id": "B",
+     "texto": "execute fgfm reclaim-dev-tunnel <device>"
+    },
+    {
+     "id": "C",
+     "texto": "execute device replace sn <device>"
+    },
+    {
+     "id": "D",
+     "texto": "execute reset all-settings"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "execute fgfm reclaim-dev-tunnel hace que FortiManager reclame el túnel del equipo indicado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Troubleshooting and Additional Configuration",
+   "subtema": "FGFM troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué comando de FortiManager restablece el túnel FGFM con un equipo gestionado?"
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0083",
+   "numero": 83,
+   "tipo": "unica",
+   "enunciado": "Which daemons should be debugged to analyze an FGFM connection problem?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "miglogd on both units"
+    },
+    {
+     "id": "B",
+     "texto": "fgfmsd on FortiManager and fgfmd on FortiGate"
+    },
+    {
+     "id": "C",
+     "texto": "ipsengine on FortiGate and sqllogd on FortiManager"
+    },
+    {
+     "id": "D",
+     "texto": "httpsd on both units"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En FortiManager corre fgfmsd y en FortiGate fgfmd. Se usa diagnose debug application <proceso> -1 y diagnose debug enable en cada lado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Troubleshooting and Additional Configuration",
+   "subtema": "FGFM troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué procesos hay que depurar para analizar un problema de conexión FGFM?",
+    "opciones": {
+     "A": "miglogd en ambos",
+     "B": "fgfmsd en FortiManager y fgfmd en FortiGate",
+     "C": "ipsengine en FortiGate y sqllogd en FortiManager",
+     "D": "httpsd en ambos"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0084",
+   "numero": 84,
+   "tipo": "unica",
+   "enunciado": "FGFM traffic between FortiGate and FortiManager stalls after the TLS Client Hello, although TCP 541 is reachable. Which cause is likely?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A duplicate address object"
+    },
+    {
+     "id": "B",
+     "texto": "A wrong policy package assignment"
+    },
+    {
+     "id": "C",
+     "texto": "An MTU problem on the path"
+    },
+    {
+     "id": "D",
+     "texto": "An expired FortiGuard license"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El certificado viaja en paquetes grandes con el bit DF, así que un MTU menor en el camino corta la negociación. Se prueba con ping con df-bit y se ajusta el MTU del lado de FortiManager.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Troubleshooting and Additional Configuration",
+   "subtema": "FGFM troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "El tráfico FGFM se detiene después del Client Hello de TLS, aunque TCP 541 responde. ¿Qué causa es probable?",
+    "opciones": {
+     "A": "Un objeto de dirección duplicado",
+     "B": "Un policy package mal asignado",
+     "C": "Un problema de MTU en el camino",
+     "D": "Una licencia FortiGuard vencida"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0085",
+   "numero": 85,
+   "tipo": "multiple",
+   "enunciado": "Which two failover modes are available in FortiManager 7.6 HA? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "LACP"
+    },
+    {
+     "id": "B",
+     "texto": "Manual"
+    },
+    {
+     "id": "C",
+     "texto": "FGSP"
+    },
+    {
+     "id": "D",
+     "texto": "VRRP"
+    },
+    {
+     "id": "E",
+     "texto": "Active-active"
+    }
+   ],
+   "correctas": [
+    "B",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "El modo manual (por defecto) requiere promover un secundario a mano. Con VRRP, un secundario toma el rol cuando falla la interfaz vigilada del primario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Troubleshooting and Additional Configuration",
+   "subtema": "FortiManager HA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "¿Qué dos modos de failover ofrece la HA de FortiManager 7.6? (Elige dos.)"
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0086",
+   "numero": 86,
+   "tipo": "unica",
+   "enunciado": "The primary unit of a FortiManager HA cluster fails, and the failover mode is manual. What must be done?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An administrator promotes a secondary unit to primary"
+    },
+    {
+     "id": "B",
+     "texto": "All FortiGate devices must be registered again"
+    },
+    {
+     "id": "C",
+     "texto": "Nothing, the unit with the highest serial number takes over"
+    },
+    {
+     "id": "D",
+     "texto": "The backup must be restored on the secondary"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En modo manual no hay cambio automático. Al promover el secundario, la IP de FortiManager registrada en los FortiGate se actualiza sola.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Troubleshooting and Additional Configuration",
+   "subtema": "FortiManager HA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "Falla el primario de un clúster HA de FortiManager con modo de failover manual. ¿Qué hay que hacer?",
+    "opciones": {
+     "A": "Un administrador promueve un secundario a primario",
+     "B": "Registrar otra vez todos los FortiGate",
+     "C": "Nada, asume el de serie más alto",
+     "D": "Restaurar el backup en el secundario"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0087",
+   "numero": 87,
+   "tipo": "unica",
+   "enunciado": "An installation fails. Where can an administrator see which commands the FortiGate rejected?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "In the installation log of the task"
+    },
+    {
+     "id": "B",
+     "texto": "In the administrator profile"
+    },
+    {
+     "id": "C",
+     "texto": "In the ADOM settings"
+    },
+    {
+     "id": "D",
+     "texto": "In the global database"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El Task Monitor y el install log de la revisión muestran los comandos enviados y la respuesta del FortiGate, con el error de cada línea.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Troubleshooting and Additional Configuration",
+   "subtema": "Installation troubleshooting",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "Falla una instalación. ¿Dónde se ve qué comandos rechazó el FortiGate?",
+    "opciones": {
+     "A": "En el log de instalación de la tarea",
+     "B": "En el perfil de administrador",
+     "C": "En los ajustes del ADOM",
+     "D": "En la base global"
+    }
+   }
+  },
+  {
+   "id": "FCP_FMG_AD-7.6-0088",
+   "numero": 88,
+   "tipo": "unica",
+   "enunciado": "Before a major FortiManager upgrade, which step protects against database problems?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Disable the FGFM service permanently"
+    },
+    {
+     "id": "B",
+     "texto": "Remove all managed devices"
+    },
+    {
+     "id": "C",
+     "texto": "Delete the ADOM revisions of all ADOMs"
+    },
+    {
+     "id": "D",
+     "texto": "Run the integrity checks and take a backup"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se recomienda correr los chequeos (diagnose dvm check-integrity, diagnose cdb check...), corregir errores y guardar un backup antes de actualizar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5. Troubleshooting and Additional Configuration",
+   "subtema": "Database integrity",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir de los temas de la FortiManager Administrator Study Guide de Fortinet"
+   },
+   "es": {
+    "enunciado": "Antes de una actualización mayor de FortiManager, ¿qué paso protege contra problemas de base de datos?",
+    "opciones": {
+     "A": "Desactivar FGFM para siempre",
+     "B": "Quitar todos los equipos",
+     "C": "Borrar las ADOM revisions",
+     "D": "Correr los chequeos de integridad y guardar un backup"
     }
    }
   }

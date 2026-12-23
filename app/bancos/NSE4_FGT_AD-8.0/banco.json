@@ -92,7 +92,7 @@
     },
     {
      "id": "B",
-     "texto": "It forwards traffic at Layer 2 while still applying security policies, and needs a management IP"
+     "texto": "It forwards at Layer 2 and still applies security policies"
     },
     {
      "id": "C",
@@ -107,7 +107,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En modo transparente la FortiGate se inserta sin re-direccionar la red; las interfaces no llevan IP y se usa una IP de gestión.",
+   "explicacion": "En modo transparente la FortiGate se inserta sin re-direccionar la red; las interfaces no llevan IP y se usa una IP de gestión. Respuesta completa: Reenvía tráfico en capa 2 aplicando igualmente políticas de seguridad, y necesita una IP de gestión.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -120,7 +120,7 @@
     "enunciado": "¿Cuál es una característica clave de una VDOM de FortiGate en modo transparente?",
     "opciones": {
      "A": "Requiere que cada interfaz tenga una IP en una subred distinta",
-     "B": "Reenvía tráfico en capa 2 aplicando igualmente políticas de seguridad, y necesita una IP de gestión",
+     "B": "Reenvía en capa 2 y sigue aplicando políticas de seguridad",
      "C": "No puede aplicar perfiles de seguridad",
      "D": "Solo funciona con VPN IPsec"
     }
@@ -143,7 +143,7 @@
     },
     {
      "id": "C",
-     "texto": "To split one FortiGate into multiple independent virtual firewalls with their own policies and routing"
+     "texto": "To split one FortiGate into virtual firewalls"
     },
     {
      "id": "D",
@@ -154,7 +154,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Los VDOM dividen el equipo en unidades lógicas independientes (políticas, rutas, perfiles). Se comunican mediante enlaces inter-VDOM.",
+   "explicacion": "Los VDOM dividen el equipo en unidades lógicas independientes (políticas, rutas, perfiles). Se comunican mediante enlaces inter-VDOM. Respuesta completa: Dividir un FortiGate en varios firewalls virtuales independientes con sus propias políticas y enrutamiento.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -168,7 +168,7 @@
     "opciones": {
      "A": "Crear VLAN en los puertos físicos",
      "B": "Aumentar el rendimiento del hardware",
-     "C": "Dividir un FortiGate en varios firewalls virtuales independientes con sus propias políticas y enrutamiento",
+     "C": "Dividir un FortiGate en firewalls virtuales",
      "D": "Guardar varias imágenes de firmware"
     }
    }
@@ -284,7 +284,7 @@
     },
     {
      "id": "C",
-     "texto": "Set the Firewall permission to Read in the admin profile"
+     "texto": "Set the Firewall permission to Read"
     },
     {
      "id": "D",
@@ -295,7 +295,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Los perfiles de administrador definen permisos (None/Read/Read-Write) por área. super_admin tiene acceso completo.",
+   "explicacion": "Los perfiles de administrador definen permisos (None/Read/Read-Write) por área. super_admin tiene acceso completo. Respuesta completa: Poner el permiso Firewall en Read en el perfil de administrador.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -309,7 +309,7 @@
     "opciones": {
      "A": "Habilitar autenticación de dos factores",
      "B": "Asignar el perfil super_admin",
-     "C": "Poner el permiso Firewall en Read en el perfil de administrador",
+     "C": "Poner el permiso Firewall en Read",
      "D": "Configurar trusted hosts"
     }
    }
@@ -323,7 +323,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "The administrator can log in only from the specified source addresses"
+     "texto": "Logins are accepted only from the listed addresses"
     },
     {
      "id": "B",
@@ -342,7 +342,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Los trusted hosts limitan desde qué IP puede autenticarse ese administrador.",
+   "explicacion": "Los trusted hosts limitan desde qué IP puede autenticarse ese administrador. Respuesta completa: El administrador solo puede iniciar sesión desde las direcciones de origen indicadas.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -354,7 +354,7 @@
    "es": {
     "enunciado": "¿Qué efecto tiene configurar trusted hosts en una cuenta de administrador?",
     "opciones": {
-     "A": "El administrador solo puede iniciar sesión desde las direcciones de origen indicadas",
+     "A": "Solo se admite el acceso desde las direcciones indicadas",
      "B": "La cuenta nunca expira",
      "C": "El tráfico de esos hosts no se inspecciona",
      "D": "El administrador puede saltarse las políticas de seguridad"
@@ -421,7 +421,7 @@
     },
     {
      "id": "B",
-     "texto": "Back up the configuration and follow the supported upgrade path"
+     "texto": "Back up and follow the upgrade path"
     },
     {
      "id": "C",
@@ -436,7 +436,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Antes de actualizar se respalda la configuración y se respeta el upgrade path oficial para evitar pérdidas de configuración.",
+   "explicacion": "Antes de actualizar se respalda la configuración y se respeta el upgrade path oficial para evitar pérdidas de configuración. Respuesta completa: Respaldar la configuración y seguir la ruta de actualización soportada.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -449,7 +449,7 @@
     "enunciado": "¿Cuál es la práctica recomendada antes de actualizar el firmware FortiOS?",
     "opciones": {
      "A": "Restablecer de fábrica el equipo",
-     "B": "Respaldar la configuración y seguir la ruta de actualización soportada",
+     "B": "Respaldar y seguir la ruta de actualización",
      "C": "Desactivar todas las interfaces",
      "D": "Borrar todas las políticas"
     }
@@ -468,7 +468,7 @@
     },
     {
      "id": "B",
-     "texto": "Use the maintainer account from the console shortly after a reboot (if enabled)"
+     "texto": "Use the maintainer account by console"
     },
     {
      "id": "C",
@@ -483,7 +483,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La cuenta 'maintainer' (si no se deshabilitó) permite cambiar la contraseña desde consola durante un tiempo corto tras reiniciar el equipo.",
+   "explicacion": "La cuenta 'maintainer' (si no se deshabilitó) permite cambiar la contraseña desde consola durante un tiempo corto tras reiniciar el equipo. Respuesta completa: Usar la cuenta maintainer desde la consola poco después de reiniciar (si está habilitada).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -496,7 +496,7 @@
     "enunciado": "¿Cómo puede un administrador recuperar el acceso si perdió la contraseña de admin y tiene acceso físico?",
     "opciones": {
      "A": "Restablecerla desde la página de login de la GUI",
-     "B": "Usar la cuenta maintainer desde la consola poco después de reiniciar (si está habilitada)",
+     "B": "Usar la cuenta maintainer por consola",
      "C": "Usar FortiGuard para restablecerla",
      "D": "Enviar un SNMP set"
     }
@@ -566,7 +566,7 @@
     },
     {
      "id": "C",
-     "texto": "A hardware switch uses the switch chip for forwarding; a software switch forwards through the CPU and can include different interface types"
+     "texto": "Only the hardware switch forwards in hardware"
     },
     {
      "id": "D",
@@ -577,7 +577,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El hardware switch usa el chip de conmutación (más rápido, solo puertos físicos compatibles). El software switch usa CPU y puede unir, por ejemplo, un puerto y un SSID.",
+   "explicacion": "El hardware switch usa el chip de conmutación (más rápido, solo puertos físicos compatibles). El software switch usa CPU y puede unir, por ejemplo, un puerto y un SSID. Respuesta completa: El hardware switch reenvía con el chip de switching; el software switch reenvía por CPU y puede incluir distintos tipos de interfaz.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -591,7 +591,7 @@
     "opciones": {
      "A": "Son idénticos",
      "B": "El hardware switch puede incluir SSID Wi-Fi",
-     "C": "El hardware switch reenvía con el chip de switching; el software switch reenvía por CPU y puede incluir distintos tipos de interfaz",
+     "C": "Solo el hardware switch reenvía por hardware",
      "D": "El software switch siempre es más rápido"
     }
    }
@@ -660,7 +660,7 @@
     },
     {
      "id": "C",
-     "texto": "To group interfaces so they can be referenced together in firewall policies"
+     "texto": "To use several interfaces as one in policies"
     },
     {
      "id": "D",
@@ -671,7 +671,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Una zona agrupa interfaces para simplificar políticas; opcionalmente se puede bloquear el tráfico intra-zona.",
+   "explicacion": "Una zona agrupa interfaces para simplificar políticas; opcionalmente se puede bloquear el tráfico intra-zona. Respuesta completa: Agrupar interfaces para referenciarlas juntas en las políticas de firewall.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -685,7 +685,7 @@
     "opciones": {
      "A": "Crear una tabla de enrutamiento separada",
      "B": "Aislar VDOM",
-     "C": "Agrupar interfaces para referenciarlas juntas en las políticas de firewall",
+     "C": "Usar varias interfaces como una sola en las políticas",
      "D": "Agrupar enlaces físicos con LACP"
     }
    }
@@ -746,7 +746,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Same hardware model and firmware version"
+     "texto": "Same model and firmware"
     },
     {
      "id": "B",
@@ -762,7 +762,7 @@
     },
     {
      "id": "E",
-     "texto": "Same HA group ID and group name/password"
+     "texto": "Same group ID and password"
     }
    ],
    "correctas": [
@@ -770,7 +770,7 @@
     "E"
    ],
    "seleccionesRequeridas": 2,
-   "explicacion": "Deben coincidir modelo, firmware, modo de operación, licencias/VDOM y los parámetros de grupo HA (group ID, nombre, contraseña).",
+   "explicacion": "Deben coincidir modelo, firmware, modo de operación, licencias/VDOM y los parámetros de grupo HA (group ID, nombre, contraseña). Respuesta completa: Mismo modelo de hardware y versión de firmware; Mismo group ID de HA y mismo nombre/contraseña de grupo.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -782,11 +782,11 @@
    "es": {
     "enunciado": "¿Qué requisitos deben coincidir para que varios FortiGate formen un clúster HA FGCP? (Elige dos.)",
     "opciones": {
-     "A": "Mismo modelo de hardware y versión de firmware",
+     "A": "Mismo modelo y firmware",
      "B": "Misma IP de gestión",
      "C": "Mismo número de serie",
      "D": "Mismo hostname",
-     "E": "Mismo group ID de HA y mismo nombre/contraseña de grupo"
+     "E": "Mismo group ID y contraseña"
     }
    }
   },
@@ -811,14 +811,14 @@
     },
     {
      "id": "D",
-     "texto": "Number of monitored interfaces that are up"
+     "texto": "Monitored interfaces up"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Sin override: interfaces monitoreadas activas, luego HA uptime, prioridad y número de serie. Con override, la prioridad se evalúa antes que el uptime.",
+   "explicacion": "Sin override: interfaces monitoreadas activas, luego HA uptime, prioridad y número de serie. Con override, la prioridad se evalúa antes que el uptime. Respuesta completa: Cantidad de interfaces monitoreadas activas.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -833,7 +833,7 @@
      "A": "Prioridad del equipo",
      "B": "Tiempo de actividad (uptime)",
      "C": "Número de serie",
-     "D": "Cantidad de interfaces monitoreadas activas"
+     "D": "Interfaces monitoreadas activas"
     }
    }
   },
@@ -850,7 +850,7 @@
     },
     {
      "id": "B",
-     "texto": "To exchange hello packets and synchronize configuration and sessions between members"
+     "texto": "To exchange hellos and synchronize members"
     },
     {
      "id": "C",
@@ -865,7 +865,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Los enlaces heartbeat transportan los hellos HA y la sincronización de configuración/sesiones. Se recomiendan al menos dos.",
+   "explicacion": "Los enlaces heartbeat transportan los hellos HA y la sincronización de configuración/sesiones. Se recomiendan al menos dos. Respuesta completa: Intercambiar paquetes hello y sincronizar configuración y sesiones entre miembros.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -878,7 +878,7 @@
     "enunciado": "¿Cuál es la finalidad de las interfaces de heartbeat en HA de FortiGate?",
     "opciones": {
      "A": "Reenviar tráfico de usuarios",
-     "B": "Intercambiar paquetes hello y sincronizar configuración y sesiones entre miembros",
+     "B": "Intercambiar hellos y sincronizar",
      "C": "Conectarse a FortiGuard",
      "D": "Solo gestión fuera de banda"
     }
@@ -893,7 +893,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "get system ha status / diagnose sys ha checksum cluster"
+     "texto": "get system ha status"
     },
     {
      "id": "B",
@@ -912,7 +912,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "'get system ha status' muestra roles y estado; 'diagnose sys ha checksum cluster' compara checksums de configuración.",
+   "explicacion": "'get system ha status' muestra roles y estado; 'diagnose sys ha checksum cluster' compara checksums de configuración. Respuesta completa: get system ha status / diagnose sys ha checksum cluster.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -934,7 +934,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "To provide security updates and rating services such as antivirus, IPS and web filtering"
+     "texto": "To provide security updates"
     },
     {
      "id": "B",
@@ -953,7 +953,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "FortiGuard entrega firmas (AV, IPS, app control) y servicios de reputación/categorías (web filter, DNS filter).",
+   "explicacion": "FortiGuard entrega firmas (AV, IPS, app control) y servicios de reputación/categorías (web filter, DNS filter). Respuesta completa: Para dar actualizaciones de seguridad y servicios de clasificación como antivirus, IPS y filtrado web.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -965,7 +965,7 @@
    "es": {
     "enunciado": "¿Para qué se usa FortiGuard en un FortiGate?",
     "opciones": {
-     "A": "Para dar actualizaciones de seguridad y servicios de clasificación como antivirus, IPS y filtrado web",
+     "A": "Dar actualizaciones de seguridad",
      "B": "Solo para guardar logs",
      "C": "Para el heartbeat de HA",
      "D": "Para gestionar clientes VPN"
@@ -1032,7 +1032,7 @@
     },
     {
      "id": "B",
-     "texto": "The root FortiGate connects downstream Fortinet devices for shared visibility and automation"
+     "texto": "The root FortiGate connects the downstream devices"
     },
     {
      "id": "C",
@@ -1047,7 +1047,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La Security Fabric une FortiGate, FortiAnalyzer, FortiSwitch, FortiAP, etc., para visibilidad, topología y automatización; requiere FortiAnalyzer o FortiGate Cloud para logs.",
+   "explicacion": "La Security Fabric une FortiGate, FortiAnalyzer, FortiSwitch, FortiAP, etc., para visibilidad, topología y automatización; requiere FortiAnalyzer o FortiGate Cloud para logs. Respuesta completa: El FortiGate raíz conecta los equipos Fortinet aguas abajo para compartir visibilidad y automatización.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -1060,7 +1060,7 @@
     "enunciado": "¿Qué afirmación sobre Security Fabric es correcta?",
     "opciones": {
      "A": "Requiere que todos los equipos estén en la misma VDOM",
-     "B": "El FortiGate raíz conecta los equipos Fortinet aguas abajo para compartir visibilidad y automatización",
+     "B": "El FortiGate raíz conecta los equipos aguas abajo",
      "C": "Solo funciona en modo transparente",
      "D": "Reemplaza las actualizaciones de FortiGuard"
     }
@@ -1079,7 +1079,7 @@
     },
     {
      "id": "B",
-     "texto": "How a packet is processed: route lookup, matching policy ID, NAT and whether it was denied"
+     "texto": "How a packet is routed and allowed"
     },
     {
      "id": "C",
@@ -1094,7 +1094,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El debug flow muestra paso a paso el procesamiento del paquete: sesión, ruta, política que coincide, NAT o el motivo de descarte.",
+   "explicacion": "El debug flow muestra paso a paso el procesamiento del paquete: sesión, ruta, política que coincide, NAT o el motivo de descarte. Respuesta completa: Cómo se procesa un paquete: búsqueda de ruta, ID de política que coincide, NAT y si fue denegado.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -1107,7 +1107,7 @@
     "enunciado": "¿Qué ayuda a determinar la herramienta 'diagnose debug flow'?",
     "opciones": {
      "A": "El uso de CPU por proceso",
-     "B": "Cómo se procesa un paquete: búsqueda de ruta, ID de política que coincide, NAT y si fue denegado",
+     "B": "Cómo se enruta y permite un paquete",
      "C": "La integridad del firmware",
      "D": "El estado del heartbeat de HA"
     }
@@ -1122,7 +1122,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "It can be blocked or passed without inspection depending on the fail-open setting"
+     "texto": "It is blocked or passed, depending on fail-open"
     },
     {
      "id": "B",
@@ -1141,7 +1141,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En modo conserve, según 'av-failopen' y la configuración, el tráfico que requiere inspección puede descartarse o pasar sin inspeccionar.",
+   "explicacion": "En modo conserve, según 'av-failopen' y la configuración, el tráfico que requiere inspección puede descartarse o pasar sin inspeccionar. Respuesta completa: Puede bloquearse o pasar sin inspección según el ajuste fail-open.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -1153,7 +1153,7 @@
    "es": {
     "enunciado": "Cuando la memoria del FortiGate alcanza el umbral rojo del conserve mode, ¿qué puede pasar con el tráfico que requiere inspección?",
     "opciones": {
-     "A": "Puede bloquearse o pasar sin inspección según el ajuste fail-open",
+     "A": "Se bloquea o pasa, según el ajuste fail-open",
      "B": "Se envía a FortiGuard para inspeccionarlo",
      "C": "Siempre se reenvía más rápido",
      "D": "Siempre ocurre un failover de HA"
@@ -1224,7 +1224,7 @@
     },
     {
      "id": "C",
-     "texto": "It is dropped by the implicit deny policy (ID 0)"
+     "texto": "The implicit deny policy drops it"
     },
     {
      "id": "D",
@@ -1235,7 +1235,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La política implícita 0 deniega todo lo que no coincide. Se puede habilitar su log.",
+   "explicacion": "La política implícita 0 deniega todo lo que no coincide. Se puede habilitar su log. Respuesta completa: Lo descarta la política de denegación implícita (ID 0).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -1249,7 +1249,7 @@
     "opciones": {
      "A": "Se envía a FortiGuard",
      "B": "Se reenvía sin NAT",
-     "C": "Lo descarta la política de denegación implícita (ID 0)",
+     "C": "Lo descarta la política implícita",
      "D": "Se permite y se registra"
     }
    }
@@ -1321,7 +1321,7 @@
     },
     {
      "id": "B",
-     "texto": "Internet Service Database (ISDB) object"
+     "texto": "Internet Service Database"
     },
     {
      "id": "C",
@@ -1336,7 +1336,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La ISDB, actualizada por FortiGuard, contiene IP/puertos de servicios conocidos (por ejemplo Microsoft 365).",
+   "explicacion": "La ISDB, actualizada por FortiGuard, contiene IP/puertos de servicios conocidos (por ejemplo Microsoft 365). Respuesta completa: Objeto de Internet Service Database (ISDB).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -1349,7 +1349,6 @@
     "enunciado": "¿Qué tipo de objeto conviene usar en una política para identificar tráfico hacia una aplicación SaaS conocida cuyas IP cambian con frecuencia?",
     "opciones": {
      "A": "Dirección de subred estática",
-     "B": "Objeto de Internet Service Database (ISDB)",
      "C": "Virtual IP",
      "D": "IP pool"
     }
@@ -1364,7 +1363,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Source NAT with the egress interface IP and port translation (PAT)"
+     "texto": "Source NAT with the egress interface IP"
     },
     {
      "id": "B",
@@ -1383,7 +1382,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con NAT activado y la dirección de la interfaz saliente, la FortiGate hace SNAT/PAT con la IP de esa interfaz.",
+   "explicacion": "Con NAT activado y la dirección de la interfaz saliente, la FortiGate hace SNAT/PAT con la IP de esa interfaz. Respuesta completa: NAT de origen con la IP de la interfaz de salida y traducción de puertos (PAT).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -1395,7 +1394,7 @@
    "es": {
     "enunciado": "¿Cuál es la finalidad de la opción 'NAT' de la política con 'Use Outgoing Interface Address'?",
     "opciones": {
-     "A": "NAT de origen con la IP de la interfaz de salida y traducción de puertos (PAT)",
+     "A": "NAT de origen con la IP de la interfaz de salida",
      "B": "Desactiva NAT en la política",
      "C": "Traduce solo el puerto de destino",
      "D": "NAT de destino hacia un servidor interno"
@@ -1505,7 +1504,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "In the central SNAT table, separately from firewall policies"
+     "texto": "In the central SNAT table"
     },
     {
      "id": "B",
@@ -1524,7 +1523,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con central NAT, el SNAT se define en la tabla Central SNAT y las políticas ya no tienen la opción NAT; los DNAT se definen como VIP.",
+   "explicacion": "Con central NAT, el SNAT se define en la tabla Central SNAT y las políticas ya no tienen la opción NAT; los DNAT se definen como VIP. Respuesta completa: En la tabla central SNAT, separada de las políticas de firewall.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -1536,7 +1535,7 @@
    "es": {
     "enunciado": "Con central NAT habilitado, ¿dónde se configura el NAT de origen?",
     "opciones": {
-     "A": "En la tabla central SNAT, separada de las políticas de firewall",
+     "A": "En la tabla central SNAT",
      "B": "En cada política de firewall",
      "C": "Solo en los objetos VIP",
      "D": "En la tabla de enrutamiento"
@@ -1564,14 +1563,14 @@
     },
     {
      "id": "D",
-     "texto": "Packets are inspected as they pass, with lower latency but fewer features such as some content rewriting"
+     "texto": "Packets are inspected as they pass, with lower latency"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Flow-based inspecciona el flujo con menor latencia; proxy-based almacena el contenido completo y permite funciones extra (por ejemplo reemplazo de mensajes, algunas opciones de AV/WF).",
+   "explicacion": "Flow-based inspecciona el flujo con menor latencia; proxy-based almacena el contenido completo y permite funciones extra (por ejemplo reemplazo de mensajes, algunas opciones de AV/WF). Respuesta completa: Los paquetes se inspeccionan a medida que pasan, con menor latencia pero menos funciones, como ciertas reescrituras de contenido.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -1586,7 +1585,7 @@
      "A": "Siempre se almacena el archivo completo antes de reenviarlo",
      "B": "No es posible la inspección SSL",
      "C": "Solo se puede usar IPS",
-     "D": "Los paquetes se inspeccionan a medida que pasan, con menor latencia pero menos funciones, como ciertas reescrituras de contenido"
+     "D": "Los paquetes se inspeccionan al pasar, con menor latencia"
     }
    }
   },
@@ -1752,7 +1751,7 @@
     },
     {
      "id": "C",
-     "texto": "The traffic must be a protocol that supports authentication prompts, such as HTTP, HTTPS, FTP or Telnet, or the user must already be authenticated"
+     "texto": "The traffic must use a protocol such as HTTP or FTP"
     },
     {
      "id": "D",
@@ -1763,7 +1762,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La autenticación activa se dispara con protocolos que admiten el portal (HTTP/HTTPS/FTP/Telnet). Para otros protocolos, primero debe autenticarse por uno de ellos (o usar una política con DNS permitido).",
+   "explicacion": "La autenticación activa se dispara con protocolos que admiten el portal (HTTP/HTTPS/FTP/Telnet). Para otros protocolos, primero debe autenticarse por uno de ellos (o usar una política con DNS permitido). Respuesta completa: El tráfico debe ser de un protocolo que admita la solicitud de autenticación, como HTTP, HTTPS, FTP o Telnet, o el usuario ya debe estar autenticado.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -1777,7 +1776,7 @@
     "opciones": {
      "A": "Cualquier protocolo abre automáticamente una página de login",
      "B": "La política debe usar central NAT",
-     "C": "El tráfico debe ser de un protocolo que admita la solicitud de autenticación, como HTTP, HTTPS, FTP o Telnet, o el usuario ya debe estar autenticado",
+     "C": "El tráfico debe usar un protocolo como HTTP o FTP",
      "D": "El grupo de usuarios debe ser FSSO"
     }
    }
@@ -1803,14 +1802,14 @@
     },
     {
      "id": "D",
-     "texto": "FortiToken (two-factor authentication)"
+     "texto": "FortiToken"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "FortiToken (móvil o físico) genera OTP como segundo factor; también se puede usar email o SMS.",
+   "explicacion": "FortiToken (móvil o físico) genera OTP como segundo factor; también se puede usar email o SMS. Respuesta completa: FortiToken (autenticación de dos factores).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -1824,8 +1823,7 @@
     "opciones": {
      "A": "Trusted hosts",
      "B": "Device detection",
-     "C": "Horario de la política",
-     "D": "FortiToken (autenticación de dos factores)"
+     "C": "Horario de la política"
     }
    }
   },
@@ -1838,7 +1836,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Dashboard > Firewall Users monitor (or diagnose firewall auth list)"
+     "texto": "Firewall Users dashboard monitor"
     },
     {
      "id": "B",
@@ -1857,7 +1855,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El monitor de usuarios de firewall y 'diagnose firewall auth list' muestran los usuarios autenticados y su IP.",
+   "explicacion": "El monitor de usuarios de firewall y 'diagnose firewall auth list' muestran los usuarios autenticados y su IP. Respuesta completa: Monitor Dashboard > Firewall Users (o diagnose firewall auth list).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -1869,7 +1867,7 @@
    "es": {
     "enunciado": "¿Cómo puede un administrador ver la lista de usuarios de firewall autenticados en este momento?",
     "opciones": {
-     "A": "Monitor Dashboard > Firewall Users (o diagnose firewall auth list)",
+     "A": "Monitor Firewall Users del dashboard",
      "B": "solo diagnose sys session list"
     }
    }
@@ -1887,7 +1885,7 @@
     },
     {
      "id": "B",
-     "texto": "Only sessions in which a security profile generated an event"
+     "texto": "Only sessions with a security event"
     },
     {
      "id": "C",
@@ -1902,7 +1900,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "'Security Events' registra solo cuando un perfil (AV, IPS, WF...) genera evento; 'All Sessions' registra todo el tráfico permitido.",
+   "explicacion": "'Security Events' registra solo cuando un perfil (AV, IPS, WF...) genera evento; 'All Sessions' registra todo el tráfico permitido. Respuesta completa: Solo las sesiones en las que un perfil de seguridad generó un evento.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -1915,7 +1913,7 @@
     "enunciado": "¿Qué registra el ajuste 'Log Allowed Traffic: Security Events' de una política?",
     "opciones": {
      "A": "Nada del tráfico permitido",
-     "B": "Solo las sesiones en las que un perfil de seguridad generó un evento",
+     "B": "Solo sesiones con evento de seguridad",
      "C": "Solo las sesiones denegadas",
      "D": "Cada inicio y fin de sesión"
     }
@@ -1981,7 +1979,7 @@
     },
     {
      "id": "B",
-     "texto": "policy_id in diagnose sys session list output"
+     "texto": "policy_id"
     },
     {
      "id": "C",
@@ -1996,7 +1994,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La entrada de sesión incluye policy_id, además de orígenes/destinos y NAT aplicados.",
+   "explicacion": "La entrada de sesión incluye policy_id, además de orígenes/destinos y NAT aplicados. Respuesta completa: policy_id en la salida de diagnose sys session list.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -2006,10 +2004,7 @@
     "archivo": "Preguntas originales escritas a partir de los objetivos del examen Fortinet NSE 4 FortiOS 8.0 y la documentación pública de FortiOS"
    },
    "es": {
-    "enunciado": "Un administrador quiere verificar qué política permitió una sesión. ¿Qué campo de la tabla de sesiones lo muestra?",
-    "opciones": {
-     "B": "policy_id en la salida de diagnose sys session list"
-    }
+    "enunciado": "Un administrador quiere verificar qué política permitió una sesión. ¿Qué campo de la tabla de sesiones lo muestra?"
    }
   },
   {
@@ -2021,7 +2016,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "The FortiGate must decrypt the traffic to see the payload, acting as a man-in-the-middle"
+     "texto": "The FortiGate must decrypt the traffic to see the payload"
     },
     {
      "id": "B",
@@ -2040,7 +2035,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con certificate inspection solo se ve el SNI/certificado. Para inspeccionar el contenido hay que descifrar (deep inspection).",
+   "explicacion": "Con certificate inspection solo se ve el SNI/certificado. Para inspeccionar el contenido hay que descifrar (deep inspection). Respuesta completa: El FortiGate debe descifrar el tráfico para ver la carga útil, actuando como intermediario (man-in-the-middle).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -2052,7 +2047,7 @@
    "es": {
     "enunciado": "¿Por qué se requiere SSL deep inspection para buscar virus en contenido HTTPS?",
     "opciones": {
-     "A": "El FortiGate debe descifrar el tráfico para ver la carga útil, actuando como intermediario (man-in-the-middle)",
+     "A": "El FortiGate debe descifrar el tráfico para ver el contenido",
      "B": "El tráfico HTTPS no puede transportar malware",
      "C": "FortiGuard descifra el tráfico en la nube",
      "D": "La inspección de certificados ya descifra la carga útil"
@@ -2080,14 +2075,14 @@
     },
     {
      "id": "D",
-     "texto": "Install the FortiGate CA certificate used for inspection as trusted on user devices"
+     "texto": "Trust the FortiGate CA certificate on user devices"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La FortiGate firma los certificados re-emitidos con su CA; los clientes deben confiar en esa CA (distribución por GPO/MDM).",
+   "explicacion": "La FortiGate firma los certificados re-emitidos con su CA; los clientes deben confiar en esa CA (distribución por GPO/MDM). Respuesta completa: Instalar como confiable en los equipos de los usuarios el certificado de CA del FortiGate usado para la inspección.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -2102,7 +2097,7 @@
      "A": "Pasar la política a modo transparente",
      "B": "Desactivar el antivirus",
      "C": "Usar un certificado autofirmado en cada sitio web",
-     "D": "Instalar como confiable en los equipos de los usuarios el certificado de CA del FortiGate usado para la inspección"
+     "D": "Instalar la CA del FortiGate como confiable en los equipos"
     }
    }
   },
@@ -2162,7 +2157,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Finance and banking, and health and wellness"
+     "texto": "Banking and health"
     },
     {
      "id": "B",
@@ -2181,7 +2176,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Por privacidad y normativa suelen excluirse banca y salud; la FortiGate incluye exenciones predefinidas.",
+   "explicacion": "Por privacidad y normativa suelen excluirse banca y salud; la FortiGate incluye exenciones predefinidas. Respuesta completa: Finanzas y banca, y salud y bienestar.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -2193,7 +2188,7 @@
    "es": {
     "enunciado": "¿Qué categorías de sitios se suelen excluir de la SSL deep inspection por privacidad?",
     "opciones": {
-     "A": "Finanzas y banca, y salud y bienestar",
+     "A": "Banca y salud",
      "B": "Redes sociales",
      "C": "Juegos",
      "D": "Streaming"
@@ -2256,7 +2251,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Local category / rating override"
+     "texto": "Rating override"
     },
     {
      "id": "B",
@@ -2275,7 +2270,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con un rating override o categoría local se reclasifica una URL concreta.",
+   "explicacion": "Con un rating override o categoría local se reclasifica una URL concreta. Respuesta completa: Categoría local / rating override.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -2287,7 +2282,6 @@
    "es": {
     "enunciado": "¿Qué función de filtrado web anula la categoría de FortiGuard de una URL concreta?",
     "opciones": {
-     "A": "Categoría local / rating override",
      "B": "Proxy options",
      "C": "Safe search",
      "D": "DNS filter"
@@ -2303,7 +2297,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Static URL filter, then FortiGuard category filtering, then advanced filters such as content filtering"
+     "texto": "Static URL filter first, then FortiGuard category"
     },
     {
      "id": "B",
@@ -2322,7 +2316,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El filtro de URL estático se evalúa antes que las categorías de FortiGuard, y luego los filtros avanzados (contenido, etc.).",
+   "explicacion": "El filtro de URL estático se evalúa antes que las categorías de FortiGuard, y luego los filtros avanzados (contenido, etc.). Respuesta completa: Filtro de URL estático, luego categorías FortiGuard, luego filtros avanzados como el filtrado de contenido.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -2334,7 +2328,7 @@
    "es": {
     "enunciado": "¿Cuál es el orden de evaluación en un perfil de filtrado web proxy-based?",
     "opciones": {
-     "A": "Filtro de URL estático, luego categorías FortiGuard, luego filtros avanzados como el filtrado de contenido",
+     "A": "Primero el filtro de URL estático, luego la categoría FortiGuard",
      "B": "Primero categorías FortiGuard y luego filtro de URL estático",
      "C": "Primero filtro de contenido y luego URL estático",
      "D": "Solo se evalúan las categorías FortiGuard"
@@ -2405,7 +2399,7 @@
     },
     {
      "id": "C",
-     "texto": "To detect and act on applications regardless of port or protocol using IPS-engine signatures"
+     "texto": "To control applications on any port"
     },
     {
      "id": "D",
@@ -2416,7 +2410,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Application control identifica aplicaciones (por firmas del motor IPS) y permite bloquear, monitorear o limitar su tráfico.",
+   "explicacion": "Application control identifica aplicaciones (por firmas del motor IPS) y permite bloquear, monitorear o limitar su tráfico. Respuesta completa: Detectar aplicaciones y actuar sobre ellas sin importar puerto o protocolo, usando firmas del motor IPS.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -2430,7 +2424,7 @@
     "opciones": {
      "A": "Bloquear URL por categoría",
      "B": "Crear túneles VPN",
-     "C": "Detectar aplicaciones y actuar sobre ellas sin importar puerto o protocolo, usando firmas del motor IPS",
+     "C": "Controlar aplicaciones en cualquier puerto",
      "D": "Analizar archivos en busca de virus"
     }
    }
@@ -2491,7 +2485,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Select signatures that match the protected OS and applications"
+     "texto": "Select signatures for the protected systems"
     },
     {
      "id": "B",
@@ -2510,7 +2504,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Filtrar firmas por objetivo (cliente/servidor), sistema operativo, aplicación y severidad reduce falsos positivos y carga.",
+   "explicacion": "Filtrar firmas por objetivo (cliente/servidor), sistema operativo, aplicación y severidad reduce falsos positivos y carga. Respuesta completa: Elegir firmas que correspondan al SO y aplicaciones protegidos.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -2522,7 +2516,7 @@
    "es": {
     "enunciado": "¿Qué ajuste del perfil IPS ayuda a reducir falsos positivos protegiendo los servidores de la red?",
     "opciones": {
-     "A": "Elegir firmas que correspondan al SO y aplicaciones protegidos",
+     "A": "Elegir firmas para los sistemas protegidos",
      "B": "Habilitar todas las firmas con acción block",
      "C": "Desactivar las actualizaciones de FortiGuard",
      "D": "Usar solo firmas basadas en tasa"
@@ -2546,7 +2540,7 @@
     },
     {
      "id": "C",
-     "texto": "The action recommended by FortiGuard for that signature (pass or block)"
+     "texto": "The action FortiGuard recommends"
     },
     {
      "id": "D",
@@ -2557,7 +2551,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con 'Default' se usa la acción recomendada de cada firma, que puede ser pass o block.",
+   "explicacion": "Con 'Default' se usa la acción recomendada de cada firma, que puede ser pass o block. Respuesta completa: La acción recomendada por FortiGuard para esa firma (pass o block).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -2571,7 +2565,7 @@
     "opciones": {
      "A": "Siempre bloquear",
      "B": "Poner en cuarentena al atacante",
-     "C": "La acción recomendada por FortiGuard para esa firma (pass o block)",
+     "C": "La acción que recomienda FortiGuard",
      "D": "Siempre permitir sin registrar"
     }
    }
@@ -2636,7 +2630,7 @@
     },
     {
      "id": "B",
-     "texto": "FortiSandbox / FortiGuard sandbox inspection"
+     "texto": "FortiSandbox inspection"
     },
     {
      "id": "C",
@@ -2651,7 +2645,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La inspección en sandbox (FortiSandbox local, FortiSandbox Cloud o FortiGuard) envía archivos sospechosos para análisis dinámico.",
+   "explicacion": "La inspección en sandbox (FortiSandbox local, FortiSandbox Cloud o FortiGuard) envía archivos sospechosos para análisis dinámico. Respuesta completa: Inspección con FortiSandbox / sandbox de FortiGuard.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -2664,7 +2658,7 @@
     "enunciado": "¿Qué función de antivirus envía archivos sospechosos a un sandbox en la nube para su análisis?",
     "opciones": {
      "A": "Solo heurística",
-     "B": "Inspección con FortiSandbox / sandbox de FortiGuard",
+     "B": "Inspección con FortiSandbox",
      "C": "Detección de grayware",
      "D": "Solo desarme de contenido"
     }
@@ -2687,7 +2681,7 @@
     },
     {
      "id": "C",
-     "texto": "Proxy-based buffers the whole file before scanning; flow-based scans packets as they pass with lower latency"
+     "texto": "Proxy-based buffers the whole file before scanning"
     },
     {
      "id": "D",
@@ -2698,7 +2692,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El modo proxy guarda el archivo completo y puede reemplazarlo por un mensaje de bloqueo; el flow escanea en tránsito (en versiones recientes usa también el archivo completo en caché, pero sin proxy).",
+   "explicacion": "El modo proxy guarda el archivo completo y puede reemplazarlo por un mensaje de bloqueo; el flow escanea en tránsito (en versiones recientes usa también el archivo completo en caché, pero sin proxy). Respuesta completa: Proxy-based almacena el archivo completo antes de analizarlo; flow-based analiza los paquetes a medida que pasan, con menor latencia.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -2712,7 +2706,7 @@
     "opciones": {
      "A": "No hay diferencia",
      "B": "Proxy-based no detecta virus en HTTP",
-     "C": "Proxy-based almacena el archivo completo antes de analizarlo; flow-based analiza los paquetes a medida que pasan, con menor latencia",
+     "C": "Proxy-based almacena el archivo completo antes de analizarlo",
      "D": "Flow-based almacena primero el archivo completo"
     }
    }
@@ -2726,7 +2720,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Oversized file/email action (block or pass)"
+     "texto": "Oversized file action"
     },
     {
      "id": "B",
@@ -2745,7 +2739,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En el perfil de protocol options se define el umbral y la acción (block o pass) para archivos sobredimensionados.",
+   "explicacion": "En el perfil de protocol options se define el umbral y la acción (block o pass) para archivos sobredimensionados. Respuesta completa: Acción para archivos/correos sobredimensionados (block o pass).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -2757,7 +2751,7 @@
    "es": {
     "enunciado": "¿Qué ajuste de protocol options determina qué pasa con los archivos que superan el límite de tamaño?",
     "opciones": {
-     "A": "Acción para archivos/correos sobredimensionados (block o pass)",
+     "A": "Acción por tamaño excedido",
      "B": "Cuota del filtro web",
      "C": "Modo de inspección SSL",
      "D": "IPS fail-open"
@@ -2861,7 +2855,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Web application firewall profile"
+     "texto": "Web application firewall"
     },
     {
      "id": "B",
@@ -2880,7 +2874,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El perfil WAF protege servidores web contra inyección SQL, XSS y otras firmas HTTP.",
+   "explicacion": "El perfil WAF protege servidores web contra inyección SQL, XSS y otras firmas HTTP. Respuesta completa: Perfil de web application firewall.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -2892,7 +2886,6 @@
    "es": {
     "enunciado": "¿Qué función protege a los servidores web detrás del FortiGate de ataques como inyección SQL?",
     "opciones": {
-     "A": "Perfil de web application firewall",
      "B": "Proxy explícito",
      "C": "Antispam",
      "D": "DNS filter"
@@ -3010,7 +3003,7 @@
     },
     {
      "id": "C",
-     "texto": "A web filtering license and connectivity to FortiGuard (or a FortiManager acting as override server)"
+     "texto": "A license and FortiGuard access"
     },
     {
      "id": "D",
@@ -3021,7 +3014,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El web filter de categorías consulta a FortiGuard en tiempo real; requiere licencia y conectividad (o FortiManager como servidor).",
+   "explicacion": "El web filter de categorías consulta a FortiGuard en tiempo real; requiere licencia y conectividad (o FortiManager como servidor). Respuesta completa: Una licencia de filtrado web y conectividad con FortiGuard (o un FortiManager como servidor de override).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -3035,7 +3028,7 @@
     "opciones": {
      "A": "Una licencia de FortiToken",
      "B": "Un servidor FortiClient EMS",
-     "C": "Una licencia de filtrado web y conectividad con FortiGuard (o un FortiManager como servidor de override)",
+     "C": "Una licencia y acceso a FortiGuard",
      "D": "Un clúster HA"
     }
    }
@@ -3151,7 +3144,7 @@
     },
     {
      "id": "C",
-     "texto": "To remove the route when the gateway or a probe target stops responding"
+     "texto": "To remove the route when a probe target fails"
     },
     {
      "id": "D",
@@ -3162,7 +3155,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Si las sondas (ping/HTTP/DNS) fallan, la ruta asociada se desactiva y el tráfico usa otra.",
+   "explicacion": "Si las sondas (ping/HTTP/DNS) fallan, la ruta asociada se desactiva y el tráfico usa otra. Respuesta completa: Retirar la ruta cuando el gateway o un destino de sondeo deja de responder.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Routing",
@@ -3176,7 +3169,7 @@
     "opciones": {
      "A": "Cifrar el tráfico enrutado",
      "B": "Redistribuir rutas estáticas en OSPF",
-     "C": "Retirar la ruta cuando el gateway o un destino de sondeo deja de responder",
+     "C": "Retirar la ruta si falla el sondeo",
      "D": "Aumentar la prioridad de la ruta"
     }
    }
@@ -3249,14 +3242,14 @@
     },
     {
      "id": "D",
-     "texto": "Packets are dropped if there is no route back to the source through the ingress interface (in strict mode) or any interface (loose)"
+     "texto": "It drops packets without a valid return route"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El RPF check descarta paquetes cuya IP de origen no es alcanzable por la interfaz de entrada (estricto) o por ninguna (loose, por defecto).",
+   "explicacion": "El RPF check descarta paquetes cuya IP de origen no tiene una ruta de vuelta por la interfaz de entrada. En modo estricto, además, esa ruta debe ser la mejor.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Routing",
@@ -3271,7 +3264,7 @@
      "A": "Solo se aplica a IPv6",
      "B": "Desactiva el enrutamiento asimétrico",
      "C": "Reenvía los paquetes de vuelta al origen",
-     "D": "Se descartan los paquetes si no hay ruta de vuelta al origen por la interfaz de entrada (modo estricto) o por cualquier interfaz (modo flexible)"
+     "D": "Descarta paquetes sin ruta de vuelta válida"
     }
    }
   },
@@ -3325,7 +3318,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Policy routes are evaluated before the routing table and can forward based on source, protocol or port"
+     "texto": "Policy routes are evaluated before the routing table"
     },
     {
      "id": "B",
@@ -3344,7 +3337,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Las policy routes se evalúan primero; si coinciden se usa su gateway/interfaz, si no se consulta la tabla de enrutamiento.",
+   "explicacion": "Las policy routes se evalúan primero; si coinciden se usa su gateway/interfaz, si no se consulta la tabla de enrutamiento. Respuesta completa: Se evalúan antes que la tabla de enrutamiento y pueden reenviar según origen, protocolo o puerto.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Routing",
@@ -3356,7 +3349,7 @@
    "es": {
     "enunciado": "¿Qué afirmación sobre las policy routes de un FortiGate es correcta?",
     "opciones": {
-     "A": "Se evalúan antes que la tabla de enrutamiento y pueden reenviar según origen, protocolo o puerto",
+     "A": "Se evalúan antes que la tabla de enrutamiento",
      "B": "Reemplazan a las políticas de firewall",
      "C": "Solo se aplican a IPv6",
      "D": "Se evalúan después de la tabla de enrutamiento"
@@ -3380,7 +3373,7 @@
     },
     {
      "id": "C",
-     "texto": "To steer traffic that matches criteria to the best member according to a strategy and SLA"
+     "texto": "To steer matching traffic to the best member"
     },
     {
      "id": "D",
@@ -3391,7 +3384,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Las reglas SD-WAN eligen el miembro según estrategia (manual, best quality, lowest cost/SLA, maximize bandwidth) y SLA medido.",
+   "explicacion": "Las reglas SD-WAN eligen el miembro según estrategia (manual, best quality, lowest cost/SLA, maximize bandwidth) y SLA medido. Respuesta completa: Dirigir el tráfico que cumple ciertos criterios al mejor miembro según una estrategia y un SLA.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Routing",
@@ -3405,7 +3398,7 @@
     "opciones": {
      "A": "Definir los ajustes de la fase 1 de VPN",
      "B": "Configurar HA entre miembros",
-     "C": "Dirigir el tráfico que cumple ciertos criterios al mejor miembro según una estrategia y un SLA",
+     "C": "Dirigir el tráfico que coincide al mejor miembro",
      "D": "Crear VLAN en las interfaces miembro"
     }
    }
@@ -3470,7 +3463,7 @@
     },
     {
      "id": "B",
-     "texto": "Authentication method and pre-shared key or certificates"
+     "texto": "Authentication method and credentials"
     },
     {
      "id": "C",
@@ -3478,7 +3471,7 @@
     },
     {
      "id": "D",
-     "texto": "Encryption, authentication algorithms and Diffie-Hellman group proposal"
+     "texto": "Encryption and DH group proposal"
     },
     {
      "id": "E",
@@ -3490,7 +3483,7 @@
     "D"
    ],
    "seleccionesRequeridas": 2,
-   "explicacion": "Deben coincidir versión IKE, modo, método de autenticación/PSK, propuestas (cifrado, hash, DH) y identidades si se usan.",
+   "explicacion": "Deben coincidir versión IKE, modo, método de autenticación/PSK, propuestas (cifrado, hash, DH) y identidades si se usan. Respuesta completa: Método de autenticación y clave precompartida o certificados; Propuesta de cifrado, algoritmos de autenticación y grupo Diffie-Hellman.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -3503,9 +3496,9 @@
     "enunciado": "¿Qué dos ajustes deben coincidir entre dos FortiGate para que suba la fase 1 de IPsec? (Elige dos.)",
     "opciones": {
      "A": "ID de las políticas de firewall",
-     "B": "Método de autenticación y clave precompartida o certificados",
+     "B": "Método de autenticación y credenciales",
      "C": "Hostnames",
-     "D": "Propuesta de cifrado, algoritmos de autenticación y grupo Diffie-Hellman",
+     "D": "Propuesta de cifrado y grupo DH",
      "E": "Nombres de las interfaces locales"
     }
    }
@@ -3527,7 +3520,7 @@
     },
     {
      "id": "C",
-     "texto": "A route to the remote subnet via the tunnel interface and firewall policies allowing the traffic"
+     "texto": "A route and tunnel policies"
     },
     {
      "id": "D",
@@ -3538,7 +3531,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En un VPN basado en rutas hay que crear la ruta hacia la red remota por la interfaz del túnel y las políticas entre LAN y túnel.",
+   "explicacion": "En un VPN basado en rutas hay que crear la ruta hacia la red remota por la interfaz del túnel y las políticas entre LAN y túnel. Respuesta completa: Una ruta a la subred remota por la interfaz de túnel y políticas de firewall que permitan el tráfico.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -3552,7 +3545,7 @@
     "opciones": {
      "A": "Un portal SSL VPN",
      "B": "Un proxy explícito",
-     "C": "Una ruta a la subred remota por la interfaz de túnel y políticas de firewall que permitan el tráfico",
+     "C": "Una ruta y políticas del túnel",
      "D": "Una virtual IP"
     }
    }
@@ -3578,14 +3571,14 @@
     },
     {
      "id": "D",
-     "texto": "To detect an unresponsive peer and tear down or renegotiate the tunnel"
+     "texto": "To detect an unresponsive peer"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "DPD envía sondas para detectar que el par dejó de responder y limpiar las SA, permitiendo failover.",
+   "explicacion": "DPD envía sondas para detectar que el par dejó de responder y limpiar las SA, permitiendo failover. Respuesta completa: Detectar un par que no responde y cerrar o renegociar el túnel.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -3600,7 +3593,7 @@
      "A": "Intercambiar rutas",
      "B": "Cifrar el tráfico de fase 1",
      "C": "Autenticar usuarios",
-     "D": "Detectar un par que no responde y cerrar o renegociar el túnel"
+     "D": "Detectar un par que no responde"
     }
    }
   },
@@ -3660,7 +3653,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "diagnose vpn tunnel list (or get vpn ipsec tunnel summary)"
+     "texto": "diagnose vpn tunnel list"
     },
     {
      "id": "B",
@@ -3679,7 +3672,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "'diagnose vpn tunnel list' detalla SA, selectores y contadores; 'get vpn ipsec tunnel summary' da un resumen. 'diagnose debug application ike -1' ayuda a depurar la negociación.",
+   "explicacion": "'diagnose vpn tunnel list' detalla SA, selectores y contadores; 'get vpn ipsec tunnel summary' da un resumen. 'diagnose debug application ike -1' ayuda a depurar la negociación. Respuesta completa: diagnose vpn tunnel list (or get vpn ipsec tunnel summary).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -3748,7 +3741,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "IPsec remote access VPN (dial-up) with FortiClient"
+     "texto": "IPsec with FortiClient"
     },
     {
      "id": "B",
@@ -3767,7 +3760,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Fortinet retiró el SSL VPN tunnel mode en versiones recientes y recomienda migrar a IPsec dial-up (IKEv2) con FortiClient.",
+   "explicacion": "Fortinet retiró el SSL VPN tunnel mode en versiones recientes y recomienda migrar a IPsec dial-up (IKEv2) con FortiClient. Respuesta completa: VPN IPsec de acceso remoto (dial-up) con FortiClient.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -3779,7 +3772,7 @@
    "es": {
     "enunciado": "¿Qué opción de VPN de acceso remoto se recomienda en las versiones recientes de FortiOS, donde ya no existe el modo túnel de SSL VPN?",
     "opciones": {
-     "A": "VPN IPsec de acceso remoto (dial-up) con FortiClient",
+     "A": "IPsec con FortiClient",
      "B": "GRE",
      "C": "PPTP",
      "D": "L2TP sin IPsec"
@@ -3803,7 +3796,7 @@
     },
     {
      "id": "C",
-     "texto": "Role (LAN, WAN, DMZ or Undefined)"
+     "texto": "Role"
     },
     {
      "id": "D",
@@ -3814,7 +3807,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El rol de la interfaz (LAN, WAN, DMZ, Undefined) cambia qué opciones muestra la GUI, por ejemplo servidor DHCP en LAN o estimación de ancho de banda en WAN. No cambia el reenvío.",
+   "explicacion": "El rol de la interfaz (LAN, WAN, DMZ, Undefined) cambia qué opciones muestra la GUI, por ejemplo servidor DHCP en LAN o estimación de ancho de banda en WAN. No cambia el reenvío. Respuesta completa: El rol (LAN, WAN, DMZ o Undefined).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -3828,7 +3821,7 @@
     "opciones": {
      "A": "La IP secundaria",
      "B": "El alias",
-     "C": "El rol (LAN, WAN, DMZ o Undefined)",
+     "C": "El rol",
      "D": "La detección de dispositivos"
     }
    }
@@ -3946,7 +3939,7 @@
     },
     {
      "id": "B",
-     "texto": "The same password used when the backup was created"
+     "texto": "The password used for the backup"
     },
     {
      "id": "C",
@@ -3961,7 +3954,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Un backup cifrado solo se restaura con la contraseña con que se guardó. Si se pierde, el archivo no se puede usar.",
+   "explicacion": "Un backup cifrado solo se restaura con la contraseña con que se guardó. Si se pierde, el archivo no se puede usar. Respuesta completa: La misma contraseña que se usó al crear el backup.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -3974,7 +3967,7 @@
     "enunciado": "Cuando un administrador restaura un backup de configuración de FortiGate guardado con cifrado, ¿qué necesita?",
     "opciones": {
      "A": "La clave de licencia de FortiGuard",
-     "B": "La misma contraseña que se usó al crear el backup",
+     "B": "La contraseña usada en el backup",
      "C": "El número de serie de otro equipo",
      "D": "Un reseteo de fábrica previo"
     }
@@ -3997,7 +3990,7 @@
     },
     {
      "id": "C",
-     "texto": "Use the Fortinet upgrade path tool and follow the intermediate versions it lists"
+     "texto": "Follow the Fortinet upgrade path tool"
     },
     {
      "id": "D",
@@ -4008,7 +4001,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Fortinet publica una herramienta de ruta de actualización: entre versiones lejanas hay que pasar por versiones intermedias para que la configuración se convierta bien.",
+   "explicacion": "Fortinet publica una herramienta de ruta de actualización: entre versiones lejanas hay que pasar por versiones intermedias para que la configuración se convierta bien. Respuesta completa: Usar la herramienta de ruta de actualización de Fortinet y seguir las versiones intermedias que indica.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -4022,7 +4015,7 @@
     "opciones": {
      "A": "Bajar de versión primero y luego subir",
      "B": "Saltar siempre directo a la última versión mayor",
-     "C": "Usar la herramienta de ruta de actualización de Fortinet y seguir las versiones intermedias que indica",
+     "C": "Seguir la herramienta de ruta de actualización de Fortinet",
      "D": "Actualizar solo las bases de FortiGuard"
     }
    }
@@ -4040,7 +4033,7 @@
     },
     {
      "id": "B",
-     "texto": "Enable DNS service on the interface in recursive or forward mode"
+     "texto": "Enable the DNS service on the interface"
     },
     {
      "id": "C",
@@ -4055,7 +4048,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En 'DNS Servers' se habilita el servicio DNS en la interfaz interna con modo recursive, non-recursive o forward to system DNS. Así se pueden usar entradas locales y filtrado DNS.",
+   "explicacion": "En 'DNS Servers' se habilita el servicio DNS en la interfaz interna con modo recursive, non-recursive o forward to system DNS. Así se pueden usar entradas locales y filtrado DNS. Respuesta completa: Habilitar el servicio DNS en la interfaz en modo recursivo o forward.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -4068,7 +4061,7 @@
     "enunciado": "¿Qué configuración DNS permite que una FortiGate actúe como servidor DNS de los clientes internos y reenvíe las consultas desconocidas?",
     "opciones": {
      "A": "Configurar una IP virtual para el puerto 53",
-     "B": "Habilitar el servicio DNS en la interfaz en modo recursivo o forward",
+     "B": "Habilitar el servicio DNS en la interfaz",
      "C": "Habilitar DHCP relay",
      "D": "Poner el DNS de sistema en 0.0.0.0"
     }
@@ -4136,14 +4129,14 @@
     },
     {
      "id": "D",
-     "texto": "diagnose sniffer packet any 'host 10.0.1.10 and port 443' 4"
+     "texto": "diagnose sniffer packet any 'host 10.0.1.10 and port 443'"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "'diagnose sniffer packet <interfaz> \"<filtro>\" <verbosidad>' captura paquetes; la verbosidad 4 muestra el nombre de la interfaz. debug flow muestra la decisión del firewall, no los paquetes.",
+   "explicacion": "'diagnose sniffer packet <interfaz> \"<filtro>\" <verbosidad>' captura paquetes; la verbosidad 4 muestra el nombre de la interfaz. debug flow muestra la decisión del firewall, no los paquetes. Respuesta completa: diagnose sniffer packet any 'host 10.0.1.10 and port 443' 4.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -4218,14 +4211,14 @@
     },
     {
      "id": "D",
-     "texto": "A monitored interface goes down on the primary and a secondary has more monitored interfaces up"
+     "texto": "A monitored interface goes down on the primary"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con port monitor, si en el primario cae una interfaz monitoreada, el clúster elige como primario al miembro con más interfaces monitoreadas activas.",
+   "explicacion": "Con port monitor, si en el primario cae una interfaz monitoreada, el clúster elige como primario al miembro con más interfaces monitoreadas activas. Respuesta completa: Cae una interfaz monitoreada en el primario y un secundario tiene más interfaces monitoreadas activas.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -4240,7 +4233,7 @@
      "A": "Un administrador cierra la sesión",
      "B": "Cae cualquier interfaz no monitoreada",
      "C": "El enlace de heartbeat lleva demasiado tráfico",
-     "D": "Cae una interfaz monitoreada en el primario y un secundario tiene más interfaces monitoreadas activas"
+     "D": "Cae una interfaz monitoreada en el primario"
     }
    }
   },
@@ -4265,14 +4258,14 @@
     },
     {
      "id": "D",
-     "texto": "FGCP builds a cluster with one primary that synchronizes configuration; FGSP only synchronizes sessions between independent peers"
+     "texto": "Only FGCP synchronizes the full configuration"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "FGCP forma un clúster con elección de primario y sincronización de configuración y sesiones. FGSP sincroniza sesiones entre FortiGates independientes, por ejemplo detrás de balanceadores.",
+   "explicacion": "FGCP forma un clúster con elección de primario y sincronización de configuración y sesiones. FGSP sincroniza sesiones entre FortiGates independientes, por ejemplo detrás de balanceadores. Respuesta completa: FGCP arma un clúster con un primario que sincroniza la configuración; FGSP solo sincroniza sesiones entre equipos independientes.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -4287,7 +4280,7 @@
      "A": "FGCP solo funciona en modo transparente",
      "B": "No hay diferencia",
      "C": "FGSP sincroniza la configuración y FGCP no",
-     "D": "FGCP arma un clúster con un primario que sincroniza la configuración; FGSP solo sincroniza sesiones entre equipos independientes"
+     "D": "Solo FGCP sincroniza toda la configuración"
     }
    }
   },
@@ -4398,7 +4391,7 @@
     },
     {
      "id": "B",
-     "texto": "A root FortiGate with a FortiAnalyzer or cloud logging configured"
+     "texto": "A root FortiGate with log storage configured"
     },
     {
      "id": "C",
@@ -4413,7 +4406,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El Security Fabric necesita una FortiGate raíz y almacenamiento de logs (FortiAnalyzer o en la nube). Las FortiGates aguas abajo se unen a la raíz.",
+   "explicacion": "El Security Fabric necesita una FortiGate raíz y almacenamiento de logs (FortiAnalyzer o en la nube). Las FortiGates aguas abajo se unen a la raíz. Respuesta completa: Una FortiGate raíz con FortiAnalyzer o logs en la nube configurados.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -4426,7 +4419,7 @@
     "enunciado": "¿Qué componente del Security Fabric hace falta como raíz para armar un fabric con FortiGates aguas abajo?",
     "opciones": {
      "A": "Solo un FortiSwitch",
-     "B": "Una FortiGate raíz con FortiAnalyzer o logs en la nube configurados",
+     "B": "Una FortiGate raíz con logs externos",
      "C": "Un FortiClient EMS sin FortiGate",
      "D": "Un FortiAP"
     }
@@ -4441,7 +4434,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "An audit of the configuration against best practices with recommendations"
+     "texto": "An audit against best practices"
     },
     {
      "id": "B",
@@ -4460,7 +4453,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Security Rating revisa la configuración del fabric (postura de seguridad, cobertura, optimización) y sugiere correcciones, algunas aplicables con un clic.",
+   "explicacion": "Security Rating revisa la configuración del fabric (postura de seguridad, cobertura, optimización) y sugiere correcciones, algunas aplicables con un clic. Respuesta completa: Una auditoría de la configuración contra buenas prácticas, con recomendaciones.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -4472,7 +4465,7 @@
    "es": {
     "enunciado": "¿Qué ofrece la función Security Rating del Security Fabric?",
     "opciones": {
-     "A": "Una auditoría de la configuración contra buenas prácticas, con recomendaciones",
+     "A": "Una auditoría contra buenas prácticas",
      "B": "Una lista de URL bloqueadas",
      "C": "Actualizaciones de antivirus en tiempo real",
      "D": "Bajada automática de firmware"
@@ -4537,7 +4530,7 @@
     },
     {
      "id": "C",
-     "texto": "FortiAI (GenAI assistant) integration"
+     "texto": "FortiAI assistant"
     },
     {
      "id": "D",
@@ -4548,7 +4541,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "FortiOS 8.0 integra FortiAI como asistente de IA generativa para consultas en lenguaje natural, explicación de logs y sugerencias de configuración. Las sugerencias deben revisarse antes de aplicarse.",
+   "explicacion": "FortiOS 8.0 integra FortiAI como asistente de IA generativa para consultas en lenguaje natural, explicación de logs y sugerencias de configuración. Las sugerencias deben revisarse antes de aplicarse. Respuesta completa: La integración con FortiAI (asistente de IA generativa).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -4562,7 +4555,7 @@
     "opciones": {
      "A": "FortiGuard IPS",
      "B": "Las políticas local-in",
-     "C": "La integración con FortiAI (asistente de IA generativa)",
+     "C": "El asistente FortiAI",
      "D": "FortiToken"
     }
    }
@@ -4576,7 +4569,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "They can be blocked or passed without inspection depending on the av-failopen setting"
+     "texto": "They are blocked or passed, depending on av-failopen"
     },
     {
      "id": "B",
@@ -4595,7 +4588,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En conserve mode la FortiGate deja de aceptar sesiones nuevas que necesitan inspección por proxy. 'av-failopen' define si se bloquean, se pasan sin inspección o se usa la última sesión.",
+   "explicacion": "En conserve mode la FortiGate deja de aceptar sesiones nuevas que necesitan inspección por proxy. 'av-failopen' define si se bloquean, se pasan sin inspección o se usa la última sesión. Respuesta completa: Pueden bloquearse o pasar sin inspección según la configuración av-failopen.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -4607,7 +4600,7 @@
    "es": {
     "enunciado": "Cuando la memoria de la FortiGate llega al umbral extremo de conserve mode, ¿qué puede pasar con las sesiones nuevas que requieren inspección?",
     "opciones": {
-     "A": "Pueden bloquearse o pasar sin inspección según la configuración av-failopen",
+     "A": "Se bloquean o pasan, según av-failopen",
      "B": "Se envían a FortiAnalyzer",
      "C": "Se redirigen automáticamente al secundario de HA",
      "D": "Siempre se encolan en disco"
@@ -4635,14 +4628,14 @@
     },
     {
      "id": "D",
-     "texto": "Internet Service Database (ISDB) objects"
+     "texto": "Internet Service Database objects"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La ISDB contiene rangos IP, puertos y protocolos de servicios de Internet conocidos, mantenidos por FortiGuard. Se usan como destino en las políticas.",
+   "explicacion": "La ISDB contiene rangos IP, puertos y protocolos de servicios de Internet conocidos, mantenidos por FortiGuard. Se usan como destino en las políticas. Respuesta completa: Objetos de la Internet Service Database (ISDB).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -4657,7 +4650,7 @@
      "A": "Solo objetos de dirección estáticos",
      "B": "IP pools",
      "C": "Horarios",
-     "D": "Objetos de la Internet Service Database (ISDB)"
+     "D": "Objetos de la Internet Service Database"
     }
    }
   },
@@ -5071,7 +5064,7 @@
     },
     {
      "id": "C",
-     "texto": "The distinguished name (base DN) and the common name identifier (for example sAMAccountName)"
+     "texto": "The base DN of the search"
     },
     {
      "id": "D",
@@ -5082,7 +5075,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En el servidor LDAP se define el DN base donde buscar, el atributo de usuario (sAMAccountName en AD) y, si hace falta, un usuario de bind con permisos de lectura.",
+   "explicacion": "En el servidor LDAP se define el DN base donde buscar, el atributo de usuario (sAMAccountName en AD) y, si hace falta, un usuario de bind con permisos de lectura. Respuesta completa: El distinguished name (DN base) y el identificador de nombre común (por ejemplo sAMAccountName).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -5096,7 +5089,7 @@
     "opciones": {
      "A": "El servidor NTP",
      "B": "La comunidad SNMP",
-     "C": "El distinguished name (DN base) y el identificador de nombre común (por ejemplo sAMAccountName)",
+     "C": "El DN base de la búsqueda",
      "D": "El rango DHCP"
     }
    }
@@ -5202,7 +5195,7 @@
     },
     {
      "id": "B",
-     "texto": "Adding a user or group to the policy source"
+     "texto": "A user or group in the source"
     },
     {
      "id": "C",
@@ -5217,7 +5210,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Al poner usuarios o grupos en el origen de la política, solo coincide el tráfico de usuarios autenticados de ese grupo, y se le aplican los perfiles de esa política.",
+   "explicacion": "Al poner usuarios o grupos en el origen de la política, solo coincide el tráfico de usuarios autenticados de ese grupo, y se le aplican los perfiles de esa política. Respuesta completa: Agregar un usuario o grupo al origen de la política.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -5230,7 +5223,7 @@
     "enunciado": "¿Qué opción de la política aplica perfiles de seguridad al tráfico según los usuarios y grupos aprendidos por la autenticación?",
     "opciones": {
      "A": "Poner el horario en always",
-     "B": "Agregar un usuario o grupo al origen de la política",
+     "B": "Un usuario o grupo en el origen",
      "C": "Habilitar NAT",
      "D": "Usar una zona como destino"
     }
@@ -5333,7 +5326,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Log volume increases because every session is logged, not only those with security events"
+     "texto": "The log volume increases"
     },
     {
      "id": "B",
@@ -5352,7 +5345,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con 'All Sessions' se registran todas las sesiones que coinciden con la política, lo que da visibilidad total pero aumenta mucho el volumen de logs.",
+   "explicacion": "Con 'All Sessions' se registran todas las sesiones que coinciden con la política, lo que da visibilidad total pero aumenta mucho el volumen de logs. Respuesta completa: Aumenta el volumen de logs porque se registra cada sesión, no solo las que tienen eventos de seguridad.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -5364,7 +5357,7 @@
    "es": {
     "enunciado": "Un administrador habilita 'Log all sessions' en una política. ¿Qué consecuencia tiene?",
     "opciones": {
-     "A": "Aumenta el volumen de logs porque se registra cada sesión, no solo las que tienen eventos de seguridad",
+     "A": "Aumenta el volumen de logs",
      "B": "No se generan logs",
      "C": "Se desactivan los perfiles de seguridad",
      "D": "Solo se registran las sesiones denegadas"
@@ -5384,7 +5377,7 @@
     },
     {
      "id": "B",
-     "texto": "Nothing; logging of violation traffic must be enabled on the implicit deny policy"
+     "texto": "Nothing, until logging is enabled"
     },
     {
      "id": "C",
@@ -5399,7 +5392,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Por defecto la política implícita deniega sin registrar. Hay que habilitar 'Log violation traffic' para ver lo que se bloquea allí.",
+   "explicacion": "Por defecto la política implícita deniega sin registrar. Hay que habilitar 'Log violation traffic' para ver lo que se bloquea allí. Respuesta completa: Nada; hay que habilitar el registro del tráfico denegado en la política implícita.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -5412,7 +5405,7 @@
     "enunciado": "¿Qué registra por defecto la política implícita de denegación?",
     "opciones": {
      "A": "Solo el tráfico IPv6",
-     "B": "Nada; hay que habilitar el registro del tráfico denegado en la política implícita",
+     "B": "Nada, hasta habilitar el registro",
      "C": "Solo el tráfico hacia la FortiGate",
      "D": "Todo el tráfico denegado en detalle"
     }
@@ -5527,14 +5520,14 @@
     },
     {
      "id": "D",
-     "texto": "Protecting SSL Server (inbound inspection with the server certificate)"
+     "texto": "Protecting SSL Server"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Para tráfico entrante hacia un servidor propio se usa 'Protecting SSL Server' cargando el certificado y la clave del servidor, así los clientes no ven advertencias.",
+   "explicacion": "Para tráfico entrante hacia un servidor propio se usa 'Protecting SSL Server' cargando el certificado y la clave del servidor, así los clientes no ven advertencias. Respuesta completa: Protecting SSL Server (inspección entrante con el certificado del servidor).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -5548,8 +5541,7 @@
     "opciones": {
      "A": "Sin inspección",
      "B": "Multiple Clients Connecting to Multiple Servers",
-     "C": "Solo inspección de certificado",
-     "D": "Protecting SSL Server (inspección entrante con el certificado del servidor)"
+     "C": "Solo inspección de certificado"
     }
    }
   },
@@ -5562,7 +5554,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "The FortiGate re-signs it with its untrusted CA so the user sees a warning, or blocks it depending on the profile setting"
+     "texto": "The FortiGate re-signs it with its untrusted CA, so the user sees a warning"
     },
     {
      "id": "B",
@@ -5581,7 +5573,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Para no ocultar problemas, la FortiGate firma los certificados no válidos con su CA no confiable (Fortinet_CA_Untrusted), así el usuario ve la advertencia; también se puede bloquear.",
+   "explicacion": "Para no ocultar problemas, la FortiGate firma los certificados no válidos con su CA no confiable (Fortinet_CA_Untrusted), así el usuario ve la advertencia; también se puede bloquear. Respuesta completa: La FortiGate lo vuelve a firmar con su CA no confiable para que el usuario vea una advertencia, o lo bloquea según el perfil.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -5593,7 +5585,7 @@
    "es": {
     "enunciado": "¿Qué pasa por defecto en la inspección profunda cuando el servidor presenta un certificado inválido o no confiable?",
     "opciones": {
-     "A": "La FortiGate lo vuelve a firmar con su CA no confiable para que el usuario vea una advertencia, o lo bloquea según el perfil",
+     "A": "La FortiGate lo firma con su CA no confiable y el usuario ve una advertencia",
      "B": "La FortiGate lo reemplaza por uno confiable para que el usuario no vea advertencias",
      "C": "La conexión siempre se permite en silencio",
      "D": "La sesión se envía a FortiSandbox"
@@ -5621,14 +5613,14 @@
     },
     {
      "id": "D",
-     "texto": "The server certificate is encrypted, so the FortiGate relies on the SNI or must use deep inspection to see it"
+     "texto": "The server certificate is encrypted in the handshake"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En TLS 1.3 el certificado del servidor viaja cifrado. Con inspección de certificado la FortiGate usa el SNI o hace una consulta propia; la inspección profunda sí ve todo.",
+   "explicacion": "En TLS 1.3 el certificado del servidor viaja cifrado. Con inspección de certificado la FortiGate usa el SNI o hace una consulta propia; la inspección profunda sí ve todo. Respuesta completa: El certificado del servidor va cifrado, así que la FortiGate depende del SNI o debe usar inspección profunda para verlo.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -5643,7 +5635,7 @@
      "A": "TLS 1.3 envía los certificados en claro",
      "B": "TLS 1.3 no se puede inspeccionar de ninguna forma",
      "C": "TLS 1.3 quita el SNI del ClientHello",
-     "D": "El certificado del servidor va cifrado, así que la FortiGate depende del SNI o debe usar inspección profunda para verlo"
+     "D": "El certificado del servidor va cifrado en el handshake"
     }
    }
   },
@@ -5668,14 +5660,14 @@
     },
     {
      "id": "D",
-     "texto": "Web profile override (authenticate action)"
+     "texto": "Web profile override"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La acción Authenticate o el web profile override permiten que ciertos usuarios o grupos ingresen credenciales para acceder durante un tiempo a una categoría bloqueada.",
+   "explicacion": "La acción Authenticate o el web profile override permiten que ciertos usuarios o grupos ingresen credenciales para acceder durante un tiempo a una categoría bloqueada. Respuesta completa: El override del perfil web (acción authenticate).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -5690,7 +5682,7 @@
      "A": "La exención del filtro estático de URL",
      "B": "Permitir ante error de calificación",
      "C": "Safe search",
-     "D": "El override del perfil web (acción authenticate)"
+     "D": "El override del perfil web"
     }
    }
   },
@@ -5744,7 +5736,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Botnet C&C domain blocking from FortiGuard"
+     "texto": "Botnet C&C domain blocking"
     },
     {
      "id": "B",
@@ -5763,7 +5755,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El filtro DNS puede bloquear dominios de C&C según la base de botnets de FortiGuard, además de categorías y listas locales.",
+   "explicacion": "El filtro DNS puede bloquear dominios de C&C según la base de botnets de FortiGuard, además de categorías y listas locales. Respuesta completa: Botnet C&C domain blocking from FortiGuard.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -5785,7 +5777,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "It answers the DNS query with the IP of a portal that shows a block page"
+     "texto": "It answers with the IP of a block page portal"
     },
     {
      "id": "B",
@@ -5804,7 +5796,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con redirect, la FortiGate responde con la IP del portal de bloqueo y el usuario ve una página informativa en lugar de un error de resolución.",
+   "explicacion": "Con redirect, la FortiGate responde con la IP del portal de bloqueo y el usuario ve una página informativa en lugar de un error de resolución. Respuesta completa: Responde la consulta DNS con la IP de un portal que muestra una página de bloqueo.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -5816,7 +5808,7 @@
    "es": {
     "enunciado": "¿Qué hace la acción 'Redirect to Block Portal' del filtro DNS?",
     "opciones": {
-     "A": "Responde la consulta DNS con la IP de un portal que muestra una página de bloqueo",
+     "A": "Responde con la IP de un portal de bloqueo",
      "B": "Reenvía la consulta a un DNS público",
      "C": "Cambia el TTL del registro",
      "D": "Descarta la consulta DNS"
@@ -5934,7 +5926,7 @@
     },
     {
      "id": "C",
-     "texto": "Application overrides and filter overrides"
+     "texto": "Application and filter overrides"
     },
     {
      "id": "D",
@@ -5945,7 +5937,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Los overrides de aplicación (y de filtro por atributos) se evalúan antes que la acción por categoría, así se puede permitir una app dentro de una categoría bloqueada.",
+   "explicacion": "Los overrides de aplicación (y de filtro por atributos) se evalúan antes que la acción por categoría, así se puede permitir una app dentro de una categoría bloqueada. Respuesta completa: Los overrides de aplicación y de filtro.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -6032,14 +6024,14 @@
     },
     {
      "id": "D",
-     "texto": "Create an IPS signature override or exemption for the affected source or destination"
+     "texto": "Create an IPS exemption for the affected host"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Se agrega la firma con acción monitor o una exención por IP para ese tráfico, manteniendo la protección para el resto.",
+   "explicacion": "Se agrega la firma con acción monitor o una exención por IP para ese tráfico, manteniendo la protección para el resto. Respuesta completa: Crear un override o una exención de esa firma para el origen o destino afectado.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -6054,7 +6046,7 @@
      "A": "Cambiar el modo de inspección a proxy",
      "B": "Desactivar IPS globalmente",
      "C": "Quitar la política de firewall",
-     "D": "Crear un override o una exención de esa firma para el origen o destino afectado"
+     "D": "Crear una exención de IPS para el host afectado"
     }
    }
   },
@@ -6075,7 +6067,7 @@
     },
     {
      "id": "C",
-     "texto": "The IPS engine, optionally accelerated by the content processor (CP)"
+     "texto": "The IPS engine, with optional CP acceleration"
     },
     {
      "id": "D",
@@ -6086,7 +6078,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La inspección IPS la hace el motor IPS (en CPU, con ayuda del CP para patrones). El NP acelera sesiones que no requieren inspección.",
+   "explicacion": "La inspección IPS la hace el motor IPS (en CPU, con ayuda del CP para patrones). El NP acelera sesiones que no requieren inspección. Respuesta completa: El motor IPS, opcionalmente acelerado por el procesador de contenido (CP).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -6100,7 +6092,7 @@
     "opciones": {
      "A": "FortiAnalyzer",
      "B": "Solo el procesador NP",
-     "C": "El motor IPS, opcionalmente acelerado por el procesador de contenido (CP)",
+     "C": "El motor IPS, con aceleración CP opcional",
      "D": "Solo la CPU de gestión para tráfico administrativo"
     }
    }
@@ -6169,7 +6161,7 @@
     },
     {
      "id": "C",
-     "texto": "A real-time hash lookup in FortiGuard for newly seen malware before signatures are available"
+     "texto": "A real-time FortiGuard lookup for new malware"
     },
     {
      "id": "D",
@@ -6180,7 +6172,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Outbreak prevention consulta el hash del archivo en FortiGuard, lo que detecta malware nuevo antes de que llegue la firma al equipo.",
+   "explicacion": "Outbreak prevention consulta el hash del archivo en FortiGuard, lo que detecta malware nuevo antes de que llegue la firma al equipo. Respuesta completa: Una consulta en tiempo real del hash en FortiGuard para malware recién visto, antes de que haya firmas.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -6194,7 +6186,7 @@
     "opciones": {
      "A": "Cuarentena automática en el endpoint",
      "B": "Escaneo de archivos comprimidos cifrados sin contraseña",
-     "C": "Una consulta en tiempo real del hash en FortiGuard para malware recién visto, antes de que haya firmas",
+     "C": "Una consulta en tiempo real a FortiGuard sobre malware nuevo",
      "D": "Cifrado de los archivos escaneados"
     }
    }
@@ -6212,7 +6204,7 @@
     },
     {
      "id": "B",
-     "texto": "DLP for GenAI traffic, inspecting prompts sent to AI applications"
+     "texto": "DLP inspection of prompts sent to AI apps"
     },
     {
      "id": "C",
@@ -6227,7 +6219,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "FortiOS 8.0 extiende DLP al tráfico hacia servicios de IA generativa (requiere inspección SSL profunda) para detectar y bloquear datos sensibles en los prompts.",
+   "explicacion": "FortiOS 8.0 extiende DLP al tráfico hacia servicios de IA generativa (requiere inspección SSL profunda) para detectar y bloquear datos sensibles en los prompts. Respuesta completa: DLP para tráfico GenAI, inspeccionando los prompts enviados a aplicaciones de IA.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -6240,7 +6232,7 @@
     "enunciado": "¿Qué caso de uso de DLP en FortiOS 8.0 ayuda a evitar que los empleados peguen datos sensibles en servicios públicos de IA generativa?",
     "opciones": {
      "A": "Traducción DNS para servicios de IA",
-     "B": "DLP para tráfico GenAI, inspeccionando los prompts enviados a aplicaciones de IA",
+     "B": "Inspección DLP de los prompts enviados a apps de IA",
      "C": "Desactivar la inspección SSL para dominios de IA",
      "D": "Exención de URL estática para sitios de IA"
     }
@@ -6263,7 +6255,7 @@
     },
     {
      "id": "C",
-     "texto": "Because DLP must see the file or text content, which is encrypted otherwise"
+     "texto": "Because DLP must read the encrypted content"
     },
     {
      "id": "D",
@@ -6274,7 +6266,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Sin descifrar, la FortiGate no ve el contenido que se sube. La inspección de certificado solo ve el certificado y el SNI.",
+   "explicacion": "Sin descifrar, la FortiGate no ve el contenido que se sube. La inspección de certificado solo ve el certificado y el SNI. Respuesta completa: Porque DLP necesita ver el contenido del archivo o del texto, que de otro modo va cifrado.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -6288,7 +6280,7 @@
     "opciones": {
      "A": "Porque la inspección de certificado descifra el contenido",
      "B": "Porque DLP solo funciona en SMTP",
-     "C": "Porque DLP necesita ver el contenido del archivo o del texto, que de otro modo va cifrado",
+     "C": "Porque DLP debe leer el contenido cifrado",
      "D": "Porque DLP usa DNS"
     }
    }
@@ -6451,7 +6443,7 @@
     },
     {
      "id": "C",
-     "texto": "A health check probe (ping, HTTP, DNS, TWAMP) to a server reachable through that member"
+     "texto": "A health check probe"
     },
     {
      "id": "D",
@@ -6462,7 +6454,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El performance SLA envía sondas por cada miembro hacia servidores definidos y calcula latencia, jitter y pérdida, que luego usan las reglas.",
+   "explicacion": "El performance SLA envía sondas por cada miembro hacia servidores definidos y calcula latencia, jitter y pérdida, que luego usan las reglas. Respuesta completa: Una sonda de health check (ping, HTTP, DNS, TWAMP) hacia un servidor alcanzable por ese miembro.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Routing",
@@ -6476,7 +6468,7 @@
     "opciones": {
      "A": "Un sensor IPS",
      "B": "Una VIP",
-     "C": "Una sonda de health check (ping, HTTP, DNS, TWAMP) hacia un servidor alcanzable por ese miembro",
+     "C": "Una sonda de health check",
      "D": "Un servidor LDAP"
     }
    }
@@ -6498,7 +6490,7 @@
     },
     {
      "id": "C",
-     "texto": "The implicit rule, which follows the routing table (ECMP across SD-WAN members by default)"
+     "texto": "The implicit rule, which follows the routing table"
     },
     {
      "id": "D",
@@ -6509,7 +6501,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La regla implícita usa la tabla de rutas y el método de balanceo de SD-WAN (por defecto source IP). Por eso hace falta una ruta (por ejemplo por defecto) hacia la zona SD-WAN.",
+   "explicacion": "La regla implícita usa la tabla de rutas y el método de balanceo de SD-WAN (por defecto source IP). Por eso hace falta una ruta (por ejemplo por defecto) hacia la zona SD-WAN. Respuesta completa: La regla implícita, que sigue la tabla de rutas (ECMP entre miembros SD-WAN por defecto).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Routing",
@@ -6523,7 +6515,7 @@
     "opciones": {
      "A": "El tráfico se descarta",
      "B": "Siempre se usa el primer miembro configurado",
-     "C": "La regla implícita, que sigue la tabla de rutas (ECMP entre miembros SD-WAN por defecto)",
+     "C": "La regla implícita, que sigue la tabla de rutas",
      "D": "El tráfico va al secundario de HA"
     }
    }
@@ -6578,7 +6570,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "They are evaluated before the routing table and can match source, destination, protocol and port"
+     "texto": "They are evaluated before the routing table"
     },
     {
      "id": "B",
@@ -6597,7 +6589,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Las rutas de política se evalúan antes que SD-WAN y la tabla de rutas. Si coincide una con acción stop policy routing, se vuelve a la tabla normal.",
+   "explicacion": "Las rutas de política se evalúan antes que SD-WAN y la tabla de rutas. Si coincide una con acción stop policy routing, se vuelve a la tabla normal. Respuesta completa: Se evalúan antes que la tabla de rutas y pueden coincidir por origen, destino, protocolo y puerto.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Routing",
@@ -6609,7 +6601,7 @@
    "es": {
     "enunciado": "¿Qué afirmación sobre las rutas de política de la FortiGate es verdadera?",
     "opciones": {
-     "A": "Se evalúan antes que la tabla de rutas y pueden coincidir por origen, destino, protocolo y puerto",
+     "A": "Se evalúan antes que la tabla de rutas",
      "B": "Solo se evalúan después de las reglas SD-WAN",
      "C": "Solo pueden coincidir por destino",
      "D": "Requieren BGP"
@@ -6625,7 +6617,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Both are in the routing table, and the route with the lower priority value is preferred"
+     "texto": "The route with the lower priority value is preferred"
     },
     {
      "id": "B",
@@ -6644,7 +6636,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con igual distancia ambas quedan en la tabla. La de menor valor de prioridad se usa; si la prioridad también es igual, se hace ECMP.",
+   "explicacion": "Con igual distancia ambas quedan en la tabla. La de menor valor de prioridad se usa; si la prioridad también es igual, se hace ECMP. Respuesta completa: Las dos quedan en la tabla y se prefiere la de menor valor de prioridad.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Routing",
@@ -6656,7 +6648,7 @@
    "es": {
     "enunciado": "Dos rutas estáticas al mismo destino tienen la misma distancia pero distinta prioridad. ¿Qué pasa?",
     "opciones": {
-     "A": "Las dos quedan en la tabla y se prefiere la de menor valor de prioridad",
+     "A": "Se prefiere la de menor valor de prioridad",
      "B": "Solo se conserva la de mayor valor de prioridad",
      "C": "Se balancean sin importar la prioridad",
      "D": "Ambas se descartan"
@@ -6721,7 +6713,7 @@
     },
     {
      "id": "C",
-     "texto": "It can steer traffic based on measured bandwidth utilization of the members"
+     "texto": "It can steer traffic by bandwidth usage"
     },
     {
      "id": "D",
@@ -6732,7 +6724,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "FortiOS 8.0 agrega métricas de uso de ancho de banda del underlay, para que las reglas eviten miembros saturados además de considerar latencia y pérdida.",
+   "explicacion": "FortiOS 8.0 agrega métricas de uso de ancho de banda del underlay, para que las reglas eviten miembros saturados además de considerar latencia y pérdida. Respuesta completa: Puede dirigir el tráfico según el uso de ancho de banda medido de los miembros.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Routing",
@@ -6746,7 +6738,7 @@
     "opciones": {
      "A": "Desactiva los health checks",
      "B": "Reemplaza a BGP",
-     "C": "Puede dirigir el tráfico según el uso de ancho de banda medido de los miembros",
+     "C": "Puede dirigir según el ancho de banda",
      "D": "Solo funciona con rutas estáticas"
     }
    }
@@ -6805,7 +6797,7 @@
     },
     {
      "id": "B",
-     "texto": "Post-quantum key exchange (additional key exchanges such as ML-KEM or a postquantum preshared key)"
+     "texto": "Post-quantum key exchange"
     },
     {
      "id": "C",
@@ -6820,7 +6812,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "FortiOS agrega IPsec resistente a computación cuántica: intercambios de claves adicionales (RFC 9370) con algoritmos como ML-KEM, o PPK (RFC 8784).",
+   "explicacion": "FortiOS agrega IPsec resistente a computación cuántica: intercambios de claves adicionales (RFC 9370) con algoritmos como ML-KEM, o PPK (RFC 8784). Respuesta completa: Intercambio de claves poscuántico (intercambios adicionales como ML-KEM o una clave precompartida poscuántica).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -6833,7 +6825,7 @@
     "enunciado": "¿Qué función de IPsec protege el intercambio de claves frente a futuras computadoras cuánticas en versiones recientes de FortiOS?",
     "opciones": {
      "A": "Desactivar PFS",
-     "B": "Intercambio de claves poscuántico (intercambios adicionales como ML-KEM o una clave precompartida poscuántica)",
+     "B": "Intercambio poscuántico",
      "C": "Modo agresivo",
      "D": "Cifrado DES"
     }
@@ -6852,7 +6844,7 @@
     },
     {
      "id": "B",
-     "texto": "Perfect forward secrecy (PFS)"
+     "texto": "Perfect forward secrecy"
     },
     {
      "id": "C",
@@ -6867,7 +6859,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "PFS hace un nuevo intercambio Diffie-Hellman en cada renovación de fase 2, así comprometer una clave no compromete las demás.",
+   "explicacion": "PFS hace un nuevo intercambio Diffie-Hellman en cada renovación de fase 2, así comprometer una clave no compromete las demás. Respuesta completa: Perfect forward secrecy (PFS).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -6901,14 +6893,14 @@
     },
     {
      "id": "D",
-     "texto": "Route-based uses a virtual tunnel interface and routes; policy-based uses a firewall policy with action IPsec"
+     "texto": "Route-based uses a virtual tunnel interface"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La VPN por interfaz (route-based) crea una interfaz de túnel, usa rutas y políticas normales, y permite enrutamiento dinámico y SD-WAN. La policy-based es la forma antigua.",
+   "explicacion": "La VPN por interfaz (route-based) crea una interfaz de túnel, usa rutas y políticas normales, y permite enrutamiento dinámico y SD-WAN. La policy-based es la forma antigua. Respuesta completa: La basada en rutas usa una interfaz de túnel virtual y rutas; la basada en políticas usa una política de firewall con acción IPsec.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -6923,7 +6915,7 @@
      "A": "La basada en rutas no puede usar enrutamiento dinámico",
      "B": "No hay diferencia",
      "C": "La basada en políticas soporta ADVPN",
-     "D": "La basada en rutas usa una interfaz de túnel virtual y rutas; la basada en políticas usa una política de firewall con acción IPsec"
+     "D": "La basada en rutas usa una interfaz de túnel virtual"
     }
    }
   },
@@ -6944,7 +6936,7 @@
     },
     {
      "id": "C",
-     "texto": "A firewall policy allowing traffic between the LAN and the tunnel interface"
+     "texto": "The firewall policies for the tunnel"
     },
     {
      "id": "D",
@@ -6952,7 +6944,7 @@
     },
     {
      "id": "E",
-     "texto": "A route to the remote subnet through the tunnel interface"
+     "texto": "The route to the remote subnet"
     }
    ],
    "correctas": [
@@ -6960,7 +6952,7 @@
     "E"
    ],
    "seleccionesRequeridas": 2,
-   "explicacion": "Con el túnel arriba faltan, normalmente, la política (en ambos sentidos si hace falta) y la ruta hacia la red remota por el túnel. También conviene revisar los selectores de fase 2.",
+   "explicacion": "Con el túnel arriba faltan, normalmente, la política (en ambos sentidos si hace falta) y la ruta hacia la red remota por el túnel. También conviene revisar los selectores de fase 2. Respuesta completa: Una política de firewall que permita el tráfico entre la LAN y la interfaz del túnel; Una ruta a la subred remota por la interfaz del túnel.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -6974,9 +6966,9 @@
     "opciones": {
      "A": "Los trusted hosts del administrador",
      "B": "La licencia de filtro web de FortiGuard",
-     "C": "Una política de firewall que permita el tráfico entre la LAN y la interfaz del túnel",
+     "C": "Las políticas de firewall del túnel",
      "D": "El tiempo de concesión DHCP",
-     "E": "Una ruta a la subred remota por la interfaz del túnel"
+     "E": "La ruta a la subred remota"
     }
    }
   },
@@ -6993,7 +6985,7 @@
     },
     {
      "id": "B",
-     "texto": "diagnose debug application ike -1 (with diagnose debug enable)"
+     "texto": "diagnose debug application ike -1"
     },
     {
      "id": "C",
@@ -7008,7 +7000,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "'diagnose debug application ike -1' muestra la negociación IKE en detalle (propuestas, autenticación). Se combina con un filtro por peer y 'diagnose debug enable'.",
+   "explicacion": "'diagnose debug application ike -1' muestra la negociación IKE en detalle (propuestas, autenticación). Se combina con un filtro por peer y 'diagnose debug enable'. Respuesta completa: diagnose debug application ike -1 (with diagnose debug enable).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -7038,7 +7030,7 @@
     },
     {
      "id": "C",
-     "texto": "Nothing about their IP addresses in advance; peers are identified by peer ID or certificate and the hub creates dynamic tunnels"
+     "texto": "Nothing in advance; they are identified by peer ID or certificate"
     },
     {
      "id": "D",
@@ -7049,7 +7041,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En dial-up el hub acepta conexiones de peers con IP dinámica y crea instancias de túnel por cada uno. Se distinguen por peer ID, certificado o usuario (XAuth/EAP).",
+   "explicacion": "En dial-up el hub acepta conexiones de peers con IP dinámica y crea instancias de túnel por cada uno. Se distinguen por peer ID, certificado o usuario (XAuth/EAP). Respuesta completa: Nada sobre sus IP de antemano: se identifican por peer ID o certificado y el hub crea túneles dinámicos.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -7063,7 +7055,7 @@
     "opciones": {
      "A": "Una fase 1 separada por spoke con direcciones estáticas",
      "B": "La IP pública fija de cada spoke",
-     "C": "Nada sobre sus IP de antemano: se identifican por peer ID o certificado y el hub crea túneles dinámicos",
+     "C": "Nada de antemano; se identifican por peer ID o certificado",
      "D": "La MAC de cada spoke"
     }
    }
@@ -7132,7 +7124,7 @@
     },
     {
      "id": "C",
-     "texto": "IPsec VPN with FortiClient (IKEv2) or ZTNA"
+     "texto": "IPsec with FortiClient"
     },
     {
      "id": "D",
@@ -7143,7 +7135,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En las versiones recientes SSL VPN modo túnel se retiró en muchos modelos. Fortinet recomienda IPsec con FortiClient (IKEv2, con TCP si hace falta) o ZTNA.",
+   "explicacion": "En las versiones recientes SSL VPN modo túnel se retiró en muchos modelos. Fortinet recomienda IPsec con FortiClient (IKEv2, con TCP si hace falta) o ZTNA. Respuesta completa: VPN IPsec con FortiClient (IKEv2) o ZTNA.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -7157,7 +7149,7 @@
     "opciones": {
      "A": "PPTP",
      "B": "Telnet",
-     "C": "VPN IPsec con FortiClient (IKEv2) o ZTNA",
+     "C": "IPsec con FortiClient",
      "D": "L2TP sin IPsec"
     }
    }
@@ -7230,14 +7222,14 @@
     },
     {
      "id": "D",
-     "texto": "ZTNA access proxy (ZTNA server and rules)"
+     "texto": "ZTNA access proxy"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El access proxy ZTNA recibe la conexión HTTPS del cliente, verifica el certificado y las etiquetas de postura de EMS y solo entonces permite el acceso a la aplicación.",
+   "explicacion": "El access proxy ZTNA recibe la conexión HTTPS del cliente, verifica el certificado y las etiquetas de postura de EMS y solo entonces permite el acceso a la aplicación. Respuesta completa: El access proxy ZTNA (servidor y reglas ZTNA).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -7252,7 +7244,7 @@
      "A": "La fase 2 de IPsec",
      "B": "Una ruta estática",
      "C": "El servidor DHCP",
-     "D": "El access proxy ZTNA (servidor y reglas ZTNA)"
+     "D": "El access proxy ZTNA"
     }
    }
   },
@@ -7312,7 +7304,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "super_admin has global access, while prof_admin has full access only within its assigned VDOM"
+     "texto": "prof_admin is limited to its assigned VDOM"
     },
     {
      "id": "B",
@@ -7331,7 +7323,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "super_admin tiene acceso total y global; prof_admin tiene acceso completo pero limitado a su VDOM.",
+   "explicacion": "super_admin tiene acceso total y global; prof_admin tiene acceso completo pero limitado a su VDOM. Respuesta completa: super_admin tiene acceso global y prof_admin acceso completo solo en su VDOM.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -7343,7 +7335,7 @@
    "es": {
     "enunciado": "¿Qué diferencia hay entre los perfiles de administrador super_admin y prof_admin?",
     "opciones": {
-     "A": "super_admin tiene acceso global y prof_admin acceso completo solo en su VDOM",
+     "A": "prof_admin se limita a su VDOM asignado",
      "B": "prof_admin tiene acceso global y super_admin es de solo lectura",
      "C": "Tienen permisos idénticos",
      "D": "prof_admin solo puede ver logs"
@@ -7556,7 +7548,7 @@
     },
     {
      "id": "C",
-     "texto": "The FortiGate uses HTTPS on port 443 and requires a valid OCSP status for FortiGuard servers"
+     "texto": "FortiGuard is contacted over HTTPS on port 443"
     },
     {
      "id": "D",
@@ -7567,7 +7559,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con anycast (por defecto) se fuerza HTTPS 443 y se valida el estado OCSP. Para usar UDP 53 u 8888 hay que hacer set fortiguard-anycast disable.",
+   "explicacion": "Con anycast (por defecto) se fuerza HTTPS 443 y se valida el estado OCSP. Para usar UDP 53 u 8888 hay que hacer set fortiguard-anycast disable. Respuesta completa: El FortiGate usa HTTPS en el puerto 443 y exige un estado OCSP válido de los servidores FortiGuard.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -7581,7 +7573,7 @@
     "opciones": {
      "A": "Se desactivan las actualizaciones",
      "B": "Las consultas de rating usan solo UDP 8888",
-     "C": "El FortiGate usa HTTPS en el puerto 443 y exige un estado OCSP válido de los servidores FortiGuard",
+     "C": "FortiGuard se contacta por HTTPS en el puerto 443",
      "D": "Las consultas DNS van en texto claro"
     }
    }
@@ -7784,7 +7776,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Proxy-based inspection features are not available"
+     "texto": "Proxy-based inspection is not available"
     },
     {
      "id": "B",
@@ -7803,7 +7795,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En modelos de 2 GB o menos (desde 7.4.4) se quitan las funciones proxy; se verifica con diagnose hardware sysinfo conserve.",
+   "explicacion": "En modelos de 2 GB o menos (desde 7.4.4) se quitan las funciones proxy; se verifica con diagnose hardware sysinfo conserve. Respuesta completa: No están disponibles las funciones de inspección proxy.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -7815,7 +7807,7 @@
    "es": {
     "enunciado": "Un modelo de FortiGate tiene 2 GB de RAM. ¿Qué limitación aplica en versiones recientes de FortiOS?",
     "opciones": {
-     "A": "No están disponibles las funciones de inspección proxy",
+     "A": "No está disponible la inspección proxy",
      "B": "Se desactiva la inspección flow",
      "C": "No se pueden habilitar VDOM",
      "D": "Las políticas se limitan a 100"
@@ -7974,7 +7966,7 @@
     },
     {
      "id": "C",
-     "texto": "It lets a DENY policy match traffic destined to a VIP; it is enabled by default and only on deny policies"
+     "texto": "It lets DENY policies match traffic to a VIP"
     },
     {
      "id": "D",
@@ -7985,7 +7977,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Sin match-vip una política de denegación no bloquearía tráfico hacia un VIP, porque el DNAT ocurre antes. Desde 7.2.4 está habilitado por defecto y solo existe en políticas DENY.",
+   "explicacion": "Sin match-vip una política de denegación no bloquearía tráfico hacia un VIP, porque el DNAT ocurre antes. Desde 7.2.4 está habilitado por defecto y solo existe en políticas DENY. Respuesta completa: Permite que una política DENY coincida con tráfico hacia un VIP; habilitado por defecto y solo en políticas deny.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -7999,7 +7991,7 @@
     "opciones": {
      "A": "Solo aplica a VIP IPv6",
      "B": "Desactiva las respuestas ARP de los VIP",
-     "C": "Permite que una política DENY coincida con tráfico hacia un VIP; habilitado por defecto y solo en políticas deny",
+     "C": "Permite que políticas DENY coincidan con un VIP",
      "D": "Habilita NAT en políticas accept"
     }
    }
@@ -8283,7 +8275,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "PAP, then MS-CHAPv2, then CHAP"
+     "texto": "PAP, MS-CHAPv2, then CHAP"
     },
     {
      "id": "B",
@@ -8302,7 +8294,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con método Default, FortiGate prueba PAP, MS-CHAPv2 y CHAP en ese orden.",
+   "explicacion": "Con método Default, FortiGate prueba PAP, MS-CHAPv2 y CHAP en ese orden. Respuesta completa: PAP, luego MS-CHAPv2 y luego CHAP.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -8314,7 +8306,7 @@
    "es": {
     "enunciado": "¿En qué orden prueba los métodos de autenticación RADIUS un FortiGate cuando el método queda en Default?",
     "opciones": {
-     "A": "PAP, luego MS-CHAPv2 y luego CHAP",
+     "A": "PAP, MS-CHAPv2 y luego CHAP",
      "B": "CHAP y luego PAP",
      "C": "Solo MS-CHAPv2",
      "D": "EAP-TLS y luego PAP"
@@ -8342,14 +8334,14 @@
     },
     {
      "id": "D",
-     "texto": "diagnose test authserver ldap <server> <user> <password>"
+     "texto": "diagnose test authserver ldap <server> <user>"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Test Connectivity solo prueba la conexión y el bind. Para probar usuario y contraseña se usa diagnose test authserver.",
+   "explicacion": "Test Connectivity solo prueba la conexión y el bind. Para probar usuario y contraseña se usa diagnose test authserver. Respuesta completa: diagnose test authserver ldap <server> <user> <password>.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -8526,14 +8518,14 @@
     },
     {
      "id": "D",
-     "texto": "Forces users to authenticate even when traffic would match a policy that does not require authentication"
+     "texto": "Users must always authenticate actively"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Por defecto auth-on-demand es implicitly (solo pide login si ninguna política sin autenticación coincide). always fuerza el login; se configura solo por CLI.",
+   "explicacion": "Por defecto auth-on-demand es implicitly (solo pide login si ninguna política sin autenticación coincide). always fuerza el login; se configura solo por CLI. Respuesta completa: Obliga a autenticarse aunque el tráfico coincida con una política que no requiere autenticación.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -8548,7 +8540,7 @@
      "A": "Desactiva la autenticación",
      "B": "Usa solo autenticación pasiva",
      "C": "Autentica una vez por día",
-     "D": "Obliga a autenticarse aunque el tráfico coincida con una política que no requiere autenticación"
+     "D": "Los usuarios siempre deben autenticarse"
     }
    }
   },
@@ -8715,14 +8707,14 @@
     },
     {
      "id": "D",
-     "texto": "The FortiGate acts as the collector, which uses more resources and scales less"
+     "texto": "The FortiGate does the collector work and scales less"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En agentless el FortiGate hace de collector y consulta los DC por SMB; consume más recursos y escala menos. Instalar el DC agent sí exige reiniciar el DC.",
+   "explicacion": "En agentless el FortiGate hace de collector y consulta los DC por SMB; consume más recursos y escala menos. Instalar el DC agent sí exige reiniciar el DC. Respuesta completa: El FortiGate hace de collector, consume más recursos y escala menos.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -8737,7 +8729,7 @@
      "A": "Requiere un FortiAuthenticator",
      "B": "No admite Windows AD",
      "C": "Requiere reiniciar cada controlador de dominio",
-     "D": "El FortiGate hace de collector, consume más recursos y escala menos"
+     "D": "El FortiGate hace de collector y escala menos"
     }
    }
   },
@@ -8758,7 +8750,7 @@
     },
     {
      "id": "C",
-     "texto": "It disables verification, so stale user entries stay in the list"
+     "texto": "Stale user entries stay in the list"
     },
     {
      "id": "D",
@@ -8769,7 +8761,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Workstation verify (5 min por defecto) confirma que el usuario sigue logueado; en 0 se desactiva y quedan entradas viejas. Dead entry timeout es 480 min.",
+   "explicacion": "Workstation verify (5 min por defecto) confirma que el usuario sigue logueado; en 0 se desactiva y quedan entradas viejas. Dead entry timeout es 480 min. Respuesta completa: Se desactiva la verificación y quedan entradas de usuarios viejas.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -8783,7 +8775,7 @@
     "opciones": {
      "A": "Detiene el DC agent",
      "B": "Desconecta a los usuarios cada segundo",
-     "C": "Se desactiva la verificación y quedan entradas de usuarios viejas",
+     "C": "Quedan en la lista entradas de usuarios viejas",
      "D": "Bloquea todo el tráfico"
     }
    }
@@ -8920,7 +8912,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "It re-signs the certificate with Fortinet_CA_Untrusted so the user sees a warning"
+     "texto": "It re-signs it with Fortinet_CA_Untrusted"
     },
     {
      "id": "B",
@@ -8939,7 +8931,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Allow firma con Fortinet_CA_Untrusted (el cliente ve el aviso); Block corta; Ignore firma con Fortinet_CA_SSL y oculta el problema. A los clientes se les instala Fortinet_CA_SSL, nunca la Untrusted.",
+   "explicacion": "Allow firma con Fortinet_CA_Untrusted (el cliente ve el aviso); Block corta; Ignore firma con Fortinet_CA_SSL y oculta el problema. A los clientes se les instala Fortinet_CA_SSL, nunca la Untrusted. Respuesta completa: Lo vuelve a firmar con Fortinet_CA_Untrusted para que el usuario vea una advertencia.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -8951,7 +8943,7 @@
    "es": {
     "enunciado": "Con inspección SSL completa y el ajuste en Allow, ¿cómo trata FortiGate un certificado de servidor no confiable?",
     "opciones": {
-     "A": "Lo vuelve a firmar con Fortinet_CA_Untrusted para que el usuario vea una advertencia",
+     "A": "Lo vuelve a firmar con Fortinet_CA_Untrusted",
      "B": "Bloquea la sesión",
      "C": "Pasa el certificado original",
      "D": "Lo vuelve a firmar con Fortinet_CA_SSL"
@@ -9108,7 +9100,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "It passes without being scanned (10 MB default limit)"
+     "texto": "It passes without being scanned"
     },
     {
      "id": "B",
@@ -9127,7 +9119,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El límite por defecto es 10 MB y lo que lo supera pasa sin escanear; se puede bloquear o registrar con oversize-log en las protocol options.",
+   "explicacion": "El límite por defecto es 10 MB y lo que lo supera pasa sin escanear; se puede bloquear o registrar con oversize-log en las protocol options. Respuesta completa: Pasa sin escanear (límite por defecto 10 MB).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -9139,7 +9131,7 @@
    "es": {
     "enunciado": "¿Qué pasa por defecto con un archivo más grande que el límite de tamaño del antivirus?",
     "opciones": {
-     "A": "Pasa sin escanear (límite por defecto 10 MB)",
+     "A": "Pasa sin escanear",
      "B": "Se bloquea",
      "C": "Se pone en cuarentena",
      "D": "Se envía a FortiSandbox"
@@ -9243,7 +9235,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "When the HTTP GET is sent, after the TCP handshake"
+     "texto": "When the HTTP GET is sent"
     },
     {
      "id": "B",
@@ -9262,7 +9254,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El filtro web actúa al ver el HTTP GET (con la URL/Host), después del handshake TCP.",
+   "explicacion": "El filtro web actúa al ver el HTTP GET (con la URL/Host), después del handshake TCP. Respuesta completa: Cuando se envía el HTTP GET, después del handshake TCP.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -9274,7 +9266,7 @@
    "es": {
     "enunciado": "¿Cuándo empieza el filtrado web a inspeccionar una conexión HTTP sin cifrar?",
     "opciones": {
-     "A": "Cuando se envía el HTTP GET, después del handshake TCP",
+     "A": "Cuando se envía el HTTP GET",
      "B": "Solo tras la resolución DNS",
      "C": "Después de recibir toda la respuesta",
      "D": "En el paquete SYN"
@@ -9390,14 +9382,14 @@
     },
     {
      "id": "D",
-     "texto": "The profile cannot be applied; the feature set must match the policy inspection mode"
+     "texto": "The profile cannot be applied to the policy"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El feature set del perfil (flow o proxy) debe coincidir con el modo de inspección de la política; si no, no se puede seleccionar.",
+   "explicacion": "El feature set del perfil (flow o proxy) debe coincidir con el modo de inspección de la política; si no, no se puede seleccionar. Respuesta completa: No se puede aplicar; el feature set debe coincidir con el modo de la política.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -9412,7 +9404,7 @@
      "A": "El filtrado funciona en modo flow",
      "B": "Solo se aplica el log",
      "C": "La política cambia sola a proxy",
-     "D": "No se puede aplicar; el feature set debe coincidir con el modo de la política"
+     "D": "El perfil no se puede aplicar a la política"
     }
    }
   },
@@ -9437,14 +9429,14 @@
     },
     {
      "id": "D",
-     "texto": "It blocks the attacker's IP address for a configured number of days, hours or minutes"
+     "texto": "It blocks the attacker's IP for a set time"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Quarantine bloquea la IP atacante por un tiempo; Reset envía TCP RST; Monitor solo registra.",
+   "explicacion": "Quarantine bloquea la IP atacante por un tiempo; Reset envía TCP RST; Monitor solo registra. Respuesta completa: Bloquea la IP del atacante durante los días, horas o minutos configurados.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -9459,7 +9451,7 @@
      "A": "Envía el archivo a FortiSandbox",
      "B": "Solo registra el ataque",
      "C": "Reinicia la sesión TCP una vez",
-     "D": "Bloquea la IP del atacante durante los días, horas o minutos configurados"
+     "D": "Bloquea la IP del atacante por un tiempo"
     }
    }
   },
@@ -9480,7 +9472,7 @@
     },
     {
      "id": "C",
-     "texto": "New signatures stay in monitor mode for a period before their configured action is enforced"
+     "texto": "It keeps new signatures in monitor mode for a time"
     },
     {
      "id": "D",
@@ -9491,7 +9483,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Las firmas nuevas quedan en Monitor durante signature-hold-time para evitar bloqueos por falsos positivos; se puede saltear por firma con override-signature-hold-by-id.",
+   "explicacion": "Las firmas nuevas quedan en Monitor durante signature-hold-time para evitar bloqueos por falsos positivos; se puede saltear por firma con override-signature-hold-by-id. Respuesta completa: Las firmas nuevas quedan en modo monitor un tiempo antes de aplicar su acción.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -9505,7 +9497,7 @@
     "opciones": {
      "A": "Define cuánto tiempo se guardan los logs",
      "B": "Retrasa las actualizaciones del motor IPS",
-     "C": "Las firmas nuevas quedan en modo monitor un tiempo antes de aplicar su acción",
+     "C": "Deja las firmas nuevas en modo monitor un tiempo",
      "D": "Fija cuánto tiempo se bloquea una IP en cuarentena"
     }
    }
@@ -9531,14 +9523,14 @@
     },
     {
      "id": "D",
-     "texto": "New packets are dropped, because IPS fail-open is disabled by default"
+     "texto": "New packets are dropped"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con fail-open deshabilitado (por defecto) se descartan paquetes; con set fail-open enable en config ips global el tráfico pasa sin inspección.",
+   "explicacion": "Con fail-open deshabilitado (por defecto) se descartan paquetes; con set fail-open enable en config ips global el tráfico pasa sin inspección. Respuesta completa: Se descartan paquetes nuevos, porque fail-open de IPS está deshabilitado por defecto.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -9553,7 +9545,7 @@
      "A": "El FortiGate se reinicia",
      "B": "IPS pasa a modo proxy",
      "C": "El tráfico pasa sin inspección",
-     "D": "Se descartan paquetes nuevos, porque fail-open de IPS está deshabilitado por defecto"
+     "D": "Se descartan los paquetes nuevos"
     }
    }
   },
@@ -9672,14 +9664,14 @@
     },
     {
      "id": "D",
-     "texto": "No block page; the session is dropped or reset"
+     "texto": "No page; the session is dropped"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La página de bloqueo solo existe para HTTP/HTTPS; para otras aplicaciones la acción es descartar o resetear.",
+   "explicacion": "La página de bloqueo solo existe para HTTP/HTTPS; para otras aplicaciones la acción es descartar o resetear. Respuesta completa: Ninguna página de bloqueo; la sesión se descarta o se resetea.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -9694,7 +9686,7 @@
      "A": "Una página de mensaje de reemplazo HTTP",
      "B": "Una página de error DNS",
      "C": "Solo un aviso de FortiClient",
-     "D": "Ninguna página de bloqueo; la sesión se descarta o se resetea"
+     "D": "Ninguna página; la sesión se corta"
     }
    }
   },
@@ -9762,7 +9754,7 @@
     },
     {
      "id": "C",
-     "texto": "All traffic is sent through the FortiGate, which acts as the client's default gateway"
+     "texto": "All traffic is sent through the FortiGate"
     },
     {
      "id": "D",
@@ -9773,7 +9765,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Sin split tunnel todo el tráfico del cliente va por el túnel y el FortiGate es su gateway por defecto, lo que permite inspeccionar también el acceso a Internet.",
+   "explicacion": "Sin split tunnel todo el tráfico del cliente va por el túnel y el FortiGate es su gateway por defecto, lo que permite inspeccionar también el acceso a Internet. Respuesta completa: Todo va por el FortiGate, que actúa como gateway por defecto del cliente.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -9787,7 +9779,7 @@
     "opciones": {
      "A": "Se bloquea el tráfico a Internet",
      "B": "El tráfico no pasa por el FortiGate",
-     "C": "Todo va por el FortiGate, que actúa como gateway por defecto del cliente",
+     "C": "Todo el tráfico va por el FortiGate",
      "D": "Solo el tráfico a redes internas usa el túnel"
     }
    }
@@ -9801,7 +9793,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "http-request-header-timeout and http-request-body-timeout"
+     "texto": "http-request-header-timeout"
     },
     {
      "id": "B",
@@ -9820,7 +9812,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Los timeouts de encabezado y cuerpo HTTP (1-60 s) cortan clientes que envían muy lento (Slowloris, R-U-Dead-Yet). login-timeout es 30 s por defecto.",
+   "explicacion": "Los timeouts de encabezado y cuerpo HTTP (1-60 s) cortan clientes que envían muy lento (Slowloris, R-U-Dead-Yet). login-timeout es 30 s por defecto. Respuesta completa: http-request-header-timeout and http-request-body-timeout.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -9991,7 +9983,7 @@
     },
     {
      "id": "C",
-     "texto": "Sends DPD probes only when there is outgoing traffic but no incoming traffic"
+     "texto": "Sends probes only when sent traffic gets no reply"
     },
     {
      "id": "D",
@@ -10002,7 +9994,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "On Demand sondea cuando sale tráfico pero no vuelve nada. On Idle sondea cuando no hay ningún tráfico. Disabled solo responde.",
+   "explicacion": "On Demand sondea cuando sale tráfico pero no vuelve nada. On Idle sondea cuando no hay ningún tráfico. Disabled solo responde. Respuesta completa: Envía sondas DPD solo cuando hay tráfico saliente pero no entrante.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -10016,7 +10008,7 @@
     "opciones": {
      "A": "Envía sondas solo cuando no hay ningún tráfico",
      "B": "Solo responde a las sondas del par",
-     "C": "Envía sondas DPD solo cuando hay tráfico saliente pero no entrante",
+     "C": "Envía sondas solo si el tráfico saliente no tiene respuesta",
      "D": "Envía sondas a intervalo fijo sin importar el tráfico"
     }
    }
@@ -10042,14 +10034,14 @@
     },
     {
      "id": "D",
-     "texto": "A static route to the spoke's subnet is added automatically with distance 15"
+     "texto": "A static route to the spoke is added automatically"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con add-route se crea una ruta estática automática al levantar la fase 2, con distancia 15. En túneles a gateway estático las rutas son manuales.",
+   "explicacion": "Con add-route se crea una ruta estática automática al levantar la fase 2, con distancia 15. En túneles a gateway estático las rutas son manuales. Respuesta completa: Se agrega automáticamente una ruta estática a la subred del spoke con distancia 15.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -10064,7 +10056,7 @@
      "A": "Nada; las rutas siempre son manuales",
      "B": "Se crea una sesión BGP",
      "C": "El hub pasa a ser el gateway por defecto del spoke",
-     "D": "Se agrega automáticamente una ruta estática a la subred del spoke con distancia 15"
+     "D": "Se agrega sola una ruta estática al spoke"
     }
    }
   },
@@ -10089,14 +10081,14 @@
     },
     {
      "id": "D",
-     "texto": "Its static route has a lower distance (or lower priority with equal distance) than the backup route"
+     "texto": "Its static route has a lower distance than the backup"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Se usan dos túneles con rutas al mismo destino: la principal con menor distancia (o igual distancia y menor priority). Al caer el túnel principal, su ruta se quita.",
+   "explicacion": "Se usan dos túneles con rutas al mismo destino: la principal con menor distancia (o igual distancia y menor priority). Al caer el túnel principal, su ruta se quita. Respuesta completa: Su ruta estática tiene menor distancia (o menor priority con igual distancia) que la de respaldo.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -10111,7 +10103,7 @@
      "A": "Gana el túnel con la propuesta de fase 1 más alta",
      "B": "FortiGate solo balancea",
      "C": "El primer túnel creado siempre es principal",
-     "D": "Su ruta estática tiene menor distancia (o menor priority con igual distancia) que la de respaldo"
+     "D": "Su ruta estática tiene menor distancia que la de respaldo"
     }
    }
   },
@@ -10308,7 +10300,7 @@
     },
     {
      "id": "C",
-     "texto": "Active probes are sent every 500 ms by default and only active monitoring can detect a dead link"
+     "texto": "Only active probes can detect a dead link"
     },
     {
      "id": "D",
@@ -10319,7 +10311,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El SLA mide pérdida, latencia y jitter. Por defecto sondea cada 500 ms a uno o dos servidores; el monitoreo pasivo no detecta un enlace caído. Prefer passive sondea solo sin tráfico.",
+   "explicacion": "El SLA mide pérdida, latencia y jitter. Por defecto sondea cada 500 ms a uno o dos servidores; el monitoreo pasivo no detecta un enlace caído. Prefer passive sondea solo sin tráfico. Respuesta completa: Las sondas activas se envían cada 500 ms por defecto y solo el monitoreo activo detecta un enlace caído.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Routing",
@@ -10333,7 +10325,7 @@
     "opciones": {
      "A": "Se sondea cada 30 segundos por defecto",
      "B": "Las sondas miden solo ancho de banda",
-     "C": "Las sondas activas se envían cada 500 ms por defecto y solo el monitoreo activo detecta un enlace caído",
+     "C": "Solo las sondas activas detectan un enlace caído",
      "D": "El monitoreo pasivo solo detecta caídas"
     }
    }
@@ -10394,7 +10386,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Matching traffic skips the remaining policy routes and SD-WAN rules and is routed by the FIB"
+     "texto": "Matching traffic is routed by the FIB instead"
     },
     {
      "id": "B",
@@ -10413,7 +10405,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Stop Policy Routing hace que el tráfico use la tabla de reenvío (FIB). Forward Traffic necesita además una ruta coincidente en la FIB.",
+   "explicacion": "Stop Policy Routing hace que el tráfico use la tabla de reenvío (FIB). Forward Traffic necesita además una ruta coincidente en la FIB. Respuesta completa: El tráfico que coincide saltea el resto de policy routes y reglas SD-WAN y se rutea por la FIB.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Routing",
@@ -10425,7 +10417,7 @@
    "es": {
     "enunciado": "En una policy route, ¿qué hace la acción Stop Policy Routing?",
     "opciones": {
-     "A": "El tráfico que coincide saltea el resto de policy routes y reglas SD-WAN y se rutea por la FIB",
+     "A": "El tráfico que coincide se rutea por la FIB",
      "B": "Reenvía a un gateway fijo",
      "C": "Desactiva todas las policy routes",
      "D": "Descarta el tráfico que coincide"
@@ -10449,7 +10441,7 @@
     },
     {
      "id": "C",
-     "texto": "Only that the probe server responds, not that SLA targets are met"
+     "texto": "Only that the probe server responds"
     },
     {
      "id": "D",
@@ -10460,7 +10452,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La flecha verde solo indica que el servidor de sondeo responde; hay que mirar los valores de latencia, jitter y pérdida frente al SLA.",
+   "explicacion": "La flecha verde solo indica que el servidor de sondeo responde; hay que mirar los valores de latencia, jitter y pérdida frente al SLA. Respuesta completa: Solo que el servidor de sondeo responde, no que cumpla el SLA.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "4. Routing",
@@ -10474,7 +10466,7 @@
     "opciones": {
      "A": "Que es el enlace con más ancho de banda",
      "B": "Que el enlace cumple todos los objetivos de SLA",
-     "C": "Solo que el servidor de sondeo responde, no que cumpla el SLA",
+     "C": "Solo que el servidor de sondeo responde",
      "D": "Que es el miembro preferido"
     }
    }
@@ -10500,14 +10492,14 @@
     },
     {
      "id": "D",
-     "texto": "FortiAnalyzer or cloud logging, and the FortiGate in NAT mode"
+     "texto": "A log destination and NAT mode"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El Fabric necesita FortiAnalyzer (o logging en la nube) y FortiGate en modo NAT; la raíz se habilita con Serve as Fabric Root. La topología completa solo se ve desde la raíz.",
+   "explicacion": "El Fabric necesita FortiAnalyzer (o logging en la nube) y FortiGate en modo NAT; la raíz se habilita con Serve as Fabric Root. La topología completa solo se ve desde la raíz. Respuesta completa: FortiAnalyzer o logging en la nube, y el FortiGate en modo NAT.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -10522,7 +10514,7 @@
      "A": "Un FortiManager",
      "B": "Modo transparente",
      "C": "Al menos tres FortiGate",
-     "D": "FortiAnalyzer o logging en la nube, y el FortiGate en modo NAT"
+     "D": "Un destino de logs y el modo NAT"
     }
    }
   },
@@ -10539,7 +10531,7 @@
     },
     {
      "id": "B",
-     "texto": "A direct Layer 2 connection between the FortiGate and the devices"
+     "texto": "A direct Layer 2 connection"
     },
     {
      "id": "C",
@@ -10554,7 +10546,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "La detección sin agente usa tráfico observado (MAC, DHCP, etc.) y necesita conexión directa de capa 2 y Device Detection habilitado en el puerto.",
+   "explicacion": "La detección sin agente usa tráfico observado (MAC, DHCP, etc.) y necesita conexión directa de capa 2 y Device Detection habilitado en el puerto. Respuesta completa: Una conexión directa de capa 2 entre el FortiGate y los dispositivos.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -10567,7 +10559,7 @@
     "enunciado": "¿Qué necesita la detección de dispositivos sin agente en el Security Fabric?",
     "opciones": {
      "A": "FortiClient en cada equipo",
-     "B": "Una conexión directa de capa 2 entre el FortiGate y los dispositivos",
+     "B": "Una conexión directa de capa 2",
      "C": "Un FortiNAC",
      "D": "SNMP en cada endpoint"
     }
@@ -10821,7 +10813,7 @@
     },
     {
      "id": "C",
-     "texto": "TCP sessions that are not inspected by proxy-based profiles"
+     "texto": "TCP sessions without proxy inspection"
     },
     {
      "id": "D",
@@ -10832,7 +10824,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con session pickup se sincronizan las sesiones TCP sin inspección proxy; UDP e ICMP son opcionales y multicast no.",
+   "explicacion": "Con session pickup se sincronizan las sesiones TCP sin inspección proxy; UDP e ICMP son opcionales y multicast no. Respuesta completa: Las sesiones TCP no inspeccionadas por perfiles proxy.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -10846,7 +10838,7 @@
     "opciones": {
      "A": "Solo las de SSL VPN",
      "B": "Ninguna",
-     "C": "Las sesiones TCP no inspeccionadas por perfiles proxy",
+     "C": "Las sesiones TCP sin inspección proxy",
      "D": "Todas las UDP, ICMP y multicast"
     }
    }
@@ -10911,7 +10903,7 @@
     },
     {
      "id": "B",
-     "texto": "Secondary members are upgraded first, then a failover lets the primary be upgraded, keeping traffic flowing"
+     "texto": "Secondaries first, then a failover and the primary"
     },
     {
      "id": "C",
@@ -10926,7 +10918,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Por defecto el upgrade es ininterrumpido: primero los secundarios, luego failover y el antiguo primario. Hay opciones local-only y secondary-only.",
+   "explicacion": "Por defecto el upgrade es ininterrumpido: primero los secundarios, luego failover y el antiguo primario. Hay opciones local-only y secondary-only. Respuesta completa: Primero se actualizan los secundarios y luego un failover permite actualizar el primario sin cortar el tráfico.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -10939,7 +10931,7 @@
     "enunciado": "¿Cómo se realiza por defecto una actualización de firmware en un cluster FGCP?",
     "opciones": {
      "A": "Solo se actualiza el primario",
-     "B": "Primero se actualizan los secundarios y luego un failover permite actualizar el primario sin cortar el tráfico",
+     "B": "Primero los secundarios y después el primario",
      "C": "Todos se reinician a la vez",
      "D": "Hay que hacerlo a mano en cada miembro"
     }
@@ -11013,14 +11005,14 @@
     },
     {
      "id": "D",
-     "texto": "Red 88% to enter, green 82% to leave, extreme 95%"
+     "texto": "Red 88%, green 82%, extreme 95%"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Entra en conserve mode al 88 % (red), sale al 82 % (green) y al 95 % (extreme) descarta sesiones nuevas que requieren inspección. Se ajustan en config system global.",
+   "explicacion": "Entra en conserve mode al 88 % (red), sale al 82 % (green) y al 95 % (extreme) descarta sesiones nuevas que requieren inspección. Se ajustan en config system global. Respuesta completa: Red 88 % para entrar, green 82 % para salir, extreme 95 %.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -11035,7 +11027,7 @@
      "A": "Red 80 %, green 75 %, extreme 85 %",
      "B": "Red 95 %, green 90 %, extreme 99 %",
      "C": "Red 70 %, green 50 %, extreme 90 %",
-     "D": "Red 88 % para entrar, green 82 % para salir, extreme 95 %"
+     "D": "Red 88 %, green 82 %, extreme 95 %"
     }
    }
   },
@@ -11052,7 +11044,7 @@
     },
     {
      "id": "B",
-     "texto": "New sessions that require antivirus inspection pass without being scanned"
+     "texto": "They pass without being scanned"
     },
     {
      "id": "C",
@@ -11067,7 +11059,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "av-failopen pass (por defecto) deja pasar sin escanear; off las bloquea; one-shot sigue salteando el AV incluso al salir del conserve mode hasta reiniciar.",
+   "explicacion": "av-failopen pass (por defecto) deja pasar sin escanear; off las bloquea; one-shot sigue salteando el AV incluso al salir del conserve mode hasta reiniciar. Respuesta completa: Las sesiones nuevas que requieren antivirus pasan sin escanear.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -11080,7 +11072,7 @@
     "enunciado": "¿Qué hace el valor por defecto av-failopen pass durante el conserve mode?",
     "opciones": {
      "A": "Se envían a FortiSandbox",
-     "B": "Las sesiones nuevas que requieren antivirus pasan sin escanear",
+     "B": "Pasan sin escanear",
      "C": "Se escanean en modo flow",
      "D": "Se bloquean"
     }
@@ -11107,14 +11099,14 @@
     },
     {
      "id": "D",
-     "texto": "Remove VIPs and IP pools from the firewall policies"
+     "texto": "Remove VIPs and IP pools from policies"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Central NAT viene deshabilitado; antes de activarlo hay que quitar VIP e IP pools de las políticas. Con central NAT, el DNAT se aplica al crear el VIP y la política usa la IP mapeada (interna).",
+   "explicacion": "Central NAT viene deshabilitado; antes de activarlo hay que quitar VIP e IP pools de las políticas. Con central NAT, el DNAT se aplica al crear el VIP y la política usa la IP mapeada (interna). Respuesta completa: Quitar los VIP y los IP pools de las políticas.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -11154,14 +11146,14 @@
     },
     {
      "id": "D",
-     "texto": "The mapped (internal) address of the server"
+     "texto": "The mapped internal address"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Con central NAT el DNAT ocurre antes de la búsqueda de política, así que la política usa la dirección interna mapeada.",
+   "explicacion": "Con central NAT el DNAT ocurre antes de la búsqueda de política, así que la política usa la dirección interna mapeada. Respuesta completa: La dirección interna mapeada del servidor.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "2. Firewall Policies and Authentication",
@@ -11176,7 +11168,7 @@
      "A": "El objeto VIP",
      "B": "La dirección pública externa",
      "C": "all",
-     "D": "La dirección interna mapeada del servidor"
+     "D": "La dirección interna mapeada"
     }
    }
   },
@@ -11567,7 +11559,7 @@
     },
     {
      "id": "C",
-     "texto": "Sessions or packets per second for a type of anomaly, such as a flood, sweep or scan"
+     "texto": "Sessions or packets per second"
     },
     {
      "id": "D",
@@ -11578,7 +11570,7 @@
     "C"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "Las políticas DoS comparan con umbrales de sesiones o paquetes por segundo (flood, sweep, scan). Se evalúan antes que las políticas de firewall y no necesitan inspección SSL.",
+   "explicacion": "Las políticas DoS comparan con umbrales de sesiones o paquetes por segundo (flood, sweep, scan). Se evalúan antes que las políticas de firewall y no necesitan inspección SSL. Respuesta completa: Sesiones o paquetes por segundo para un tipo de anomalía, como flood, sweep o scan.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -11592,7 +11584,7 @@
     "opciones": {
      "A": "Cantidad de políticas",
      "B": "Uso de CPU",
-     "C": "Sesiones o paquetes por segundo para un tipo de anomalía, como flood, sweep o scan",
+     "C": "Sesiones o paquetes por segundo",
      "D": "Ancho de banda total por día"
     }
    }
@@ -11704,7 +11696,7 @@
     },
     {
      "id": "B",
-     "texto": "Flow-based inspection and central SNAT"
+     "texto": "Flow-based inspection"
     },
     {
      "id": "C",
@@ -11719,7 +11711,7 @@
     "B"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "En NGFW policy-based las apps y categorías van directamente en la política; solo admite flow y exige central SNAT y un perfil SSL en la política consolidada.",
+   "explicacion": "En NGFW policy-based las apps y categorías van directamente en la política; solo admite flow y exige central SNAT y un perfil SSL en la política consolidada. Respuesta completa: Inspección flow-based y central SNAT.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -11732,7 +11724,7 @@
     "enunciado": "¿Qué requiere el modo NGFW policy-based en un FortiGate?",
     "opciones": {
      "A": "Un FortiManager",
-     "B": "Inspección flow-based y central SNAT",
+     "B": "Inspección flow-based",
      "C": "Inspección proxy-based",
      "D": "Modo transparente"
     }
@@ -11843,7 +11835,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "QUIC uses UDP and would bypass HTTPS inspection, so blocking forces browsers to fall back to TCP"
+     "texto": "QUIC would bypass HTTPS inspection"
     },
     {
      "id": "B",
@@ -11862,7 +11854,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "QUIC usa UDP 443 y no se puede inspeccionar igual que TLS sobre TCP; al bloquearlo, el navegador vuelve a HTTPS sobre TCP.",
+   "explicacion": "QUIC usa UDP 443 y no se puede inspeccionar igual que TLS sobre TCP; al bloquearlo, el navegador vuelve a HTTPS sobre TCP. Respuesta completa: QUIC usa UDP y evitaría la inspección HTTPS; al bloquearlo el navegador vuelve a TCP.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "3. Content Inspection",
@@ -11874,7 +11866,7 @@
    "es": {
     "enunciado": "¿Por qué application control bloquea por defecto las conexiones QUIC?",
     "opciones": {
-     "A": "QUIC usa UDP y evitaría la inspección HTTPS; al bloquearlo el navegador vuelve a TCP",
+     "A": "QUIC evitaría la inspección HTTPS",
      "B": "QUIC no se puede registrar",
      "C": "QUIC siempre es malicioso",
      "D": "QUIC requiere IPv6"
@@ -11937,7 +11929,7 @@
    "opciones": [
     {
      "id": "A",
-     "texto": "Encapsulates TCP application traffic over HTTPS between FortiClient and the FortiGate"
+     "texto": "Carries TCP applications inside HTTPS"
     },
     {
      "id": "B",
@@ -11956,7 +11948,7 @@
     "A"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "El TCP forwarding encapsula TCP (RDP, SSH, etc.) sobre HTTPS hasta el access proxy, que valida identidad y postura.",
+   "explicacion": "El TCP forwarding encapsula TCP (RDP, SSH, etc.) sobre HTTPS hasta el access proxy, que valida identidad y postura. Respuesta completa: Encapsula tráfico TCP de aplicaciones sobre HTTPS entre FortiClient y el FortiGate.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "5. VPNs",
@@ -11968,7 +11960,7 @@
    "es": {
     "enunciado": "¿Qué hace un access proxy ZTNA de TCP forwarding?",
     "opciones": {
-     "A": "Encapsula tráfico TCP de aplicaciones sobre HTTPS entre FortiClient y el FortiGate",
+     "A": "Lleva aplicaciones TCP dentro de HTTPS",
      "B": "Reemplaza las VPN IPsec site-to-site",
      "C": "Solo funciona con aplicaciones web",
      "D": "Reenvía UDP sin inspección"
@@ -11996,14 +11988,14 @@
     },
     {
      "id": "D",
-     "texto": "A public IP, an FQDN that resolves to it, and ports 80/443 not used by a VIP"
+     "texto": "A public IP with a matching FQDN"
     }
    ],
    "correctas": [
     "D"
    ],
    "seleccionesRequeridas": 1,
-   "explicacion": "ACME necesita IP pública, un FQDN que resuelva a ella y que 80/443 no estén tomados por un VIP; no admite wildcard ni varios SAN.",
+   "explicacion": "ACME necesita IP pública, un FQDN que resuelva a ella y que 80/443 no estén tomados por un VIP; no admite wildcard ni varios SAN. Respuesta completa: Una IP pública, un FQDN que resuelva a ella y los puertos 80/443 sin VIP.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
    "tema": "1. Deployment and System Configuration",
@@ -12018,7 +12010,7 @@
      "A": "Un dominio wildcard",
      "B": "Un FortiManager",
      "C": "Una CA privada en el FortiGate",
-     "D": "Una IP pública, un FQDN que resuelva a ella y los puertos 80/443 sin VIP"
+     "D": "Una IP pública con su FQDN"
     }
    }
   }

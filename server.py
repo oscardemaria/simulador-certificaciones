@@ -16,7 +16,8 @@ ROOT = os.path.join(BASE, 'app')
 class Handler(http.server.SimpleHTTPRequestHandler):
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
                       '.json': 'application/json; charset=utf-8', '.html': 'text/html; charset=utf-8',
-                      '.js': 'text/javascript; charset=utf-8'}
+                      '.js': 'text/javascript; charset=utf-8',
+                      '.webmanifest': 'application/manifest+json; charset=utf-8'}
 
     def list_directory(self, path):
         self.send_error(404)
