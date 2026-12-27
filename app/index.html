@@ -344,7 +344,7 @@ function normalize(raw,name,base){
     let tipo=r.tipo||r.type||(c.length>1?'multiple':'unica');if(!['unica','multiple','arrastrar','laboratorio'].includes(tipo))tipo=c.length>1?'multiple':'unica';
     let id=String(r.id??(meta.codigo||'Q')+'-'+n);if(seen.has(id)){errs.push(`#${n}: id repetido ${id}`);id+='_'+n}seen.add(id);
     const q={id,numero:r.numero??n,tipo,enunciado:r.enunciado||r.pregunta||r.question||'',imagenes:r.imagenes||r.images||[],opciones:ops,correctas:c,
-      req:r.seleccionesRequeridas||Math.max(1,c.length),es:r.es&&typeof r.es==='object'?r.es:null,explicacion:r.explicacion||r.explanation||'',imagenesRespuesta:r.imagenesRespuesta||[],
+      req:r.seleccionesRequeridas||Math.max(1,c.length),es:r.es&&typeof r.es==='object'?r.es:null,explicacion:r.explicacion||r.explanation||'',explicacionEn:r.explicacionEn||'',imagenesRespuesta:r.imagenesRespuesta||[],
       imagenesExplicacion:r.imagenesExplicacion||[],pares:tipo==='arrastrar'&&Array.isArray(r.pares)&&r.pares.length?r.pares:null,tema:r.tema||r.dominio||r.topic||'General',subtema:r.subtema||'',base};
     if(tipo==='unica'||tipo==='multiple'){
       if(!c.length)errs.push(`#${q.numero}: sin respuesta correcta (se omite)`);
@@ -572,7 +572,7 @@ function renderQ(){
 }
 /* las soluciones con bloques ``` (laboratorios propios) separan texto, subtítulos ### y configuración */
 const rico=t=>!/^(```|### )/m.test(t)?esc(t):t.split(/^```\n?/m).map((p,i)=>i%2?`<pre tabindex="0">${esc(p.trimEnd())}</pre>`:p.split('\n').filter(l=>l.trim()).map(l=>l.startsWith('### ')?`<h4>${esc(l.slice(4))}</h4>`:`<p>${esc(l)}</p>`).join('')).join('');
-function expl(q){return `${q.explicacion?`${lang==='en'&&q.es?'<div class="small mute" style="margin:2px 0 4px">Explicación disponible solo en español</div>':''}<div class="exp">${rico(q.explicacion)}</div>`:''}${q.imagenesExplicacion.length?`<div class="shots">${q.imagenesExplicacion.map(p=>img(q,p,'Explicación')).join('')}</div>`:''}`}
+function expl(q){const en=lang==='en'&&q.explicacionEn;return `${q.explicacion?`${lang==='en'&&q.es&&!en?'<div class="small mute" style="margin:2px 0 4px">Explicación disponible solo en español</div>':''}<div class="exp">${rico(en||q.explicacion)}</div>`:''}${q.imagenesExplicacion.length?`<div class="shots">${q.imagenesExplicacion.map(p=>img(q,p,'Explicación')).join('')}</div>`:''}`}
 function stat(id){const q=Q(id);if(S.review||S.shown[id]||showAns){const g=grade(q);if(g===1)return['✓','st-g'];if(g===0)return['✗','st-b']}
   if(S.mk.includes(id))return['★','st-m'];return answered(id)?['●','st-a']:['○','mute']}
 const resumen=id=>{const q=Q(id),r=S.resp[id]||[];return q.pares?(r.length?`${r.filter(x=>x!=null&&x!=='').length}/${q.pares.length}`:''):r.join(',')};
