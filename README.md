@@ -19,7 +19,7 @@ También puedes correrlo en tu equipo con Windows, macOS o Linux. Solo necesita 
 - **Carga de bancos propios.** Lee un PDF o un JSON en el navegador y muestra las preguntas antes de guardarlas.
 - **Inglés y español**, con cambio en cualquier pregunta.
 - **App para el celular.** Se instala desde el navegador, con su ícono, y funciona sin conexión.
-- **Tema claro u oscuro**, según la configuración de tu sistema, en computadora y celular.
+- **Modo claro y modo oscuro.** Empieza según la configuración de tu sistema y se cambia con un botón, en computadora y celular.
 
 | Resultado del examen | Revisión de un PDF cargado |
 |---|---|
