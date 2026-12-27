@@ -17,7 +17,7 @@ También puedes correrlo en tu equipo con Windows, macOS o Linux. Solo necesita 
 - **Resultado por tema.** Muestra qué temas repasar y permite reintentar solo las falladas.
 - **Laboratorios.** Consignas con topología para resolver en EVE-NG, GNS3 o equipos reales, con la solución paso a paso y los comandos de verificación.
 - **Carga de bancos propios.** Lee un PDF o un JSON en el navegador y muestra las preguntas antes de guardarlas.
-- **Inglés y español**, con cambio en cualquier pregunta.
+- **Inglés y español**, con cambio en cualquier pregunta. Las explicaciones y las soluciones de los laboratorios también siguen el idioma elegido.
 - **App para el celular.** Se instala desde el navegador, con su ícono, y funciona sin conexión.
 - **Modo claro y modo oscuro.** Empieza según la configuración de tu sistema y se cambia con un botón, en computadora y celular.
 
@@ -193,6 +193,7 @@ Lo mínimo es el enunciado, las opciones y la respuesta:
 | `pares` | No | Solo en `arrastrar`: lista de `{elemento, destino}`. La página muestra un desplegable por elemento y corrige la respuesta. La traducción va en `es.pares`, en el mismo orden |
 | `seleccionesRequeridas` | No | Cuántas opciones pide elegir |
 | `explicacion` | No | Se muestra al corregir |
+| `explicacionEn` | No | La explicación en inglés. Se muestra con el idioma en EN; si falta, se usa `explicacion` |
 | `tema` | No | Agrupa los resultados. Por defecto, `General` |
 | `imagenes`, `imagenesRespuesta`, `imagenesExplicacion` | No | Listas de rutas `img/…` o imágenes incrustadas (`data:image/…`) |
 | `es` | No | Traducción: `{"enunciado": "…", "opciones": {"A": "…"}}` |
