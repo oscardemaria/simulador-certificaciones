@@ -1,6 +1,6 @@
 # Simulador de exámenes
 
-Simulador de exámenes de certificación que se usa en el navegador. Trae 42 bancos con 3916 preguntas y 65 laboratorios originales sobre temarios de Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik, Ubiquiti, CompTIA, AWS, Azure y Google Cloud, todas con explicación y versión en español. También permite cargar los tuyos desde un PDF o un JSON.
+Simulador de exámenes de certificación que se usa en el navegador. Trae 42 bancos con 4042 preguntas y 65 laboratorios originales sobre temarios de Cisco, Fortinet, Juniper, Nokia, Huawei, MikroTik, Ubiquiti, CompTIA, AWS, Azure y Google Cloud, todas con explicación y versión en español. También permite cargar los tuyos desde un PDF o un JSON.
 
 Creado por **Oscar Demaria** · [LinkedIn](https://ar.linkedin.com/in/oscar-demaria)
 
