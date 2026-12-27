@@ -104,6 +104,7 @@ nav a:hover{color:#fff}nav a[aria-current]{color:#fff;border-bottom-color:var(--
 .band>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 40px;align-items:center;padding-block:28px}
 .band p{color:#a9c1cb;margin:14px 0 0;max-width:46ch}
 .figs{display:flex;gap:32px;margin:30px 0 0}.figs div{display:flex;flex-direction:column-reverse}.figs dt{font-size:14px;color:#a9c1cb}.figs dd{margin:0;font:300 38px/1.1 Sora,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.autor a{display:inline-flex;align-items:center;gap:7px;min-height:40px;color:#fff;font-weight:600;text-underline-offset:3px}.autor svg{width:17px;height:17px;fill:var(--luz)}.autor span{color:var(--luz)}
 #topo{height:360px}#topo svg{display:block;width:100%;height:100%}
 #topo .l{stroke:#2b6679;fill:none}#topo .l.on{stroke:var(--luz);stroke-width:1.6}#topo .nu{fill:#0a2733;stroke:#4b93a8}
 #topo g[data-prov]{cursor:pointer;outline:none}#topo g[data-prov] circle.c{fill:#0a2733;stroke:#5fb4ca;stroke-width:1.4}#topo g[aria-pressed=false]:hover circle.c{fill:#124457}#topo g[data-prov]:focus-visible circle.c{stroke:#fff;stroke-width:3}
@@ -191,7 +192,8 @@ summary{cursor:pointer;font-weight:600}
 
   <section id="t-examen">
     <div class="band"><div>
-      <div><h1>Elige un examen y empieza</h1><p id="loadmsg">Cargando la lista de exámenes…</p><p class="small hide" id="offline" role="status"></p><dl class="figs" id="figs"></dl></div>
+      <div><h1>Elige un examen y empieza</h1><p id="loadmsg">Cargando la lista de exámenes…</p><p class="small hide" id="offline" role="status"></p><dl class="figs" id="figs"></dl>
+        <p class="autor">Creado por <a href="https://ar.linkedin.com/in/oscar-demaria" target="_blank" rel="noopener author">Oscar Demaria<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM2.3 9h3.4v12H2.3zM9 9h3.3v1.7C12.9 9.6 14.2 8.7 16.1 8.7c3.600 0 4.600 2.200 4.600 5.500V21h-3.400v-6.100c0-1.700-.4-3.100-2.200-3.100-1.900 0-2.700 1.300-2.700 3.200v6H9z"/></svg><span>LinkedIn</span></a></p></div>
       <div id="topo" role="group" aria-label="Fabricantes, como nodos de una red"></div>
     </div></div>
     <div class="main"><div class="cols">
