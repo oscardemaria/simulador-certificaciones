@@ -10,14 +10,14 @@
   "id": "350-401-v1.2",
   "ruta": "bancos/350-401-v1.2/",
   "titulo": "ENCOR 350-401 v1.2 (banco propio según el temario oficial)",
-  "preguntas": 259,
+  "preguntas": 355,
   "laboratorios": 4
  },
  {
   "id": "300-410-P",
   "ruta": "bancos/300-410-P/",
   "titulo": "ENARSI 300-410 (banco propio según el temario oficial)",
-  "preguntas": 803,
+  "preguntas": 833,
   "laboratorios": 6
  },
  {
