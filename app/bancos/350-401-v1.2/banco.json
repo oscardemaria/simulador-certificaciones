@@ -7,7 +7,7 @@
   "puntajeAprobacion": 82,
   "tiempoMinutos": 120,
   "preguntasExamen": 100,
-  "nota": "Cisco no publica la cantidad exacta ni el puntaje de corte; se usan 100 preguntas, 120 min y 82 % como referencia habitual.",
+  "nota": "Cisco no publica la cantidad exacta ni el puntaje de corte; se usan 100 preguntas, 120 min y 82 % como referencia habitual. La v1.2 ya no incluye wireless: esas preguntas quedan en un tema extra, fuera del reparto por peso.",
   "temas": [
    {
     "tema": "1.0 Architecture",
@@ -32,6 +32,10 @@
    {
     "tema": "6.0 Automation and AI",
     "peso": 15
+   },
+   {
+    "tema": "Extra: Wireless (no entra en la v1.2)",
+    "peso": 0
    }
   ]
  },
@@ -5191,7 +5195,7 @@
    "explicacion": "En el modelo centralizado los AP en modo local tunelizan todo por CAPWAP hasta el WLC, que conmuta el tráfico de los clientes.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "1.0 Architecture",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless deployment",
    "temaInferido": false,
    "fuente": {
@@ -5232,7 +5236,7 @@
    "explicacion": "En EWC uno de los AP Catalyst 9100 ejecuta la función de controlador para los demás, útil en sitios pequeños sin WLC dedicado.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "1.0 Architecture",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless deployment",
    "temaInferido": false,
    "fuente": {
@@ -5877,7 +5881,7 @@
    "explicacion": "En el roaming intra-controlador el WLC solo actualiza la base de datos del cliente. Entre WLC puede ser de capa 2 (misma subred) o capa 3 (con anclaje en el WLC original).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless roaming",
    "temaInferido": false,
    "fuente": {
@@ -5918,7 +5922,7 @@
    "explicacion": "En el roaming de capa 3 el WLC original queda como anchor y el nuevo como foreign: el tráfico se tuneliza al anchor, así el cliente conserva su IP. Respuesta completa: El WLC original queda como anchor y el nuevo WLC le tuneliza el tráfico.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless roaming",
    "temaInferido": false,
    "fuente": {
@@ -5965,7 +5969,7 @@
    "explicacion": "SNR es la diferencia en dB entre la señal y el ruido. RSSI es solo el nivel recibido, EIRP la potencia efectiva irradiada y dBi la ganancia de la antena.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "RF principles",
    "temaInferido": false,
    "fuente": {
@@ -6006,7 +6010,7 @@
    "explicacion": "EIRP = potencia + ganancia de antena - pérdidas = 20 + 6 - 2 = 24 dBm.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "RF principles",
    "temaInferido": false,
    "fuente": {
@@ -6047,7 +6051,7 @@
    "explicacion": "La regla de los 3 y 10: +3 dB duplica la potencia, +10 dB la multiplica por 10; -3 dB la reduce a la mitad.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "RF principles",
    "temaInferido": false,
    "fuente": {
@@ -6094,7 +6098,7 @@
    "explicacion": "La trilateración por RSSI estima la distancia al cliente según la intensidad que mide cada AP. Hyperlocation y FastLocate mejoran la precisión con más datos (AoA, paquetes de datos).",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless location",
    "temaInferido": false,
    "fuente": {
@@ -6135,7 +6139,7 @@
    "explicacion": "WebAuth redirige al cliente a un portal (local o externo, por ejemplo ISE) para aceptar condiciones o ingresar credenciales.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless authentication",
    "temaInferido": false,
    "fuente": {
@@ -6176,7 +6180,7 @@
    "explicacion": "EAP-TLS usa certificados en ambos lados (autenticación mutua). PEAP solo necesita certificado en el servidor y el cliente usa usuario y contraseña dentro del túnel.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless authentication",
    "temaInferido": false,
    "fuente": {
@@ -6217,7 +6221,7 @@
    "explicacion": "Si el cliente se asocia y recibe IP de otra subred, el problema es el mapeo de la WLAN a la interfaz/VLAN (o una VLAN asignada por AAA). Con PSK erróneo directamente no se asociaría. Respuesta completa: La WLAN está asociada a la interfaz o VLAN equivocada en el WLC.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless troubleshooting",
    "temaInferido": false,
    "fuente": {
@@ -7535,7 +7539,7 @@
    "explicacion": "802.11w (PMF) firma y protege las tramas de gestión, evitando ataques de desautenticación falsificada. Es obligatorio en WPA3. Respuesta completa: Protected Management Frames, estándar 802.11w.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "5.0 Security",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless security",
    "temaInferido": false,
    "fuente": {
@@ -7576,7 +7580,7 @@
    "explicacion": "802.11r precalcula las claves para el nuevo AP y evita repetir el EAP completo. 802.11k da listas de vecinos y 802.11v ayuda con la gestión de transición. Respuesta completa: Fast BSS Transition, estándar 802.11r.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "5.0 Security",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless security",
    "temaInferido": false,
    "fuente": {
@@ -8660,7 +8664,7 @@
    "explicacion": "'show ap summary' lista los AP asociados con modelo, MAC, IP y estado. 'show wireless client summary' lista los clientes.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless troubleshooting",
    "temaInferido": false,
    "fuente": {
@@ -8701,7 +8705,7 @@
    "explicacion": "Un AP en otra subred aprende la IP del WLC por la opción 43 de DHCP, por DNS (CISCO-CAPWAP-CONTROLLER.dominio) o por configuración previa. El broadcast solo sirve en la misma subred. Respuesta completa: Por la opción 43 de DHCP o una consulta DNS de CISCO-CAPWAP-CONTROLLER.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless deployment",
    "temaInferido": false,
    "fuente": {
@@ -9575,7 +9579,7 @@
    "explicacion": "En el roaming L3 el controlador original queda como anchor y el nuevo como foreign; el tráfico se tuneliza para que el cliente conserve su IP. Respuesta completa: Roaming de capa 3 entre controladores con túnel anchor/foreign.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless roaming",
    "temaInferido": false,
    "fuente": {
@@ -10391,7 +10395,7 @@
    "explicacion": "El WLC puede influir con 802.11k/v o con tasas mínimas, pero la decisión final es del cliente.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless",
    "temaInferido": false,
    "fuente": {
@@ -10438,7 +10442,7 @@
    "explicacion": "Hay 5 MHz entre canales y cada señal ocupa unos 20 a 22 MHz, por lo que se separan de a 5 canales.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless",
    "temaInferido": false,
    "fuente": {
@@ -10485,7 +10489,7 @@
    "explicacion": "SNR = RSSI - ruido = -65 - (-90) = 25 dB. Para voz se recomienda 25 dB o más.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless",
    "temaInferido": false,
    "fuente": {
@@ -10526,7 +10530,7 @@
    "explicacion": "El AP pasa a modo standalone. Los clientes nuevos dependen de que la autenticación también pueda hacerse en forma local.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless",
    "temaInferido": false,
    "fuente": {
@@ -10573,7 +10577,7 @@
    "explicacion": "SAE (WPA3-Personal) hace un intercambio nuevo por sesión y agrega forward secrecy.",
    "imagenesRespuesta": [],
    "imagenesExplicacion": [],
-   "tema": "3.0 Infrastructure",
+   "tema": "Extra: Wireless (no entra en la v1.2)",
    "subtema": "Wireless",
    "temaInferido": false,
    "fuente": {
@@ -11394,8 +11398,4398 @@
    }
   },
   {
-   "id": "350-401-v1.2-LAB-01",
+   "id": "350-401-v1.2-0256",
    "numero": 256,
+   "tipo": "unica",
+   "enunciado": "Which traffic does this policy affect?\n\ncontrol-plane\n service-policy input COPP",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Packets generated by the local router"
+    },
+    {
+     "id": "B",
+     "texto": "Packets forwarded in hardware by CEF"
+    },
+    {
+     "id": "C",
+     "texto": "Packets sent to the route processor"
+    },
+    {
+     "id": "D",
+     "texto": "Packets leaving any routed interface"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El control plane recibe lo que el router debe procesar con su CPU: protocolos de enrutamiento, gestión, ARP, ICMP dirigido al equipo. El tráfico en tránsito que CEF reenvía no pasa por esta política.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "CoPP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿A qué tráfico afecta esta política?\n\ncontrol-plane\n service-policy input COPP",
+    "opciones": {
+     "A": "Paquetes que genera el propio router",
+     "B": "Paquetes que CEF reenvía por hardware",
+     "C": "Paquetes dirigidos al procesador de rutas",
+     "D": "Paquetes que salen por cualquier interfaz"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0257",
+   "numero": 257,
+   "tipo": "unica",
+   "enunciado": "R1 must limit SSH to its CPU to 64 kbps. Which ACL entry should the class map use?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "permit udp any any eq 22"
+    },
+    {
+     "id": "B",
+     "texto": "deny tcp any any eq 22"
+    },
+    {
+     "id": "C",
+     "texto": "permit tcp any eq 22 any"
+    },
+    {
+     "id": "D",
+     "texto": "permit tcp any any eq 22"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En CoPP, permit significa \"este tráfico pertenece a la clase\". El SSH que llega al router tiene como destino el puerto TCP 22.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "CoPP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "R1 debe limitar a 64 kbps el SSH que llega a su CPU. ¿Qué ACL debe usar la class-map?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0258",
+   "numero": 258,
+   "tipo": "unica",
+   "enunciado": "SSH from the NOC (10.1.0.0/16) must be free of limits, and all other SSH to the router must be dropped. The class map CM-SSH matches this ACL. What does the policy do?\n\nip access-list extended ACL-SSH\n deny   tcp 10.1.0.0 0.0.255.255 any eq 22\n permit tcp any any eq 22\npolicy-map COPP\n class CM-SSH\n  drop",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It fails: SSH from the NOC is dropped as well"
+    },
+    {
+     "id": "B",
+     "texto": "It fails: a class with drop needs a police rate"
+    },
+    {
+     "id": "C",
+     "texto": "It fails: only SSH from the NOC gets dropped"
+    },
+    {
+     "id": "D",
+     "texto": "It meets the goal: only non-NOC SSH is dropped"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El deny de la ACL no descarta: deja al tráfico del NOC fuera de la clase, y sigue evaluándose en las clases siguientes o en class-default. El resto del SSH coincide y se descarta.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "CoPP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "El SSH del NOC (10.1.0.0/16) no debe tener límites y el resto del SSH al router debe descartarse. La class-map CM-SSH usa esta ACL. ¿Qué hace la política?\n\nip access-list extended ACL-SSH\n deny   tcp 10.1.0.0 0.0.255.255 any eq 22\n permit tcp any any eq 22\npolicy-map COPP\n class CM-SSH\n  drop",
+    "opciones": {
+     "A": "Falla: también descarta el SSH del NOC",
+     "B": "Falla: una clase con drop necesita un police",
+     "C": "Falla: solo descarta el SSH del NOC",
+     "D": "Cumple: solo descarta el SSH que no es del NOC"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0259",
+   "numero": 259,
+   "tipo": "unica",
+   "enunciado": "The network runs EIGRP. Which ACL entry classifies EIGRP packets for a CoPP class?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "permit ospf any any"
+    },
+    {
+     "id": "B",
+     "texto": "permit udp any any eq 88"
+    },
+    {
+     "id": "C",
+     "texto": "permit tcp any any eq 88"
+    },
+    {
+     "id": "D",
+     "texto": "permit eigrp any any"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EIGRP va directamente sobre IP con el número de protocolo 88. No usa TCP ni UDP. OSPF usa el protocolo 89.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "CoPP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "La red usa EIGRP. ¿Qué entrada de ACL clasifica los paquetes de EIGRP para una clase de CoPP?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0260",
+   "numero": 260,
+   "tipo": "unica",
+   "enunciado": "Which ACL covers all BGP packets that reach R1, no matter which router opened the session?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Two entries: source port 179 and destination port 179"
+    },
+    {
+     "id": "B",
+     "texto": "Two entries: TCP port 179 and UDP port 179 inbound"
+    },
+    {
+     "id": "C",
+     "texto": "One entry with destination port 179, valid both ways"
+    },
+    {
+     "id": "D",
+     "texto": "One entry for IP protocol number 179 from any peer"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El que abre la sesión usa un puerto de origen alto y destino 179. Si la abrió R1, las respuestas llegan con origen 179. Hacen falta las dos entradas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "CoPP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué ACL cubre todos los paquetes BGP que llegan a R1, sin importar qué router abrió la sesión?",
+    "opciones": {
+     "A": "Dos entradas: puerto de origen 179 y puerto de destino 179",
+     "B": "Dos entradas: puerto TCP 179 y puerto UDP 179 de entrada",
+     "C": "Una entrada con destino 179, válida en los dos sentidos",
+     "D": "Una entrada para el protocolo IP 179 desde cualquier vecino"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0261",
+   "numero": 261,
+   "tipo": "unica",
+   "enunciado": "Refer to the output. What is the best conclusion?\n\nR1# show policy-map control-plane\n  Class-map: CM-ICMP (match-all)\n    police: cir 32000 bps, bc 1500 bytes\n      conformed 1204 packets, 118000 bytes; actions: transmit\n      exceeded 98311 packets, 9634478 bytes; actions: drop",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "R1 drops the ICMP that hosts exchange through it"
+    },
+    {
+     "id": "B",
+     "texto": "R1 has a policy that is attached but not active"
+    },
+    {
+     "id": "C",
+     "texto": "R1 originates too many ICMP packets to its peers"
+    },
+    {
+     "id": "D",
+     "texto": "R1 receives an ICMP flood and drops most of it"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Casi todo el ICMP dirigido al router supera los 32 kbps y se descarta, así que CoPP protege la CPU. Conviene buscar el origen. El ICMP en tránsito no se ve afectado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "CoPP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Observa la salida. ¿Cuál es la mejor conclusión?\n\nR1# show policy-map control-plane\n  Class-map: CM-ICMP (match-all)\n    police: cir 32000 bps, bc 1500 bytes\n      conformed 1204 packets, 118000 bytes; actions: transmit\n      exceeded 98311 packets, 9634478 bytes; actions: drop",
+    "opciones": {
+     "A": "R1 descarta el ICMP que los equipos cruzan a través de él",
+     "B": "R1 tiene una política aplicada que no está activa",
+     "C": "R1 genera demasiados paquetes ICMP hacia sus vecinos",
+     "D": "R1 recibe una inundación ICMP y descarta la mayor parte"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0262",
+   "numero": 262,
+   "tipo": "unica",
+   "enunciado": "What happens to control plane traffic that matches no user-defined class in a CoPP policy?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It is handled by the first class"
+    },
+    {
+     "id": "B",
+     "texto": "It is queued until a class matches"
+    },
+    {
+     "id": "C",
+     "texto": "It is handled by class-default"
+    },
+    {
+     "id": "D",
+     "texto": "It is dropped by an implicit deny"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "class-default existe siempre. Si no se configura una acción, transmite sin límite; por eso suele ponerse un police allí, después de medir el tráfico normal.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "CoPP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué pasa con el tráfico al plano de control que no coincide con ninguna clase definida en la política CoPP?",
+    "opciones": {
+     "A": "Lo trata la primera clase",
+     "B": "Queda en cola hasta coincidir",
+     "C": "Lo trata class-default",
+     "D": "Lo descarta un deny implícito"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0263",
+   "numero": 263,
+   "tipo": "unica",
+   "enunciado": "A police statement uses these actions. Why would an engineer configure a CoPP class like this?\n\npolice 128000 conform-action transmit exceed-action transmit",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "To give this class strict priority over others"
+    },
+    {
+     "id": "B",
+     "texto": "To measure the rate before any drop is enforced"
+    },
+    {
+     "id": "C",
+     "texto": "To double the bandwidth that this class can use"
+    },
+    {
+     "id": "D",
+     "texto": "To shape the excess packets instead of dropping"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con transmit en los dos casos nada se descarta, pero los contadores muestran cuánto tráfico superaría el límite. Es la forma segura de medir antes de aplicar drop.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "CoPP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un police usa estas acciones. ¿Para qué se configuraría así una clase de CoPP?\n\npolice 128000 conform-action transmit exceed-action transmit",
+    "opciones": {
+     "A": "Para dar a esta clase prioridad estricta",
+     "B": "Para medir la tasa antes de empezar a descartar",
+     "C": "Para duplicar el ancho de banda de la clase",
+     "D": "Para encolar el exceso en lugar de descartarlo"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0264",
+   "numero": 264,
+   "tipo": "multiple",
+   "enunciado": "Which two actions belong to a sound CoPP deployment? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Keep routing protocols in a class without drops"
+    },
+    {
+     "id": "B",
+     "texto": "Attach the same policy to each physical interface"
+    },
+    {
+     "id": "C",
+     "texto": "Set class-default to drop from the first day on"
+    },
+    {
+     "id": "D",
+     "texto": "Identify the protocols that reach the CPU first"
+    }
+   ],
+   "correctas": [
+    "A",
+    "D"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Primero se identifica qué protocolos llegan a la CPU y se mide. El enrutamiento no se descarta, porque perder hellos tira las vecindades.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "CoPP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué dos acciones corresponden a una buena puesta en marcha de CoPP? (Elige dos.)",
+    "opciones": {
+     "A": "Dejar el enrutamiento en una clase sin descartes",
+     "B": "Aplicar la misma política en cada interfaz física",
+     "C": "Poner class-default en drop desde el primer día",
+     "D": "Identificar antes los protocolos que llegan a la CPU"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0265",
+   "numero": 265,
+   "tipo": "unica",
+   "enunciado": "After CoPP is applied, users complain that the web management page of a router times out, but SSH is fine. Which class should be reviewed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The class that receives TCP 80 and 443"
+    },
+    {
+     "id": "B",
+     "texto": "The class that receives TCP 22 and 23"
+    },
+    {
+     "id": "C",
+     "texto": "The class that receives UDP 161 and 162"
+    },
+    {
+     "id": "D",
+     "texto": "The class that receives UDP 67 and 68"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "HTTPS usa TCP 443 y HTTP usa TCP 80. Si ninguna clase los contempla, caen en class-default y sufren su límite.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "CoPP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Tras aplicar CoPP, la página web de gestión de un router no responde, pero SSH funciona. ¿Qué clase hay que revisar?",
+    "opciones": {
+     "A": "La que recibe TCP 80 y 443",
+     "B": "La que recibe TCP 22 y 23",
+     "C": "La que recibe UDP 161 y 162",
+     "D": "La que recibe UDP 67 y 68"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0266",
+   "numero": 266,
+   "tipo": "unica",
+   "enunciado": "What is the difference between an inbound ACL on an interface and CoPP?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "CoPP must be attached to every interface, like the ACL is"
+    },
+    {
+     "id": "B",
+     "texto": "CoPP filters transit traffic, and the ACL filters the CPU"
+    },
+    {
+     "id": "C",
+     "texto": "CoPP works on Layer 2 frames, and the ACL works on Layer 3"
+    },
+    {
+     "id": "D",
+     "texto": "CoPP can rate-limit traffic to the CPU from any interface"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La ACL solo permite o descarta, y afecta también al tránsito de esa interfaz. CoPP se aplica una vez, para todo lo que va a la CPU, y puede limitar por tasa.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "CoPP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué diferencia hay entre una ACL de entrada en una interfaz y CoPP?",
+    "opciones": {
+     "A": "CoPP se aplica en cada interfaz, igual que la ACL",
+     "B": "CoPP filtra el tránsito y la ACL filtra lo que va a la CPU",
+     "C": "CoPP trabaja con tramas de capa 2 y la ACL con capa 3",
+     "D": "CoPP limita por tasa lo que va a la CPU desde cualquier interfaz"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0267",
+   "numero": 267,
+   "tipo": "unica",
+   "enunciado": "Hosts in 10.20.0.0/16 must reach web server 10.1.1.80 only with HTTPS, and must keep access to everything else. Which ACL is correct?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Permit 443 to the server, permit any, deny the server"
+    },
+    {
+     "id": "B",
+     "texto": "Permit any, deny the server, permit 443 to the server"
+    },
+    {
+     "id": "C",
+     "texto": "Permit 443 to the server, deny the server, permit any"
+    },
+    {
+     "id": "D",
+     "texto": "Deny the server, permit 443 to the server, permit any"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se evalúa de arriba abajo y gana la primera coincidencia: primero la excepción, después la prohibición al servidor y al final el permiso general.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "ACL",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Los equipos de 10.20.0.0/16 deben llegar al servidor 10.1.1.80 solo por HTTPS y conservar el acceso a todo lo demás. ¿Qué orden de la ACL es correcto?",
+    "opciones": {
+     "A": "Permitir 443 al servidor, permitir todo, denegar el servidor",
+     "B": "Permitir todo, denegar el servidor, permitir 443 al servidor",
+     "C": "Permitir 443 al servidor, denegar el servidor, permitir todo",
+     "D": "Denegar el servidor, permitir 443 al servidor, permitir todo"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0268",
+   "numero": 268,
+   "tipo": "unica",
+   "enunciado": "Which wildcard mask matches the networks 172.16.8.0/24 through 172.16.15.0/24 in one entry?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "172.16.8.0 0.0.8.255"
+    },
+    {
+     "id": "B",
+     "texto": "172.16.8.0 0.0.15.255"
+    },
+    {
+     "id": "C",
+     "texto": "172.16.8.0 0.0.7.255"
+    },
+    {
+     "id": "D",
+     "texto": "172.16.8.0 0.0.3.255"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Son ocho redes /24 contiguas que empiezan en un múltiplo de 8: equivalen a 172.16.8.0/21, máscara 255.255.248.0, wildcard 0.0.7.255.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "ACL",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué wildcard cubre las redes 172.16.8.0/24 a 172.16.15.0/24 en una sola entrada?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0269",
+   "numero": 269,
+   "tipo": "unica",
+   "enunciado": "An inbound ACL on the Internet interface has this entry. Which packets does it permit?\n\npermit tcp any any established",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TCP segments that belong to tracked sessions"
+    },
+    {
+     "id": "B",
+     "texto": "TCP segments from already routed subnets"
+    },
+    {
+     "id": "C",
+     "texto": "TCP segments with only the SYN bit set"
+    },
+    {
+     "id": "D",
+     "texto": "TCP segments with the ACK or RST bit set"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Mira los bits ACK o RST de la cabecera TCP. No guarda estado de sesión, así que un atacante puede falsificar esos bits; un firewall con estado es más seguro.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "ACL",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Una ACL de entrada en la interfaz de Internet tiene esta entrada. ¿Qué paquetes permite?\n\npermit tcp any any established",
+    "opciones": {
+     "A": "Segmentos TCP de sesiones registradas",
+     "B": "Segmentos TCP de subredes ya conocidas",
+     "C": "Segmentos TCP solo con el bit SYN",
+     "D": "Segmentos TCP con el bit ACK o RST activo"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0270",
+   "numero": 270,
+   "tipo": "unica",
+   "enunciado": "Refer to the configuration. Which credentials does a user need on an SSH session?\n\nusername ana privilege 15 algorithm-type scrypt secret S3gura\nline vty 0 4\n password cisco123\n login local\n transport input ssh",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The username ana and her secret"
+    },
+    {
+     "id": "B",
+     "texto": "The secret and then cisco123"
+    },
+    {
+     "id": "C",
+     "texto": "Only the line password cisco123"
+    },
+    {
+     "id": "D",
+     "texto": "The username ana and cisco123"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "login local consulta la base de usuarios del equipo. La contraseña de la línea solo se usaría con el comando login a secas, que además no sirve para SSH.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "Acceso al equipo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Observa la configuración. ¿Qué credenciales necesita un usuario en una sesión SSH?\n\nusername ana privilege 15 algorithm-type scrypt secret S3gura\nline vty 0 4\n password cisco123\n login local\n transport input ssh",
+    "opciones": {
+     "A": "El usuario ana y su contraseña secreta",
+     "B": "La contraseña secreta y luego cisco123",
+     "C": "Solo la contraseña de línea cisco123",
+     "D": "El usuario ana y cisco123"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0271",
+   "numero": 271,
+   "tipo": "unica",
+   "enunciado": "Which command slows down password guessing by refusing logins for a period after several failures?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "login on-failure log every 3"
+    },
+    {
+     "id": "B",
+     "texto": "login block-for 120 attempts 3 within 60"
+    },
+    {
+     "id": "C",
+     "texto": "exec-timeout 120 60"
+    },
+    {
+     "id": "D",
+     "texto": "ip ssh authentication-retries 3"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Ese ejemplo bloquea 120 segundos si hay 3 fallos en 60 segundos. Con login quiet-mode access-class se deja pasar a la red de gestión durante el bloqueo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "Acceso al equipo",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué comando frena los intentos de adivinar contraseñas rechazando accesos durante un tiempo tras varios fallos?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0272",
+   "numero": 272,
+   "tipo": "unica",
+   "enunciado": "What is the result when the TACACS+ server is reachable and answers that the password is wrong?\n\naaa authentication login default group tacacs+ local\nusername admin secret Local123",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The router asks for the enable secret instead"
+    },
+    {
+     "id": "B",
+     "texto": "The login fails, and the local user is not tried"
+    },
+    {
+     "id": "C",
+     "texto": "The login works with the lowest privilege level"
+    },
+    {
+     "id": "D",
+     "texto": "The router checks the local user database next"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El siguiente método se usa solo si el anterior da error, por ejemplo si el servidor no responde. Un rechazo es una respuesta válida y termina el intento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "AAA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué ocurre si el servidor TACACS+ está disponible y responde que la contraseña es incorrecta?\n\naaa authentication login default group tacacs+ local\nusername admin secret Local123",
+    "opciones": {
+     "A": "El router pide en su lugar el enable secret",
+     "B": "El acceso falla y no se prueba el usuario local",
+     "C": "El acceso funciona con el privilegio más bajo",
+     "D": "El router consulta después la base local"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0273",
+   "numero": 273,
+   "tipo": "unica",
+   "enunciado": "Users authenticate with TACACS+, but they always land in user EXEC mode although the server assigns privilege 15. Which command is missing?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "aaa authorization exec default group tacacs+ local"
+    },
+    {
+     "id": "B",
+     "texto": "aaa accounting exec default start-stop group tacacs+"
+    },
+    {
+     "id": "C",
+     "texto": "aaa authentication enable default group tacacs+"
+    },
+    {
+     "id": "D",
+     "texto": "aaa authorization network default group tacacs+"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La autenticación solo comprueba la identidad. El nivel de privilegio que envía el servidor se aplica con la autorización de exec.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "AAA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Los usuarios se autentican con TACACS+, pero siempre quedan en modo usuario aunque el servidor asigna privilegio 15. ¿Qué comando falta?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0274",
+   "numero": 274,
+   "tipo": "unica",
+   "enunciado": "Which statement describes RADIUS as it is used for 802.1X access?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It uses UDP and returns authorization with the accept"
+    },
+    {
+     "id": "B",
+     "texto": "It uses UDP and separates authorization from the login"
+    },
+    {
+     "id": "C",
+     "texto": "It uses TCP and authorizes every command that is typed"
+    },
+    {
+     "id": "D",
+     "texto": "It uses TCP and encrypts the whole body of the packet"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "RADIUS usa UDP 1812 y 1813 (o 1645 y 1646), junta autenticación y autorización y solo oculta la contraseña. TACACS+ usa TCP 49 y cifra todo el cuerpo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "AAA",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación describe a RADIUS tal como se usa en el acceso 802.1X?",
+    "opciones": {
+     "A": "Usa UDP y devuelve la autorización junto con el accept",
+     "B": "Usa UDP y separa la autorización del acceso",
+     "C": "Usa TCP y autoriza cada comando que se escribe",
+     "D": "Usa TCP y cifra todo el cuerpo del paquete"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0275",
+   "numero": 275,
+   "tipo": "unica",
+   "enunciado": "A script stores the controller password in its source code in a shared Git repository. What is the best correction?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Split it into two variables and join them at run time"
+    },
+    {
+     "id": "B",
+     "texto": "Encode it in Base64 and keep it in the same script"
+    },
+    {
+     "id": "C",
+     "texto": "Read it from a secrets vault and change the password"
+    },
+    {
+     "id": "D",
+     "texto": "Move it to a comment line and make the repo private"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El secreto debe salir del código y rotarse, porque sigue en el historial de Git. Base64 no es cifrado y un repositorio privado sigue exponiéndolo a todos sus lectores.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "Seguridad de API REST",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un script guarda la contraseña del controlador en el código, dentro de un repositorio Git compartido. ¿Cuál es la mejor corrección?",
+    "opciones": {
+     "A": "Partirla en dos variables y unirlas al ejecutar",
+     "B": "Codificarla en Base64 y dejarla en el mismo script",
+     "C": "Leerla de un gestor de secretos y cambiar la contraseña",
+     "D": "Pasarla a un comentario y hacer privado el repositorio"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0276",
+   "numero": 276,
+   "tipo": "unica",
+   "enunciado": "Why must HTTP basic authentication be used only over TLS?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Its credentials are hashed with weak MD5"
+    },
+    {
+     "id": "B",
+     "texto": "Its header is not allowed on TCP port 80"
+    },
+    {
+     "id": "C",
+     "texto": "Its credentials are only Base64 encoded"
+    },
+    {
+     "id": "D",
+     "texto": "Its token expires only when TLS is closed"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La cabecera Authorization: Basic lleva usuario:contraseña en Base64, que cualquiera puede decodificar. TLS cifra la cabecera en tránsito.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "Seguridad de API REST",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Por qué la autenticación básica de HTTP debe usarse solo sobre TLS?",
+    "opciones": {
+     "A": "Sus credenciales usan un hash MD5 débil",
+     "B": "Su cabecera no se admite en TCP 80",
+     "C": "Sus credenciales solo van en Base64",
+     "D": "Su token vence solo al cerrar TLS"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0277",
+   "numero": 277,
+   "tipo": "unica",
+   "enunciado": "An API returns 403 to a request that has a valid token. What is the most likely reason?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The client sent too many requests in a short time"
+    },
+    {
+     "id": "B",
+     "texto": "The role of the user does not allow that action"
+    },
+    {
+     "id": "C",
+     "texto": "The token has expired and must be requested again"
+    },
+    {
+     "id": "D",
+     "texto": "The requested resource does not exist on the server"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "401 indica que falta autenticarse o que el token no vale. 403 indica que la identidad es conocida pero su rol no tiene permiso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "Seguridad de API REST",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Una API responde 403 a una petición con un token válido. ¿Cuál es la causa más probable?",
+    "opciones": {
+     "A": "El cliente envió demasiadas peticiones seguidas",
+     "B": "El rol del usuario no permite esa acción",
+     "C": "El token venció y hay que pedirlo de nuevo",
+     "D": "El recurso pedido no existe en el servidor"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0278",
+   "numero": 278,
+   "tipo": "unica",
+   "enunciado": "Which control limits the damage of a client that calls a REST API in an endless loop?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Input validation"
+    },
+    {
+     "id": "B",
+     "texto": "Rate limiting"
+    },
+    {
+     "id": "C",
+     "texto": "Payload encryption"
+    },
+    {
+     "id": "D",
+     "texto": "Certificate pinning"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El servidor cuenta las peticiones por cliente y responde 429 al superar el límite. Los otros controles protegen los datos, no la disponibilidad.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "Seguridad de API REST",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué control limita el daño de un cliente que llama a una API REST en un bucle infinito?",
+    "opciones": {
+     "A": "Validación de entrada",
+     "B": "Límite de tasa",
+     "C": "Cifrado del contenido",
+     "D": "Fijación de certificado"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0279",
+   "numero": 279,
+   "tipo": "unica",
+   "enunciado": "What does an EDR solution add to a traditional signature-based antivirus?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Inspection of all the traffic between two VLANs"
+    },
+    {
+     "id": "B",
+     "texto": "Encryption of the disk and of the USB devices"
+    },
+    {
+     "id": "C",
+     "texto": "Assignment of the VLAN with 802.1X at login"
+    },
+    {
+     "id": "D",
+     "texto": "Continuous recording, investigation and response"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EDR registra la actividad del equipo de forma continua, permite investigar y responder, por ejemplo aislándolo. Cisco Secure Endpoint incluye estas funciones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "Diseño de seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué agrega una solución EDR a un antivirus tradicional basado en firmas?",
+    "opciones": {
+     "A": "Inspección del tráfico entre dos VLAN",
+     "B": "Cifrado del disco y de los dispositivos USB",
+     "C": "Asignación de la VLAN con 802.1X al entrar",
+     "D": "Registro continuo, investigación y respuesta"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0280",
+   "numero": 280,
+   "tipo": "unica",
+   "enunciado": "A policy must block file uploads in a web application but allow its chat, and both use TCP 443. Which device can do it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A switch with VLAN access maps on the server VLAN"
+    },
+    {
+     "id": "B",
+     "texto": "A next-generation firewall with application control"
+    },
+    {
+     "id": "C",
+     "texto": "A stateful firewall that filters by port and address"
+    },
+    {
+     "id": "D",
+     "texto": "A router that has an extended ACL with time ranges"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Hay que reconocer la aplicación y su función, no el puerto. Para ver dentro de TLS normalmente también hace falta descifrado.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "Diseño de seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Una política debe bloquear la subida de archivos en una aplicación web y permitir su chat; ambos usan TCP 443. ¿Qué equipo puede hacerlo?",
+    "opciones": {
+     "A": "Un switch con mapas de acceso en la VLAN del servidor",
+     "B": "Un firewall de nueva generación con control de aplicaciones",
+     "C": "Un firewall con estado que filtra por puerto y dirección",
+     "D": "Un router con una ACL extendida con rangos de tiempo"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0281",
+   "numero": 281,
+   "tipo": "multiple",
+   "enunciado": "Which two statements about MACsec on a link between two switches are true? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It needs an IPsec tunnel between the switches"
+    },
+    {
+     "id": "B",
+     "texto": "It uses MKA to negotiate the session keys"
+    },
+    {
+     "id": "C",
+     "texto": "It protects frames hop by hop at Layer 2"
+    },
+    {
+     "id": "D",
+     "texto": "It keeps frames encrypted across all routers"
+    }
+   ],
+   "correctas": [
+    "B",
+    "C"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "MACsec (802.1AE) cifra en capa 2 salto a salto; cada switch descifra y vuelve a cifrar. MKA, definido en 802.1X-2010, negocia las claves.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "Diseño de seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué dos afirmaciones sobre MACsec en un enlace entre dos switches son correctas? (Elige dos.)",
+    "opciones": {
+     "A": "Necesita un túnel IPsec entre los switches",
+     "B": "Usa MKA para negociar las claves de sesión",
+     "C": "Protege las tramas salto a salto en capa 2",
+     "D": "Mantiene las tramas cifradas a través de los routers"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0282",
+   "numero": 282,
+   "tipo": "unica",
+   "enunciado": "In TrustSec, where is the policy between a source group and a destination group usually enforced?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "At the ingress device, with a VACL"
+    },
+    {
+     "id": "B",
+     "texto": "At the ISE server, for each packet"
+    },
+    {
+     "id": "C",
+     "texto": "At the core, with an extended IP ACL"
+    },
+    {
+     "id": "D",
+     "texto": "At the egress device, with an SGACL"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La etiqueta se asigna a la entrada y la SGACL se aplica a la salida, donde se conocen los dos grupos. Así cada equipo descarga solo las políticas de los destinos que tiene conectados.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "Diseño de seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "En TrustSec, ¿dónde se aplica normalmente la política entre un grupo de origen y uno de destino?",
+    "opciones": {
+     "A": "En el equipo de entrada, con una VACL",
+     "B": "En el servidor ISE, para cada paquete",
+     "C": "En el núcleo, con una ACL IP extendida",
+     "D": "En el equipo de salida, con una SGACL"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0283",
+   "numero": 283,
+   "tipo": "unica",
+   "enunciado": "A host that is already infected scans other hosts in its own VLAN. Which design measure limits this lateral movement best?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A larger subnet with one default gateway"
+    },
+    {
+     "id": "B",
+     "texto": "A second DNS server with public filtering"
+    },
+    {
+     "id": "C",
+     "texto": "A stronger ruleset on the edge firewall"
+    },
+    {
+     "id": "D",
+     "texto": "Microsegmentation based on group tags"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El firewall perimetral no ve el tráfico dentro de la VLAN. La microsegmentación aplica política entre equipos aunque compartan subred.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "5.0 Security",
+   "subtema": "Diseño de seguridad",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un equipo ya infectado explora a otros de su propia VLAN. ¿Qué medida de diseño limita mejor este movimiento lateral?",
+    "opciones": {
+     "A": "Una subred más grande con un solo gateway",
+     "B": "Un segundo servidor DNS con filtrado público",
+     "C": "Reglas más estrictas en el firewall perimetral",
+     "D": "Microsegmentación basada en etiquetas de grupo"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0284",
+   "numero": 284,
+   "tipo": "unica",
+   "enunciado": "During a migration, VLAN 30 must exist in the traditional campus and in the SD-Access fabric with the same subnet. Which function makes it possible?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "SGT exchange on the control node"
+    },
+    {
+     "id": "B",
+     "texto": "Layer 3 handoff on an edge node"
+    },
+    {
+     "id": "C",
+     "texto": "Layer 2 handoff on a border node"
+    },
+    {
+     "id": "D",
+     "texto": "LISP proxy on an intermediate node"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El handoff de capa 2 en un border conecta la VLAN externa con el segmento del fabric, y el gateway pasa a estar en el fabric. Sirve para migrar equipos sin cambiarles la IP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "SD-Access",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Durante una migración, la VLAN 30 debe existir en el campus tradicional y en el fabric SD-Access con la misma subred. ¿Qué función lo permite?",
+    "opciones": {
+     "A": "Intercambio de SGT en el nodo de control",
+     "B": "Handoff de capa 3 en un nodo edge",
+     "C": "Handoff de capa 2 en un nodo border",
+     "D": "Proxy LISP en un nodo intermedio"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0285",
+   "numero": 285,
+   "tipo": "unica",
+   "enunciado": "A border node hands off two virtual networks to a traditional network with VRF-Lite. Which device lets both reach the shared DHCP and DNS servers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "An extended node on the access layer"
+    },
+    {
+     "id": "B",
+     "texto": "An intermediate node with static routes"
+    },
+    {
+     "id": "C",
+     "texto": "A fusion router that leaks the routes"
+    },
+    {
+     "id": "D",
+     "texto": "A fabric edge that maps VLANs to VNs"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El equipo de fusión está fuera del fabric e importa rutas entre las VRF y la red de servicios. El fabric mantiene separadas las redes virtuales.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "SD-Access",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un nodo border entrega dos redes virtuales a la red tradicional con VRF-Lite. ¿Qué equipo permite que ambas lleguen a los servidores DHCP y DNS compartidos?",
+    "opciones": {
+     "A": "Un nodo extendido en la capa de acceso",
+     "B": "Un nodo intermedio con rutas estáticas",
+     "C": "Un router de fusión que filtra rutas entre VRF",
+     "D": "Un nodo edge que asocia VLAN a las VN"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0286",
+   "numero": 286,
+   "tipo": "unica",
+   "enunciado": "Which statement about the underlay and the overlay in SD-Access is true?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The underlay gives IP reachability between fabric nodes"
+    },
+    {
+     "id": "B",
+     "texto": "The overlay must use the same addresses as the underlay"
+    },
+    {
+     "id": "C",
+     "texto": "The underlay carries the SGT of each user in its header"
+    },
+    {
+     "id": "D",
+     "texto": "The overlay uses spanning tree to avoid loops in the core"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El underlay es una red enrutada, normalmente con IS-IS, que conecta los loopbacks de los nodos. Los equipos de usuario viven en el overlay VXLAN.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "SD-Access",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre el underlay y el overlay de SD-Access es correcta?",
+    "opciones": {
+     "A": "El underlay da conectividad IP entre los nodos del fabric",
+     "B": "El overlay debe usar las mismas direcciones que el underlay",
+     "C": "El underlay lleva en su cabecera el SGT de cada usuario",
+     "D": "El overlay usa spanning tree para evitar bucles en el núcleo"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0287",
+   "numero": 287,
+   "tipo": "unica",
+   "enunciado": "Which SD-WAN element forwards user packets between sites?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "WAN Edge router"
+    },
+    {
+     "id": "B",
+     "texto": "SD-WAN Manager"
+    },
+    {
+     "id": "C",
+     "texto": "SD-WAN Validator"
+    },
+    {
+     "id": "D",
+     "texto": "SD-WAN Controller"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El plano de datos está en los WAN Edge, con túneles IPsec directos entre ellos. El Controller, el Manager y el Validator no están en el camino del tráfico de usuario.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "SD-WAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué elemento de SD-WAN reenvía los paquetes de usuario entre sedes?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0288",
+   "numero": 288,
+   "tipo": "unica",
+   "enunciado": "The connection from all WAN Edges to the SD-WAN Controllers is lost for ten minutes. What happens with default timers?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Sites send all of their traffic through the Manager"
+    },
+    {
+     "id": "B",
+     "texto": "Sites lose all of their IPsec tunnels immediately"
+    },
+    {
+     "id": "C",
+     "texto": "Sites keep forwarding with the last known routes"
+    },
+    {
+     "id": "D",
+     "texto": "Sites elect one WAN Edge as the temporary controller"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OMP graceful restart está activo por defecto y conserva las rutas 12 horas. El plano de datos no depende de que el controlador esté presente en cada momento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "SD-WAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Se pierde la conexión de todos los WAN Edge con los SD-WAN Controllers durante diez minutos. ¿Qué ocurre con los temporizadores por defecto?",
+    "opciones": {
+     "A": "Las sedes envían todo su tráfico a través del Manager",
+     "B": "Las sedes pierden de inmediato todos los túneles IPsec",
+     "C": "Las sedes siguen reenviando con las últimas rutas conocidas",
+     "D": "Las sedes eligen un WAN Edge como controlador temporal"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0289",
+   "numero": 289,
+   "tipo": "unica",
+   "enunciado": "Refer to the policy on a 100 Mbps link during congestion. How much bandwidth is guaranteed to VIDEO?\n\npolicy-map WAN\n class VOICE\n  priority percent 10\n class VIDEO\n  bandwidth percent 30\n class class-default\n  fair-queue",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "At most 30 Mbps, and the excess is dropped"
+    },
+    {
+     "id": "B",
+     "texto": "Exactly 27 Mbps, after VOICE is served"
+    },
+    {
+     "id": "C",
+     "texto": "At least 30 Mbps, and more if it is free"
+    },
+    {
+     "id": "D",
+     "texto": "At most 40 Mbps, shared with VOICE"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "bandwidth garantiza un mínimo en congestión, no un tope: VIDEO puede usar más si sobra. priority, en cambio, también limita a la clase durante la congestión.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "QoS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Observa la política en un enlace de 100 Mbps con congestión. ¿Cuánto ancho de banda tiene garantizado VIDEO?\n\npolicy-map WAN\n class VOICE\n  priority percent 10\n class VIDEO\n  bandwidth percent 30\n class class-default\n  fair-queue",
+    "opciones": {
+     "A": "Como máximo 30 Mbps; descarta el exceso",
+     "B": "Exactamente 27 Mbps, después de VOICE",
+     "C": "Al menos 30 Mbps, y más si sobra",
+     "D": "Como máximo 40 Mbps, junto con VOICE"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0290",
+   "numero": 290,
+   "tipo": "unica",
+   "enunciado": "What does this policy do to traffic above 10 Mbps?\n\npolicy-map LIMIT\n class class-default\n  police 10000000 conform-action transmit exceed-action set-dscp-transmit af13",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It drops all of the traffic over the rate"
+    },
+    {
+     "id": "B",
+     "texto": "It sends the traffic with a DSCP of AF13"
+    },
+    {
+     "id": "C",
+     "texto": "It buffers the traffic in the AF13 queue"
+    },
+    {
+     "id": "D",
+     "texto": "It drops only the traffic that has AF13"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un policer puede remarcar en lugar de descartar. AF13 tiene mayor probabilidad de descarte que AF11, así que ese tráfico cae primero si hay congestión más adelante.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "QoS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué hace esta política con el tráfico que supera 10 Mbps?\n\npolicy-map LIMIT\n class class-default\n  police 10000000 conform-action transmit exceed-action set-dscp-transmit af13",
+    "opciones": {
+     "A": "Descarta todo lo que supera la tasa",
+     "B": "Lo envía con el DSCP cambiado a AF13",
+     "C": "Lo guarda en la cola AF13",
+     "D": "Descarta solo el que tiene AF13"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0291",
+   "numero": 291,
+   "tipo": "unica",
+   "enunciado": "A provider gives a 1 Gbps port with a contract of 200 Mbps and drops the excess. What should the customer edge apply on egress?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A 200 Mbps WRED profile with no other queue"
+    },
+    {
+     "id": "B",
+     "texto": "A 1 Gbps policer with a strict priority class"
+    },
+    {
+     "id": "C",
+     "texto": "A 1 Gbps shaper with a trust DSCP statement"
+    },
+    {
+     "id": "D",
+     "texto": "A 200 Mbps shaper with a child queuing policy"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El shaper retiene las ráfagas y las envía a 200 Mbps, y la política hija decide qué clase sale primero. Sin él, el proveedor descarta sin mirar la prioridad.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "1.0 Architecture",
+   "subtema": "QoS",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un proveedor entrega un puerto de 1 Gbps con un contrato de 200 Mbps y descarta el exceso. ¿Qué debe aplicar el router del cliente a la salida?",
+    "opciones": {
+     "A": "Un perfil WRED de 200 Mbps sin otra cola",
+     "B": "Un policer de 1 Gbps con una clase prioritaria",
+     "C": "Un shaper de 1 Gbps que confía en el DSCP",
+     "D": "Un shaper de 200 Mbps con una política hija de colas"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0292",
+   "numero": 292,
+   "tipo": "unica",
+   "enunciado": "Two VMs on the same host are in different VLANs, and the hypervisor has only a Layer 2 virtual switch. How does traffic flow between them?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It is routed in the virtual switch between ports"
+    },
+    {
+     "id": "B",
+     "texto": "It is copied through the shared memory of the host"
+    },
+    {
+     "id": "C",
+     "texto": "It crosses the virtual switch as native VLAN"
+    },
+    {
+     "id": "D",
+     "texto": "It leaves the host to reach a router and returns"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un switch virtual de capa 2 no enruta. El tráfico sale por el trunk hacia el gateway y vuelve al mismo host. Si estuvieran en la misma VLAN, no saldría del host.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Virtualization",
+   "subtema": "Virtualización de equipos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Dos VM del mismo host están en VLAN distintas y el hipervisor solo tiene un switch virtual de capa 2. ¿Cómo circula el tráfico entre ellas?",
+    "opciones": {
+     "A": "Se enruta dentro del switch virtual",
+     "B": "Se copia por la memoria compartida del host",
+     "C": "Cruza el switch virtual como VLAN nativa",
+     "D": "Sale del host hasta un router y vuelve"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0293",
+   "numero": 293,
+   "tipo": "unica",
+   "enunciado": "VMs in VLANs 10, 20 and 30 share the uplink of one hypervisor host. How should the physical switch port be configured?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "As a routed port with three IP addresses"
+    },
+    {
+     "id": "B",
+     "texto": "As an access port that has a voice VLAN 20"
+    },
+    {
+     "id": "C",
+     "texto": "As an access port that belongs to VLAN 10"
+    },
+    {
+     "id": "D",
+     "texto": "As a trunk that allows VLANs 10, 20 and 30"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El switch virtual etiqueta cada grupo de puertos con su VLAN. El enlace al switch físico debe aceptar tramas etiquetadas de las tres.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Virtualization",
+   "subtema": "Virtualización de equipos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Las VM de las VLAN 10, 20 y 30 comparten el uplink de un host. ¿Cómo se configura el puerto del switch físico?",
+    "opciones": {
+     "A": "Como puerto enrutado con tres direcciones IP",
+     "B": "Como puerto de acceso con VLAN de voz 20",
+     "C": "Como puerto de acceso de la VLAN 10",
+     "D": "Como trunk que permite las VLAN 10, 20 y 30"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0294",
+   "numero": 294,
+   "tipo": "unica",
+   "enunciado": "What is the main difference between a virtual machine and a container?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A virtual machine cannot move to other hosts"
+    },
+    {
+     "id": "B",
+     "texto": "A container emulates its own BIOS and disk"
+    },
+    {
+     "id": "C",
+     "texto": "A container shares the kernel of the host"
+    },
+    {
+     "id": "D",
+     "texto": "A virtual machine runs without a guest OS"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La VM trae su propio sistema operativo sobre hardware virtual. El contenedor aísla procesos sobre el kernel del host: arranca antes y ocupa menos, con un aislamiento menor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Virtualization",
+   "subtema": "Virtualización de equipos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la diferencia principal entre una máquina virtual y un contenedor?",
+    "opciones": {
+     "A": "La máquina virtual no puede pasar a otro host",
+     "B": "El contenedor emula su propia BIOS y disco",
+     "C": "El contenedor comparte el kernel del host",
+     "D": "La máquina virtual funciona sin sistema invitado"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0295",
+   "numero": 295,
+   "tipo": "unica",
+   "enunciado": "A GRE tunnel over IPsec is up, but large file transfers hang while pings work. Which change on the tunnel interface is the usual fix?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "bandwidth 1400 and delay 1360"
+    },
+    {
+     "id": "B",
+     "texto": "ip mtu 1600 and ip tcp adjust-mss 1560"
+    },
+    {
+     "id": "C",
+     "texto": "ip mtu 1400 and ip tcp adjust-mss 1360"
+    },
+    {
+     "id": "D",
+     "texto": "keepalive 10 3 and tunnel key 1360"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Las cabeceras de GRE e IPsec reducen el espacio útil. Con esos valores los equipos negocian segmentos TCP que caben sin fragmentar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Virtualization",
+   "subtema": "Virtualización de caminos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un túnel GRE sobre IPsec está activo, pero las transferencias grandes se cuelgan y el ping funciona. ¿Qué cambio en la interfaz del túnel suele resolverlo?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0296",
+   "numero": 296,
+   "tipo": "unica",
+   "enunciado": "Which traffic must the firewall in the path allow so that an IPsec tunnel with NAT traversal comes up?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "TCP 500 and TCP 4500"
+    },
+    {
+     "id": "B",
+     "texto": "UDP 1701 and TCP 1723"
+    },
+    {
+     "id": "C",
+     "texto": "UDP 500 and UDP 4500"
+    },
+    {
+     "id": "D",
+     "texto": "TCP 443 and UDP 1194"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "IKE empieza en UDP 500. Al detectar NAT, IKE y ESP pasan a UDP 4500. Sin NAT, los datos irían con ESP, protocolo IP 50.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Virtualization",
+   "subtema": "Virtualización de caminos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué tráfico debe permitir un firewall intermedio para que suba un túnel IPsec con NAT traversal?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0297",
+   "numero": 297,
+   "tipo": "unica",
+   "enunciado": "Refer to the output. The tunnel source is Gi0/0. What should be checked first?\n\nR1# show ip interface brief | include Tunnel\nTunnel0    10.0.0.1   YES manual up    down",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The route to the tunnel destination address"
+    },
+    {
+     "id": "B",
+     "texto": "The routing protocol that runs in the tunnel"
+    },
+    {
+     "id": "C",
+     "texto": "The DHCP pool that assigns the tunnel address"
+    },
+    {
+     "id": "D",
+     "texto": "The subnet mask of the remote LAN interface"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un túnel GRE punto a punto pasa a up/down si su origen no está activo o si no hay ruta al destino del túnel. Con keepalive también cae cuando el otro extremo no responde.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Virtualization",
+   "subtema": "Virtualización de caminos",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Observa la salida. El origen del túnel es Gi0/0. ¿Qué hay que comprobar primero?\n\nR1# show ip interface brief | include Tunnel\nTunnel0    10.0.0.1   YES manual up    down",
+    "opciones": {
+     "A": "La ruta hacia la dirección de destino del túnel",
+     "B": "El protocolo de enrutamiento dentro del túnel",
+     "C": "El pool DHCP que asigna la IP del túnel",
+     "D": "La máscara de la LAN remota"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0298",
+   "numero": 298,
+   "tipo": "unica",
+   "enunciado": "The underlay links have an MTU of 1500, and hosts send full 1500-byte packets over VXLAN. What is needed?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A VNI that is lower than the VLAN number"
+    },
+    {
+     "id": "B",
+     "texto": "An underlay MTU of at most 1450 bytes"
+    },
+    {
+     "id": "C",
+     "texto": "An underlay MTU of at least 1550 bytes"
+    },
+    {
+     "id": "D",
+     "texto": "A GRE tunnel between each pair of VTEPs"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "VXLAN sobre IPv4 agrega 50 bytes: 14 de Ethernet interna, 8 de VXLAN, 8 de UDP y 20 de IP. Los VTEP no deben fragmentar, así que se sube el MTU del underlay.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Virtualization",
+   "subtema": "LISP y VXLAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Los enlaces del underlay tienen MTU 1500 y los equipos envían paquetes completos de 1500 bytes sobre VXLAN. ¿Qué hace falta?",
+    "opciones": {
+     "A": "Un VNI menor que el número de VLAN",
+     "B": "Un MTU del underlay de 1450 bytes como máximo",
+     "C": "Un MTU del underlay de al menos 1550 bytes",
+     "D": "Un túnel GRE entre cada par de VTEP"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0299",
+   "numero": 299,
+   "tipo": "unica",
+   "enunciado": "Which problem of VLANs does VXLAN solve in a large multitenant network?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The lack of encryption in frames"
+    },
+    {
+     "id": "B",
+     "texto": "The use of IP addresses by hosts"
+    },
+    {
+     "id": "C",
+     "texto": "The need for unique MAC addresses"
+    },
+    {
+     "id": "D",
+     "texto": "The limit of about 4094 segments"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El campo VLAN tiene 12 bits, unas 4094 redes. El VNI tiene 24 bits, unos 16 millones, y además extiende la capa 2 sobre una red IP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Virtualization",
+   "subtema": "LISP y VXLAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué problema de las VLAN resuelve VXLAN en una red grande con muchos clientes?",
+    "opciones": {
+     "A": "La falta de cifrado en las tramas",
+     "B": "El uso de direcciones IP en los equipos",
+     "C": "La necesidad de MAC únicas",
+     "D": "El límite de unos 4094 segmentos"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0300",
+   "numero": 300,
+   "tipo": "unica",
+   "enunciado": "In LISP, a host moves to another site and keeps its IP address. What changes in the mapping system?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The RLOC that is associated with its EID"
+    },
+    {
+     "id": "B",
+     "texto": "The BGP next hop of the whole EID block"
+    },
+    {
+     "id": "C",
+     "texto": "The default gateway stored in the host"
+    },
+    {
+     "id": "D",
+     "texto": "The EID that is associated with its RLOC"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "LISP separa identidad (EID) y ubicación (RLOC). El nuevo router registra el EID con su RLOC en el map-server; la dirección del equipo no cambia.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "2.0 Virtualization",
+   "subtema": "LISP y VXLAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "En LISP, un equipo se muda a otra sede y conserva su IP. ¿Qué cambia en el sistema de mapeo?",
+    "opciones": {
+     "A": "El RLOC asociado a su EID",
+     "B": "El next hop BGP de todo el bloque EID",
+     "C": "El gateway guardado en el equipo",
+     "D": "El EID asociado a su RLOC"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0301",
+   "numero": 301,
+   "tipo": "unica",
+   "enunciado": "SW1 and SW2 are connected with these settings. What is the operational mode of the link?\n\nSW1 Gi1/0/1: switchport mode dynamic auto\nSW2 Gi1/0/1: switchport mode dynamic auto",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Trunk on both sides"
+    },
+    {
+     "id": "B",
+     "texto": "Access on both sides"
+    },
+    {
+     "id": "C",
+     "texto": "Err-disabled on SW2"
+    },
+    {
+     "id": "D",
+     "texto": "Trunk only on SW1"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "dynamic auto espera a que el otro extremo inicie la negociación DTP. Si los dos esperan, nadie la inicia y quedan en acceso.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "Trunking",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "SW1 y SW2 están conectados con estos ajustes. ¿En qué modo queda el enlace?\n\nSW1 Gi1/0/1: switchport mode dynamic auto\nSW2 Gi1/0/1: switchport mode dynamic auto",
+    "opciones": {
+     "A": "Trunk en los dos lados",
+     "B": "Acceso en los dos lados",
+     "C": "Err-disabled en SW2",
+     "D": "Trunk solo en SW1"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0302",
+   "numero": 302,
+   "tipo": "unica",
+   "enunciado": "Which configuration forms a static trunk and stops DTP frames from being sent?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "switchport mode dynamic auto and switchport nonegotiate"
+    },
+    {
+     "id": "B",
+     "texto": "switchport mode trunk and switchport nonegotiate"
+    },
+    {
+     "id": "C",
+     "texto": "switchport mode dynamic desirable and no cdp enable"
+    },
+    {
+     "id": "D",
+     "texto": "switchport mode access and switchport trunk native vlan 1"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "mode trunk por sí solo sigue enviando DTP. nonegotiate lo apaga, y solo se admite en modo trunk o access. El otro extremo también debe estar fijo en trunk.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "Trunking",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué configuración forma un trunk estático y deja de enviar tramas DTP?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0303",
+   "numero": 303,
+   "tipo": "unica",
+   "enunciado": "VLAN 40 works inside each switch but does not cross the trunk. Which cause fits this output?\n\nSW1# show interfaces trunk\nPort      Vlans allowed on trunk\nGi1/0/1   10,20,30\nPort      Vlans allowed and active in management domain\nGi1/0/1   10,20,30",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "VLAN 40 is missing in the allowed list"
+    },
+    {
+     "id": "B",
+     "texto": "VLAN 40 was not created on switch SW1"
+    },
+    {
+     "id": "C",
+     "texto": "VLAN 40 is blocked by spanning tree"
+    },
+    {
+     "id": "D",
+     "texto": "VLAN 40 is the native VLAN of the trunk"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La VLAN 40 no está en la lista permitida. Se agrega con switchport trunk allowed vlan add 40; sin la palabra add se reemplaza toda la lista.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "Trunking",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "La VLAN 40 funciona dentro de cada switch, pero no cruza el trunk. ¿Qué causa encaja con esta salida?\n\nSW1# show interfaces trunk\nPort      Vlans allowed on trunk\nGi1/0/1   10,20,30\nPort      Vlans allowed and active in management domain\nGi1/0/1   10,20,30",
+    "opciones": {
+     "A": "La VLAN 40 no está en la lista permitida",
+     "B": "La VLAN 40 no se creó en SW1",
+     "C": "La VLAN 40 está bloqueada por spanning tree",
+     "D": "La VLAN 40 es la nativa del trunk"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0304",
+   "numero": 304,
+   "tipo": "unica",
+   "enunciado": "Which pair of modes forms an EtherChannel?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "on and active"
+    },
+    {
+     "id": "B",
+     "texto": "passive and passive"
+    },
+    {
+     "id": "C",
+     "texto": "active and passive"
+    },
+    {
+     "id": "D",
+     "texto": "desirable and passive"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "LACP necesita al menos un lado active. auto y desirable son de PAgP. on no negocia, así que solo funciona con on en el otro extremo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "EtherChannel",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué par de modos forma un EtherChannel?",
+    "opciones": {
+     "A": "on y active",
+     "B": "passive y passive",
+     "C": "active y passive",
+     "D": "desirable y passive"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0305",
+   "numero": 305,
+   "tipo": "multiple",
+   "enunciado": "A new link does not join an existing LACP port channel, and the switch marks it as suspended. Which two differences can cause this? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A different interface description"
+    },
+    {
+     "id": "B",
+     "texto": "A different port speed setting"
+    },
+    {
+     "id": "C",
+     "texto": "A different list of allowed VLANs"
+    },
+    {
+     "id": "D",
+     "texto": "A different length of the cable"
+    }
+   ],
+   "correctas": [
+    "B",
+    "C"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "Los miembros deben coincidir en velocidad, dúplex, modo, VLAN nativa y VLAN permitidas. La descripción y el tipo de cable no influyen.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "EtherChannel",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un enlace nuevo no se une a un port-channel LACP y el switch lo marca como suspendido. ¿Qué dos diferencias pueden causarlo? (Elige dos.)",
+    "opciones": {
+     "A": "Otra descripción de interfaz",
+     "B": "Otra velocidad de puerto",
+     "C": "Otra lista de VLAN permitidas",
+     "D": "Otro largo de cable"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0306",
+   "numero": 306,
+   "tipo": "unica",
+   "enunciado": "Refer to the log. What caused the message, and how does the port recover?\n\n%SPANTREE-2-ROOTGUARD_BLOCK: Root guard blocking port Gi1/0/10 on VLAN0020",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A looped BPDU arrived; it needs a reload of the switch"
+    },
+    {
+     "id": "B",
+     "texto": "A superior BPDU arrived; it recovers when they stop"
+    },
+    {
+     "id": "C",
+     "texto": "Any BPDU arrived; it needs shutdown and no shutdown"
+    },
+    {
+     "id": "D",
+     "texto": "No BPDU arrived; it recovers when one is received"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Root guard pone el puerto en root-inconsistent mientras lleguen BPDU mejores que las del root actual, y vuelve solo cuando dejan de llegar. BPDU guard, en cambio, lo deja en err-disabled.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "Spanning tree",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Observa el registro. ¿Qué lo causó y cómo se recupera el puerto?\n\n%SPANTREE-2-ROOTGUARD_BLOCK: Root guard blocking port Gi1/0/10 on VLAN0020",
+    "opciones": {
+     "A": "Llegó una BPDU en bucle; requiere reiniciar el switch",
+     "B": "Llegó una BPDU superior; se recupera cuando dejan de llegar",
+     "C": "Llegó cualquier BPDU; requiere shutdown y no shutdown",
+     "D": "No llegó ninguna BPDU; se recupera al recibir una"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0307",
+   "numero": 307,
+   "tipo": "unica",
+   "enunciado": "On which ports of the distribution switches should root guard be enabled?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "On the ports that go down to the access switches"
+    },
+    {
+     "id": "B",
+     "texto": "On the link between primary and secondary root"
+    },
+    {
+     "id": "C",
+     "texto": "On the routed ports that connect to the core"
+    },
+    {
+     "id": "D",
+     "texto": "On the ports that lead up to the current root"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Se pone en puertos designados donde nunca debe aparecer el root, como los que bajan al acceso. Nunca en el camino hacia el root real ni entre los dos equipos que pueden serlo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "Spanning tree",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿En qué puertos de los switches de distribución conviene activar root guard?",
+    "opciones": {
+     "A": "En los puertos que bajan a los switches de acceso",
+     "B": "En el enlace entre el root primario y el secundario",
+     "C": "En los puertos enrutados que van al núcleo",
+     "D": "En los puertos que suben hacia el root actual"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0308",
+   "numero": 308,
+   "tipo": "unica",
+   "enunciado": "In RSTP, which port role provides an immediate replacement for a failed root port?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Disabled port"
+    },
+    {
+     "id": "B",
+     "texto": "Alternate port"
+    },
+    {
+     "id": "C",
+     "texto": "Backup port"
+    },
+    {
+     "id": "D",
+     "texto": "Designated port"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El puerto alternativo ya recibe BPDU de otro camino al root, por lo que pasa a forwarding sin esperar. El backup respalda a un designado en el mismo segmento.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "Spanning tree",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "En RSTP, ¿qué rol de puerto reemplaza de inmediato a un puerto raíz que falla?",
+    "opciones": {
+     "A": "Puerto deshabilitado",
+     "B": "Puerto alternativo",
+     "C": "Puerto de respaldo",
+     "D": "Puerto designado"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0309",
+   "numero": 309,
+   "tipo": "unica",
+   "enunciado": "Which comparison of EIGRP and OSPF load balancing is correct?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Only OSPF can use paths with unequal metrics"
+    },
+    {
+     "id": "B",
+     "texto": "Only OSPF can use two paths with equal metrics"
+    },
+    {
+     "id": "C",
+     "texto": "Neither of them can use more than one path"
+    },
+    {
+     "id": "D",
+     "texto": "Only EIGRP can use paths with unequal metrics"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los dos balancean por caminos iguales. Con variance, EIGRP también usa caminos desiguales que cumplan la condición de factibilidad. OSPF no tiene un equivalente.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "EIGRP y OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué comparación del balanceo de EIGRP y OSPF es correcta?",
+    "opciones": {
+     "A": "Solo OSPF puede usar caminos de métrica distinta",
+     "B": "Solo OSPF puede usar dos caminos de igual métrica",
+     "C": "Ninguno puede usar más de un camino",
+     "D": "Solo EIGRP puede usar caminos de métrica distinta"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0310",
+   "numero": 310,
+   "tipo": "unica",
+   "enunciado": "All links are 10 Gbps or faster, and OSPF uses the default reference bandwidth. What is the consequence?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Every link has a cost of 1, whatever its speed"
+    },
+    {
+     "id": "B",
+     "texto": "Links of 10 Gbps do not form OSPF adjacencies"
+    },
+    {
+     "id": "C",
+     "texto": "Faster links get a higher cost than slower ones"
+    },
+    {
+     "id": "D",
+     "texto": "Every link has a cost of 0 and is never used"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La referencia es 100 Mbps, y el costo mínimo es 1. Se corrige con auto-cost reference-bandwidth igual en todos los routers. EIGRP con métricas anchas distingue esas velocidades.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "EIGRP y OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Todos los enlaces son de 10 Gbps o más y OSPF usa el ancho de banda de referencia por defecto. ¿Qué consecuencia tiene?",
+    "opciones": {
+     "A": "Todos los enlaces tienen costo 1, sin importar la velocidad",
+     "B": "Los enlaces de 10 Gbps no forman adyacencias",
+     "C": "Los enlaces rápidos tienen más costo que los lentos",
+     "D": "Todos los enlaces tienen costo 0 y no se usan"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0311",
+   "numero": 311,
+   "tipo": "unica",
+   "enunciado": "What is the effect of passive-interface on an OSPF interface that matches a network statement?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Its subnet is advertised, but no hellos are sent"
+    },
+    {
+     "id": "B",
+     "texto": "Its subnet is advertised as an external route"
+    },
+    {
+     "id": "C",
+     "texto": "Its subnet is hidden, but neighbors still form"
+    },
+    {
+     "id": "D",
+     "texto": "Its hellos are received, but routes are ignored"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La subred sigue apareciendo en la LSA del router, pero no se envían hellos ni se forman vecinos. Es lo habitual en las LAN de usuarios.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué efecto tiene passive-interface en una interfaz OSPF incluida en un network?",
+    "opciones": {
+     "A": "Anuncia su subred, pero no envía hellos",
+     "B": "Anuncia su subred como ruta externa",
+     "C": "Oculta su subred, pero forma vecinos",
+     "D": "Recibe hellos, pero ignora las rutas"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0312",
+   "numero": 312,
+   "tipo": "unica",
+   "enunciado": "An engineer applies this on an internal OSPF router. What is the result?\n\nrouter ospf 1\n distribute-list prefix NO-LAB in",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The LSAs are not flooded to the neighbors behind it"
+    },
+    {
+     "id": "B",
+     "texto": "The routes are missing only in its own routing table"
+    },
+    {
+     "id": "C",
+     "texto": "The routes are filtered in each router of the domain"
+    },
+    {
+     "id": "D",
+     "texto": "The LSAs are removed from the database of the area"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En OSPF, distribute-list in actúa entre la base de datos y la tabla de rutas local. La LSA sigue inundándose, porque la base debe ser igual en toda el área.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un ingeniero aplica esto en un router OSPF interno. ¿Cuál es el resultado?\n\nrouter ospf 1\n distribute-list prefix NO-LAB in",
+    "opciones": {
+     "A": "Las LSA no se inundan a los vecinos que están detrás",
+     "B": "Las rutas faltan solo en su propia tabla de rutas",
+     "C": "Las rutas se filtran en cada router del dominio",
+     "D": "Las LSA se eliminan de la base de datos del área"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0313",
+   "numero": 313,
+   "tipo": "unica",
+   "enunciado": "Which commands enable OSPFv3 for IPv6 on a point-to-point link in area 0?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ospfv3 1 ipv6 area 0 and ospfv3 network point-to-point"
+    },
+    {
+     "id": "B",
+     "texto": "ip ospf 1 area 0 and ip ospf network point-to-point"
+    },
+    {
+     "id": "C",
+     "texto": "network 2001:db8::/64 area 0 and ospfv3 priority 0"
+    },
+    {
+     "id": "D",
+     "texto": "ipv6 router ospf 1 and ospfv3 passive-interface"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "OSPFv3 se activa en la interfaz, no con network. El tipo de red point-to-point evita la elección de DR/BDR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué comandos activan OSPFv3 para IPv6 en un enlace punto a punto del área 0?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0314",
+   "numero": 314,
+   "tipo": "unica",
+   "enunciado": "R5 redistributes 16 static routes from 172.20.0.0/24 to 172.20.15.0/24 into OSPF. Which command on R5 advertises one route?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ip summary-address ospf 1 172.20.0.0/20"
+    },
+    {
+     "id": "B",
+     "texto": "area 0 range 172.20.0.0 255.255.240.0"
+    },
+    {
+     "id": "C",
+     "texto": "summary-address 172.20.0.0 255.255.240.0"
+    },
+    {
+     "id": "D",
+     "texto": "aggregate-address 172.20.0.0 255.255.240.0"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "summary-address resume rutas externas en el ASBR. area range resume rutas internas de un área y solo tiene efecto en un ABR.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "OSPF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "R5 redistribuye en OSPF 16 rutas estáticas, de 172.20.0.0/24 a 172.20.15.0/24. ¿Qué comando en R5 anuncia una sola ruta?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0315",
+   "numero": 315,
+   "tipo": "unica",
+   "enunciado": "R1 learns 198.51.100.0/24 from two eBGP peers. Weight, local preference and origin are equal. Which path is best?\n\nPath 1: AS path 65010 65050          MED 200\nPath 2: AS path 65020 65030 65050    MED 0",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Path 2, because its AS path is longer"
+    },
+    {
+     "id": "B",
+     "texto": "Path 1, because its AS path is shorter"
+    },
+    {
+     "id": "C",
+     "texto": "Path 1, because its MED value is higher"
+    },
+    {
+     "id": "D",
+     "texto": "Path 2, because its MED value is lower"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El largo del AS path se compara antes que el MED. Además, por defecto el MED solo se compara entre rutas del mismo AS vecino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "R1 aprende 198.51.100.0/24 de dos vecinos eBGP. Weight, local preference y origin son iguales. ¿Qué camino es el mejor?\n\nPath 1: AS path 65010 65050          MED 200\nPath 2: AS path 65020 65030 65050    MED 0",
+    "opciones": {
+     "A": "El 2, porque su AS path es más largo",
+     "B": "El 1, porque su AS path es más corto",
+     "C": "El 1, porque su MED es mayor",
+     "D": "El 2, porque su MED es menor"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0316",
+   "numero": 316,
+   "tipo": "unica",
+   "enunciado": "Two directly connected eBGP peers log this message. What is the correction on R1?\n\n%BGP-3-NOTIFICATION: sent to neighbor 192.0.2.2 active 2/2 (peer in wrong AS) 2 bytes FDEA",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "neighbor 192.0.2.2 update-source Gi0/0"
+    },
+    {
+     "id": "B",
+     "texto": "neighbor 192.0.2.2 remote-as 65002"
+    },
+    {
+     "id": "C",
+     "texto": "neighbor 192.0.2.2 password 65002"
+    },
+    {
+     "id": "D",
+     "texto": "neighbor 192.0.2.2 ebgp-multihop 2"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "0xFDEA es 65002, el AS que anuncia el vecino en su mensaje OPEN. El remote-as de R1 debe coincidir con ese valor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "BGP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Dos vecinos eBGP conectados directamente registran este mensaje. ¿Qué se corrige en R1?\n\n%BGP-3-NOTIFICATION: sent to neighbor 192.0.2.2 active 2/2 (peer in wrong AS) 2 bytes FDEA"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0317",
+   "numero": 317,
+   "tipo": "unica",
+   "enunciado": "A PBR route map has this configuration. What happens to packets that do not match ACL 10?\n\nroute-map PBR permit 10\n match ip address 10\n set ip next-hop 10.0.0.2",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They are dropped by the route map"
+    },
+    {
+     "id": "B",
+     "texto": "They are sent to 10.0.0.2 as well"
+    },
+    {
+     "id": "C",
+     "texto": "They follow the routing table"
+    },
+    {
+     "id": "D",
+     "texto": "They are sent to the Null0 interface"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En PBR, no coincidir (o coincidir con un deny) no descarta el paquete: lo devuelve al enrutamiento normal por destino.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "PBR",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un route-map de PBR tiene esta configuración. ¿Qué pasa con los paquetes que no coinciden con la ACL 10?\n\nroute-map PBR permit 10\n match ip address 10\n set ip next-hop 10.0.0.2",
+    "opciones": {
+     "A": "Los descarta el route-map",
+     "B": "También van a 10.0.0.2",
+     "C": "Siguen la tabla de rutas",
+     "D": "Van a la interfaz Null0"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0318",
+   "numero": 318,
+   "tipo": "unica",
+   "enunciado": "What is the difference between set ip next-hop and set ip default next-hop?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The default form acts before the routing table is read"
+    },
+    {
+     "id": "B",
+     "texto": "The default form applies only to locally made packets"
+    },
+    {
+     "id": "C",
+     "texto": "The default form changes the next hop in the BGP table"
+    },
+    {
+     "id": "D",
+     "texto": "The default form acts only if no explicit route exists"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con default, la tabla de rutas tiene prioridad: el next hop de la política se usa solo si no hay una ruta explícita al destino. La ruta por defecto no cuenta como explícita.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "PBR",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué diferencia hay entre set ip next-hop y set ip default next-hop?",
+    "opciones": {
+     "A": "La forma default actúa antes de leer la tabla de rutas",
+     "B": "La forma default se aplica solo a paquetes propios",
+     "C": "La forma default cambia el next hop en la tabla BGP",
+     "D": "La forma default actúa solo si no hay una ruta explícita"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0319",
+   "numero": 319,
+   "tipo": "unica",
+   "enunciado": "A trading application needs submicrosecond time accuracy between servers. Which solution fits?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "PTP with hardware timestamping in the switches"
+    },
+    {
+     "id": "B",
+     "texto": "Syslog with millisecond timestamps in all devices"
+    },
+    {
+     "id": "C",
+     "texto": "NTP with a stratum 1 server in the data center"
+    },
+    {
+     "id": "D",
+     "texto": "SNTP with a short polling interval of the clients"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "PTP (IEEE 1588) sella el tiempo por hardware y compensa el retardo en cada salto. NTP suele quedar en el orden de los milisegundos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "NTP y PTP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Una aplicación financiera necesita una precisión menor a un microsegundo entre servidores. ¿Qué solución encaja?",
+    "opciones": {
+     "A": "PTP con sellado por hardware en los switches",
+     "B": "Syslog con marcas de milisegundos en los equipos",
+     "C": "NTP con un servidor de stratum 1 en el data center",
+     "D": "SNTP con un intervalo de consulta corto"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0320",
+   "numero": 320,
+   "tipo": "unica",
+   "enunciado": "In PTP, which switch role ends the session with the grandmaster and acts as a master for the devices behind it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Stratum 2 clock"
+    },
+    {
+     "id": "B",
+     "texto": "Ordinary slave clock"
+    },
+    {
+     "id": "C",
+     "texto": "Boundary clock"
+    },
+    {
+     "id": "D",
+     "texto": "Transparent clock"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El boundary clock tiene un puerto esclavo hacia el grandmaster y puertos maestros hacia abajo. El transparent clock solo corrige el tiempo que el paquete pasa dentro del switch.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "NTP y PTP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "En PTP, ¿qué rol de switch termina la sesión con el grandmaster y actúa como maestro para los equipos que tiene detrás?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0321",
+   "numero": 321,
+   "tipo": "unica",
+   "enunciado": "Refer to the output. What does it show?\n\nR1# show ntp associations\n  address      ref clock     st  when  poll reach  delay  offset  disp\n*~10.1.1.10    192.0.2.50     2    30    64   377  1.200   0.310  0.110\n ~10.1.1.11    .INIT.        16     -    64     0  0.000   0.000 15937.",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "R1 is synchronized to 10.1.1.11; 10.1.1.10 is a backup"
+    },
+    {
+     "id": "B",
+     "texto": "R1 is not synchronized, because the reach value is 377"
+    },
+    {
+     "id": "C",
+     "texto": "R1 is synchronized to the two servers at the same time"
+    },
+    {
+     "id": "D",
+     "texto": "R1 is synchronized to 10.1.1.10; 10.1.1.11 never replied"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El asterisco marca el servidor con el que está sincronizado, y reach 377 (octal) indica que las últimas ocho consultas tuvieron respuesta. El segundo, con reach 0 y stratum 16, nunca respondió.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "NTP y PTP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Observa la salida. ¿Qué muestra?\n\nR1# show ntp associations\n  address      ref clock     st  when  poll reach  delay  offset  disp\n*~10.1.1.10    192.0.2.50     2    30    64   377  1.200   0.310  0.110\n ~10.1.1.11    .INIT.        16     -    64     0  0.000   0.000 15937.",
+    "opciones": {
+     "A": "R1 está sincronizado con 10.1.1.11; 10.1.1.10 es respaldo",
+     "B": "R1 no está sincronizado, porque el valor reach es 377",
+     "C": "R1 está sincronizado con los dos servidores a la vez",
+     "D": "R1 está sincronizado con 10.1.1.10; 10.1.1.11 nunca respondió"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0322",
+   "numero": 322,
+   "tipo": "unica",
+   "enunciado": "R2 has HSRP priority 150 and R1 has 100. R2 rebooted and came back, but R1 is still active. What is missing on R2?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "standby 1 track 1 decrement 60"
+    },
+    {
+     "id": "B",
+     "texto": "standby 1 priority 200"
+    },
+    {
+     "id": "C",
+     "texto": "standby 1 preempt"
+    },
+    {
+     "id": "D",
+     "texto": "standby 1 timers 1 3"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "En HSRP la preempción está apagada por defecto, así que el activo actual conserva el rol aunque aparezca otro con más prioridad. En VRRP viene activada.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "HSRP y VRRP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "R2 tiene prioridad HSRP 150 y R1 tiene 100. R2 se reinició y volvió, pero R1 sigue activo. ¿Qué falta en R2?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0323",
+   "numero": 323,
+   "tipo": "unica",
+   "enunciado": "Two HSRP routers are both in the Active state for group 10. What is the most likely cause?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "They have preemption enabled on both sides"
+    },
+    {
+     "id": "B",
+     "texto": "They do not receive hellos from each other"
+    },
+    {
+     "id": "C",
+     "texto": "They have the same priority configured"
+    },
+    {
+     "id": "D",
+     "texto": "They use the same virtual IP address"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si no se escuchan los hellos, cada uno cree estar solo. Suele ser un problema de capa 2, una ACL que bloquea UDP 1985, o versiones de HSRP distintas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "HSRP y VRRP",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Dos routers HSRP están a la vez en estado Active para el grupo 10. ¿Cuál es la causa más probable?",
+    "opciones": {
+     "A": "Tienen preempción en los dos lados",
+     "B": "No reciben los hellos del otro",
+     "C": "Tienen configurada la misma prioridad",
+     "D": "Usan la misma dirección IP virtual"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0324",
+   "numero": 324,
+   "tipo": "unica",
+   "enunciado": "Refer to the output. Which address does an Internet server see as the source?\n\nR1# show ip nat translations\nPro  Inside global       Inside local       Outside local     Outside global\ntcp  203.0.113.5:1055    10.1.1.20:51544    198.51.100.9:443  198.51.100.9:443",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "198.51.100.9"
+    },
+    {
+     "id": "B",
+     "texto": "10.1.1.20"
+    },
+    {
+     "id": "C",
+     "texto": "10.1.1.20:51544"
+    },
+    {
+     "id": "D",
+     "texto": "203.0.113.5"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Inside global es la dirección pública del equipo interno, la que se ve desde fuera. Inside local es su dirección privada real.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "NAT",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Observa la salida. ¿Qué dirección ve como origen un servidor de Internet?\n\nR1# show ip nat translations\nPro  Inside global       Inside local       Outside local     Outside global\ntcp  203.0.113.5:1055    10.1.1.20:51544    198.51.100.9:443  198.51.100.9:443"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0325",
+   "numero": 325,
+   "tipo": "unica",
+   "enunciado": "What does IGMPv3 add to IGMPv2, and why does SSM need it?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Hosts can encrypt the join messages to the router"
+    },
+    {
+     "id": "B",
+     "texto": "Hosts can register the sources with the nearest RP"
+    },
+    {
+     "id": "C",
+     "texto": "Hosts can name the source that they want to receive"
+    },
+    {
+     "id": "D",
+     "texto": "Hosts can leave a group without sending a message"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Con IGMPv3 el equipo pide (S,G): el grupo y la fuente. Así el router construye el árbol directo a la fuente, sin RP. IGMPv2 solo permite pedir el grupo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "Multicast",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué agrega IGMPv3 a IGMPv2, y por qué lo necesita SSM?",
+    "opciones": {
+     "A": "Los equipos pueden cifrar los mensajes de unión",
+     "B": "Los equipos pueden registrar fuentes en el RP más cercano",
+     "C": "Los equipos pueden indicar la fuente que quieren recibir",
+     "D": "Los equipos pueden dejar un grupo sin enviar mensajes"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0326",
+   "numero": 326,
+   "tipo": "unica",
+   "enunciado": "Many branches both send and receive in the same multicast group. Which PIM mode keeps the state small by using only (*,G) entries?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "PIM sparse mode with SPT"
+    },
+    {
+     "id": "B",
+     "texto": "PIM source-specific"
+    },
+    {
+     "id": "C",
+     "texto": "Bidirectional PIM"
+    },
+    {
+     "id": "D",
+     "texto": "PIM dense mode"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Bidir usa un árbol compartido en los dos sentidos y nunca crea (S,G). Un designated forwarder por segmento evita los bucles, en lugar del registro en el RP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "Multicast",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Muchas sedes envían y reciben en el mismo grupo multicast. ¿Qué modo de PIM reduce el estado usando solo entradas (*,G)?",
+    "opciones": {
+     "A": "PIM sparse con SPT",
+     "B": "PIM de fuente específica",
+     "C": "PIM bidireccional",
+     "D": "PIM en modo denso"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0327",
+   "numero": 327,
+   "tipo": "unica",
+   "enunciado": "Two RPs share the same loopback address for redundancy in one domain. Which protocol lets each RP learn the sources registered on the other?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "MSDP"
+    },
+    {
+     "id": "B",
+     "texto": "IGMP"
+    },
+    {
+     "id": "C",
+     "texto": "Auto-RP"
+    },
+    {
+     "id": "D",
+     "texto": "MLD"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Es Anycast RP con MSDP: los RP se intercambian mensajes Source-Active por TCP 639, usando otra loopback con dirección única.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "Multicast",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Dos RP comparten la misma dirección de loopback para tener redundancia en un dominio. ¿Qué protocolo permite que cada uno conozca las fuentes registradas en el otro?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0328",
+   "numero": 328,
+   "tipo": "unica",
+   "enunciado": "Multicast traffic from 10.5.5.5 arrives on Gi0/1, but the unicast route to 10.5.5.0/24 points to Gi0/2. What does the router do by default?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It forwards the traffic out of Gi0/2 only"
+    },
+    {
+     "id": "B",
+     "texto": "It forwards the traffic and prunes Gi0/2"
+    },
+    {
+     "id": "C",
+     "texto": "It sends the traffic to the RP for a check"
+    },
+    {
+     "id": "D",
+     "texto": "It drops the traffic, because RPF fails"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Falla la comprobación RPF: el paquete debe entrar por la interfaz que lleva a la fuente. Si la asimetría es intencional, se corrige con ip mroute.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "3.0 Infrastructure",
+   "subtema": "Multicast",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "El tráfico multicast de 10.5.5.5 llega por Gi0/1, pero la ruta unicast a 10.5.5.0/24 apunta a Gi0/2. ¿Qué hace el router por defecto?",
+    "opciones": {
+     "A": "Lo reenvía solo por Gi0/2",
+     "B": "Lo reenvía y poda Gi0/2",
+     "C": "Lo envía al RP para comprobarlo",
+     "D": "Lo descarta, porque falla RPF"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0329",
+   "numero": 329,
+   "tipo": "unica",
+   "enunciado": "An engineer enables this on a busy router. Which debug messages appear?\n\ndebug condition interface GigabitEthernet0/1\ndebug ip ospf hello",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "OSPF hellos on all except Gi0/1"
+    },
+    {
+     "id": "B",
+     "texto": "OSPF hellos on all interfaces"
+    },
+    {
+     "id": "C",
+     "texto": "All the packets that cross Gi0/1"
+    },
+    {
+     "id": "D",
+     "texto": "OSPF hellos seen on Gi0/1 only"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "La condición limita los debugs posteriores a esa interfaz. Hay que quitar los debugs antes que la condición; si no, pasan a mostrarse los de todas las interfaces.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Network Assurance",
+   "subtema": "Diagnóstico",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un ingeniero activa esto en un router con mucha carga. ¿Qué mensajes de debug aparecen?\n\ndebug condition interface GigabitEthernet0/1\ndebug ip ospf hello",
+    "opciones": {
+     "A": "Los hellos OSPF de todas menos Gi0/1",
+     "B": "Los hellos OSPF de todas las interfaces",
+     "C": "Todos los paquetes que cruzan Gi0/1",
+     "D": "Solo los hellos OSPF de Gi0/1"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0330",
+   "numero": 330,
+   "tipo": "unica",
+   "enunciado": "A Cisco traceroute to 10.9.9.9 shows asterisks at hop 3, but hops 4 and 5 answer. What is the best interpretation?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Hop 3 is down, and the path uses another router"
+    },
+    {
+     "id": "B",
+     "texto": "Hop 3 forwards traffic but does not send the reply"
+    },
+    {
+     "id": "C",
+     "texto": "Hop 3 is in a routing loop with hops 4 and 5"
+    },
+    {
+     "id": "D",
+     "texto": "Hop 3 has no route to the destination 10.9.9.9"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Si los saltos siguientes contestan, el salto 3 reenvía bien. Solo no envía el ICMP time exceeded, por una ACL, un límite de tasa o CoPP.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Network Assurance",
+   "subtema": "Diagnóstico",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un traceroute de Cisco a 10.9.9.9 muestra asteriscos en el salto 3, pero los saltos 4 y 5 responden. ¿Cuál es la mejor interpretación?",
+    "opciones": {
+     "A": "El salto 3 está caído y el camino usa otro router",
+     "B": "El salto 3 reenvía el tráfico pero no envía la respuesta",
+     "C": "El salto 3 está en un bucle con los saltos 4 y 5",
+     "D": "El salto 3 no tiene ruta al destino 10.9.9.9"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0331",
+   "numero": 331,
+   "tipo": "unica",
+   "enunciado": "What is the advantage of SNMP informs over SNMP traps?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The manager polls the agent less often"
+    },
+    {
+     "id": "B",
+     "texto": "The manager acknowledges each message"
+    },
+    {
+     "id": "C",
+     "texto": "The agent encrypts them with SNMPv2c"
+    },
+    {
+     "id": "D",
+     "texto": "The agent sends them over a TCP session"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El gestor confirma cada inform y el agente lo reenvía si no llega la confirmación. A cambio usa más memoria y ancho de banda. Los traps no se confirman.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Network Assurance",
+   "subtema": "Diagnóstico",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué ventaja tienen los informs de SNMP sobre los traps?",
+    "opciones": {
+     "A": "El gestor consulta menos al agente",
+     "B": "El gestor confirma cada mensaje",
+     "C": "El agente los cifra con SNMPv2c",
+     "D": "El agente los envía por una sesión TCP"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0332",
+   "numero": 332,
+   "tipo": "unica",
+   "enunciado": "Refer to the record. What defines a separate flow in the cache?\n\nflow record REC\n match ipv4 source address\n match ipv4 destination address\n collect counter bytes long",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Each input interface where the packets arrive"
+    },
+    {
+     "id": "B",
+     "texto": "Each pair of source and destination addresses"
+    },
+    {
+     "id": "C",
+     "texto": "Each TCP connection between the same two hosts"
+    },
+    {
+     "id": "D",
+     "texto": "Each different value of the counter of bytes"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Los campos match son la clave. Aquí no se incluyen los puertos, así que todas las conexiones entre los mismos dos equipos se suman en un solo flujo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Network Assurance",
+   "subtema": "Flexible NetFlow",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Observa el registro. ¿Qué distingue a un flujo de otro en la caché?\n\nflow record REC\n match ipv4 source address\n match ipv4 destination address\n collect counter bytes long",
+    "opciones": {
+     "A": "Cada interfaz de entrada de los paquetes",
+     "B": "Cada par de direcciones de origen y destino",
+     "C": "Cada conexión TCP entre los mismos dos equipos",
+     "D": "Cada valor distinto del contador de bytes"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0333",
+   "numero": 333,
+   "tipo": "unica",
+   "enunciado": "Which value must match on the two switches for an ERSPAN session to work?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The session number"
+    },
+    {
+     "id": "B",
+     "texto": "The ERSPAN ID"
+    },
+    {
+     "id": "C",
+     "texto": "The source interface"
+    },
+    {
+     "id": "D",
+     "texto": "The RSPAN VLAN"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El erspan-id identifica el flujo dentro de GRE, y debe ser igual en origen y destino, junto con la dirección IP de destino. El número de sesión local y la VLAN pueden variar.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Network Assurance",
+   "subtema": "SPAN",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué valor debe coincidir en los dos switches para que una sesión ERSPAN funcione?",
+    "opciones": {
+     "A": "El número de sesión",
+     "B": "El ERSPAN ID",
+     "C": "La interfaz de origen",
+     "D": "La VLAN de RSPAN"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0334",
+   "numero": 334,
+   "tipo": "unica",
+   "enunciado": "A user reports slow access, and an engineer wants suggested root causes instead of raw counters. Which Catalyst Center feature helps most?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Software image management with golden tags"
+    },
+    {
+     "id": "B",
+     "texto": "Plug and Play onboarding with day-0 templates"
+    },
+    {
+     "id": "C",
+     "texto": "Assurance issues with AI-driven analytics"
+    },
+    {
+     "id": "D",
+     "texto": "Network hierarchy with sites and floor maps"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Assurance correlaciona telemetría, muestra problemas con acciones sugeridas y usa aprendizaje automático para comparar contra la línea base de la red.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Network Assurance",
+   "subtema": "Catalyst Center",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un usuario reporta lentitud y el ingeniero quiere causas sugeridas en lugar de contadores. ¿Qué función de Catalyst Center ayuda más?",
+    "opciones": {
+     "A": "La gestión de imágenes con versión de referencia",
+     "B": "El alta Plug and Play con plantillas de día 0",
+     "C": "Los problemas de Assurance con análisis de IA",
+     "D": "La jerarquía de red con sitios y planos"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0335",
+   "numero": 335,
+   "tipo": "unica",
+   "enunciado": "Which Catalyst Center workflow identifies unknown endpoints, such as cameras and printers, by using deep packet inspection and machine learning?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Template Hub"
+    },
+    {
+     "id": "B",
+     "texto": "Command Runner"
+    },
+    {
+     "id": "C",
+     "texto": "Software Image Management"
+    },
+    {
+     "id": "D",
+     "texto": "AI Endpoint Analytics"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "AI Endpoint Analytics agrupa equipos parecidos y propone su perfil, que luego se puede usar en ISE para la segmentación.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Network Assurance",
+   "subtema": "Catalyst Center",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué función de Catalyst Center identifica equipos desconocidos, como cámaras e impresoras, con inspección de paquetes y aprendizaje automático?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0336",
+   "numero": 336,
+   "tipo": "unica",
+   "enunciado": "What does the Machine Reasoning Engine do in Catalyst Center?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It converts CLI templates into YANG models for devices"
+    },
+    {
+     "id": "B",
+     "texto": "It replaces the routing protocol in the fabric underlay"
+    },
+    {
+     "id": "C",
+     "texto": "It balances client load between several access switches"
+    },
+    {
+     "id": "D",
+     "texto": "It automates troubleshooting steps and suggests a fix"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Ejecuta flujos de diagnóstico con el conocimiento de los expertos de Cisco: lanza comandos, interpreta los resultados y propone la solución.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Network Assurance",
+   "subtema": "Catalyst Center",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué hace el Machine Reasoning Engine en Catalyst Center?",
+    "opciones": {
+     "A": "Convierte plantillas CLI en modelos YANG para equipos",
+     "B": "Reemplaza al protocolo de enrutamiento del underlay",
+     "C": "Reparte la carga de clientes entre switches de acceso",
+     "D": "Automatiza pasos de diagnóstico y sugiere una solución"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0337",
+   "numero": 337,
+   "tipo": "multiple",
+   "enunciado": "Which two configuration items are needed to use RESTCONF on a Catalyst switch with IOS XE? (Choose two.)",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "ip http secure-server"
+    },
+    {
+     "id": "B",
+     "texto": "snmp-server enable traps"
+    },
+    {
+     "id": "C",
+     "texto": "restconf"
+    },
+    {
+     "id": "D",
+     "texto": "netconf ssh port 443"
+    }
+   ],
+   "correctas": [
+    "A",
+    "C"
+   ],
+   "seleccionesRequeridas": 2,
+   "explicacion": "RESTCONF funciona sobre HTTPS, así que además del comando restconf necesita el servidor HTTPS del equipo y un usuario con privilegio 15.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "4.0 Network Assurance",
+   "subtema": "NETCONF y RESTCONF",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué dos elementos de configuración hacen falta para usar RESTCONF en un switch Catalyst con IOS XE? (Elige dos.)"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0338",
+   "numero": 338,
+   "tipo": "unica",
+   "enunciado": "A script changes a device through the Catalyst Center API and receives 202 with a taskId. What should it do next?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Request a new token, because the old one failed"
+    },
+    {
+     "id": "B",
+     "texto": "Query the task API until the task ends"
+    },
+    {
+     "id": "C",
+     "texto": "Treat the change as completed and continue"
+    },
+    {
+     "id": "D",
+     "texto": "Send the same request again with the taskId"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "202 Accepted indica que la petición se aceptó pero sigue en proceso. El resultado se consulta con el taskId en la API de tareas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6.0 Automation and AI",
+   "subtema": "APIs de controladores",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un script cambia un equipo con la API de Catalyst Center y recibe 202 con un taskId. ¿Qué debe hacer después?",
+    "opciones": {
+     "A": "Pedir otro token, porque el anterior falló",
+     "B": "Consultar la API de tareas hasta que termine",
+     "C": "Dar el cambio por terminado y continuar",
+     "D": "Repetir la misma petición con el taskId"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0339",
+   "numero": 339,
+   "tipo": "unica",
+   "enunciado": "Which path is the common base of the Catalyst SD-WAN Manager REST API?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "/dataservice"
+    },
+    {
+     "id": "B",
+     "texto": "/api/aaaLogin"
+    },
+    {
+     "id": "C",
+     "texto": "/dna/intent/api/v1"
+    },
+    {
+     "id": "D",
+     "texto": "/restconf/data"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Por ejemplo, GET https://manager/dataservice/device lista los equipos. /dna/intent/api/v1 es de Catalyst Center y /restconf/data es del propio equipo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6.0 Automation and AI",
+   "subtema": "APIs de controladores",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la base común de las rutas de la API REST de Catalyst SD-WAN Manager?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0340",
+   "numero": 340,
+   "tipo": "unica",
+   "enunciado": "With session authentication in SD-WAN Manager, a script can read data, but its POST requests are rejected. Which item is usually missing?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The Accept-Language header"
+    },
+    {
+     "id": "B",
+     "texto": "The X-Auth-Token header"
+    },
+    {
+     "id": "C",
+     "texto": "The If-None-Match header"
+    },
+    {
+     "id": "D",
+     "texto": "The X-XSRF-TOKEN header"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Después de iniciar sesión se pide un token en /dataservice/client/token y se envía en X-XSRF-TOKEN junto con la cookie de sesión. Protege contra peticiones falsificadas.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6.0 Automation and AI",
+   "subtema": "APIs de controladores",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Con autenticación por sesión en SD-WAN Manager, un script lee datos pero sus peticiones POST se rechazan. ¿Qué suele faltar?",
+    "opciones": {
+     "A": "La cabecera Accept-Language",
+     "B": "La cabecera X-Auth-Token",
+     "C": "La cabecera If-None-Match",
+     "D": "La cabecera X-XSRF-TOKEN"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0341",
+   "numero": 341,
+   "tipo": "unica",
+   "enunciado": "A PATCH to RESTCONF changes an interface description and returns 204. What does it mean?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It succeeded, and the response has no body"
+    },
+    {
+     "id": "B",
+     "texto": "It was accepted, but it is still in progress"
+    },
+    {
+     "id": "C",
+     "texto": "It failed, because the interface has no data"
+    },
+    {
+     "id": "D",
+     "texto": "It was ignored, because nothing was changed"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "204 No Content es éxito sin cuerpo en la respuesta. Un script que intente leer JSON de esa respuesta falla, porque está vacía.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6.0 Automation and AI",
+   "subtema": "Respuestas REST",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un PATCH de RESTCONF cambia la descripción de una interfaz y devuelve 204. ¿Qué significa?",
+    "opciones": {
+     "A": "Funcionó, y la respuesta no tiene cuerpo",
+     "B": "Se aceptó, pero sigue en proceso",
+     "C": "Falló, porque la interfaz no tiene datos",
+     "D": "Se ignoró, porque no cambió nada"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0342",
+   "numero": 342,
+   "tipo": "unica",
+   "enunciado": "A script receives this RESTCONF payload in the variable d. Which expression returns the IP address?\n\n{\"ietf-interfaces:interface\": {\n   \"name\": \"Loopback1\",\n   \"ietf-ip:ipv4\": {\"address\": [{\"ip\": \"10.9.9.1\", \"netmask\": \"255.255.255.255\"}]}}}",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "d[\"ietf-interfaces:interface\"][\"address\"][0][\"ip\"]"
+    },
+    {
+     "id": "B",
+     "texto": "d[\"ietf-interfaces:interface\"][\"ietf-ip:ipv4\"][\"address\"][\"ip\"]"
+    },
+    {
+     "id": "C",
+     "texto": "d[\"interface\"][\"ipv4\"][\"address\"][0][\"ip\"]"
+    },
+    {
+     "id": "D",
+     "texto": "d[\"ietf-interfaces:interface\"][\"ietf-ip:ipv4\"][\"address\"][0][\"ip\"]"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "address es una lista, por eso hace falta el índice 0 antes de la clave ip. Las claves incluyen el prefijo del módulo YANG.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6.0 Automation and AI",
+   "subtema": "Respuestas REST",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un script recibe estos datos de RESTCONF en la variable d. ¿Qué expresión devuelve la dirección IP?\n\n{\"ietf-interfaces:interface\": {\n   \"name\": \"Loopback1\",\n   \"ietf-ip:ipv4\": {\"address\": [{\"ip\": \"10.9.9.1\", \"netmask\": \"255.255.255.255\"}]}}}"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0343",
+   "numero": 343,
+   "tipo": "unica",
+   "enunciado": "Why does a parser reject this document?\n\n{\n  \"hostname\": \"SW1\",\n  \"vlans\": [10, 20, 30],\n  \"stp\": true,\n}",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It has an array inside of an object"
+    },
+    {
+     "id": "B",
+     "texto": "It has numbers without quotation marks"
+    },
+    {
+     "id": "C",
+     "texto": "It has a Boolean value in lowercase"
+    },
+    {
+     "id": "D",
+     "texto": "It has a comma after the last member"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "JSON no admite una coma después del último elemento. Los números y true en minúscula, sin comillas, son válidos.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6.0 Automation and AI",
+   "subtema": "JSON",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Por qué un analizador rechaza este documento?\n\n{\n  \"hostname\": \"SW1\",\n  \"vlans\": [10, 20, 30],\n  \"stp\": true,\n}",
+    "opciones": {
+     "A": "Tiene un arreglo dentro de un objeto",
+     "B": "Tiene números sin comillas",
+     "C": "Tiene un booleano en minúscula",
+     "D": "Tiene una coma después del último elemento"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0344",
+   "numero": 344,
+   "tipo": "unica",
+   "enunciado": "Which JSON fragment describes two interfaces, each with a name and a state?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "{[\"name\": \"Gi1\", \"up\": true], [\"name\": \"Gi2\", \"up\": false]}"
+    },
+    {
+     "id": "B",
+     "texto": "[{\"name\": \"Gi1\", \"up\": true}, {\"name\": \"Gi2\", \"up\": false}]"
+    },
+    {
+     "id": "C",
+     "texto": "[(\"name\": \"Gi1\", \"up\": true), (\"name\": \"Gi2\", \"up\": false)]"
+    },
+    {
+     "id": "D",
+     "texto": "{\"name\": \"Gi1\", \"up\": true, \"name\": \"Gi2\", \"up\": false}"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Un arreglo de objetos representa una lista de elementos con los mismos campos. En un objeto las claves no deben repetirse, y las llaves necesitan pares clave-valor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6.0 Automation and AI",
+   "subtema": "JSON",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué fragmento JSON describe dos interfaces, cada una con nombre y estado?"
+   }
+  },
+  {
+   "id": "350-401-v1.2-0345",
+   "numero": 345,
+   "tipo": "unica",
+   "enunciado": "What is the main benefit of a YANG model compared with parsing the output of show commands?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "The data uses less CPU than SNMP requires"
+    },
+    {
+     "id": "B",
+     "texto": "The data can be read without a login first"
+    },
+    {
+     "id": "C",
+     "texto": "The data has a defined structure and types"
+    },
+    {
+     "id": "D",
+     "texto": "The data is always encrypted by the model"
+    }
+   ],
+   "correctas": [
+    "C"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El modelo define nombres, tipos y jerarquía, por lo que los datos se pueden validar y no dependen del formato del texto, que cambia entre versiones.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6.0 Automation and AI",
+   "subtema": "YANG",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Cuál es la ventaja principal de un modelo YANG frente a interpretar la salida de comandos show?",
+    "opciones": {
+     "A": "Los datos usan menos CPU que SNMP",
+     "B": "Los datos se leen sin autenticarse",
+     "C": "Los datos tienen estructura y tipos definidos",
+     "D": "El modelo siempre cifra los datos"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0346",
+   "numero": 346,
+   "tipo": "unica",
+   "enunciado": "In this YANG tree, what does the notation of the line enabled indicate?\n\n+--rw interfaces\n   +--rw interface* [name]\n      +--rw name       string\n      +--rw enabled?   boolean\n      +--ro oper-status  enumeration",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A list that has a Boolean value as key"
+    },
+    {
+     "id": "B",
+     "texto": "An optional leaf that can be configured"
+    },
+    {
+     "id": "C",
+     "texto": "A container that holds optional leaves"
+    },
+    {
+     "id": "D",
+     "texto": "A mandatory leaf that can only be read"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "rw es configurable y ro es solo lectura. El signo ? marca un nodo opcional, el * una lista y los corchetes su clave.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6.0 Automation and AI",
+   "subtema": "YANG",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "En este árbol YANG, ¿qué indica la notación de la línea enabled?\n\n+--rw interfaces\n   +--rw interface* [name]\n      +--rw name       string\n      +--rw enabled?   boolean\n      +--ro oper-status  enumeration",
+    "opciones": {
+     "A": "Una lista con un booleano como clave",
+     "B": "Una hoja opcional que se puede configurar",
+     "C": "Un contenedor con hojas opcionales",
+     "D": "Una hoja obligatoria de solo lectura"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0347",
+   "numero": 347,
+   "tipo": "unica",
+   "enunciado": "Which statement about this applet is true?\n\nevent manager applet BACKUP\n event none\n action 1.0 cli command \"enable\"\n action 2.0 cli command \"copy running-config flash:backup.cfg\" pattern \"Destination\"\n action 3.0 cli command \"\"",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It runs only when an operator starts it by name"
+    },
+    {
+     "id": "B",
+     "texto": "It runs each time that the configuration changes"
+    },
+    {
+     "id": "C",
+     "texto": "It runs one time after each reload of the router"
+    },
+    {
+     "id": "D",
+     "texto": "It never runs, because an event is mandatory"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "event none no tiene disparador: se ejecuta a mano con event manager run BACKUP. pattern espera la pregunta del comando y la acción siguiente la contesta con Enter.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6.0 Automation and AI",
+   "subtema": "EEM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué afirmación sobre este applet es correcta?\n\nevent manager applet BACKUP\n event none\n action 1.0 cli command \"enable\"\n action 2.0 cli command \"copy running-config flash:backup.cfg\" pattern \"Destination\"\n action 3.0 cli command \"\"",
+    "opciones": {
+     "A": "Se ejecuta solo cuando un operador lo lanza por su nombre",
+     "B": "Se ejecuta cada vez que cambia la configuración",
+     "C": "Se ejecuta una vez tras cada reinicio del router",
+     "D": "Nunca se ejecuta, porque el evento es obligatorio"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0348",
+   "numero": 348,
+   "tipo": "unica",
+   "enunciado": "An applet has only these actions, and it fails to shut down the interface. What is wrong?\n\naction 1.0 cli command \"interface Gi0/3\"\naction 2.0 cli command \"shutdown\"",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "It must use the syslog action before a shutdown"
+    },
+    {
+     "id": "B",
+     "texto": "It has actions with numbers that are too close"
+    },
+    {
+     "id": "C",
+     "texto": "It needs a Tcl script to change any interface"
+    },
+    {
+     "id": "D",
+     "texto": "It never enters privileged and configuration mode"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "EEM abre una sesión en modo usuario. Antes hay que enviar \"enable\" y \"configure terminal\" como acciones propias.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6.0 Automation and AI",
+   "subtema": "EEM",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un applet solo tiene estas acciones y no logra apagar la interfaz. ¿Qué está mal?\n\naction 1.0 cli command \"interface Gi0/3\"\naction 2.0 cli command \"shutdown\"",
+    "opciones": {
+     "A": "Debe usar la acción syslog antes del shutdown",
+     "B": "Tiene números de acción demasiado cercanos",
+     "C": "Necesita un script Tcl para cambiar interfaces",
+     "D": "No entra en modo privilegiado ni de configuración"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0349",
+   "numero": 349,
+   "tipo": "unica",
+   "enunciado": "A team wants to automate 300 routers that accept only SSH and cannot run extra software. Which tool fits best, and why?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "Ansible, because each node pulls its own playbook"
+    },
+    {
+     "id": "B",
+     "texto": "Ansible, because it pushes changes with no agent"
+    },
+    {
+     "id": "C",
+     "texto": "Chef, because its cookbooks are written in YAML"
+    },
+    {
+     "id": "D",
+     "texto": "Puppet, because its agent runs in the controller"
+    }
+   ],
+   "correctas": [
+    "B"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "Ansible no usa agente y empuja los cambios por SSH o por API. Chef y Puppet se basan normalmente en un agente en cada nodo que consulta a un servidor.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6.0 Automation and AI",
+   "subtema": "Orquestación",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un equipo quiere automatizar 300 routers que solo aceptan SSH y no admiten software adicional. ¿Qué herramienta encaja mejor y por qué?",
+    "opciones": {
+     "A": "Ansible, porque cada nodo descarga su playbook",
+     "B": "Ansible, porque empuja los cambios sin agente",
+     "C": "Chef, porque sus recetas se escriben en YAML",
+     "D": "Puppet, porque su agente corre en el controlador"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0350",
+   "numero": 350,
+   "tipo": "unica",
+   "enunciado": "What does this script print?\n\ndef net(ip, bits=24):\n    return ip.rsplit(\".\", 1)[0] + \".0/\" + str(bits)\n\nfor h in [\"10.1.5.9\", \"10.2.7.1\"]:\n    print(net(h))",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "10.1.5.0/24 and 10.2.7.0/24"
+    },
+    {
+     "id": "B",
+     "texto": "10.0.0.0/24 and 10.0.0.0/24"
+    },
+    {
+     "id": "C",
+     "texto": "A TypeError, because bits is missing"
+    },
+    {
+     "id": "D",
+     "texto": "10.1.5.9/24 and 10.2.7.1/24"
+    }
+   ],
+   "correctas": [
+    "A"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "rsplit con límite 1 separa el último octeto, y [0] toma lo anterior. Como no se pasa bits, vale 24, y str lo convierte en texto para concatenarlo.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6.0 Automation and AI",
+   "subtema": "Python",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "¿Qué imprime este script?\n\ndef net(ip, bits=24):\n    return ip.rsplit(\".\", 1)[0] + \".0/\" + str(bits)\n\nfor h in [\"10.1.5.9\", \"10.2.7.1\"]:\n    print(net(h))",
+    "opciones": {
+     "A": "10.1.5.0/24 y 10.2.7.0/24",
+     "B": "10.0.0.0/24 y 10.0.0.0/24",
+     "C": "Un TypeError, porque falta bits",
+     "D": "10.1.5.9/24 y 10.2.7.1/24"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-0351",
+   "numero": 351,
+   "tipo": "unica",
+   "enunciado": "A script processes a list of devices. One of them is offline, and the script stops there. Which structure lets it continue?",
+   "imagenes": [],
+   "opciones": [
+    {
+     "id": "A",
+     "texto": "A while loop in place of the for loop"
+    },
+    {
+     "id": "B",
+     "texto": "An if/else block before the for loop"
+    },
+    {
+     "id": "C",
+     "texto": "A try/except block around the for loop"
+    },
+    {
+     "id": "D",
+     "texto": "A try/except block inside the for loop"
+    }
+   ],
+   "correctas": [
+    "D"
+   ],
+   "seleccionesRequeridas": 1,
+   "explicacion": "El try dentro del bucle atrapa el error de ese equipo y pasa al siguiente. Si el try rodea todo el bucle, el primer error también lo termina.",
+   "imagenesRespuesta": [],
+   "imagenesExplicacion": [],
+   "tema": "6.0 Automation and AI",
+   "subtema": "Python",
+   "temaInferido": false,
+   "fuente": {
+    "archivo": "Preguntas originales escritas a partir del temario oficial Cisco 350-401 ENCOR v1.2"
+   },
+   "es": {
+    "enunciado": "Un script recorre una lista de equipos. Uno está apagado y el script se detiene ahí. ¿Qué estructura le permite seguir?",
+    "opciones": {
+     "A": "Un bucle while en lugar del bucle for",
+     "B": "Un bloque if/else antes del bucle for",
+     "C": "Un bloque try/except alrededor del bucle for",
+     "D": "Un bloque try/except dentro del bucle for"
+    }
+   }
+  },
+  {
+   "id": "350-401-v1.2-LAB-01",
+   "numero": 352,
    "tipo": "laboratorio",
    "enunciado": "LAB: Multi-area OSPF with summarization and authentication\n\nR2 is the ABR between area 0 and area 1. R3 has four contiguous LANs, 10.1.0.0/24 to 10.1.3.0/24.\n\nTasks\n1. Configure OSPF with the areas shown, using interface commands instead of network statements.\n2. Make area 1 a totally stubby area.\n3. R2 must advertise only 10.1.0.0/22 to area 0.\n4. Authenticate the R1-R2 adjacency with HMAC-SHA-256.",
    "imagenes": [
@@ -11419,7 +15813,7 @@
   },
   {
    "id": "350-401-v1.2-LAB-02",
-   "numero": 257,
+   "numero": 353,
    "tipo": "laboratorio",
    "enunciado": "LAB: Dual-homed eBGP with path selection\n\nThe company (AS 65001) has two edge routers, each with one provider. Its prefix is 203.0.113.0/24.\n\nTasks\n1. Establish eBGP with each provider and iBGP between R1 and R2 on their loopbacks. OSPF already carries the loopbacks.\n2. Outbound traffic must prefer ISP1.\n3. Inbound traffic must also prefer ISP1.\n4. The company must not become a transit AS between the providers.",
    "imagenes": [
@@ -11443,7 +15837,7 @@
   },
   {
    "id": "350-401-v1.2-LAB-03",
-   "numero": 258,
+   "numero": 354,
    "tipo": "laboratorio",
    "enunciado": "LAB: VRF-Lite with a GRE tunnel per tenant\n\nR1 and R2 are connected through a provider network that only knows their WAN addresses. The BLUE tenant must stay isolated from the global table.\n\nTasks\n1. Create VRF BLUE for IPv4 on both routers and assign Gi2 to it.\n2. Build a GRE tunnel (10.99.0.0/30) that belongs to VRF BLUE and whose endpoints are the WAN addresses in the global table.\n3. Run OSPF process 10 inside VRF BLUE between both LANs.\n4. Adjust MTU and MSS to avoid fragmentation.",
    "imagenes": [
@@ -11467,7 +15861,7 @@
   },
   {
    "id": "350-401-v1.2-LAB-04",
-   "numero": 259,
+   "numero": 355,
    "tipo": "laboratorio",
    "enunciado": "LAB: HSRP with IP SLA tracking and Flexible NetFlow\n\nR1 and R2 are the gateways of the LAN 10.10.10.0/24. R1 must stop being active if its provider stops responding, even if the interface stays up.\n\nTasks\n1. Configure HSRP version 2, group 10, virtual IP .1, with R1 active by priority 110 and preemption on both.\n2. Create an IP SLA on R1 that pings 198.51.100.1 every 5 seconds.\n3. If the SLA fails, R1 must lower its priority enough for R2 to take over.\n4. Export traffic entering the LAN interface of R1 to the collector 10.10.20.50, UDP 2055, with NetFlow v9.",
    "imagenes": [
